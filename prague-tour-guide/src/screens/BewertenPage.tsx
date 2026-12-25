@@ -146,7 +146,7 @@ const BewertenPage: React.FC = () => {
               className="block h-[340px] w-full object-cover [object-position:center_35%]"
             />
             <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-[linear-gradient(rgba(30,20,12,.45),rgba(30,20,12,0))] px-[18px] py-4">
-              <Link href="/" className={`text-[15px] font-semibold text-white no-underline ${focusRing}`}>Zuza &amp; Pragtour</Link>
+              <Link href="/" className={`text-[15px] font-semibold text-white no-underline ${focusRing}`}>ZuzaPragTour</Link>
               <span className="rounded-full bg-[rgba(30,20,12,.35)] px-[10px] py-[5px] text-[13px] font-medium text-white">{RATING_SHORT}</span>
             </div>
             <img
@@ -301,7 +301,7 @@ const BewertenPage: React.FC = () => {
       {/* ════════════════ DESKTOP (≥ md) — cool ivory, two columns ════════════════ */}
       <div className="hidden min-h-screen flex-col overflow-hidden bg-bewerten-bg text-bewerten-ink md:flex">
         <header className="flex flex-wrap items-center justify-between gap-4 px-[clamp(20px,5vw,64px)] py-[22px]">
-          <Link href="/" className={`text-[16px] font-semibold tracking-[-0.01em] text-bewerten-ink no-underline ${focusRing}`}>Zuza &amp; Pragtour</Link>
+          <Link href="/" className={`text-[16px] font-semibold tracking-[-0.01em] text-bewerten-ink no-underline ${focusRing}`}>ZuzaPragTour</Link>
           <span className="text-[14px] font-medium tabular-nums text-bewerten-blue">{RATING_LONG}</span>
         </header>
 

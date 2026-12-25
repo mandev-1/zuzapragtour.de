@@ -108,7 +108,7 @@ const Header: React.FC = () => {
             light ? 'text-ivory' : 'text-ink'
           }`}
         >
-          Zuza <b className="font-normal">&amp;</b> Pragtour
+          ZuzaPragTour
         </span>
       )}
     </Link>

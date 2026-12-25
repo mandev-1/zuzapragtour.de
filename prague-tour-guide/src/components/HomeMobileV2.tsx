@@ -368,7 +368,7 @@ const HomeMobileV2: React.FC = () => {
       <footer className="border-t border-rule bg-paper">
         <div className={`${SHELL} pb-5 pt-10`}>
           <div className="font-display text-[26px] tracking-[0.02em] text-ink">
-            Zuza <b className="font-normal">&amp;</b> Pragtour
+            ZuzaPragTour
           </div>
           <p className="m-0 mt-2 max-w-[30rem] font-body text-[15px] leading-[1.6] text-ink-mute">{t('footer.tagline')}</p>
           <div className="mt-[26px] grid grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-5">

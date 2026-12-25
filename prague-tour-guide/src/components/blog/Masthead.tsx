@@ -32,7 +32,7 @@ const Masthead: React.FC<MastheadProps> = ({
           href="/blog"
           className="text-center font-italic text-[24px] italic tracking-[0.01em] text-ink no-underline"
         >
-          Zuza <span className="text-burgundy">&amp;</span> Pragtour
+          ZuzaPragTour
         </Link>
         <nav className="hidden justify-end gap-7 font-sans text-[12px] uppercase tracking-[0.1em] text-ink-soft md:flex">
           <Link href="/tours" className="transition-colors hover:text-burgundy">
