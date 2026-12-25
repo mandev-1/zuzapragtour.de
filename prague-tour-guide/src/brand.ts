@@ -45,7 +45,7 @@ export const BRAND = {
   /** Public profile share link (shows the listing, not the review dialog). */
   googleProfile: 'https://share.google/o68FfevojsSVDpK47',
   tourhq:    'https://www.tourhq.com/guide/CZ56896/zuzana-manova',
-  instagram: 'https://www.instagram.com/erlebnis_tour_prag/',
+  instagram: 'https://www.instagram.com/pragkenner/',
 
   /** Geo */
   city:    'Prague',

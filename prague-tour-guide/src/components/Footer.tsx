@@ -63,9 +63,9 @@ const Footer: React.FC = () => {
               <TripAdvisorIcon className="h-4 w-4 flex-shrink-0" />
               {t('footer.tripadvisor.trustLine')}
             </a>
-            <a href="https://www.instagram.com/erlebnis_tour_prag/" target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-2 font-label text-xs text-stone-500 transition-colors hover:text-ink">
+            <a href="https://www.instagram.com/pragkenner/" target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-2 font-label text-xs text-stone-500 transition-colors hover:text-ink">
               <InstagramIcon className="flex-shrink-0" />
-              @erlebnis_tour_prag
+              @pragkenner
             </a>
           </div>
 
@@ -113,11 +113,11 @@ const Footer: React.FC = () => {
                   <p className="font-label text-xs text-stone-400">{t('footer.tourhq.sub')}</p>
                 </div>
               </a>
-              <a href="https://www.instagram.com/erlebnis_tour_prag/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-stone-600 transition-colors hover:text-ink">
+              <a href="https://www.instagram.com/pragkenner/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-stone-600 transition-colors hover:text-ink">
                 <InstagramIcon className="h-4 w-4 flex-shrink-0" />
                 <div>
                   <p className="font-label text-sm text-stone-700">Instagram</p>
-                  <p className="font-label text-xs text-stone-400">@erlebnis_tour_prag</p>
+                  <p className="font-label text-xs text-stone-400">@pragkenner</p>
                 </div>
               </a>
             </div>
