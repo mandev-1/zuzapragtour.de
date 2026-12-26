@@ -136,8 +136,8 @@ export function TourPhoto({ tour, box, sizes, className = '' }: { tour: HomeTour
         src={tour.photo.src}
         alt=""
         sizes={sizes}
-        className={`h-full w-full object-cover ${className}`}
-        style={{ objectPosition: tour.photo.pos }}
+        className={`h-full w-full max-w-none object-cover ${className}`}
+        style={{ objectPosition: tour.photo.pos, width: tour.photo.width }}
       />
     </span>
   );

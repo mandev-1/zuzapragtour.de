@@ -3,11 +3,11 @@
 /**
  * BewertenPage — /bewerten, the page guests reach after a tour (QR code on
  * site + link in the follow-up email). One short screen whose only job is a
- * 5-star Google review, with TripAdvisor as the secondary option.
+ * Google review, with TripAdvisor as the secondary option.
  *
  * Design: design_handoff_bewerten/ — desktop (≥ md) is the cool ivory,
- * square-cornered two-column layout; mobile (< md) is the warm cream "foto"
- * variant with a hero photo. Both layouts render and CSS picks one; they
+ * square-cornered two-column layout; mobile (< md) opens
+ * with a letter from Zuzana (ReviewLetter) in the colours of the site. Both layouts render and CSS picks one; they
  * share a single piece of state.
  *
  * POLICY: no review gating. Google forbids asking for stars first and hiding
@@ -21,8 +21,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { BRAND } from '../brand';
+import { ReviewLetter } from '../components/bewerten/ReviewLetter';
 
-const RATING_SHORT = '4,9 ★ · 19 Bewertungen';
 const RATING_LONG = '4,9 / 5 · 19 Bewertungen';
 const WHATSAPP = `https://wa.me/${BRAND.phoneRaw.replace(/[^0-9]/g, '')}`;
 const MAIL = `mailto:${BRAND.email}`;
@@ -133,79 +133,17 @@ const BewertenPage: React.FC = () => {
 
   return (
     <div className="bewerten-root font-hanken">
-      {/* ════════════════ MOBILE (< md) — warm "foto" variant ════════════════ */}
+      {/* ════════════════ MOBILE (< md) — letter from Zuzana ════════════════ */}
       <div className="bg-bewerten-m-bg md:hidden">
         {/* No overflow-hidden here (the design file has it): it would make this
             a scroll container and pin the sticky Google bar to it, not the viewport. */}
-        <div className="relative mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-bewerten-m-bg text-bewerten-m-ink">
-          {/* 1. Hero photo */}
-          <div className="relative">
-            <img
-              src="/images/bewerten-mala-strana.jpg"
-              alt="Blick über die Dächer der Kleinseite auf St. Nikolaus"
-              className="block h-[340px] w-full object-cover [object-position:center_35%]"
-            />
-            <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-[linear-gradient(rgba(30,20,12,.45),rgba(30,20,12,0))] px-[18px] py-4">
-              <Link href="/" className={`text-[15px] font-semibold text-white no-underline ${focusRing}`}>ZuzaPragTour</Link>
-              <span className="rounded-full bg-[rgba(30,20,12,.35)] px-[10px] py-[5px] text-[13px] font-medium text-white">{RATING_SHORT}</span>
-            </div>
-            <img
-              src="/images/thumbs/zuzana-portrait.jpg"
-              alt="Zuzana Manová"
-              className="absolute bottom-[-40px] left-5 h-[84px] w-[84px] rounded-full border-4 border-bewerten-m-bg object-cover [object-position:center_32%] shadow-[0_6px_16px_-6px_rgba(60,35,20,.35)]"
-            />
-          </div>
+        <div className="relative flex min-h-screen w-full flex-col bg-ivory text-bewerten-m-ink">
+          {/* 1. Letter with both review buttons */}
+          <ReviewLetter ctaRef={mobileCtaRef} />
 
-          {/* 2. Intro */}
-          <header className="flex flex-col px-5 pt-14">
-            <p className="m-0 text-[13px] text-bewerten-m-mute">
-              Zuzana Manová · <span className="text-bewerten-blue">Zertifizierte Stadtführerin</span>
-            </p>
-            <h1 className="mt-[14px] text-[38px] font-medium leading-[1.04] tracking-[-0.03em] [text-wrap:balance]">
-              Wie war Ihre Tour{' '}
-              <em className="font-garamond text-[44px] font-normal italic tracking-[-0.01em] text-bewerten-red">mit mir?</em>
-            </h1>
-            <p className="mt-3 text-[18px] leading-[1.5] text-bewerten-m-text [text-wrap:pretty]">
-              Danke, dass Sie Prag mit mir entdeckt haben. Ihre Zufriedenheit ist mir wichtig.
-            </p>
-          </header>
-
-          {/* 3. CTAs */}
-          <section className="flex flex-col px-5 pb-8 pt-[30px]">
-            <p className="mb-4 text-[20px] font-medium leading-[1.3] tracking-[-0.01em] [text-wrap:pretty]">
-              Fünf Sterne von Ihnen helfen mir sehr – bewerten Sie mich auf <span className="text-bewerten-red">Google</span>!
-            </p>
-
-            <a
-              ref={mobileCtaRef}
-              href={BRAND.googleReview}
-              target="_blank"
-              rel="noopener"
-              className={`flex min-h-[92px] items-center justify-between gap-3 rounded-2xl bg-bewerten-red px-5 py-4 text-white no-underline shadow-[0_14px_26px_-14px_rgba(163,35,27,.8)] transition-[background-color,transform] duration-150 active:scale-[.99] active:bg-bewerten-red-hover ${focusRing}`}
-            >
-              <span className="flex flex-col gap-[5px]">
-                <span aria-hidden="true" className="text-[17px] tracking-[0.12em] text-bewerten-gold">★★★★★</span>
-                <span className="text-[21px] font-semibold tracking-[-0.015em]">Jetzt bei Google bewerten</span>
-                <span className="text-[13px] text-bewerten-on-red">Mit Ihrem Google-Konto · dauert 1 Minute</span>
-              </span>
-              <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white/[.16] text-[20px]">→</span>
-            </a>
-
-            <a
-              href={BRAND.tripadvisorWriteReview}
-              target="_blank"
-              rel="noopener"
-              className={`mt-[10px] flex min-h-[64px] items-center justify-between gap-3 rounded-2xl bg-bewerten-blue px-5 py-3 text-white no-underline transition-colors duration-150 active:bg-bewerten-blue-hover ${focusRing}`}
-            >
-              <span className="flex flex-col gap-[2px]">
-                <span className="text-[17px] font-semibold">Oder bei TripAdvisor bewerten</span>
-                <span className="text-[13px] text-bewerten-on-blue">Mit Ihrem TripAdvisor-Konto</span>
-              </span>
-              <span aria-hidden="true" className="text-[20px] leading-none">→</span>
-            </a>
-
-            {/* Text helper */}
-            <div className="mt-6 rounded-2xl border border-bewerten-m-card-border bg-bewerten-m-card px-[18px]">
+          {/* 2. Text helper + private feedback */}
+          <section className="mx-auto flex w-full max-w-[480px] flex-col px-6 pb-8 pt-6">
+            <div className="mb-5 rounded-2xl border border-bewerten-m-card-border bg-bewerten-m-card px-[18px]">
               <button
                 type="button"
                 onClick={() => setHelperOpen((o) => !o)}
@@ -255,10 +193,11 @@ const BewertenPage: React.FC = () => {
               )}
             </div>
 
-            <p className="mt-5 text-[15px] leading-[1.6] text-bewerten-m-text [text-wrap:pretty]">{privateFeedback}</p>
+
+            <p className="m-0 text-[16px] leading-[1.6] text-bewerten-m-text [text-wrap:pretty]">{privateFeedback}</p>
           </section>
 
-          {/* 4. Ornament */}
+          {/* 3. Ornament */}
           <div aria-hidden="true" className="flex flex-col items-center gap-[10px] px-5 pb-[26px] pt-1">
             <div className="flex items-center gap-[14px]">
               <span className="h-px w-12 bg-bewerten-m-ornament" />
@@ -270,7 +209,7 @@ const BewertenPage: React.FC = () => {
             <span className="font-garamond text-[19px] italic text-bewerten-m-mute">Vielen Dank und bis bald in Prag</span>
           </div>
 
-          {/* 5. Footer */}
+          {/* 4. Footer */}
           <footer className="flex flex-col items-center gap-2 border-t border-bewerten-m-rule px-5 pb-7 pt-5 text-center text-[13px] text-bewerten-m-mute">
             <span>Zuza Prague Tours · {BRAND.personName}</span>
             <span className="flex flex-wrap justify-center gap-[14px]">
@@ -281,7 +220,7 @@ const BewertenPage: React.FC = () => {
             </span>
           </footer>
 
-          {/* 6. Sticky Google bar — only once the main button is scrolled past */}
+          {/* 5. Sticky Google bar — only once the main button is scrolled past */}
           {showSticky && (
             <div className="sticky bottom-0 z-[5] animate-bewerten-sticky border-t border-bewerten-m-rule bg-[rgba(247,240,228,.94)] px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-[8px] motion-reduce:animate-none">
               <a

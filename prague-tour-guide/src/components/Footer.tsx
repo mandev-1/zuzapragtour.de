@@ -31,11 +31,13 @@ const Footer: React.FC = () => {
   // duplicate dark CTA band there (keep it on every other page).
   const pathname = usePathname();
   const isHome = pathname === '/';
+  // Below 820px the tours overview ends with its own large contact buttons.
+  const isTours = /^\/tours\/?$/.test(pathname ?? '');
 
   return (
     <footer className="w-full">
       {!isHome && (
-      <div className="bg-ink">
+      <div className={`bg-ink ${isTours ? 'max-[819px]:hidden' : ''}`}>
         <div className="mx-auto flex max-w-editorial flex-col gap-6 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-10">
           <div>
             <p className="font-eyebrow text-eyebrow uppercase text-stone-500">{t('footer.cta.eyebrow')}</p>

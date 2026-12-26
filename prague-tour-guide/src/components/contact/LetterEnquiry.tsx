@@ -69,7 +69,7 @@ export default function LetterEnquiry({ formName, data, options, submitting, err
           </label>
           <label className={LINE}>
             {de ? 'Mich interessiert' : 'I’m interested in'}
-            <select value={data.tour} onChange={(e) => onTour(e.target.value)} className={`${GAP} min-w-0 flex-1 fold:min-w-[176px] cursor-pointer ${data.tour ? '' : '!text-stone-500'}`}>
+            <select value={data.tour} onChange={(e) => onTour(e.target.value)} className={`${GAP} min-w-0 flex-1 fold:min-w-[176px] cursor-pointer text-ellipsis fold:!px-1 fold:!text-[0.9375rem] ${data.tour ? '' : '!text-stone-500'}`}>
               <option value="">{de ? 'Tour auswählen' : 'Choose a tour'}</option>
               {options.map((o) => (
                 <option key={o.key} value={o.title}>{o.key === 'unentschlossen' && de ? 'Ihre Empfehlung (noch unentschlossen)' : o.short}</option>

@@ -24,6 +24,7 @@ import { useParams } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { getTourBySlug, tours } from '../data/tours';
 import { TOUR_PHOTOS } from '../data/tourPhotos';
+import { GuideNote } from '../components/site/GuideNote';
 import { ResponsivePicture } from '../components/site/ResponsivePicture';
 import { BRAND } from '../brand';
 import { Kicker, Btn, Reveal, Stars, GLASS_CARD_STYLE, SHELL } from '../components/site/SiteUI';
@@ -88,10 +89,10 @@ const TourPage: React.FC = () => {
 
   // "Prager Burg – Private Stadtführung …": the name large, the rest under it.
   const [titleHead, titleRest] = tx(tour.seoTitleKey).split(/ [–—] /);
-  const photo = TOUR_PHOTOS[tour.id] ?? { src: tour.image, pos: '50% 50%' };
+  const photo = TOUR_PHOTOS[tour.id] ?? { src: tour.image, pos: '50% 50%', ratio: 1.5 };
   const shortTitle = tx(tour.titleKey);
   const description = tx(tour.descriptionKey);
-  const duration = tx(tour.durationKey);
+  const duration = tx(tour.durationKey).replace(/(\d)-(\d)/, '$1–$2');
   const meetingPoint = tx(tour.meetingPointKey);
   const languageValue = tx('tourpage.languageValue');
   const groupValue = tx('tourpage.groupSizeValue');
@@ -102,7 +103,6 @@ const TourPage: React.FC = () => {
   const heroMeta: { icon: string; label: string }[] = [
     { icon: 'schedule', label: duration },
     { icon: 'group', label: groupValue },
-    { icon: 'translate', label: languageValue },
   ];
 
   const cardRows: { dt: string; dd: string }[] = [
@@ -124,15 +124,15 @@ const TourPage: React.FC = () => {
         data-track-section="hero"
         className="relative overflow-hidden duo:grid duo:min-h-[calc(100svh-65px)] duo:grid-cols-2 min-[900px]:flex min-[900px]:min-h-[74svh] min-[900px]:items-end"
       >
-        <div className="relative aspect-[3/2] overflow-hidden fold:aspect-[16/9] duo:aspect-auto min-[900px]:absolute min-[900px]:inset-0 min-[900px]:aspect-auto">
+        <div className="relative aspect-[3/2] overflow-hidden fold:aspect-[2/1] duo:aspect-auto min-[900px]:absolute min-[900px]:inset-0 min-[900px]:aspect-auto">
           <ResponsivePicture
             src={photo.src}
             alt={shortTitle}
-            sizes="100vw"
+            sizes="115vw"
             loading="eager"
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full animate-kenburns object-cover motion-reduce:animate-none"
-            style={{ objectPosition: photo.pos }}
+            className="absolute inset-0 h-full w-full max-w-none animate-kenburns object-cover motion-reduce:animate-none"
+            style={{ objectPosition: photo.pos, width: photo.width }}
           />
           <div
             className="absolute inset-0 hidden min-[900px]:block"
@@ -142,20 +142,27 @@ const TourPage: React.FC = () => {
             }}
             aria-hidden
           />
+          <Link
+            href="/tours"
+            className="absolute left-3 top-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-md bg-paper/95 pl-2.5 pr-3.5 font-sans text-base font-medium text-ink no-underline hover:text-burgundy min-[900px]:hidden"
+          >
+            <span className="material-symbols-outlined rotate-180 text-[18px]" aria-hidden>arrow_forward</span>
+            {de ? 'Alle Touren' : 'All tours'}
+          </Link>
         </div>
 
-        <div className={`relative z-[2] w-full pb-2 pt-5 duo:self-center duo:py-6 min-[900px]:pb-[clamp(2.5rem,6vh,4.5rem)] min-[900px]:pt-[clamp(2rem,5vh,3.5rem)] ${SHELL}`}>
-          <nav aria-label={de ? 'Pfad' : 'Breadcrumb'} className="font-sans text-base font-medium">
+        <div className={`relative z-[2] w-full pb-2 pt-4 duo:self-center duo:py-6 min-[900px]:pb-[clamp(2.5rem,6vh,4.5rem)] min-[900px]:pt-[clamp(2rem,5vh,3.5rem)] ${SHELL}`}>
+          <nav aria-label={de ? 'Pfad' : 'Breadcrumb'} className="hidden font-sans text-base font-medium min-[900px]:block">
             <Link
               href="/tours"
-              className="-ml-1 inline-flex min-h-[32px] items-center gap-1 text-ink-soft no-underline transition-colors duration-300 hover:text-burgundy min-[900px]:mb-4 min-[900px]:text-ivory/85 min-[900px]:hover:text-ivory"
+              className="-ml-1 mb-4 inline-flex min-h-[32px] items-center gap-1 text-ivory/85 no-underline transition-colors duration-300 hover:text-ivory"
             >
               <span className="material-symbols-outlined rotate-180 text-[18px]" aria-hidden>arrow_forward</span>
               {de ? 'Alle Touren' : 'All tours'}
             </Link>
           </nav>
 
-          <h1 className="m-0 mt-1 max-w-[34rem] font-display font-normal text-ink min-[900px]:max-w-[40rem] min-[900px]:text-ivory">
+          <h1 className="m-0 max-w-[34rem] font-display font-normal text-ink min-[900px]:max-w-[40rem] min-[900px]:text-ivory">
             <span className="block text-[clamp(2.2rem,9.5vw,3rem)] leading-[1.04] tracking-[-0.015em] [text-wrap:balance] duo:text-[2.5rem] min-[900px]:text-[clamp(3.2rem,5vw,4.6rem)]">
               {titleHead}
             </span>
@@ -167,7 +174,7 @@ const TourPage: React.FC = () => {
             )}
           </h1>
 
-          <div className="mt-3.5 flex flex-wrap gap-x-6 gap-y-1.5 min-[900px]:mt-6 min-[900px]:gap-x-8">
+          <div className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1.5 min-[900px]:mt-6 min-[900px]:gap-x-8">
             {heroMeta.map((m) => (
               <span key={m.icon} className="inline-flex items-center gap-2 font-sans text-[1.0625rem] text-ink min-[900px]:text-ivory">
                 <span className="material-symbols-outlined text-[19px] text-brass-deep min-[900px]:text-gold-lamp" aria-hidden>
@@ -178,13 +185,19 @@ const TourPage: React.FC = () => {
             ))}
           </div>
 
+          {/* Who guides, and what guests say: right above the button */}
+          <GuideNote className="mt-3.5 text-ink min-[900px]:mt-6 min-[900px]:text-ivory" starsClass="min-[900px]:!text-gold-lamp" />
+
           <Link
             href={bookDest}
-            className="mt-5 flex min-h-[56px] items-center justify-center gap-2 rounded-md bg-burgundy px-7 font-sans text-[1.125rem] font-semibold text-white no-underline transition-colors duration-300 hover:bg-burgundy-deep hover:text-white min-[900px]:mt-8 min-[900px]:inline-flex"
+            className="mt-4 flex min-h-[56px] items-center justify-center gap-2 rounded-md bg-burgundy px-7 font-sans text-[1.125rem] font-semibold text-white no-underline transition-colors duration-300 hover:bg-burgundy-deep hover:text-white min-[900px]:mt-8 min-[900px]:inline-flex"
           >
             {de ? 'Unverbindlich anfragen' : 'Send free enquiry'}
             <span className="material-symbols-outlined text-[20px]" aria-hidden>arrow_forward</span>
           </Link>
+          <p className="m-0 mt-2 text-center font-sans text-[0.9375rem] text-ink-soft min-[900px]:mt-3 min-[900px]:text-left min-[900px]:text-ivory/90">
+            {de ? 'Kostenlos. Antwort in der Regel unter 24 Stunden.' : 'Free. Usually a reply within 24 hours.'}
+          </p>
         </div>
       </section>
 
@@ -367,7 +380,8 @@ const TourPage: React.FC = () => {
             <div className="mt-8 grid grid-cols-1 gap-[1.6rem] sm:grid-cols-2 min-[860px]:grid-cols-3">
               {related.map((r, i) => {
                 const rSlug = de ? r.slugDe : r.slug;
-                const rTitle = tx(r.titleKey);
+                const [rTitle] = tx(r.titleKey).split(/ [–—] /);
+                const rPhoto = TOUR_PHOTOS[r.id];
                 return (
                   <Reveal as="article" key={r.id} delay={i * 80}>
                     <Link
@@ -375,11 +389,13 @@ const TourPage: React.FC = () => {
                       className="group block h-full overflow-hidden rounded-lg border border-rule bg-white no-underline transition-[transform,box-shadow] duration-300 ease-brand hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(26,23,20,0.12)]"
                     >
                       <div className="overflow-hidden">
-                        <img
-                          src={r.image}
+                        <ResponsivePicture
+                          src={rPhoto.src}
                           alt=""
+                          sizes="(min-width: 860px) 460px, (min-width: 640px) 55vw, 110vw"
                           loading="lazy"
-                          className="h-[190px] w-full object-cover transition-transform duration-[800ms] ease-brand group-hover:scale-[1.05]"
+                          style={{ objectPosition: rPhoto.pos, width: rPhoto.width }}
+                          className="h-[190px] w-full max-w-none object-cover transition-transform duration-[800ms] ease-brand group-hover:scale-[1.05]"
                         />
                       </div>
                       <div className="px-[1.35rem] pb-[1.45rem] pt-[1.25rem]">
@@ -390,7 +406,7 @@ const TourPage: React.FC = () => {
                           <span className="material-symbols-outlined text-[16px] text-brass-deep" aria-hidden>
                             schedule
                           </span>
-                          {tx(r.durationKey)} · {de ? 'Privat' : 'Private'}
+                          {tx(r.durationKey).replace(/(\d)-(\d)/, '$1–$2')} · {de ? 'Privat' : 'Private'}
                         </div>
                       </div>
                     </Link>

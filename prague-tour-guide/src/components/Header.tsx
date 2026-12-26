@@ -99,6 +99,8 @@ const Header: React.FC = () => {
 
   // "Tour buchen" leads to the enquiry form, so it is left out where the form is.
   const onEnquiry = ['/book', '/contact'].includes(path(pathname ?? ''));
+  // Tour pages below 1024px have their own button in view, with the tour filled in.
+  const onTour = (pathname ?? '').startsWith('/tours/');
   const isActive = (href: string) => pathname === href || (href !== '/' && (pathname ?? '').startsWith(href));
   const navLabel = (n: (typeof NAV)[number]) => (n.label ? n.label : t(n.key as any));
 
@@ -154,7 +156,7 @@ const Header: React.FC = () => {
   // menu has its own, so there the button says "Schließen" in words instead.
   const mobileActions = (
     <div className="flex shrink-0 items-center gap-1 lg:hidden">
-      {!isMenuOpen && !onEnquiry && (
+      {!isMenuOpen && !onEnquiry && !onTour && (
         <Link
           href="/book#contact-title"
           className="flex min-h-[40px] items-center whitespace-nowrap rounded-[4px] bg-journal-burgundy px-[clamp(10px,3.6vw,14px)] font-sans text-[clamp(13px,3.8vw,14px)] font-semibold text-white no-underline transition-colors hover:bg-journal-burgundy-hover hover:text-white"
