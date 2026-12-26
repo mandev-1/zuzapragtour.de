@@ -6,6 +6,7 @@
 import React from 'react';
 import Stats from './statsData';
 import { DashboardView, DASHBOARD_CSS } from './DashboardView';
+import { downloadAgentExport } from './agentExport';
 
 const h = React.createElement;
 const fmt = (n) => Math.round(n || 0).toLocaleString('cs-CZ');
@@ -922,6 +923,17 @@ export class StatsDashboard extends React.Component<any, any> {
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
+  async exportAgent() {
+    if (this.state.agentBusy) return;
+    this.setState({ agentBusy: true, error: '' });
+    try {
+      await downloadAgentExport();
+      this.setState({ agentBusy: false });
+    } catch (e) {
+      this.setState({ agentBusy: false, error: e.message || 'Export se nepodařilo připravit.' });
+    }
+  }
+
   nav(key) { return () => this.props.onNavigate && this.props.onNavigate(key); }
 
   render() {
@@ -953,13 +965,14 @@ export class StatsDashboard extends React.Component<any, any> {
       openPalette: () => this.setState({ palette: true, pq: '', psel: 0 }),
       closePalette: () => this.setState({ palette: false }),
       exportCsv: () => this.exportCsv(),
+      exportAgent: () => this.exportAgent(), agentLabel: st.agentBusy ? 'Připravuje se …' : 'Pro agenta',
       refresh: () => { if (this.state.loading) return; this.setState({ loading: true }); this.load(true); },
       refreshLabel: st.loading ? 'Načítá se …' : 'Obnovit',
       notReady: !st.ready, subtitle: st.error || 'Statistika se načítá …',
       showOverview: false, showLive: false, showContent: false, showButtons: false, showVisits: false, showFlows: false,
       drawerOpen: false, dv: {}, palette: false,
       closeDrawer: () => this.setState({ drawer: null }),
-      navArticles: this.nav('articles'), navMedia: this.nav('media'), navTours: this.nav('tours'), navReviews: this.nav('reviews'), navAbtest: this.nav('abtest'), navSettings: this.nav('settings'),
+      navArticles: this.nav('articles'), navMedia: this.nav('media'), navTours: this.nav('tours'), navReviews: this.nav('reviews'), navSettings: this.nav('settings'),
     };
     if (!st.ready || !this.S) return vals;
     const a = this.agg(), p = cmpOn ? this._p : null;

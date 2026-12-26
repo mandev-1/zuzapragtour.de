@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     languages: { de: `${BRAND.domain}/contact`, en: `${BRAND.domain}/contact` },
   },
   openGraph: {
+    images: [BRAND.shareImage],
     title: 'Kontakt – Prag-Stadtführerin Zuzana | ZuzaPragTour',
     url: `${BRAND.domain}/contact`,
     type: 'website',

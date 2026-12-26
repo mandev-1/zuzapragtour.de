@@ -32,7 +32,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { BRAND } from '../brand';
 import { tours } from '../data/tours';
 import { Kicker, Reveal, Stars, btnClass, GLASS_CARD_STYLE, SHELL } from './site/SiteUI';
-import { trackAb } from '../config/abTest';
 import { track } from '../utils/analytics';
 import { AVATAR_SRC, Portrait } from './site/Portrait';
 import { DUO_QUERY } from '../config/duo';
@@ -134,7 +133,6 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
         body: encode(payload),
       });
       if (res.ok) {
-        trackAb('enquiry');
         track('enquiry', { label: formData.tour || '(ohne Tour)', area: formName });
         setSubmitted(true);
       } else setSubmitError(true);

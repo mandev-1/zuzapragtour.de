@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     languages: { de: `${BRAND.domain}/blog`, en: `${BRAND.domain}/blog` },
   },
   openGraph: {
+    images: [BRAND.shareImage],
     title: 'Prag Reiseblog – Insider-Tipps auf Deutsch | ZuzaPragTour',
     description: 'Ehrliche Prag-Tipps von einer Pragerin: Restaurants, Geheimtipps, Touristenfallen und mehr.',
     url: `${BRAND.domain}/blog`,

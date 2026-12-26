@@ -55,4 +55,12 @@ export const BRAND = {
 
   /** Hero OG image (absolute URL) */
   ogImage: 'https://zuzapragtour.de/images/charles-bridge-hero-1600.jpg',
+
+  /** Link preview card (WhatsApp, Facebook…). Source: design/share-card/share-card.html */
+  shareImage: {
+    url: 'https://zuzapragtour.de/images/share-zuzana-prag.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Stadtführerin Zuzana Manová und die Karlsbrücke in Prag',
+  },
 } as const;

@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     languages: { de: `${BRAND.domain}/tours`, en: `${BRAND.domain}/tours` },
   },
   openGraph: {
+    images: [BRAND.shareImage],
     title: 'Prag Stadtführungen auf Deutsch | ZuzaPragTour',
     description: 'Private Prag-Touren auf Deutsch mit Stadtführerin Zuzana Manová.',
     url: `${BRAND.domain}/tours`,

@@ -71,7 +71,7 @@ const Home: React.FC = () => {
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section id="top" data-track-section="hero" className="relative flex min-h-[100svh] items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <HomeHeroPicture desktopOnly alt={de ? 'Prag im goldenen Abendlicht' : 'Prague in golden evening light'} />
+          <HomeHeroPicture alt={de ? 'Prag im goldenen Abendlicht' : 'Prague in golden evening light'} />
           <div
             className="absolute inset-0"
             style={{ background: 'linear-gradient(to top, rgba(20,16,12,0.78) 0%, rgba(20,16,12,0.12) 42%, rgba(20,16,12,0.18) 100%), linear-gradient(to right, rgba(20,16,12,0.55) 0%, transparent 55%)' }}

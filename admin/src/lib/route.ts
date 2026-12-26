@@ -9,11 +9,11 @@
 //   /clanky                           article list               ?stav=publikovane|koncepty|naplanovane&hledat=…
 //   /clanky/novy                      new article
 //   /clanky/<slug>                    editor                     ?jazyk=en
-//   /media /prohlidky /hodnoceni /ab-test /rezervace /klienti /nastaveni
+//   /media /prohlidky /hodnoceni /rezervace /klienti /nastaveni
 //
 // Path prefixes must stay in sync with the rewrites in admin/netlify.toml.
 
-export type View = 'overview' | 'analytics' | 'enquiries' | 'bookings' | 'clients' | 'tours' | 'journal' | 'media' | 'reviews' | 'abtest' | 'settings' | 'editor';
+export type View = 'overview' | 'analytics' | 'enquiries' | 'bookings' | 'clients' | 'tours' | 'journal' | 'media' | 'reviews' | 'settings' | 'editor';
 export type StatsSub = 'all' | 'wa' | 'tours';
 export type StatsTab = 'overview' | 'live' | 'content' | 'buttons' | 'visits' | 'flows';
 export type ArticleFilter = 'all' | 'published' | 'draft' | 'scheduled';
@@ -32,7 +32,7 @@ export interface Route {
 
 const VIEW_SEG: Record<Exclude<View, 'overview' | 'editor'>, string> = {
   analytics: 'analytika', enquiries: 'poptavky', bookings: 'rezervace', clients: 'klienti', tours: 'prohlidky',
-  journal: 'clanky', media: 'media', reviews: 'hodnoceni', abtest: 'ab-test', settings: 'nastaveni',
+  journal: 'clanky', media: 'media', reviews: 'hodnoceni', settings: 'nastaveni',
 };
 const SEG_VIEW = Object.fromEntries(Object.entries(VIEW_SEG).map(([v, s]) => [s, v])) as Record<string, View>;
 const TAB_SEG: Record<Exclude<StatsTab, 'overview'>, string> = { live: 'zive', content: 'obsah', buttons: 'tlacitka', visits: 'navstevy', flows: 'zdroje' };

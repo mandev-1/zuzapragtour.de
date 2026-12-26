@@ -241,6 +241,7 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
    - Live example: `/` serves "Zuzana Manová | Deutschsprachige Prag-Expertin…" instead of the title in `app/page.tsx`.
    - Live example: `/blog/strahov-monastery-prague` serves the old English title "Strahov Monastery: Quiet Views, Library, and Lore | Zuza Prague Tours".
    - Likely fix: remove the edge function (Next now emits correct metadata) or regenerate the JSON from current data.
+   - Link previews (WhatsApp etc.) are affected too: change `og*` text or images in **both** the page metadata and `route-meta.json`. The shared card is `BRAND.shareImage` (`public/images/share-zuzana-prag.jpg`, 1200×630), a headless Chrome screenshot of `design/share-card/share-card.html`.
 2. ~~Placeholder OG tags in `app/layout.tsx`~~: **fixed 2026-10-09** (not deployed until pushed). The `your-site.com` placeholders are removed; every page now has a single set of OG tags from its own metadata.
 3. **All article text ships as JS** (~614 KB chunk), and English is not in the static HTML. This is the motivation for the deferred Astro migration (`.handoffs/0007----astro-migration/`, ~4–6 dev days).
 4. `ping-sitemaps.js`: Google's sitemap ping endpoint was retired in 2023, so that part is a no-op. IndexNow still works.

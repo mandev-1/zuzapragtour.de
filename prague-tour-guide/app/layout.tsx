@@ -6,18 +6,17 @@ import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
 import BlogPromo from '../src/components/BlogPromo';
 import ScrollToTop from '../src/components/ScrollToTop';
-import AbTracker from '../src/components/AbTracker';
 import AnalyticsTracker from '../src/components/AnalyticsTracker';
 import InternalLinks from '../src/components/InternalLinks';
 import { SeasonLayer } from '../src/components/season/SeasonLayer';
 import Script from 'next/script';
+import { BRAND } from '../src/brand';
 import { ADSENSE_CLIENT, ADSENSE_ENABLED } from '../src/config/adsense';
 import '../src/index.css';
 import '../src/styles/site-tokens.css';
 import '../src/styles/blog-content.css';
 import '../src/styles/blog-map.css';
 import '../src/styles/journal-index.css';
-import '../src/styles/home-ab.css';
 import '../src/styles/site-premium.css';
 
 // Font loading: only Italiana (the home hero H1, i.e. the LCP text) is
@@ -113,7 +112,8 @@ export const metadata: Metadata = {
     languages: { de: '/', en: '/' },
   },
   openGraph: {
-    siteName: 'Zuza Prague Tours',
+    siteName: 'ZuzaPragTour',
+    images: [BRAND.shareImage],
     locale: 'de_DE',
     type: 'website',
   },
@@ -123,7 +123,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="de"
-      // data-ab / data-ab-qa are added by the ab-home edge function (A/B test).
       suppressHydrationWarning
       className={`${italiana.variable} ${libreCaslon.variable} ${cormorant.variable} ${interTight.variable} ${hanken.variable} ${ebGaramond.variable} ${newsreader.variable} ${notoSerif.variable} ${plusJakarta.variable}`}
     >
@@ -164,7 +163,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SeasonLayer snow className="absolute inset-x-0 top-0 z-30 h-[100svh] w-full [mask-image:linear-gradient(#000_70%,transparent)]" />
           <BlogPromo />
           <ScrollToTop />
-          <AbTracker />
           <AnalyticsTracker />
           <InternalLinks />
         </LanguageProvider>

@@ -147,6 +147,7 @@ export interface AbResults {
   days: Record<string, AbVariantCounts>;
 }
 
+/** Counts of the finished homepage A/B test, for the agent export. */
 export async function getAbResults(): Promise<AbResults> {
   const r = await fetch(fn('ab-results'), { credentials: 'same-origin' });
   if (!r.ok) {

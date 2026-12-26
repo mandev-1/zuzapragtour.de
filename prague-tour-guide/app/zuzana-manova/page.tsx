@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: [BRAND.shareImage],
     title: 'Zuzana Manová – Prag-Stadtführerin | ZuzaPragTour',
     url: `${BRAND.domain}/zuzana-manova`,
     type: 'profile',

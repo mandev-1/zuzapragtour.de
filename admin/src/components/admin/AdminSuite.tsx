@@ -5,7 +5,6 @@ import { ArticleEditor } from './ArticleEditor';
 import { MediaLibrary } from './MediaLibrary';
 import { ToursList } from './ToursList';
 import { ReviewsPanel } from './ReviewsPanel';
-import { AbTestPanel } from './AbTestPanel';
 import { StatsDashboard } from './stats/StatsDashboard';
 import { ArticleGenerator } from './ArticleGenerator';
 import { DuplicateDialog } from './DuplicateDialog';
@@ -43,7 +42,6 @@ const GROUPS: NavGroup[] = [
     { key: 'journal', label: 'Obsah a články', icon: 'article' },
     { key: 'media', label: 'Média', icon: 'photo_library' },
     { key: 'reviews', label: 'Hodnocení', icon: 'star' },
-    { key: 'abtest', label: 'A/B testy', icon: 'science' },
   ] },
   { title: 'Vyhledávače', items: [
     { key: 'ext-google', label: 'Search Console', icon: 'travel_explore', href: 'https://search.google.com/search-console?resource_id=sc-domain%3Azuzapragtour.de' },
@@ -63,7 +61,6 @@ const SUBTITLE: Partial<Record<View, string>> = {
   media: 'Obrázky ve složce /images a kde se používají.',
   tours: 'Prohlídky, jak jsou na webu (jen ke čtení).',
   reviews: 'Žádosti o hodnocení, Google a další platformy.',
-  abtest: 'Úvodní stránka na mobilu: varianta A proti B.',
   bookings: 'Kalendář a stav rezervací.',
   clients: 'Profily hostů a historie komunikace.',
   settings: 'Připojené služby, přístup a datové zdroje.',
@@ -80,7 +77,7 @@ export interface AdminSuiteProps {
 
 /**
  * AdminSuite — Zuza Control Center: holds all state and routes the views
- * (overview, analytics, articles + editor, media, tours, reviews, A/B test,
+ * (overview, analytics, articles + editor, media, tours, reviews,
  * planned modules) inside the AdminShell chrome. `load`/`save`/`remove` wire
  * real persistence (GitHub commits); without them it runs on local seed state.
  */
@@ -410,7 +407,6 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   } else if (view === 'media') content = <MediaLibrary onNotify={flash} articles={articles} onOpenArticle={userOpen} />;
   else if (view === 'tours') content = <ToursList />;
   else if (view === 'reviews') content = <ReviewsPanel />;
-  else if (view === 'abtest') content = <AbTestPanel />;
   else if (view === 'bookings' || view === 'clients' || view === 'settings') content = <PlannedModule id={view} onBack={() => navigate('overview')} />;
   else {
     content = (

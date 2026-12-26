@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     languages: { de: `${BRAND.domain}/`, en: `${BRAND.domain}/` },
   },
   openGraph: {
-    title: 'Prag-Stadtführerin Zuzana Manová | ZuzaPragTour',
+    title: 'Private Stadtführungen in Prag auf Deutsch',
     description:
-      'Zuzana Manová – deutschsprachige Prag-Expertin & Spezialistin für private Stadtführungen seit 1986.',
+      'Mit Zuzana Manová, zertifizierter Stadtführerin seit 1986. Karlsbrücke, Prager Burg und Altstadt, ganz persönlich.',
     url: `${BRAND.domain}/`,
-    images: [{ url: BRAND.ogImage, width: 1600, height: 1029 }],
+    images: [BRAND.shareImage],
     type: 'website',
   },
 };

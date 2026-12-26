@@ -67,7 +67,7 @@ function wrapLink(range: Range, href: string, external: boolean) {
  * your own articles to insert an internal /blog/<slug> link. Applies edits on a
  * cloned Range (no focus juggling) and commits via the editable's __commit hook.
  */
-export function SelectionToolbar({ editorRef, articles }: { editorRef: React.RefObject<HTMLElement>; articles: LinkTarget[] }) {
+export function SelectionToolbar({ editorRef, articles }: { editorRef: React.RefObject<HTMLElement | null>; articles: LinkTarget[] }) {
   const [box, setBox] = React.useState<{ x: number; y: number } | null>(null);
   const [linkMode, setLinkMode] = React.useState(false);
   const [q, setQ] = React.useState('');

@@ -100,6 +100,7 @@ Jen shrnutí. Platí vždy znění na odkazu ke dni stažení, proto zapisujeme 
 | `guest-photo-food.jpeg` | ≤ 2026-04-25 | hosté | ? | ? | svolení hostů | – | Ověřit souhlas s použitím na webu (i od lidí na fotce). |
 | `guest-photo-night.jpeg` | ≤ 2026-04-25 | hosté | ? | ? | svolení hostů | – | Ověřit souhlas s použitím na webu (i od lidí na fotce). |
 | `guest-photo-tourguide.jpg` | ≤ 2026-04-25 | hosté | ? | ? | svolení hostů | – | Ověřit souhlas s použitím na webu (i od lidí na fotce). |
+| `share-zuzana-prag.jpg` | 2026-12-26 | vlastní koláž | Emma Corti (most) + hosté (Zuzana) | složeno z `charles-bridge-hero-1600.jpg` a `guest-photo-tourguide.jpg` | Unsplash License + svolení hostů | – | Náhled odkazu (WhatsApp, Facebook). Předloha: `design/share-card/share-card.html`. |
 | `guest-tourguide.jpg` | ≤ 2026-04-25 | hosté | ? | ? | svolení hostů | – | Ověřit souhlas s použitím na webu (i od lidí na fotce). |
 | `havel-tour.jpg` | ≤ 2026-04-12 | ? | ? | ? | ? | ? |  |
 | `hidden-gems.jpg` | ≤ 2026-07-01 | Unsplash | Jiri Horych | [unsplash qwQg](https://unsplash.com/photos/concrete-bridge-with-statues-on-side-YEDAyl-qwQg) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |

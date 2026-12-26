@@ -85,16 +85,6 @@
   status = 200
 
 [[redirects]]
-  from = "/ab-test"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/ab-test/*"
-  to = "/index.html"
-  status = 200
-
-[[redirects]]
   from = "/rezervace"
   to = "/index.html"
   status = 200

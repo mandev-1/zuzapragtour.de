@@ -154,9 +154,9 @@ const PrivacyPage: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* ── Usage statistics and page variants ──────────────────── */}
+        {/* ── Usage statistics ────────────────────────────────────── */}
         <Reveal as="section" className={SECTION}>
-          <h2 className={H2}>{isDe ? 'Nutzungsstatistik und Seitenvarianten' : 'Usage statistics and page variants'}</h2>
+          <h2 className={H2}>{isDe ? 'Nutzungsstatistik' : 'Usage statistics'}</h2>
           <div className={BODY}>
             <p className={P}>
               {isDe
@@ -167,12 +167,6 @@ const PrivacyPage: React.FC = () => {
               {isDe
                 ? 'Für diese Statistik werden keine Cookies gesetzt; außer der genannten Tab-Kennung wird nichts auf Ihrem Gerät gespeichert. Wir speichern keine IP-Adressen, Browserkennungen oder andere Merkmale, mit denen Sie identifiziert werden könnten, und bilden keine Profile über mehrere Besuche hinweg. Die Daten liegen bei unserem Hosting-Anbieter Netlify und werden nur zusammengefasst ausgewertet. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots und Ihres Nutzungserlebnisses (Art. 6 Abs. 1 lit. f DSGVO).'
                 : 'These statistics set no cookies; apart from the tab identifier mentioned above, nothing is stored on your device. We do not store IP addresses, browser identifiers or any other attributes that could identify you, and we do not build profiles across visits. The data is kept with our hosting provider Netlify and analysed only in aggregate. The legal basis is our legitimate interest in improving our services and your experience (GDPR Art. 6(1)(f)).'}
-            </p>
-            <p className={P}>
-              <strong className={STRONG}>{isDe ? 'Test von Seitenvarianten:' : 'Testing page variants:'}</strong>{' '}
-              {isDe
-                ? 'Zeitweise zeigen wir zwei Varianten unserer Startseite, um herauszufinden, welche für Besucher übersichtlicher ist. Damit Sie bei wiederholten Besuchen dieselbe Variante sehen, setzen wir das Cookie „zpt_ab“ mit dem Wert „a“ oder „b“ (Speicherdauer 60 Tage) und vermerken im lokalen Speicher Ihres Browsers („zpt_ab_seen“), dass Sie bereits gezählt wurden. Beides enthält keine Kennung Ihrer Person. Ausgewertet wird je Variante nur, wie oft anonyme Ereignisse vorkamen (Tag, Variante, Gerätetyp, z. B. „WhatsApp angeklickt“). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Sie können Cookie und lokalen Speicher jederzeit in Ihren Browsereinstellungen löschen; beim nächsten Besuch wird Ihnen dann zufällig erneut eine Variante zugewiesen.'
-                : 'From time to time we show two variants of our home page to find out which one visitors find clearer. So that you see the same variant on repeat visits, we set the cookie “zpt_ab” with the value “a” or “b” (kept for 60 days) and note in your browser’s local storage (“zpt_ab_seen”) that you have already been counted. Neither contains an identifier of you. For each variant we only count how often anonymous events occurred (day, variant, device type, e.g. “WhatsApp clicked”). The legal basis is GDPR Art. 6(1)(f). You can delete the cookie and local storage in your browser settings at any time; on your next visit you will again be assigned a variant at random.'}
             </p>
             <p className={P}>
               <strong className={STRONG}>{isDe ? 'Nicht gezählt werden:' : 'Opting out:'}</strong>{' '}

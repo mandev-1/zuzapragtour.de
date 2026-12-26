@@ -47,7 +47,7 @@ function nextSeq(): { id: string; n: number } {
   return out;
 }
 
-/** True on devices where the owner opened `?track=off` (also mutes the A/B test counts). */
+/** True on devices where the owner opened `?track=off`. */
 export function trackingOff(): boolean {
   try {
     const flag = new URLSearchParams(window.location.search).get('track');
@@ -70,7 +70,6 @@ export function track(
   data: { cat?: string; label?: string; area?: string; ref?: string; path?: string; seconds?: number; depth?: number } = {},
 ): number {
   if (typeof window === 'undefined' || navigator.webdriver || trackingOff()) return -1;
-  const root = document.documentElement.dataset; // A/B variant, mirrored from the cookie by AbTracker
   const { id, n } = nextSeq();
   const body = JSON.stringify({
     s: id,
@@ -81,7 +80,6 @@ export function track(
     a: (data.area ?? data.ref ?? '').slice(0, 40),
     p: (data.path ?? window.location.pathname).slice(0, 80),
     d: window.innerWidth <= MOBILE_MAX ? 'm' : 'd',
-    v: root.abQa ? '' : root.ab || '',
     ...(kind === 'leave' ? { t: Math.round(data.seconds ?? 0), dp: data.depth ?? 0 } : {}),
   });
   try {
