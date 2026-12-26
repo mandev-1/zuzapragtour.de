@@ -1,3 +1,5 @@
+const plugin = require('tailwindcss/plugin');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -186,7 +188,21 @@ module.exports = {
           '0%': { transform: 'scale(1.06)' },
           '100%': { transform: 'scale(1)' },
         },
-        // Mobile menu panel (Header) — fades/slides in when mounted.
+        // Sticky bars — fade/slide in when mounted.
+        steam: {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '40%': { opacity: '0.7' },
+          '100%': { opacity: '0', transform: 'translateY(-14px)' },
+        },
+        fizz: {
+          '0%': { opacity: '0', transform: 'none' },
+          '15%': { opacity: '0.9' },
+          '100%': { opacity: '0', transform: 'translateY(-78px)' },
+        },
+        menuRise: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'none' },
+        },
         menuIn: {
           '0%': { opacity: '0', transform: 'translateY(-6px)' },
           '100%': { opacity: '1', transform: 'none' },
@@ -197,6 +213,12 @@ module.exports = {
         'fade-in-up': 'fadeInUp 0.7s ease-out',
         kenburns: 'kenburns 18s ease-out forwards',
         'menu-in': 'menuIn 0.2s ease-out',
+        // Seasonal drinks (SeasonNote.tsx)
+        steam: 'steam 4s ease-in-out infinite',
+        fizz: 'fizz 3.6s ease-in infinite',
+        // Full-screen mobile menu (MobileMenu.tsx)
+        'menu-fade': 'fadeIn 0.35s ease-out',
+        'menu-rise': 'menuRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
         'bewerten-sticky': 'fadeInUp 0.2s ease-out',
       },
       borderRadius: {
@@ -208,5 +230,14 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // iPhone Duo unfolded (890×626 / 626×890). `duo:` = landscape, laid out as an
+    // open book with the gutter on the fold; `duo-tall:` = portrait. Plugin variants
+    // are emitted before min-[…] ones, so overriding those needs `duo:!…`.
+    // Keep `duo` in sync with DUO_QUERY in src/config/duo.ts.
+    plugin(({ addVariant }) => {
+      addVariant('duo', '@media (min-width: 760px) and (max-width: 899px) and (min-height: 460px) and (max-height: 700px)');
+      addVariant('duo-tall', '@media (min-width: 600px) and (max-width: 759px) and (min-height: 760px)');
+    }),
+  ],
 };

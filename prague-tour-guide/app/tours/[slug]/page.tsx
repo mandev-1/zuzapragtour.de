@@ -4,7 +4,7 @@ import { tours } from '../../../src/data/tours';
 import { translations } from '../../../src/utils/translations';
 import { BRAND } from '../../../src/brand';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = params;
+  const { slug } = await params;
   const tour = tours.find((t) => t.slug === slug || t.slugDe === slug);
   if (!tour) return {};
 

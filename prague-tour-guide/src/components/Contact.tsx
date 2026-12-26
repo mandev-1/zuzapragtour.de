@@ -15,6 +15,11 @@
  * burgundy submit, a lock/privacy line, and a phone-first block. Success state is
  * a filled check + thank-you + phone.
  *
+ * On the unfolded iPhone Duo (`duo:`) the whole enquiry is one spread: the
+ * headline and tour picker on the left page, details and submit on the right.
+ * The wrappers become `display: contents` so both pages share one grid; the
+ * personal intro follows as a second spread.
+ *
  * Real Netlify mechanics preserved: form name "contact"/"booking", data-netlify,
  * the bot-field honeypot, the field names (name/email/phone/tour/date/message —
  * declared in app/layout.tsx), the POST submit + success state, and the
@@ -28,7 +33,8 @@ import { tours } from '../data/tours';
 import { Kicker, Reveal, Stars, btnClass, GLASS_CARD_STYLE, SHELL } from './site/SiteUI';
 import { trackAb } from '../config/abTest';
 import { track } from '../utils/analytics';
-import { AVATAR_SRC } from './site/Portrait';
+import { AVATAR_SRC, Portrait } from './site/Portrait';
+import { DUO_QUERY, splitTourTitle } from '../config/duo';
 
 type ContactProps = {
   variant?: 'default' | 'booking';
@@ -43,8 +49,8 @@ const encode = (data: Record<string, string>) =>
 const WA = `https://wa.me/${BRAND.phoneRaw.replace(/[^0-9]/g, '')}`;
 
 const inputClass =
-  'w-full box-border rounded-md border border-stone-400 bg-white px-[1.05rem] py-[0.95rem] font-body text-[1.05rem] text-ink outline-none transition-[border-color,box-shadow] duration-300 focus:border-burgundy focus:shadow-[0_0_0_3px_rgba(107,31,42,0.14)]';
-const fieldLabelClass = 'mb-[0.45rem] block font-sans text-[1rem] font-medium text-ink';
+  'w-full box-border rounded-md border border-stone-400 bg-white px-[1.05rem] py-[0.95rem] font-body text-[1.05rem] text-ink outline-none transition-[border-color,box-shadow] duration-300 focus:border-burgundy focus:shadow-[0_0_0_3px_rgba(107,31,42,0.14)] duo:text-ellipsis duo:px-3 duo:py-[0.55rem] duo:text-base';
+const fieldLabelClass = 'mb-[0.45rem] block font-sans text-[1rem] font-medium text-ink duo:mb-1 duo:text-[0.9rem]';
 
 const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitle }) => {
   const { t, language } = useLanguage();
@@ -90,6 +96,7 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
     if (typeof window === 'undefined') return;
     if (window.location.hash !== '#contact-title') return;
     if (!window.matchMedia('(min-width: 768px)').matches) return;
+    if (window.matchMedia(DUO_QUERY).matches) return; // the form already opens the page
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timer = window.setTimeout(() => {
       const card = formCardRef.current;
@@ -99,6 +106,12 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
     }, 300);
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Jump up once the thank-you has replaced the form. Instant on purpose: the
+  // page height changes here, which cancels a smooth scroll half-way.
+  useEffect(() => {
+    if (submitted) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [submitted]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -122,7 +135,6 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
         trackAb('enquiry');
         track('enquiry', { label: formData.tour || '(ohne Tour)', area: formName });
         setSubmitted(true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       } else setSubmitError(true);
     } catch {
       setSubmitError(true);
@@ -156,22 +168,22 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
     { icon: 'schedule', label: de ? 'Antwortzeit' : 'Response time', value: de ? 'In der Regel unter 24 Stunden' : 'Usually under 24 hours' },
   ];
 
-  const StepHead: React.FC<{ n: number; children: React.ReactNode }> = ({ n, children }) => (
-    <div className="mb-[0.4rem] flex items-baseline gap-[0.85rem]">
+  const StepHead: React.FC<{ n: number; className?: string; children: React.ReactNode }> = ({ n, className = '', children }) => (
+    <div className={`mb-[0.4rem] flex items-baseline gap-[0.85rem] ${className}`}>
       <span aria-hidden className="font-display text-[1.6rem] leading-none text-brass-deep">{n}</span>
-      <span className="font-sans text-[1.15rem] font-semibold text-ink">{children}</span>
+      <span className="font-sans text-[1.15rem] font-semibold text-ink duo:text-[1.05rem]">{children}</span>
     </div>
   );
 
   return (
-    <div className="premium-inner text-ink antialiased">
+    <div className="premium-inner text-ink antialiased duo:grid duo:grid-cols-2 duo:grid-rows-[auto_1fr_auto] duo:bg-[linear-gradient(to_right,var(--ivory-deep)_50%,var(--canvas)_50%)]">
       {/* ── Banner (keeps #contact-title anchor) ─────────────────────── */}
-      <header className="border-b border-rule pb-[clamp(2.5rem,5vh,4rem)] pt-[clamp(2.5rem,6vw,4.5rem)]">
-        <div className={SHELL}>
-          <Kicker>{de ? 'Kontakt & Buchung' : 'Contact & booking'}</Kicker>
+      <header className={`border-b border-rule pb-[clamp(2.5rem,5vh,4rem)] pt-[clamp(2.5rem,6vw,4.5rem)] duo:col-start-1 duo:row-start-1 duo:border-0 duo:pb-4 duo:pt-6 ${submitted ? 'duo:hidden' : ''}`}>
+        <div className={`${SHELL} duo:pr-6`}>
+          <Kicker className="duo:hidden">{de ? 'Kontakt & Buchung' : 'Contact & booking'}</Kicker>
           <h1
             id="contact-title"
-            className="mt-4 scroll-mt-28 font-display text-[clamp(2.6rem,6vw,4.4rem)] font-normal leading-[1.04] tracking-[-0.015em] text-ink [text-wrap:balance]"
+            className="mt-4 scroll-mt-28 font-display text-[clamp(2.6rem,6vw,4.4rem)] font-normal leading-[1.04] tracking-[-0.015em] text-ink [text-wrap:balance] duo:mt-0 duo:text-[2.15rem]"
           >
             {de ? (
               <>Erzählen Sie mir, was Sie <em className="font-italic italic text-burgundy">interessiert</em>.</>
@@ -179,7 +191,7 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
               <>Tell me what <em className="font-italic italic text-burgundy">interests</em> you.</>
             )}
           </h1>
-          <p className="mt-[1.4rem] max-w-[40rem] font-body text-[clamp(1.05rem,1.4vw,1.2rem)] leading-[1.65] text-ink-mute">
+          <p className="mt-[1.4rem] max-w-[40rem] duo:hidden font-body text-[clamp(1.05rem,1.4vw,1.2rem)] leading-[1.65] text-ink-mute">
             {de
               ? 'Keine Agentur, kein Callcenter. Sie schreiben mir, und ich antworte persönlich — in der Regel innerhalb von 24 Stunden.'
               : 'No agency, no call centre. You write to me, and I reply personally — usually within 24 hours.'}
@@ -188,29 +200,35 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
       </header>
 
       {/* ── Body: aside (left) + enquiry form (right) ────────────────── */}
-      <section className="pb-[clamp(4rem,9vh,7rem)] pt-[clamp(2.5rem,5vh,4rem)]">
-        <div className={SHELL}>
-          <div className="grid grid-cols-1 gap-x-[clamp(2.5rem,6vw,5rem)] gap-y-[clamp(2.5rem,6vw,3.5rem)] lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+      <section className="pb-[clamp(4rem,9vh,7rem)] pt-[clamp(2.5rem,5vh,4rem)] duo:contents">
+        <div className={`${SHELL} duo:contents`}>
+          <div className="grid grid-cols-1 duo:contents gap-x-[clamp(2.5rem,6vw,5rem)] gap-y-[clamp(2.5rem,6vw,3.5rem)] lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
 
             {/* Aside — personal intro, portrait trust card, contact rows (sticky on desktop) */}
-            <div data-track-section="contact-direct" className="lg:sticky lg:top-[100px] lg:self-start">
-              <Reveal>
+            <div
+              data-track-section="contact-direct"
+              className={`lg:sticky lg:top-[100px] lg:self-start duo-tall:order-2 duo:col-span-2 duo:row-start-3 duo:grid-cols-2 duo:bg-paper ${submitted ? 'duo:hidden' : 'duo:grid'}`}
+            >
+              <div className="relative hidden overflow-hidden duo:block">
+                <Portrait alt="" sizes="560px" className="absolute inset-0 h-full w-full origin-[40%_25%] scale-[1.22] object-cover [object-position:center_12%]" />
+              </div>
+              <Reveal className="duo:self-center duo:px-11 duo:py-9">
               <Kicker>{de ? 'Direkt mit Zuzana' : 'Directly with Zuzana'}</Kicker>
               <p className="mb-[1.2rem] mt-4 font-italic text-[clamp(1.4rem,2.4vw,1.85rem)] italic leading-[1.42] text-burgundy">
                 {de ? 'Jede gute Tour beginnt mit einem Gespräch.' : 'Every good tour begins with a conversation.'}
               </p>
-              <p className="mb-[1.6rem] font-body text-[1.05rem] leading-[1.7] text-ink-soft">
+              <p className="mb-[1.6rem] font-body text-[1.05rem] leading-[1.7] text-ink-soft duo:mb-5 duo:text-base duo:leading-[1.6]">
                 {de
                   ? 'Sagen Sie mir, wer mitkommt und was Sie sehen möchten — oder lassen Sie sich einfach von mir leiten. Ich melde mich persönlich bei Ihnen zurück.'
                   : "Tell me who's coming and what you'd like to see — or simply let me guide you. I'll get back to you personally."}
               </p>
 
               {/* Portrait trust card */}
-              <div className="mb-[1.6rem] flex items-center gap-[1.1rem] rounded-lg border border-rule bg-white px-[1.2rem] py-[1.1rem]">
+              <div className="mb-[1.6rem] flex items-center gap-[1.1rem] duo:mb-5 rounded-lg border border-rule bg-white px-[1.2rem] py-[1.1rem] duo:border-0 duo:bg-transparent duo:p-0">
                 <img
                   src={AVATAR_SRC}
                   alt="Ing. Zuzana Manová"
-                  className="h-[72px] w-[72px] shrink-0 rounded-full object-cover"
+                  className="h-[72px] w-[72px] shrink-0 rounded-full object-cover duo:hidden"
                   loading="lazy"
                 />
                 <div>
@@ -223,7 +241,7 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                 </div>
               </div>
 
-              <div className="grid gap-[1.35rem] border-t border-rule pt-[1.6rem]">
+              <div className="grid gap-[1.35rem] border-t border-rule pt-[1.6rem] duo:gap-[0.8rem] duo:pt-5">
                 {details.map((d) => {
                   const ext = d.href?.startsWith('http');
                   return (
@@ -254,10 +272,14 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
             </div>
 
             {/* Enquiry — frosted-glass card */}
-            <Reveal delay={80}>
-              <div ref={formCardRef} style={GLASS_CARD_STYLE} className="overflow-hidden">
+            <Reveal delay={80} className="duo:contents">
+              <div ref={formCardRef} style={GLASS_CARD_STYLE} className="overflow-hidden duo:contents">
                 {submitted ? (
-                  <div className="px-[1.8rem] py-[3.5rem] text-center">
+                  <>
+                  <div className="hidden duo:col-start-1 duo:row-span-2 duo:row-start-1 duo:block relative overflow-hidden">
+                    <Portrait alt="Ing. Zuzana Manová" sizes="560px" className="h-[calc(100svh-65px)] w-full origin-[40%_25%] scale-[1.22] object-cover [object-position:center_12%]" />
+                  </div>
+                  <div className="px-[1.8rem] py-[3.5rem] text-center duo:col-start-2 duo:row-span-2 duo:row-start-1 duo:self-center duo:px-11">
                     <span className="material-symbols-outlined text-[52px] text-[color:var(--success)]" aria-hidden style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
                     <h2 className="mb-[0.6rem] mt-[0.8rem] font-display text-[2.1rem] font-normal text-ink">
                       {de ? 'Vielen Dank für Ihre Anfrage!' : 'Thank you for your enquiry!'}
@@ -276,9 +298,10 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                       </a>
                     </div>
                   </div>
+                  </>
                 ) : (
                   <>
-                    <div className="border-b border-rule px-[1.9rem] py-[1.5rem]">
+                    <div className="border-b border-rule px-[1.9rem] py-[1.5rem] duo:hidden">
                       <div className="font-display text-[1.55rem] text-ink">{de ? 'Unverbindliche Anfrage' : 'No-obligation enquiry'}</div>
                       <div className="mt-[0.3rem] font-sans text-[1rem] leading-[1.5] text-ink-soft">
                         {de
@@ -292,32 +315,33 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                       name={isBooking ? 'booking' : 'contact'}
                       data-netlify="true"
                       netlify-honeypot="bot-field"
-                      className="grid gap-[1.9rem] px-[clamp(1.4rem,3vw,1.9rem)] py-[clamp(1.6rem,3vw,2.1rem)]"
+                      className="grid gap-[1.9rem] px-[clamp(1.4rem,3vw,1.9rem)] py-[clamp(1.6rem,3vw,2.1rem)] duo:contents"
                       onSubmit={handleSubmit}
                     >
                       <input type="hidden" name="form-name" value={isBooking ? 'booking' : 'contact'} />
                       <input type="hidden" name="tour" value={formData.tour} />
                       <p className="hidden"><label>Don&apos;t fill this out: <input name="bot-field" /></label></p>
 
-                      {/* Step 1 — tour picker */}
-                      <div>
+                      {/* Step 1 — tour picker (Duo: left page) */}
+                      <div className="duo:col-start-1 duo:row-start-2 duo:pb-5 duo:pl-11 duo:pr-6">
                         <StepHead n={1}>{de ? 'Welche Tour interessiert Sie?' : 'Which tour interests you?'}</StepHead>
-                        <p className="mb-[0.9rem] ml-[2.45rem] mt-0 font-sans text-[0.95rem] leading-[1.5] text-ink-soft">
+                        <p className="mb-[0.9rem] ml-[2.45rem] mt-0 duo:hidden font-sans text-[0.95rem] leading-[1.5] text-ink-soft">
                           {de
                             ? 'Eine Auswahl genügt — Sie können alles später mit Zuzana anpassen.'
                             : 'One choice is enough — you can adjust everything later with Zuzana.'}
                         </p>
-                        <div role="radiogroup" aria-label={de ? 'Tour auswählen' : 'Select a tour'} className="grid grid-cols-1 gap-[0.65rem]">
+                        <div role="radiogroup" aria-label={de ? 'Tour auswählen' : 'Select a tour'} className="grid grid-cols-1 gap-[0.65rem] duo-tall:grid-cols-2 duo:gap-[5px]">
                           {tourOptions.map((opt) => {
                             const sel = formData.tour === opt.title;
+                            const [shortTitle, titleRest] = splitTourTitle(opt.title);
                             return (
                               <label
                                 key={opt.key}
                                 onClick={() => selectTour(opt.title)}
-                                className={`relative flex min-h-[64px] cursor-pointer items-center gap-4 rounded-md border bg-white px-[1.15rem] py-[0.9rem] transition-[border-color,background-color,box-shadow] duration-300 ease-brand focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-[2px] focus-within:outline-burgundy ${
+                                className={`relative flex min-h-[64px] cursor-pointer items-center gap-4 rounded-md border bg-white px-[1.15rem] py-[0.9rem] transition-[border-color,background-color,box-shadow] duration-300 ease-brand focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-[2px] focus-within:outline-burgundy duo:min-h-0 duo:gap-3 duo:px-3 duo:py-[0.35rem] ${
                                   sel
                                     ? 'border-burgundy bg-[#FDFBF7] shadow-[0_0_0_1px_var(--burgundy),0_8px_24px_rgba(26,23,20,0.08)]'
-                                    : 'border-stone-400'
+                                    : 'border-stone-400 duo:border-stone-300'
                                 }`}
                               >
                                 <input
@@ -327,12 +351,12 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                                   onChange={() => selectTour(opt.title)}
                                   className="absolute h-px w-px opacity-0"
                                 />
-                                <span aria-hidden className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border-2 bg-white ${sel ? 'border-burgundy' : 'border-stone-400'}`}>
-                                  <span className={`h-[13px] w-[13px] rounded-full transition-colors duration-300 ${sel ? 'bg-burgundy' : 'bg-transparent'}`} />
+                                <span aria-hidden className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border-2 bg-white duo:h-[22px] duo:w-[22px] ${sel ? 'border-burgundy' : 'border-stone-400'}`}>
+                                  <span className={`h-[13px] w-[13px] rounded-full duo:h-[10px] duo:w-[10px] transition-colors duration-300 ${sel ? 'bg-burgundy' : 'bg-transparent'}`} />
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                  <div className={`font-sans text-[1.08rem] font-semibold leading-[1.35] transition-colors duration-300 ${sel ? 'text-burgundy' : 'text-ink'}`}>{opt.title}</div>
-                                  <div className="mt-[0.15rem] font-sans text-[0.92rem] leading-[1.4] text-ink-soft">{opt.meta}</div>
+                                  <div className={`font-sans text-[1.08rem] font-semibold leading-[1.35] transition-colors duration-300 duo:text-[0.98rem] duo:leading-[1.25] ${sel ? 'text-burgundy' : 'text-ink'}`}>{shortTitle}{titleRest && <span className="duo-tall:hidden duo:hidden">{titleRest}</span>}</div>
+                                  <div className="mt-[0.15rem] font-sans text-[0.92rem] leading-[1.4] text-ink-soft duo:mt-0 duo:text-[0.83rem] duo:leading-[1.3]">{opt.meta}</div>
                                 </div>
                                 <span aria-hidden className={`material-symbols-outlined ml-auto shrink-0 text-[24px] text-burgundy transition-opacity duration-300 ${sel ? 'opacity-100' : 'opacity-0'}`} style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
                               </label>
@@ -341,24 +365,26 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                         </div>
                       </div>
 
+                      {/* Duo: right page. Everywhere else this wrapper has no box. */}
+                      <div className="contents duo:col-start-2 duo:row-span-2 duo:row-start-1 duo:grid duo:min-h-[calc(100svh-65px)] duo:grid-cols-2 duo:content-center duo:gap-x-3 duo:gap-y-[11px] duo:px-11 duo:py-5">
                       {/* Step 2 — contact details */}
-                      <div className="border-t border-rule pt-[1.6rem]">
-                        <StepHead n={2}>{de ? 'Wie erreiche ich Sie?' : 'How can I reach you?'}</StepHead>
-                        <p className="mb-4 ml-[2.45rem] mt-0 font-sans text-[0.95rem] leading-[1.5] text-ink-soft">
+                      <div className="border-t border-rule pt-[1.6rem] duo:contents">
+                        <StepHead n={2} className="duo:col-span-2 duo:mb-0">{de ? 'Wie erreiche ich Sie?' : 'How can I reach you?'}<span className="hidden duo:inline font-normal text-[0.85rem] text-ink-mute">{'\u2002'}<span className="text-burgundy">*</span> {de ? 'Pflichtfeld' : 'Required'}</span></StepHead>
+                        <p className="mb-4 ml-[2.45rem] mt-0 duo:hidden font-sans text-[0.95rem] leading-[1.5] text-ink-soft">
                           <span className="text-burgundy">*</span> {de ? 'Pflichtfeld — alles andere ist freiwillig.' : 'Required — everything else is optional.'}
                         </p>
-                        <div className="grid gap-[1.15rem]">
-                          <label className="block">
+                        <div className="grid gap-[1.15rem] duo-tall:grid-cols-2 duo:contents">
+                          <label className="block duo:col-span-2">
                             <span className={fieldLabelClass}>{t('form.name')} <span aria-hidden className="text-burgundy">*</span></span>
                             <input name="name" type="text" required autoComplete="name" placeholder={de ? 'Vor- und Nachname' : 'First and last name'} value={formData.name} onChange={handleChange} className={inputClass} />
                           </label>
-                          <label className="block">
+                          <label className="block duo:col-span-2">
                             <span className={fieldLabelClass}>{t('form.email')} <span aria-hidden className="text-burgundy">*</span></span>
                             <input name="email" type="email" required autoComplete="email" placeholder={de ? 'ihre@email.de' : 'you@email.com'} value={formData.email} onChange={handleChange} className={inputClass} />
                           </label>
-                          <label className="block">
+                          <label className="block duo-tall:col-span-2">
                             <span className={fieldLabelClass}>
-                              {de ? 'Telefon' : 'Phone'} <span className="font-normal text-ink-mute">{de ? '(freiwillig — falls Sie einen Rückruf wünschen)' : '(optional — if you’d like a callback)'}</span>
+                              {de ? 'Telefon' : 'Phone'} <span className="font-normal text-ink-mute">{de ? '(freiwillig' : '(optional'}<span className="duo:hidden">{de ? ' — falls Sie einen Rückruf wünschen' : ' — if you’d like a callback'}</span>)</span>
                             </span>
                             <input name="phone" type="tel" autoComplete="tel" placeholder={de ? 'z. B. +49 170 1234567' : 'e.g. +49 170 1234567'} value={formData.phone} onChange={handleChange} className={inputClass} />
                           </label>
@@ -366,32 +392,32 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                       </div>
 
                       {/* Step 3 — wishes */}
-                      <div className="border-t border-rule pt-[1.6rem]">
-                        <StepHead n={3}>
+                      <div className="border-t border-rule pt-[1.6rem] duo:contents">
+                        <StepHead n={3} className="duo:hidden">
                           {de ? 'Ihre Wünsche' : 'Your wishes'} <span className="font-normal text-ink-mute">{de ? '(freiwillig)' : '(optional)'}</span>
                         </StepHead>
-                        <div className="mt-[0.9rem] grid gap-[1.15rem]">
+                        <div className="mt-[0.9rem] grid gap-[1.15rem] duo:contents">
                           <label className="block">
                             <span className={fieldLabelClass}>{de ? 'Wunschtermin' : 'Preferred date'}</span>
                             <input name="date" type="text" placeholder={de ? 'z. B. Mai 2026 — oder noch offen' : 'e.g. May 2026 — or still open'} value={formData.date} onChange={handleChange} className={inputClass} />
                           </label>
-                          <label className="block">
+                          <label className="block duo:col-span-2">
                             <span className={fieldLabelClass}>{de ? 'Ihre Nachricht' : 'Your message'}</span>
                             <textarea
                               name="message" rows={4}
                               value={formData.message} onChange={handleChange}
                               placeholder={de ? 'Erzählen Sie mir gern, wer mitkommt und was Sie besonders interessiert…' : "Tell me who's coming and what interests you most…"}
-                              className={`${inputClass} resize-y leading-[1.6]`}
+                              className={`${inputClass} resize-y leading-[1.6] duo:h-[74px] duo:resize-none duo:leading-[1.4]`}
                             />
                           </label>
                         </div>
                       </div>
 
                       {/* Trust + submit + phone-first */}
-                      <div className="grid gap-4 border-t border-rule pt-[1.5rem]">
-                        <div className="flex flex-wrap items-center justify-center gap-[0.55rem]">
+                      <div className="grid gap-4 border-t border-rule pt-[1.5rem] duo:col-span-2 duo:gap-[9px] duo:border-0 duo:pt-0">
+                        <div className="flex flex-wrap items-center justify-center gap-[0.55rem] duo:flex-nowrap duo:whitespace-nowrap">
                           <Stars size={17} />
-                          <span className="font-sans text-[0.98rem] text-ink-soft">
+                          <span className="font-sans text-[0.98rem] text-ink-soft duo:text-[0.83rem]">
                             {de ? '4,9 von 5 · 19 Bewertungen auf TripAdvisor' : '4.9 of 5 · 19 reviews on TripAdvisor'}
                           </span>
                         </div>
@@ -404,17 +430,17 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                           </p>
                         )}
 
-                        <button type="submit" disabled={submitting} className={`${btnClass('solid')} w-full justify-center disabled:opacity-60`}>
+                        <button type="submit" disabled={submitting} className={`${btnClass('solid')} w-full justify-center disabled:opacity-60 duo:gap-2 duo:whitespace-nowrap duo:px-3 duo:py-[1rem] duo:tracking-[0.1em]`}>
                           {submitting ? (de ? 'Wird gesendet…' : 'Sending…') : de ? 'Unverbindliche Anfrage senden' : 'Send a no-obligation enquiry'}
                           <span className="material-symbols-outlined text-[17px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden>arrow_forward</span>
                         </button>
 
-                        <p className="m-0 flex items-center justify-center gap-[0.45rem] text-center font-sans text-[0.95rem] text-ink-soft">
-                          <span className="material-symbols-outlined text-[16px] text-brass-deep" aria-hidden>lock</span>
+                        <p className="m-0 flex items-center justify-center gap-[0.45rem] text-center font-sans text-[0.95rem] text-ink-soft duo:block duo:text-[0.82rem] duo:leading-[1.4] duo:[text-wrap:balance]">
+                          <span className="material-symbols-outlined duo:mr-1 duo:align-[-3px] text-[16px] text-brass-deep" aria-hidden>lock</span>
                           {de ? 'Unverbindlich & kostenlos · Ihre Daten werden vertraulich behandelt' : 'No obligation & free · your data is treated confidentially'}
                         </p>
 
-                        <div className="border-t border-rule-soft pt-[1.15rem] text-center">
+                        <div className="border-t border-rule-soft pt-[1.15rem] text-center duo:hidden">
                           <div className="font-sans text-[1rem] text-ink-soft">
                             {de ? 'Sie möchten lieber persönlich sprechen?' : 'Prefer to speak in person?'}
                           </div>
@@ -426,6 +452,7 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                             <a href={WA} target="_blank" rel="noopener noreferrer" className="text-burgundy">WhatsApp</a>.
                           </div>
                         </div>
+                      </div>
                       </div>
                     </form>
                   </>
@@ -442,7 +469,7 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
         <nav
           aria-label={de ? 'Kontakt' : 'Contact'}
           data-track-section="contact-bar"
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-[rgba(217,207,188,0.9)] bg-[rgba(250,246,236,0.94)] px-[clamp(0.75rem,3vw,1.5rem)] pb-[calc(10px+env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-[12px] min-[900px]:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-[rgba(217,207,188,0.9)] bg-[rgba(250,246,236,0.94)] px-[clamp(0.75rem,3vw,1.5rem)] pb-[calc(10px+env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-[12px] min-[900px]:hidden duo:hidden"
         >
           {[
             { href: `tel:${BRAND.phoneRaw}`, icon: 'call', label: de ? 'Anrufen' : 'Call', ext: false },

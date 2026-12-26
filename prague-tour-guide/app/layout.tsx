@@ -9,6 +9,7 @@ import ScrollToTop from '../src/components/ScrollToTop';
 import AbTracker from '../src/components/AbTracker';
 import AnalyticsTracker from '../src/components/AnalyticsTracker';
 import InternalLinks from '../src/components/InternalLinks';
+import { SeasonLayer } from '../src/components/season/SeasonLayer';
 import Script from 'next/script';
 import { ADSENSE_CLIENT, ADSENSE_ENABLED } from '../src/config/adsense';
 import '../src/index.css';
@@ -159,6 +160,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          {/* Snow or summer light over the first screen, under the header. */}
+          <SeasonLayer className="absolute inset-x-0 top-0 z-30 h-[100svh] w-full [mask-image:linear-gradient(#000_70%,transparent)]" />
           <BlogPromo />
           <ScrollToTop />
           <AbTracker />

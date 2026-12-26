@@ -104,6 +104,93 @@
     "w": 1600,
     "h": 1200
   },
+  "/images/prague-castle-sunset-street-lamp-portrait-pixabay-original-name__zef51-prague-4031956_1920.jpg": {
+    "base": "/images/sized/prague-castle-sunset-street-lamp-portrait-pixabay-original-name__zef51-prague-4031956_1920",
+    "widths": [
+      480,
+      780,
+      1080,
+      1280
+    ],
+    "w": 1282,
+    "h": 1920
+  },
+  "/images/prague-castle-best.jpg": {
+    "base": "/images/sized/prague-castle-best",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600
+    ],
+    "w": 5835,
+    "h": 3895
+  },
+  "/images/prague-old-town-square-tourist.jpg": {
+    "base": "/images/sized/prague-old-town-square-tourist",
+    "widths": [
+      480,
+      780,
+      1080,
+      1920
+    ],
+    "w": 2560,
+    "h": 1710
+  },
+  "/images/old-town-square-horse-carriage-dusk.jpg": {
+    "base": "/images/sized/old-town-square-horse-carriage-dusk",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600
+    ],
+    "w": 2560,
+    "h": 1706
+  },
+  "/images/couple-watching-vltava-prague-castle-cloudy-pixabay-original-name__tomasha73-bench-7227972_1920.jpg": {
+    "base": "/images/sized/couple-watching-vltava-prague-castle-cloudy-pixabay-original-name__tomasha73-bench-7227972_1920",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600
+    ],
+    "w": 1920,
+    "h": 1280
+  },
+  "/images/prague-thousands-towers-sunset.jpg": {
+    "base": "/images/sized/prague-thousands-towers-sunset",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600
+    ],
+    "w": 2560,
+    "h": 1706
+  },
+  "/images/photo-guests-mala-strana.jpeg": {
+    "base": "/images/sized/photo-guests-mala-strana",
+    "widths": [
+      480,
+      780,
+      1080
+    ],
+    "w": 1200,
+    "h": 1600
+  },
+  "/images/charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg": {
+    "base": "/images/sized/charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920",
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "w": 1920,
+    "h": 1080
+  },
   "/images/charles-bridge-statue.jpg": {
     "base": "/images/sized/charles-bridge-statue",
     "widths": [

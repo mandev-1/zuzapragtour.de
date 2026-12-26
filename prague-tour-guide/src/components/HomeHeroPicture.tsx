@@ -3,11 +3,16 @@ import React from 'react';
 /**
  * Homepage hero photo, shared by both homepages (A = Home, B = HomeMobileV2).
  * Responsive AVIF/WebP variants live in /images/hero; the originals stay as
- * sources. Identical markup in both variants means the browser fetches it once.
+ * sources.
+ *
+ * `desktopOnly` (Home) fetches nothing below 900px, where Home is hidden.
  */
-export default function HomeHeroPicture({ alt }: { alt: string }) {
+export default function HomeHeroPicture({ alt, desktopOnly = false }: { alt: string; desktopOnly?: boolean }) {
   return (
     <picture>
+      {desktopOnly && (
+        <source media="(max-width: 899px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+      )}
       {/* Desktop hero */}
       <source
         media="(min-width: 768px)"

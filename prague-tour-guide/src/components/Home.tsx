@@ -4,11 +4,12 @@
  * Home — premium "quiet-luxury editorial" homepage (0003 direction).
  *
  * Cinematic full-bleed Vltava hero (Ken-Burns + corner seal) under the
- * transparent-over-photo Header, a faint-star manifesto band, an interactive
+ * transparent-over-photo Header, a foggy-bridge quote band, an interactive
  * tour list (left) ↔ sticky preview (right) driven by the REAL tour catalogue
  * (src/data/tours.ts), an about band with an offset brass portrait frame, a
  * dark gallery, hairline-column reviews (+ the live TripAdvisor/TourHQ widgets),
  * and a full-bleed burgundy CTA. Built on the shared SiteUI primitives.
+ * Shown from 900px up; below that see home-mobile/HomeMobile.tsx.
  */
 
 import React from 'react';
@@ -18,9 +19,11 @@ import { tours } from '../data/tours';
 import TripAdvisorWidget from './TripAdvisorWidget';
 import TourHqWidget from './TourHqWidget';
 import HomeHeroPicture from './HomeHeroPicture';
+import HomeManifesto from './HomeManifesto';
 import { Kicker, Reveal, Btn, ULink, Stat, SHELL } from './site/SiteUI';
 import { Portrait } from './site/Portrait';
 import { ResponsivePicture } from './site/ResponsivePicture';
+import { SeasonNote } from './season/SeasonNote';
 
 /* ─── Static testimonial data ────────────────────────────────── */
 export const REVIEWS = [
@@ -50,25 +53,6 @@ const Home: React.FC = () => {
   const [toursWarm, setToursWarm] = React.useState(false);
   const warmTours = () => setToursWarm(true);
 
-  // Mobile sticky enquiry bar (the form counterpart of variant B's WhatsApp
-  // bar): after the hero and until the closing CTA comes into view.
-  const closingRef = React.useRef<HTMLElement>(null);
-  const [showBar, setShowBar] = React.useState(false);
-  React.useEffect(() => {
-    const update = () => {
-      const vh = window.innerHeight;
-      const end = closingRef.current;
-      setShowBar(window.scrollY > vh * 0.7 && (!end || end.getBoundingClientRect().top > vh - 40));
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
-
   React.useEffect(() => {
     if (window.location.hash === '#about') {
       window.setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
@@ -81,7 +65,7 @@ const Home: React.FC = () => {
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section id="top" data-track-section="hero" className="relative flex min-h-[100svh] items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <HomeHeroPicture alt={de ? 'Prag im goldenen Abendlicht' : 'Prague in golden evening light'} />
+          <HomeHeroPicture desktopOnly alt={de ? 'Prag im goldenen Abendlicht' : 'Prague in golden evening light'} />
           <div
             className="absolute inset-0"
             style={{ background: 'linear-gradient(to top, rgba(20,16,12,0.78) 0%, rgba(20,16,12,0.12) 42%, rgba(20,16,12,0.18) 100%), linear-gradient(to right, rgba(20,16,12,0.55) 0%, transparent 55%)' }}
@@ -106,8 +90,8 @@ const Home: React.FC = () => {
           </h1>
           <p className="mb-[2.6rem] mt-[1.8rem] max-w-[32rem] font-body text-[clamp(1.05rem,1.4vw,1.25rem)] leading-[1.6] text-ivory/90">
             {de
-              ? 'Private Stadtführungen mit Zuzana Manová — vierzig Jahre Geschichten, für ein Publikum von einem.'
-              : 'Private city tours with Zuzana Manová — forty years of stories, for an audience of one.'}
+              ? 'Private Stadtführungen mit Zuzana Manová\u00a0— vierzig Jahre Geschichten, für ein Publikum von einem.'
+              : 'Private city tours with Zuzana Manová\u00a0— forty years of stories, for an audience of one.'}
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Btn href="/book#contact-title" variant="cream" arrow>{t('hero.sendEnquiry')}</Btn>
@@ -116,23 +100,8 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* ── Manifesto (faint star geometry behind the quote) ─── */}
-      <section className={`relative overflow-hidden py-[clamp(3.25rem,6vh,4.75rem)] text-center ${SHELL}`}>
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center gap-[clamp(0.75rem,3vw,2.25rem)] text-brass opacity-[0.08]">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className="text-[clamp(3.25rem,11vw,8rem)] leading-none">★</span>
-          ))}
-        </div>
-        <div className="relative z-[1]">
-          <Kicker center>{de ? 'Eine persönliche Einladung' : 'A personal invitation'}</Kicker>
-          <p className="mx-auto mt-4 max-w-[44rem] font-italic text-[clamp(1.45rem,2.6vw,2.1rem)] italic leading-[1.32] text-ink">
-            {de
-              ? <>„Prag ist eine vielschichtige Geschichte — <em className="text-burgundy">lassen Sie uns diese gemeinsam lesen.</em>“</>
-              : <>“Prague is a layered story — <em className="text-burgundy">let us read it together.</em>”</>}
-          </p>
-          <div className="mt-[1.1rem] font-sans text-[11px] uppercase tracking-[0.24em] text-ink-mute">— Ing. Zuzana Manová</div>
-        </div>
-      </section>
+      {/* ── Manifesto ───────────────────────────────────────── */}
+      <HomeManifesto de={de} />
 
       {/* ── Tours (real catalogue: list ↔ sticky preview) ────── */}
       <section id="tours" className="border-t border-rule py-[clamp(3rem,7vh,6rem)] pb-[clamp(4rem,9vh,7rem)]">
@@ -188,6 +157,12 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <SeasonNote
+        className={`pb-[clamp(4rem,9vh,7rem)] ${SHELL}`}
+        lineClass="mt-8 max-w-[40rem] font-italic text-[clamp(1.8rem,3vw,2.6rem)] italic leading-[1.2] text-ink"
+        link={(href, label) => <ULink href={href} className="mt-6">{label}</ULink>}
+      />
 
       {/* ── About ────────────────────────────────────────────── */}
       <section id="about" className="bg-ivory-deep py-[clamp(4rem,9vh,7rem)]">
@@ -281,7 +256,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* ── CTA (full-bleed) ─────────────────────────────────── */}
-      <section ref={closingRef} data-track-section="closing-cta" className="relative overflow-hidden py-[clamp(5rem,13vh,9rem)] text-center text-ivory">
+      <section data-track-section="closing-cta" className="relative overflow-hidden py-[clamp(5rem,13vh,9rem)] text-center text-ivory">
         <div className="absolute inset-0 z-0">
           <ResponsivePicture src="/images/charles-bridge-statue.jpg" alt="" aria-hidden sizes="100vw" className="h-full w-full object-cover" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(rgba(79,22,32,0.82), rgba(20,16,12,0.86))' }} />
@@ -302,18 +277,6 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* ── Sticky enquiry bar (mobile only) ─────────────────── */}
-      {showBar && (
-        <div data-track-section="sticky-bar" className="fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(217,207,188,0.9)] bg-[rgba(250,246,236,0.94)] px-[clamp(1rem,4vw,1.5rem)] pb-[calc(10px+env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-[12px] min-[900px]:hidden">
-          <Link
-            href="/book#contact-title"
-            className="flex min-h-[52px] items-center justify-center gap-[10px] rounded-[4px] bg-burgundy font-sans text-[15px] font-semibold text-white no-underline transition-colors hover:bg-burgundy-deep hover:text-white"
-          >
-            {t('hero.sendEnquiry')}
-          </Link>
-        </div>
-      )}
     </div>
   );
 };

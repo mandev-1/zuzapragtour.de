@@ -22,7 +22,7 @@ How this repo actually works, verified against the code on **2026-10-09**. If th
 
 | Path | What it is | Status |
 |---|---|---|
-| `prague-tour-guide/` | **Public site**: Next.js 14 App Router, static export | live, main work area |
+| `prague-tour-guide/` | **Public site**: Next.js 16 App Router, static export | live, main work area |
 | `admin/` | **Admin CMS** (Vite + React SPA + Netlify Functions) at `admin.zuzapragtour.de` | live |
 | `netlify.toml` (root) | Netlify config for the **public** site (base `prague-tour-guide`) | live |
 | `.handoffs/0001…0007` | Archived design handoffs (implemented) + the Astro migration plan (0007, deferred) | reference |
@@ -40,8 +40,8 @@ How this repo actually works, verified against the code on **2026-10-09**. If th
 ## 3. Public site (`prague-tour-guide/`)
 
 ### Stack
-- **Next.js 14 App Router with `output: 'export'`**: fully static HTML in `out/`, `images.unoptimized`, `trailingSlash: false`.
-- React 18, TypeScript, Tailwind 3, Framer Motion. Fonts via `next/font/google` in `app/layout.tsx` (Italiana for the display/LCP text, Libre Caslon, Cormorant, Inter Tight, Hanken Grotesk, EB Garamond, Newsreader, plus legacy Noto Serif and Plus Jakarta). Only Italiana is preloaded.
+- **Next.js 16 App Router with `output: 'export'`**: fully static HTML in `out/`, `images.unoptimized`, `trailingSlash: false`.
+- React 18, TypeScript, Tailwind 3 (pinned to `^3.4.19`; a bulk bump to v4 broke every page with a 500, fixed 2026-12-26: v4 needs `@tailwindcss/postcss` and a config/CSS migration), Framer Motion. Fonts via `next/font/google` in `app/layout.tsx` (Italiana for the display/LCP text, Libre Caslon, Cormorant, Inter Tight, Hanken Grotesk, EB Garamond, Newsreader, plus legacy Noto Serif and Plus Jakarta). Only Italiana is preloaded.
 - Design tokens: `src/styles/site-tokens.css` (CSS vars: ivory/paper, ink, burgundy `#6B1F2A`, blue `#11457E`…) and `tailwind.config.js`. Fonts are owned by `next/font`; don't redefine `--font-*`.
 - `app/*/page.tsx` are thin wrappers that set `metadata` / `generateMetadata` and render a `'use client'` screen from `src/screens/`.
 
@@ -55,7 +55,7 @@ npm run dev          # generate-journal + next dev
 npm run build        # prebuild → next build → postbuild
 npm run gen:journal  # regenerate src/utils/journalGenerated.ts from content/
 npm run thumbs       # public/images/thumbs/ (macOS sips)
-npm run images       # public/images/sized/ AVIF+WebP (macOS sips + cwebp)
+npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips + cwebp)
 ```
 - **prebuild:** `generate-thumbnails.cjs` → `generate-responsive-images.cjs` → `generate-journal.cjs`.
 - **postbuild:** `ping-sitemaps.js` (Google/Bing sitemap ping + IndexNow; key file `public/5cb4…txt`).
@@ -109,6 +109,7 @@ npm run images       # public/images/sized/ AVIF+WebP (macOS sips + cwebp)
   - bridge block: `web/charles-bridge-night-empty-lesser-town-towers-4x5.webp`, a 4:5 crop of the Pixabay photo by luboshouska (empty bridge at night, both Kleinseite bridge towers),
   - castle block: `web/charles-bridge-from-top-…rainhard2-prague-7594788_1920.webp` (Pixabay), the view from the bridge tower over the bridge to the castle, cropped with `object-position: 40% 50%`.
 - **Listed in** `app/sitemap.ts` and `app/llms.txt/route.ts` (static entries). It is linked from `/sehenswuerdigkeiten-prag` and "Was kann man in Prag machen".
+- **Next 16** (2026-12-26): `params` is a Promise, so `await params` in pages and `generateMetadata`. Without it, tour and article pages lose their title, description and JSON-LD but still return 200. `sitemap.ts`, `robots.ts` and route handlers need `export const dynamic = 'force-static'` because of `output: 'export'`.
 - Don't add `export const dynamicParams = false` to dynamic routes. With `output: 'export'` it isn't needed, and in `next dev` it causes a bogus 500 "missing generateStaticParams()".
 
 ### Tours
@@ -128,11 +129,38 @@ npm run images       # public/images/sized/ AVIF+WebP (macOS sips + cwebp)
 
 ### Homepage A/B test (running)
 - Edge function `netlify/edge-functions/ab-home.ts` on `GET /` assigns `a`/`b` 50/50 (cookie `zpt_ab`, 60 days) and sets `<html data-ab>`.
-- Both homepages ship in the same HTML (`src/screens/HomePage.tsx`). CSS in `src/styles/home-ab.css` shows `HomeMobileV2` only for variant B below 900px. Desktop is variant A for everyone.
-- Mobile CTAs since 2026-10-14: **B is WhatsApp-led** (hero, tour cards, sticky bar), **A is form-led** (hero + closing CTA + a sticky "Anfrage senden" bar → `/book`, area `sticky-bar`, no WhatsApp in the page body). So the test now also compares WhatsApp vs form on mobile. The admin A/B panel (`admin/src/components/admin/AbTestPanel.tsx`) labels them "A · formulář" / "B · WhatsApp", defaults to data since `PHASE_START` = 2026-10-15 (toggle for the whole period), and compares **taps on any contact** (form + WhatsApp + phone + e-mail) per visitor, with sent forms (`enquiry`) shown separately. A WhatsApp tap is not a sent message. The global mobile menu and footer still list WhatsApp on both.
+- Both homepages ship in the same HTML (`src/screens/HomePage.tsx`). CSS in `src/styles/home-ab.css` shows `HomeMobileV2` only for variant B below 900px; variant A gets `HomeMobile` there. Desktop is `Home` for everyone.
+- Mobile CTAs since 2026-10-14: **B is WhatsApp-led** (hero, tour cards, sticky bar), **A is form-led** (hero + closing CTA + a sticky "Anfrage senden" bar → `/book`, area `sticky-bar`, no WhatsApp in the page body). So the test now also compares WhatsApp vs form on mobile. The admin A/B panel (`admin/src/components/admin/AbTestPanel.tsx`) labels them "A · formulář" / "B · WhatsApp", defaults to data since `PHASE_START` = 2026-10-15 (toggle for the whole period), and compares **taps on any contact** (form + WhatsApp + phone + e-mail) per visitor, with sent forms (`enquiry`) shown separately. A WhatsApp tap is not a sent message. The global footer still lists WhatsApp on both; the mobile menu dropped it on 2026-12-26.
 - Use `?ab=a|b` to preview (sets `zpt_ab_qa`, which keeps the visit out of the counts) and `?ab=off` to reset. Bots always get A.
 - Events go to `POST /api/ab-event` (`netlify/functions/ab-event.mjs`) and are stored in the Netlify Blobs store `ab-home`. They are read by `ab-results.mjs` (needs header `x-ab-key` = `STATS_KEY`).
 - To stop the test, set `ENABLED = false` in the edge function, or ship the winner and delete the losing variant.
+
+### iPhone Duo layout (2026-12-26)
+- Tailwind variants `duo:` (unfolded landscape, 890×626) and `duo-tall:` (portrait, 626×890) live in `tailwind.config.js`; keep `DUO_QUERY` in `src/config/duo.ts` in sync. They sort before `min-[…]`/`sm:` variants, so overriding those needs `duo:!…`.
+- Landscape is an open book: two pages, gutter on the fold, photos full-bleed to the edges. Wrappers become `duo:contents` so both pages share one grid. The first version (padded two columns) was rejected as not good enough.
+- `/book` and `/contact` (`Contact.tsx`): the whole form fits one spread, the thank-you is its own spread. The bottom contact bars are hidden on Duo.
+- After submit, `Contact.tsx` scrolls up with `behavior: 'instant'` on all viewports. Smooth did not work: the page height changes at that moment and cancels it.
+- The homepage on Duo is `HomeMobile` (next section). Variant B visitors still get `HomeMobileV2`, so Duo owners in B don't see it.
+
+### Mobile homepage (2026-12-26)
+- Goal set by the owner: mobile must feel "most luxurious", closer to how.studio, for well-off seniors and expats from DE/AT/CH. Desktop is fine and stays as is.
+- Three directions were tried (light "Galerie", dark "Abend", letter "Dopis"). The owner picked **the dark full-screen hero from Abend with everything below it from Galerie**. The other parts were deleted.
+- `src/components/home-mobile/HomeMobile.tsx` + `parts.tsx` show below 900px (phones and Duo). `Home.tsx` is desktop only now, its earlier Duo spreads were removed.
+- `src/styles/home-mobile.css` restyles the shared header on this page (invisible over the hero, floating panel after it) and hides the site footer. Every rule excludes `html[data-ab='b']`, because all homepages are in the same HTML.
+- Rules: Newsreader Light + Hanken Grotesk only, burgundy as the only accent, one coloured button on the first screen ("Tour buchen" in the header is plain text), text at least 16px, tap targets at least 48px, no WhatsApp in the page body.
+- Hero photo: street lamp with the castle on phones and upright Duo, Old Town Square on the Duo in landscape. The Old Town tour card uses another photo of the square so the hero is not repeated.
+- The closing section ("Bereit, Prag zu entdecken?") repeats the desktop one on the owner's wish: same bridge photo, burgundy overlay, gold line and text, set in the mobile typefaces.
+- `SantaHat` (`parts.tsx`) sits on the hero's "Touren" button from 1 December and comes off on Three Kings' Day (6 January), on the owner's wish. Dates in `src/config/season.ts`.
+- Mobile menu (`src/components/MobileMenu.tsx`, all pages below 1024px): the owner called the old white list ugly. Now a full-screen evening photo (Castle steps, `blog-night-prague-min.jpg`) with very large page names at the bottom, "Tour buchen" and the phone number. In landscape from 760px it is split like a book, photo left, menu right. The current page is in italics (an underline ran into the dots of "Über"). The close button says "Schließen" in words. No WhatsApp.
+- `HomeHeroPicture desktopOnly` keeps the desktop hero from loading below 900px. While the A/B test runs, phones still load the hero of both variants. `loading="lazy"` was tried against that and dropped: the first screen stayed dark for too long.
+- It changed variant A of the A/B test, so results before and after its deploy are not comparable. If the test goes on, set a new `PHASE_START` in `admin/src/components/admin/AbTestPanel.tsx`.
+
+### Winter and summer mode (2026-12-26)
+- Owner's wish: snowflakes and mulled wine over the winter, and the whole site switches to summer mode at the end of February. Winter = 1 December to the last day of February, summer = the rest of the year (the 1 December start was our choice, not the owner's). Dates live only in `src/config/season.ts` and go by the visitor's clock, because the site is a static export.
+- `SeasonLayer` (canvas): snow or drifting golden light over the first screen of every page and in the mobile menu. It scrolls away so nothing moves over long texts. Flakes are slightly blue, because white ones vanished or looked like rings on the cream pages.
+- `SeasonNote`: mulled wine → `/blog/prag-im-winter`, lager → `/blog/waldstein-garten-prag`. The summer, spring and garden overview articles are still drafts; link `/blog/prag-im-sommer` once it is published. The line is mood, not an offer: drinks are not part of the tours.
+- Photos do not change with the season.
+- Look at the other season with `?saison=sommer` / `?saison=winter` (lasts for the tab), `?saison=auto` ends it.
 
 ### Own analytics (anonymous, no cookies)
 - `src/utils/analytics.ts` + `AnalyticsTracker` record page views, clicks (whatsapp/phone/email/form/tour…), enquiries, copied email or phone, time on page and read depth. Data goes to `POST /api/track` (`netlify/functions/track.mjs`) and the Blobs store `site-stats`.
@@ -210,7 +238,7 @@ npm run images       # public/images/sized/ AVIF+WebP (macOS sips + cwebp)
 3. **All article text ships as JS** (~614 KB chunk), and English is not in the static HTML. This is the motivation for the deferred Astro migration (`.handoffs/0007----astro-migration/`, ~4–6 dev days).
 4. `ping-sitemaps.js`: Google's sitemap ping endpoint was retired in 2023, so that part is a no-op. IndexNow still works.
 5. `scripts/generate-sitemap.js` is unused (`app/sitemap.ts` replaced it). `blogData.ts` still contains a fake "API" stub (`blogApi`, `exportBlogPostToJSON`) that nothing uses.
-6. **macOS `sips` sometimes writes AVIFs that Chrome draws as fully transparent** (found 2026-10-09). The file loads and has the right size, but no pixels show. It happened with `charles-bridge-statue-1280/-1920` (the homepage closing-section backdrop vanished) and `prague-castle-1077` (castle tour card). Those three were re-encoded with ffmpeg (`libsvtav1`, `-crf 32`) and now render. `scripts/generate-responsive-images.cjs` still uses `sips`, so after `npm run images` / `images:force` or adding an image, check each new AVIF in Chrome, or switch the script's AVIF step to ffmpeg.
+6. **macOS `sips` sometimes writes AVIFs that Chrome draws as fully transparent** (found 2026-10-09). The file loads and has the right size, but no pixels show. It happened with `charles-bridge-statue-1280/-1920` (the homepage closing-section backdrop vanished) and `prague-castle-1077` (castle tour card). The `charles-bridge-morning-fog…` 1280/1920 AVIFs (homepage quote band) were re-encoded the same way as a precaution on 2026-12-26. Those three were re-encoded with ffmpeg (`libsvtav1`, `-crf 32`) and now render. Since 2026-12-26 `scripts/generate-responsive-images.cjs` encodes AVIF with ffmpeg (even dimensions only, Chrome rejects odd ones). A preview that loaded a broken file may keep showing it from cache.
 
 ## 8. Open work and backlog
 

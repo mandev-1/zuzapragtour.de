@@ -4,6 +4,8 @@ import { journalPages } from '../src/utils/journalGenerated';
 import { tours } from '../src/data/tours';
 import { BRAND } from '../src/brand';
 
+export const dynamic = 'force-static';
+
 const BASE = BRAND.domain;
 
 export default function sitemap(): MetadataRoute.Sitemap {

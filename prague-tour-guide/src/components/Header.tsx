@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { isPragkennerSite } from '../config/siteBrand';
-import { BRAND } from '../brand';
+import { MobileMenu } from './MobileMenu';
 
 /** Primary nav — premium 0003 design. /blog is labelled "Journal". */
 const NAV: { href: string; key?: string; label?: string }[] = [
@@ -20,13 +20,26 @@ const Header: React.FC = () => {
   const { t, language } = useLanguage();
   const de = language === 'de';
   const pathname = usePathname();
-  const close = () => setIsMenuOpen(false);
+  // A link to another page keeps the menu up until that page is there, so it
+  // fades into the new page and not back into the old one first.
+  React.useEffect(() => setIsMenuOpen(false), [pathname]);
+  const path = (href: string) => href.split('#')[0].replace(/(.)\/$/, '$1');
+  const onNavigate = (href: string) => {
+    if (path(href) === path(pathname ?? '')) setIsMenuOpen(false);
+  };
 
-  // Mobile menu (design_handoff_blog_winter_mobile §3A): a full-screen panel
-  // under the header. While open the page can't scroll; Escape or reaching the
-  // desktop breakpoint closes it.
-  const headerRef = React.useRef<HTMLElement>(null);
-  const [panelTop, setPanelTop] = React.useState(0);
+  // Mobile menu: full screen, under the header. While open the page can't
+  // scroll; Escape or reaching the desktop breakpoint closes it. It stays
+  // mounted a moment longer to fade out.
+  const [menuMounted, setMenuMounted] = React.useState(false);
+  React.useEffect(() => {
+    if (isMenuOpen) {
+      setMenuMounted(true);
+      return;
+    }
+    const timer = setTimeout(() => setMenuMounted(false), 300);
+    return () => clearTimeout(timer);
+  }, [isMenuOpen]);
   React.useEffect(() => {
     if (!isMenuOpen) return;
     const root = document.documentElement;
@@ -48,7 +61,8 @@ const Header: React.FC = () => {
   }, [isMenuOpen]);
 
   // Transparent over the cinematic home hero; turns glassy-solid once the guest
-  // scrolls past it. Every other page (and the open mobile menu) ships solid.
+  // scrolls past it. Every other page ships solid. Also transparent over the
+  // open mobile menu, which is dark on every page.
   const isHome = pathname === '/';
   const [solid, setSolid] = React.useState(!isHome);
   React.useEffect(() => {
@@ -61,7 +75,7 @@ const Header: React.FC = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHome]);
-  const light = isHome && !solid && !isMenuOpen;
+  const light = isMenuOpen || (isHome && !solid);
 
   // Journal articles (design_handoff_blog_orte): the header slides away while the
   // guest reads downwards and comes back on any upward scroll.
@@ -92,7 +106,7 @@ const Header: React.FC = () => {
     }`;
 
   const brand = (
-    <Link href="/" className="flex min-w-0 items-center gap-3 lg:shrink-0" onClick={close}>
+    <Link href="/" className="flex min-w-0 items-center gap-3 lg:shrink-0" onClick={() => onNavigate('/')}>
       {isPragkennerSite ? (
         <img
           src="/Vector.svg"
@@ -132,28 +146,27 @@ const Header: React.FC = () => {
     </nav>
   );
 
-  // Mobile: "Tour buchen" stays one tap away next to a 44px menu button.
+  // Mobile: "Tour buchen" stays one tap away next to a 44px menu button. The open
+  // menu has its own, so there the button says "Schließen" in words instead.
   const mobileActions = (
     <div className="flex shrink-0 items-center gap-1 lg:hidden">
-      <Link
-        href="/book#contact-title"
-        onClick={close}
-        className="flex min-h-[40px] items-center whitespace-nowrap rounded-[4px] bg-journal-burgundy px-[clamp(10px,3.6vw,14px)] font-sans text-[clamp(13px,3.8vw,14px)] font-semibold text-white no-underline transition-colors hover:bg-journal-burgundy-hover hover:text-white"
-      >
-        {t('contact.booking.header.title')}
-      </Link>
+      {!isMenuOpen && (
+        <Link
+          href="/book#contact-title"
+          className="flex min-h-[40px] items-center whitespace-nowrap rounded-[4px] bg-journal-burgundy px-[clamp(10px,3.6vw,14px)] font-sans text-[clamp(13px,3.8vw,14px)] font-semibold text-white no-underline transition-colors hover:bg-journal-burgundy-hover hover:text-white"
+        >
+          {t('contact.booking.header.title')}
+        </Link>
+      )}
       <button
         type="button"
-        className={`-mr-[10px] grid h-11 w-11 place-items-center border-0 bg-transparent p-0 ${light ? 'text-ivory' : 'text-ink'}`}
-        onClick={() => {
-          // Panel sits right under the header; measure before it mounts.
-          if (!isMenuOpen) setPanelTop(headerRef.current?.getBoundingClientRect().bottom ?? 0);
-          setIsMenuOpen(!isMenuOpen);
-        }}
+        className={`${isMenuOpen ? '-mr-4' : '-mr-[10px]'} flex h-11 min-w-[44px] items-center justify-center gap-2 border-0 bg-transparent px-[10px] py-0 font-hanken text-[16px] font-semibold ${light ? 'text-ivory' : 'text-ink'}`}
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
         aria-expanded={isMenuOpen}
         aria-controls="mobile-menu"
         aria-label={isMenuOpen ? (de ? 'Menü schließen' : 'Close menu') : de ? 'Menü öffnen' : 'Open menu'}
       >
+        {isMenuOpen && (de ? 'Schließen' : 'Close')}
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
           <path d={isMenuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
         </svg>
@@ -164,61 +177,19 @@ const Header: React.FC = () => {
   // Rendered outside <header> (its backdrop-filter / transform would trap a
   // fixed panel) and only while open, so its fonts aren't fetched on every page.
   const mobileMenu = (
-    <nav
-      id="mobile-menu"
-      aria-label={de ? 'Menü' : 'Menu'}
-      style={{ top: panelTop }}
-      className="fixed inset-x-0 bottom-0 z-[49] animate-menu-in overflow-y-auto overscroll-contain bg-white px-5 pb-8 pt-2 lg:hidden"
-    >
-      <div className="flex flex-col">
-        {NAV.map((n) => {
-          const active = isActive(n.href);
-          return (
-            <Link
-              key={n.href}
-              href={n.href}
-              onClick={close}
-              aria-current={active ? 'page' : undefined}
-              className={`flex min-h-[60px] items-center justify-between border-b border-journal-rule font-news text-[26px] font-medium no-underline ${
-                active ? 'text-journal-burgundy hover:text-journal-burgundy' : 'text-journal-ink hover:text-journal-ink'
-              }`}
-            >
-              {navLabel(n)}
-              {active && <span aria-hidden="true" className="h-2 w-2 rounded-full bg-journal-burgundy" />}
-            </Link>
-          );
-        })}
-      </div>
-      <Link
-        href="/book#contact-title"
-        onClick={close}
-        className="mt-7 flex min-h-[52px] items-center justify-center rounded-[4px] bg-journal-burgundy font-hanken text-[16px] font-semibold text-white no-underline hover:bg-journal-burgundy-hover hover:text-white"
-      >
-        {t('contact.booking.header.title')}
-      </Link>
-      <div className="mt-[10px] grid grid-cols-2 gap-[10px]">
-        <a
-          href={`tel:${BRAND.phoneRaw}`}
-          className="flex min-h-[48px] items-center justify-center rounded-[4px] border border-[#D9D3C9] font-hanken text-[15px] font-semibold text-journal-ink no-underline"
-        >
-          {de ? 'Anrufen' : 'Call'}
-        </a>
-        <a
-          href={`https://wa.me/${BRAND.phoneRaw.replace(/\D/g, '')}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex min-h-[48px] items-center justify-center rounded-[4px] border border-[#D9D3C9] font-hanken text-[15px] font-semibold text-journal-ink no-underline"
-        >
-          WhatsApp
-        </a>
-      </div>
-    </nav>
+    <MobileMenu
+      open={isMenuOpen}
+      label={de ? 'Menü' : 'Menu'}
+      items={NAV.map((n) => ({ href: n.href, label: navLabel(n), active: isActive(n.href) }))}
+      bookLabel={t('contact.booking.header.title')}
+      className={isHome ? 'px-6 min-[900px]:px-[clamp(1.5rem,5vw,5rem)]' : 'px-[clamp(1.5rem,5vw,5rem)]'}
+      onNavigate={onNavigate}
+    />
   );
 
   return (
     <>
       <header
-        ref={headerRef}
         onFocusCapture={() => setHidden(false)}
         className={`fixed top-0 z-50 w-full transition-[background-color,border-color,padding,transform] duration-300 ${
           light
@@ -236,7 +207,7 @@ const Header: React.FC = () => {
           {mobileActions}
         </div>
       </header>
-      {isMenuOpen && mobileMenu}
+      {(isMenuOpen || menuMounted) && mobileMenu}
     </>
   );
 };

@@ -2,8 +2,10 @@
 /*
   Generate responsive AVIF + WebP variants of selected site images.
 
-  Uses macOS `sips` (AVIF) and `cwebp` (WebP, `brew install webp`) — no npm
-  dependencies needed.
+  Uses `ffmpeg` with SVT-AV1 (AVIF) and `cwebp` (WebP) — both from Homebrew, no
+  npm dependencies needed. macOS `sips` only reads the dimensions: its AVIFs are
+  cut into 512px tiles, and Chrome shows nothing when such a file has an odd
+  width or height.
 
   Output:
     public/images/sized/<name>-<width>.avif|webp
@@ -25,7 +27,7 @@ const IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const OUT_DIR = path.join(IMAGES_DIR, 'sized');
 const MANIFEST = path.join(ROOT, 'src', 'data', 'responsiveImages.json');
 
-const AVIF_QUALITY = 60;
+const AVIF_CRF = 32;
 const WEBP_QUALITY = 75;
 const DEFAULT_WIDTHS = [320, 640, 960, 1280];
 
@@ -43,6 +45,16 @@ const IMAGES = [
   { file: 'guest-night.jpeg' },
   { file: 'guest-food.jpeg' },
   { file: 'boat-vltava.jpg' },
+  // Mobile + Duo homepage (src/components/home-mobile)
+  { file: 'prague-castle-sunset-street-lamp-portrait-pixabay-original-name__zef51-prague-4031956_1920.jpg', widths: [480, 780, 1080, 1280] },
+  { file: 'prague-castle-best.jpg', widths: [480, 780, 1080, 1600] },
+  { file: 'prague-old-town-square-tourist.jpg', widths: [480, 780, 1080, 1920] },
+  { file: 'old-town-square-horse-carriage-dusk.jpg', widths: [480, 780, 1080, 1600] },
+  { file: 'couple-watching-vltava-prague-castle-cloudy-pixabay-original-name__tomasha73-bench-7227972_1920.jpg', widths: [480, 780, 1080, 1600] },
+  { file: 'prague-thousands-towers-sunset.jpg', widths: [480, 780, 1080, 1600] },
+  { file: 'photo-guests-mala-strana.jpeg', widths: [480, 780, 1080] },
+  // Full-bleed quote band (HomeManifesto)
+  { file: 'charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg', widths: [640, 960, 1280, 1920] },
   // Full-bleed CTA / enquiry background (under a dark overlay)
   { file: 'charles-bridge-statue.jpg', widths: [640, 1280, 1920] },
 ];
@@ -60,6 +72,11 @@ try {
   execSync('command -v cwebp', { stdio: 'ignore' });
 } catch {
   console.log('generate-responsive-images: skipped (`cwebp` not found — `brew install webp`).');
+  process.exit(0);
+}
+
+if (!execSync('ffmpeg -hide_banner -encoders 2>/dev/null || true', { encoding: 'utf8' }).includes('libsvtav1')) {
+  console.log('generate-responsive-images: skipped (`ffmpeg` with SVT-AV1 not found — `brew install ffmpeg`).');
   process.exit(0);
 }
 
@@ -94,7 +111,7 @@ for (const { file, widths = DEFAULT_WIDTHS } of IMAGES) {
     const base = path.join(OUT_DIR, `${name}-${width}`);
     if (force || !fs.existsSync(`${base}.avif`)) {
       execSync(
-        `sips -s format avif -s formatOptions ${AVIF_QUALITY} --resampleWidth ${width} "${src}" --out "${base}.avif"`,
+        `ffmpeg -loglevel error -y -i "${src}" -vf "scale=${width - (width % 2)}:-2:flags=lanczos,format=yuv420p" -frames:v 1 -c:v libsvtav1 -crf ${AVIF_CRF} -preset 4 "${base}.avif"`,
         { stdio: 'ignore' }
       );
       created++;

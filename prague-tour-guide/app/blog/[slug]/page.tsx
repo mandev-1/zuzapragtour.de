@@ -6,7 +6,7 @@ import { journalContent } from '../../../src/utils/journalGenerated';
 import { getArticleSchema } from '../../../src/utils/seo';
 import { BRAND } from '../../../src/brand';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
@@ -45,7 +45,8 @@ function resolve(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const r = resolve(params.slug);
+  const { slug } = await params;
+  const r = resolve(slug);
   if (!r) return {};
   const { post, title, description, canonical } = r;
 
@@ -72,8 +73,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function Page({ params }: Props) {
-  const r = resolve(params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const r = resolve(slug);
   const jsonLd =
     r &&
     getArticleSchema({
