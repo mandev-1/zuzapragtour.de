@@ -120,7 +120,9 @@
 @media (max-width: 899px) {
   body:has([data-track-section="contact-bar"], [data-track-section="tour-bar"]) { padding-bottom: 84px; }
 }
-/* Unfolded iPhone Duo: no contact bar (Contact.tsx `duo:hidden`), so no clearance. */
-@media (min-width: 760px) and (max-width: 899px) and (min-height: 460px) and (max-height: 700px) {
+/* Unfolded iPhone Duo, both ways up: no contact bar (Contact.tsx `duo:hidden
+   duo-tall:hidden`), so no clearance. */
+@media (min-width: 760px) and (max-width: 899px) and (min-height: 460px) and (max-height: 700px),
+  (min-width: 600px) and (max-width: 759px) and (min-height: 760px) {
   body:has([data-track-section="contact-bar"]) { padding-bottom: 0; }
 }

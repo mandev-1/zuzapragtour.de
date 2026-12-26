@@ -54,7 +54,7 @@ export function useHome() {
       duration: tx(tour.durationKey).replace(/(\d)-(\d)/, '$1–$2'),
       photo: TOUR_PHOTOS[tour.id],
     })),
-    reviews: REVIEWS.map((r) => (de ? { ...r.de, quote: `„${r.de.quote}“` } : { ...r.en, quote: `“${r.en.quote}”` })),
+    reviews: REVIEWS.map(({ site, href, ...r }) => ({ site, href, ...(de ? { ...r.de, quote: `„${r.de.quote}“` } : { ...r.en, quote: `“${r.en.quote}”` }) })),
     facts: de
       ? [
           { label: 'Erfahrung', value: '40 Jahre', note: 'Stadtführerin in Prag seit 1986' },

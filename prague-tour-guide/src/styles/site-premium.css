@@ -32,6 +32,11 @@ body:has(.premium-inner) main {
   position: relative;
   z-index: 1;
 }
+/* Enquiry page: no stacking context on <main>, so the form (z 31) can sit above
+   the summer light (z 30) and nothing drifts over the fields. */
+body:has(.enquiry-form) main {
+  z-index: auto;
+}
 
 /* Ken-Burns hero zoom (home + tour-detail heroes). */
 @keyframes kenburns {

@@ -170,9 +170,21 @@ export default function HomeMobile() {
         <h2 className={`${SERIF} text-[2.6rem] leading-[1.02] min-[600px]:text-[3.2rem]`}>{de ? 'Worte meiner Gäste' : 'Words from my guests'}</h2>
         <div className="mt-7 grid gap-2 min-[600px]:grid-cols-2">
           {reviews.map((r, i) => (
-            <figure key={r.who} className={`m-0 flex flex-col justify-between ${PANEL} p-6 ${i === 0 ? 'min-[600px]:row-span-2' : ''}`}>
+            <figure key={r.who} className={`relative m-0 flex flex-col justify-between ${PANEL} p-6 transition-colors has-[a:hover]:bg-ivory-deep ${i === 0 ? 'min-[600px]:row-span-2' : ''}`}>
               <blockquote className={`m-0 border-0 p-0 not-italic ${SERIF} text-[1.65rem] leading-[1.2] tracking-[-0.02em] ${i === 0 ? 'min-[600px]:text-[2.35rem] min-[600px]:leading-[1.12]' : ''}`}>{r.quote}</blockquote>
-              <figcaption className="mt-7 font-hanken text-base text-ink">{r.who}<span className="block text-ink-soft">{r.src}</span></figcaption>
+              <figcaption className="mt-7 font-hanken text-base text-ink">
+                {r.who}<span className="block text-ink-soft">{r.src}</span>
+                {/* The link covers the whole card. */}
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 font-medium text-burgundy underline decoration-burgundy/40 underline-offset-4 after:absolute after:inset-0 after:rounded-lg after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-burgundy"
+                >
+                  {de ? 'Bewertungen auf' : 'Reviews on'} {r.site}
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11L11 3M4.5 3H11v6.5" /></svg>
+                </a>
+              </figcaption>
             </figure>
           ))}
         </div>

@@ -18,6 +18,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { tours } from '../data/tours';
 import TripAdvisorWidget from './TripAdvisorWidget';
 import TourHqWidget from './TourHqWidget';
+import { BRAND } from '../brand';
 import HomeHeroPicture from './HomeHeroPicture';
 import HomeManifesto from './HomeManifesto';
 import { Kicker, Reveal, Btn, ULink, Stat, SHELL } from './site/SiteUI';
@@ -26,13 +27,18 @@ import { ResponsivePicture } from './site/ResponsivePicture';
 import { SeasonNote } from './season/SeasonNote';
 
 /* ─── Static testimonial data ────────────────────────────────── */
+/* Real guest reviews, quoted word for word from the public profiles (seen by the
+   owner on 2026-12-26). The English texts are translations and say so. */
 export const REVIEWS = [
-  { de: { quote: 'Zuzanas persönliche Geschichte mit der Stadt macht diese Führung zu etwas völlig Einzigartigem. Absolut unvergesslich.', who: 'Thomas K.', src: 'TripAdvisor' },
-    en: { quote: "Zuzana's personal connection to the city makes this tour something truly unique. Absolutely unforgettable.", who: 'David M.', src: 'TripAdvisor' } },
-  { de: { quote: 'Ein absolutes Highlight unserer Europareise. Ihr Wissen über Architektur und Geschichte ist unübertroffen.', who: 'Monika H.', src: 'TourHQ Verifiziert' },
-    en: { quote: 'An absolute highlight of our European trip. Her knowledge of architecture and history is unmatched.', who: 'Sarah Jenkins', src: 'TourHQ Verified' } },
-  { de: { quote: 'Perfekt für unsere Familie. Sie hat die Kinder mit lokalen Legenden fasziniert.', who: 'Familie Schneider', src: 'Private Buchung' },
-    en: { quote: 'Perfect for our family. She fascinated the kids with local legends.', who: 'The Thompsons', src: 'Private Booking' } },
+  { site: 'TripAdvisor', href: BRAND.tripadvisor,
+    de: { quote: 'Dank der persönlichen und authentischen Art unseres Guides konnten wir Prag aus einer ganz besonderen Perspektive kennenlernen.', who: 'Christian E', src: 'TripAdvisor, Juli 2026' },
+    en: { quote: 'Thanks to our guide’s personal and authentic manner, we got to know Prague from a very special perspective.', who: 'Christian E', src: 'TripAdvisor, July 2026, translated' } },
+  { site: 'TripAdvisor', href: BRAND.tripadvisor,
+    de: { quote: 'Zuza hat uns Prag ganz individuell erleben lassen mit wunderbaren, auch sehr persönlichen Erlebnissen und Geschichten.', who: 'Ado', src: 'TripAdvisor, Juni 2026' },
+    en: { quote: 'Zuza let us experience Prague in a very individual way, with wonderful and also very personal experiences and stories.', who: 'Ado', src: 'TripAdvisor, June 2026, translated' } },
+  { site: 'TourHQ', href: BRAND.tourhq,
+    de: { quote: 'Recht herzlichen Dank für die tolle und sehr schöne Stadtführung, liebe Zuzana, das hast du sehr gut gemacht. Es war eine super individuelle Führung.', who: 'Christian', src: 'TourHQ' },
+    en: { quote: 'Many thanks for the great and very lovely city tour, dear Zuzana, you did it very well. It was a wonderfully individual tour.', who: 'Christian', src: 'TourHQ, translated' } },
 ];
 
 /* `sizes` = painted width of the 4:3 photos in their object-cover tiles. */

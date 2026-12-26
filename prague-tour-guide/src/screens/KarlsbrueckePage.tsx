@@ -157,8 +157,8 @@ const KarlsbrueckePage: React.FC = () => (
         </div>
 
         <blockquote className="kb-quote">
-          <p>„Zuzanas persönliche Geschichte mit der Stadt macht diese Führung zu etwas völlig Einzigartigem. Absolut unvergesslich.“</p>
-          <footer>Thomas K. · TripAdvisor</footer>
+          <p>„Dank der persönlichen und authentischen Art unseres Guides konnten wir Prag aus einer ganz besonderen Perspektive kennenlernen.“</p>
+          <footer>Christian E · TripAdvisor, Juli 2026</footer>
         </blockquote>
       </section>
 

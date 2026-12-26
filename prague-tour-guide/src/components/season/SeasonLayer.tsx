@@ -1,13 +1,14 @@
 'use client';
 
 /**
- * Weather over the first screen of every page and in the mobile menu: snow in
- * winter, drifting golden light in summer. It scrolls away with the page, so
- * nothing moves over longer texts, and it stops when out of sight. Off for
- * visitors who prefer reduced motion.
+ * Weather over the first screen: in winter a few calm snowflakes on the homepage,
+ * in summer drifting golden light on every page and in the mobile menu. It
+ * scrolls away with the page, so nothing moves over longer texts, and it stops
+ * when out of sight. Off for visitors who prefer reduced motion.
  */
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { currentSeason, type Season } from '../../config/season';
 
 const never = () => () => {};
@@ -59,8 +60,11 @@ const crystal = () =>
     ctx.stroke();
   });
 
-export function SeasonLayer({ className }: { className: string }) {
-  const season = useSeason();
+/** Draws the summer light everywhere, but snow only on the homepage and only with `snow`. */
+export function SeasonLayer({ className, snow: withSnow = false }: { className: string; snow?: boolean }) {
+  const today = useSeason();
+  const home = usePathname() === '/';
+  const season = today === 'winter' && !(withSnow && home) ? null : today;
   const ref = React.useRef<HTMLCanvasElement>(null);
 
   React.useEffect(() => {
@@ -74,18 +78,18 @@ export function SeasonLayer({ className }: { className: string }) {
     // x and y in 0–1, so a resize or rotation needs no new particles.
     const particles = Array.from({ length: 90 }, (_, i) => {
       const near = Math.random() ** 1.6;
-      const isStar = snow && i % 5 === 0;
+      const isStar = snow && i % 4 === 0;
       return {
         x: Math.random(),
         y: Math.random(),
         image: isStar ? star! : soft,
-        size: snow ? (isStar ? 13 + near * 11 : 6 + near * 9) : 9 + near * 25,
-        speed: snow ? 16 + near * 34 : -(5 + near * 12),
+        size: snow ? (isStar ? 10 + near * 6 : 4 + near * 6) : 9 + near * 25,
+        speed: snow ? 9 + near * 16 : -(5 + near * 12),
         sway: 8 + near * 20,
         pace: 0.25 + Math.random() * 0.45,
         phase: Math.random() * Math.PI * 2,
         spin: isStar ? (Math.random() - 0.5) * 0.7 : 0,
-        alpha: snow ? 0.55 + near * 0.35 : 0.5 + Math.random() * 0.45,
+        alpha: snow ? 0.4 + near * 0.25 : 0.5 + Math.random() * 0.45,
       };
     });
 
@@ -99,7 +103,7 @@ export function SeasonLayer({ className }: { className: string }) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      count = Math.min(particles.length, Math.round((w * h) / (snow ? 11000 : 13000)));
+      count = Math.min(particles.length, Math.round((w * h) / (snow ? 42000 : 13000)));
     };
 
     let frame = 0;

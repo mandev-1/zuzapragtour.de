@@ -160,8 +160,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-          {/* Snow or summer light over the first screen, under the header. */}
-          <SeasonLayer className="absolute inset-x-0 top-0 z-30 h-[100svh] w-full [mask-image:linear-gradient(#000_70%,transparent)]" />
+          {/* Snow (homepage only) or summer light over the first screen, under the header. */}
+          <SeasonLayer snow className="absolute inset-x-0 top-0 z-30 h-[100svh] w-full [mask-image:linear-gradient(#000_70%,transparent)]" />
           <BlogPromo />
           <ScrollToTop />
           <AbTracker />
