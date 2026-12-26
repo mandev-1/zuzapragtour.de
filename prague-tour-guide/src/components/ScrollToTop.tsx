@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, Suspense } from 'react';
+import Lenis from 'lenis';
 import { usePathname, useSearchParams } from 'next/navigation';
 
 const ScrollToTopInner: React.FC = () => {
@@ -40,10 +41,23 @@ const ScrollToTopInner: React.FC = () => {
   return null;
 };
 
-const ScrollToTop: React.FC = () => (
-  <Suspense fallback={null}>
-    <ScrollToTopInner />
-  </Suspense>
-);
+const ScrollToTop: React.FC = () => {
+  useEffect(() => {
+    const lenis = new Lenis({
+      autoRaf: true,
+      autoToggle: true,
+      allowNestedScroll: true,
+      stopInertiaOnNavigate: true,
+      respectReducedMotion: true,
+    });
+    return () => lenis.destroy();
+  }, []);
+
+  return (
+    <Suspense fallback={null}>
+      <ScrollToTopInner />
+    </Suspense>
+  );
+};
 
 export default ScrollToTop;

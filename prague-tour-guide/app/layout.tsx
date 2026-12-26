@@ -12,6 +12,7 @@ import { SeasonLayer } from '../src/components/season/SeasonLayer';
 import Script from 'next/script';
 import { BRAND } from '../src/brand';
 import { ADSENSE_CLIENT, ADSENSE_ENABLED } from '../src/config/adsense';
+import 'lenis/dist/lenis.css';
 import '../src/index.css';
 import '../src/styles/site-tokens.css';
 import '../src/styles/blog-content.css';

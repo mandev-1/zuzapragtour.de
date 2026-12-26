@@ -26,9 +26,6 @@
 body:has(.journal-page) {
   background-color: #FFFFFF;
 }
-html:has(.journal-page) {
-  scroll-behavior: smooth;
-}
 .journal-page ::selection {
   background: var(--j-select);
   color: var(--j-ink);
