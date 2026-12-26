@@ -98,8 +98,8 @@ const PrivacyPage: React.FC = () => {
               </li>
               <li>
                 {isDe
-                  ? 'Anonyme Nutzungsdaten (aufgerufene Seiten, angeklickte Links und Schaltflächen, Gerätetyp) sowie ein Cookie für den Test von Seitenvarianten. Einzelheiten unten unter „Nutzungsstatistik und Seitenvarianten“.'
-                  : 'Anonymous usage data (pages viewed, links and buttons clicked, device type) and a cookie for testing page variants. Details below under “Usage statistics and page variants”.'}
+                  ? 'Anonyme Nutzungsdaten (aufgerufene Seiten, angeklickte Links und Schaltflächen, Gerätetyp). Einzelheiten unten unter „Nutzungsstatistik“.'
+                  : 'Anonymous usage data (pages viewed, links and buttons clicked, device type). Details below under “Usage statistics”.'}
               </li>
             </ul>
           </div>

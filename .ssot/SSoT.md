@@ -12,7 +12,7 @@ How this repo actually works, verified against the code on **2026-10-09**. If th
 - **Audience:** German-speaking travellers (DE/AT/CH), mostly 45–70 and affluent. **German is the primary language**; English is secondary and uses British spelling.
 - **Tours are exclusively in German** (owner, 2026-10-14). Never claim tours in English or Czech: not in UI copy, not in the English UI, not in JSON-LD (`availableLanguage`/`knowsLanguage` are `de` / `de`+`cs`), not in `llms.txt` / `llms-full.txt`. The English UI exists for reading only.
 - **Voice:** formal German (*Sie*), understated luxury, **no emoji ever**, Material Symbols icons only.
-- **Conversion:** enquiries come mainly by **email**, sometimes via the `/book` form (Netlify Forms). **Nobody writes on WhatsApp** (owner, 2026-10-14; matches the click data: 0 WhatsApp clicks on mobile 2026-10-06…14), although the site still pushes it as the main CTA in places (mobile homepage B, sticky bars). `/book` and `/contact` (`Contact.tsx`) have no WhatsApp bubble any more (removed 2026-10-14); on mobile (<768px) they show a bottom bar Anrufen · WhatsApp · TripAdvisor (area `contact-bar`) that hides while a text field has focus. Tour detail pages have a similar mobile bar (Diese Tour anfragen · Anrufen, area `tour-bar`), shown after the hero and hidden while the booking card is on screen. Both bars show below 900px; their footer clearance lives in `src/index.css`. `BlogPromo` is hidden on `/tours*`, `/book` and `/contact` (it pulled readers away from tours: 2 of 6 promo interactions on tour pages were clicks away, 2026-10-06…14). Phone also listed. Prices are "auf Anfrage" (on request). There is no online payment.
+- **Conversion:** enquiries come mainly by **email**, sometimes via the `/book` form (Netlify Forms). **Nobody writes on WhatsApp** (owner, 2026-10-14; matches the click data: 0 WhatsApp clicks on mobile 2026-10-06…14), although the site still pushes it as the main CTA in places (sticky bars). `/book` and `/contact` (`Contact.tsx`) have no WhatsApp bubble any more (removed 2026-10-14); on mobile (<768px) they show a bottom bar Anrufen · WhatsApp · TripAdvisor (area `contact-bar`) that hides while a text field has focus. Tour detail pages have a similar mobile bar (Diese Tour anfragen · Anrufen, area `tour-bar`), shown after the hero and hidden while the booking card is on screen. Both bars show below 900px; their footer clearance lives in `src/index.css`. `BlogPromo` is hidden on `/tours*`, `/book` and `/contact` (it pulled readers away from tours: 2 of 6 promo interactions on tour pages were clicks away, 2026-10-06…14). Phone also listed. Prices are "auf Anfrage" (on request). There is no online payment.
 - **Reviews:** TripAdvisor is the main proof: **4,9 / 5 from 19 reviews** (confirmed by the owner 2026-10-12; update every place when it changes: `translations.ts` ×6, `BewertenPage.tsx`, `Contact.tsx`, `Tours.tsx`, `TourPage.tsx`, `KarlsbrueckePage.tsx`, the "Sterne Bewertung" stats in `Home.tsx` and `ZuzanaManovaPage.tsx`, and `seo.ts`, whose `getTourPageSchema` is currently unused). Also the Google Business Profile.
   - The three quotes on the homepage (`REVIEWS` in `Home.tsx`) and the one on `/prag/karlsbruecke` are real since 2026-12-26: Christian E and Ado (TripAdvisor), Christian (TourHQ, its only review). The earlier ones (Thomas K., Monika H., Familie Schneider) were samples; don't bring them back. Quote word for word.
   - Don't publish unsourced counts. "über 4.900 Gäste" and "514 Bewertungen" were removed. `TBD.md`'s "312 reviews" is wrong.
@@ -128,13 +128,11 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - `www` → apex, and `zuzapragtours.de` (plural) → `zuzapragtour.de`, are 301 redirects (`netlify.toml`, `public/_redirects`).
 - `/images/ZDROJE.md` and `/images/README.md` are forced to 404 in production.
 
-### Homepage A/B test (running)
-- Edge function `netlify/edge-functions/ab-home.ts` on `GET /` assigns `a`/`b` 50/50 (cookie `zpt_ab`, 60 days) and sets `<html data-ab>`.
-- Both homepages ship in the same HTML (`src/screens/HomePage.tsx`). CSS in `src/styles/home-ab.css` shows `HomeMobileV2` only for variant B below 900px; variant A gets `HomeMobile` there. Desktop is `Home` for everyone.
-- Mobile CTAs since 2026-10-14: **B is WhatsApp-led** (hero, tour cards, sticky bar), **A is form-led** (hero + closing CTA + a sticky "Anfrage senden" bar → `/book`, area `sticky-bar`, no WhatsApp in the page body). So the test now also compares WhatsApp vs form on mobile. The admin A/B panel (`admin/src/components/admin/AbTestPanel.tsx`) labels them "A · formulář" / "B · WhatsApp", defaults to data since `PHASE_START` = 2026-10-15 (toggle for the whole period), and compares **taps on any contact** (form + WhatsApp + phone + e-mail) per visitor, with sent forms (`enquiry`) shown separately. A WhatsApp tap is not a sent message. The global footer still lists WhatsApp on both; the mobile menu dropped it on 2026-12-26.
-- Use `?ab=a|b` to preview (sets `zpt_ab_qa`, which keeps the visit out of the counts) and `?ab=off` to reset. Bots always get A.
-- Events go to `POST /api/ab-event` (`netlify/functions/ab-event.mjs`) and are stored in the Netlify Blobs store `ab-home`. They are read by `ab-results.mjs` (needs header `x-ab-key` = `STATS_KEY`).
-- To stop the test, set `ENABLED = false` in the edge function, or ship the winner and delete the losing variant.
+### Homepage A/B test (ended 2026-12-26)
+- Below 900px, A led to the enquiry form and B (`HomeMobileV2`) to WhatsApp, 50/50, comparable since 2026-10-15. The owner had it removed on 2026-12-26 (live once deployed). **`HomeMobile` (A, form-led) stays**: it is the new luxurious mobile homepage the owner commissioned; B is only in git (last in `85e79ca`).
+- **No proven winner.** The owner first read it as a WhatsApp win, but the site-wide export has no A/B split. 2026-10-06 to 12-26: 556 visits, 23 with contact (4.1 %), 10 **sent** forms, 12 WhatsApp **clicks**, 5 e-mail clicks, 1 phone click. Since 10-15: 440 visits, 19 with contact (4.3 %), 9 forms, 10 WhatsApp, 3 e-mail, 1 phone. How many WhatsApp clicks became messages is unknown.
+- Low traffic was the bigger limit: about 11 visits a day in the second half of October, about 4 in December. 31 October (52 visits, 0 contacts) looks like bots or own visits.
+- The counts stay in the Netlify Blobs store `ab-home`, read by `ab-results.mjs` (needs header `x-ab-key` = `STATS_KEY`) for the admin's "Pro agenta" export. Nothing writes to it any more.
 
 ### iPhone Duo layout (2026-12-26)
 - Tailwind variants `duo:` (unfolded landscape, 890×626) and `duo-tall:` (portrait, 626×890) live in `tailwind.config.js`; keep `DUO_QUERY` in `src/config/duo.ts` in sync. They sort before `min-[…]`/`sm:` variants, so overriding those needs `duo:!…`.
@@ -146,20 +144,19 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - The form sits above the summer light on every device (`.enquiry-form` in `site-premium.css`), so nothing drifts over the fields.
 - To see 890×626 without the device, load the page in an iframe of that size; the preview can only change the width.
 - After submit, `Contact.tsx` scrolls up with `behavior: 'instant'` on all viewports. Smooth did not work: the page height changes at that moment and cancels it.
-- The homepage on Duo is `HomeMobile` (next section). Variant B visitors still get `HomeMobileV2`, so Duo owners in B don't see it.
+- The homepage on Duo is `HomeMobile` (next section).
 
 ### Mobile homepage (2026-12-26)
 - Goal set by the owner: mobile must feel "most luxurious", closer to how.studio, for well-off seniors and expats from DE/AT/CH. Desktop is fine and stays as is.
 - Three directions were tried (light "Galerie", dark "Abend", letter "Dopis"). The owner picked **the dark full-screen hero from Abend with everything below it from Galerie**. The other parts were deleted.
 - `src/components/home-mobile/HomeMobile.tsx` + `parts.tsx` show below 900px (phones and Duo). `Home.tsx` is desktop only now, its earlier Duo spreads were removed.
-- `src/styles/home-mobile.css` restyles the shared header on this page (invisible over the hero, floating panel after it) and hides the site footer. Every rule excludes `html[data-ab='b']`, because all homepages are in the same HTML.
+- `src/styles/home-mobile.css` restyles the shared header on this page (invisible over the hero, floating panel after it) and hides the site footer.
 - Rules: Newsreader Light + Hanken Grotesk only, burgundy as the only accent, one coloured button on the first screen ("Tour buchen" in the header is plain text), text at least 16px, tap targets at least 48px, no WhatsApp in the page body.
 - Hero photo: street lamp with the castle on phones and upright Duo, Old Town Square on the Duo in landscape. The Old Town tour card uses another photo of the square so the hero is not repeated.
 - The closing section ("Bereit, Prag zu entdecken?") repeats the desktop one on the owner's wish: same bridge photo, burgundy overlay, gold line and text, set in the mobile typefaces.
 - `SantaHat` (`parts.tsx`) sits on the hero's "Touren" button from 1 December and comes off on Three Kings' Day (6 January), on the owner's wish. Dates in `src/config/season.ts`.
 - Mobile menu (`src/components/MobileMenu.tsx`, all pages below 1024px): the owner called the old white list ugly. Now a full-screen evening photo (Castle steps, `blog-night-prague-min.jpg`) with very large page names at the bottom, "Tour buchen" and the phone number. In landscape from 760px it is split like a book, photo left, menu right. The current page is in italics (an underline ran into the dots of "Über"). The close button says "Schließen" in words. No WhatsApp.
-- `HomeHeroPicture desktopOnly` keeps the desktop hero from loading below 900px. While the A/B test runs, phones still load the hero of both variants. `loading="lazy"` was tried against that and dropped: the first screen stayed dark for too long.
-- It changed variant A of the A/B test, so results before and after its deploy are not comparable. If the test goes on, set a new `PHASE_START` in `admin/src/components/admin/AbTestPanel.tsx`.
+- `HomeHeroPicture` (desktop hero) loads nothing below 900px. `loading="lazy"` was tried against that and dropped: the first screen stayed dark for too long.
 
 ### Winter and summer mode (2026-12-26)
 - Owner's wish: snowflakes and mulled wine over the winter, and the whole site switches to summer mode at the end of February. Winter = 1 December to the last day of February, summer = the rest of the year (the 1 December start was our choice, not the owner's). Dates live only in `src/config/season.ts` and go by the visitor's clock, because the site is a static export.
@@ -191,7 +188,7 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
   - block editor (DE + per-article EN), MapBuilder (Leaflet), image picker and media library, tours list
   - "Aus Stichwörtern" AI draft (`generate-article.mjs`, Anthropic API, default model `claude-sonnet-4-6`, override with `ANTHROPIC_MODEL`)
   - reviews panel (Google Places)
-  - A/B panel and stats dashboard (proxy to the public site's `/api/ab-results` and `/api/visits`)
+  - stats dashboard (proxy to the public site's `/api/visits`). Its "Pro agenta" button (`stats/agentExport.ts`) downloads one anonymous JSON for an AI agent: all visits since 2026-10-06, totals, the finished A/B test (`/api/ab-results`) and what the numbers mean. Add site changes that affect the numbers to `zmenyNaWebu` there.
 - Env (admin site): `ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO=mandev-1/zuzapragtour.de`, `GITHUB_BRANCH=zuzapragtour.de`, `STATS_KEY` (same value as on the public site), optional `ANTHROPIC_API_KEY`/`ANTHROPIC_MODEL`, `GOOGLE_PLACES_API_KEY`/`GOOGLE_PLACE_ID`.
 - Local dev: `cd admin && ADMIN_PASSWORD=test SESSION_SECRET=dev npx netlify dev` → http://localhost:8888
 - **UI: "Zuza Control Center"** (since 2026-10-21), built from the concept `zuza-control-center-v2.html` (repo root, the visual reference).
@@ -209,8 +206,8 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - **Public site:** Netlify, repo-linked. Root `netlify.toml`: base `prague-tour-guide`, `npm run build`, publish `out`. Pushing to `zuzapragtour.de` deploys.
 - Public site env: `STATS_KEY` (or legacy `AB_RESULTS_KEY`), `ADSENSE_ENABLED`, `NEXT_PUBLIC_SITE_BRAND` (pragkenner branch only).
 - Netlify Forms: the `contact` and `booking` forms are declared hidden in `app/layout.tsx`. Submissions show up in the Netlify UI.
-- Functions (`prague-tour-guide/netlify/functions/`): `track`, `visits`, `ab-event`, `ab-results` (live), `health` and `ingest` (**placeholder stubs**; `ingest` runs every 10 minutes via `[[scheduled]]` and does nothing).
-- Edge functions: `ab-home` (live) and `inject-meta` (**live but stale**, see below).
+- Functions (`prague-tour-guide/netlify/functions/`): `track`, `visits`, `ab-results` (live), `health` and `ingest` (**placeholder stubs**; `ingest` runs every 10 minutes via `[[scheduled]]` and does nothing).
+- Edge function: `inject-meta` (**live but stale**, see below).
 
 ## 6. How-tos
 

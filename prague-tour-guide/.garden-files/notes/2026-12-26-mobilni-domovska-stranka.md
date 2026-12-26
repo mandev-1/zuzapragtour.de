@@ -11,4 +11,4 @@ commit: ukázat skutečná hodnocení hostů s odkazem na profil
 - **Co tím získáš:** Návštěvníci na telefonu dostanou stejně silný první dojem jako na počítači a k poptávce nebo telefonu se dostanou odkudkoli na stránce.
 
 <!-- tech -->
-`src/components/home-mobile/HomeMobile.tsx` + `parts.tsx`, header and footer rules in `src/styles/home-mobile.css`. Shown below 900px for everyone except A/B variant B; `Home.tsx` is now desktop only. `HomeHeroPicture desktopOnly` keeps the desktop hero from loading on phones. `generate-responsive-images.cjs` encodes AVIF with ffmpeg (`libsvtav1`, CRF 32, even dimensions), because `sips` files could render blank in Chrome.
+`src/components/home-mobile/HomeMobile.tsx` + `parts.tsx`, header and footer rules in `src/styles/home-mobile.css`. Shown below 900px; `Home.tsx` is now desktop only. `HomeHeroPicture` keeps the desktop hero from loading on phones. `generate-responsive-images.cjs` encodes AVIF with ffmpeg (`libsvtav1`, CRF 32, even dimensions), because `sips` files could render blank in Chrome.
