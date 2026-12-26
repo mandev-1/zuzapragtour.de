@@ -1,0 +1,64 @@
+/* /bewerten on desktop: one layout, two looks. By day Zuzana in a red felt-pen
+   heart; at night (or in dark mode) a neon heart above the lit Castle.
+   `data-night` is set in src/components/bewerten/ReviewDesktop.tsx. */
+.bw {
+  --bw-bg: #fffefb;
+  --bw-ink: #1a1714;
+  --bw-heading: #1e6b45;
+  --bw-line: rgba(26, 23, 20, 0.18);
+  --bw-button: #d42a1e;
+  --bw-button-hover: #b21f15;
+  --bw-button-ink: #fff;
+  --bw-star: #e9a820;
+  background: var(--bw-bg);
+  color: var(--bw-ink);
+}
+.bw[data-night='true'] {
+  --bw-bg: #0b1020;
+  --bw-ink: #f5efe4;
+  --bw-heading: #f5efe4;
+  --bw-line: rgba(245, 239, 228, 0.25);
+  --bw-button: #f5efe4;
+  --bw-button-hover: #fff;
+  --bw-button-ink: #1a1714;
+  --bw-star: #fdc34d;
+}
+.bw[data-night='true'] .bw-day,
+.bw:not([data-night='true']) .bw-night { display: none; }
+
+/* Both headings are two lines of the same height, so nothing below moves. */
+.bw-h1 {
+  margin: 0;
+  color: var(--bw-heading);
+  font-size: clamp(4rem, 7.4vw, 7rem);
+  font-weight: 400;
+  line-height: 0.88;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+  transform-origin: 0 100%;
+}
+.bw[data-night='true'] .bw-h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(3.05rem, 5.55vw, 5.25rem);
+  letter-spacing: -0.015em;
+  line-height: 1.173;
+  transform: none;
+}
+.bw[data-night='true'] .bw-h1 em { color: #ff8f84; font-family: var(--font-italic), Georgia, serif; }
+.bw-h1 em { font-style: normal; }
+.bw[data-night='true'] .bw-h1 em { font-style: italic; }
+
+.bw-google { background: var(--bw-button); color: var(--bw-button-ink); }
+.bw-google:hover { background: var(--bw-button-hover); color: var(--bw-button-ink); }
+
+/* The neon warms up once when the page opens; no repeated flashing. */
+.bw-neon { animation: bw-neon-on 2.2s ease-out 0.25s both; }
+@keyframes bw-neon-on {
+  0% { opacity: 0.06; }
+  35% { opacity: 0.45; }
+  48% { opacity: 0.32; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bw-neon { animation: none; }
+}

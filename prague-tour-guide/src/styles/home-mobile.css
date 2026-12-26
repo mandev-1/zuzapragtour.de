@@ -3,8 +3,7 @@
 @media (max-width: 899px) {
   :root body:has([data-home-mobile]) > footer { display: none; }
 
-  /* A floating panel. "Tour buchen" is plain text, so the page's own button
-     stays the only coloured one on the first screen. */
+  /* Floating header with a plain booking link and a red menu button. */
   :root body:has([data-home-mobile]) > header { padding: 12px 16px 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
   :root body:has([data-home-mobile]) > header > div { height: 52px; padding: 0 5px 0 16px; border-radius: 8px; background: rgba(240, 232, 216, 0.86); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); pointer-events: auto; transition: background-color 0.3s, padding 0.3s; }
   :root body:has([data-home-mobile]) > header :is(a, a > span) { color: #1A1714; }
@@ -14,6 +13,6 @@
   /* Over the hero photo and the open menu the panel is invisible (Header.tsx sets bg-transparent). */
   :root body:has([data-home-mobile]) > header.bg-transparent > div { padding: 0 0 0 8px; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
   :root body:has([data-home-mobile]) > header.bg-transparent :is(a, a > span, button) { color: #F5EFE4; }
-  :root body:has([data-home-mobile]) > header.bg-transparent button { background: none; }
-  :root body:has([data-home-mobile]) > header button[aria-expanded='true'] { width: auto; margin-right: -8px; }
+  :root body:has([data-home-mobile]) > header.bg-transparent button[aria-expanded='false'] { background: #B3222C; }
+  :root body:has([data-home-mobile]) > header button[aria-expanded='true'] { width: auto; margin-right: -8px; background: none; }
 }

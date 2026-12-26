@@ -5,10 +5,9 @@
  * site + link in the follow-up email). One short screen whose only job is a
  * Google review, with TripAdvisor as the secondary option.
  *
- * Design: design_handoff_bewerten/ — desktop (≥ md) is the cool ivory,
- * square-cornered two-column layout; mobile (< md) opens
- * with a letter from Zuzana (ReviewLetter) in the colours of the site. Both layouts render and CSS picks one; they
- * share a single piece of state.
+ * Design: desktop (≥ md) is ReviewDesktop, with a day and a night look; phones
+ * (< md) and the Duo in both orientations open with a letter from Zuzana
+ * (ReviewLetter). Both layouts render and CSS picks one; they share one state.
  *
  * POLICY: no review gating. Google forbids asking for stars first and hiding
  * the public links from unhappy guests, so both platforms are always visible
@@ -22,8 +21,8 @@ import React from 'react';
 import Link from 'next/link';
 import { BRAND } from '../brand';
 import { ReviewLetter } from '../components/bewerten/ReviewLetter';
+import { ReviewDesktop } from '../components/bewerten/ReviewDesktop';
 
-const RATING_LONG = '4,9 / 5 · 19 Bewertungen';
 const WHATSAPP = `https://wa.me/${BRAND.phoneRaw.replace(/[^0-9]/g, '')}`;
 const MAIL = `mailto:${BRAND.email}`;
 const TEL = `tel:${BRAND.phoneRaw}`;
@@ -43,8 +42,9 @@ function buildSuggestion(selected: string[]): string {
   return ['Eine wundervolle Privatführung durch Prag mit Zuzana.', ...picked, 'Von Herzen zu empfehlen!'].join(' ');
 }
 
-const RED = '#A3231B';
-const BLUE = '#2C4F8F';
+// Phone + Duo layout uses the colours of the site (tailwind: burgundy, brass).
+const BURGUNDY = '#6B1F2A';
+const BRASS = '#A88654';
 
 /** Five-petal ornament shared by both layouts. Without `centerFill` the
  *  center circle is outlined in the petal colour (watermark use). */
@@ -134,7 +134,7 @@ const BewertenPage: React.FC = () => {
   return (
     <div className="bewerten-root font-hanken">
       {/* ════════════════ MOBILE (< md) — letter from Zuzana ════════════════ */}
-      <div className="bg-bewerten-m-bg md:hidden">
+      <div className="bg-ivory md:hidden duo:!block">
         {/* No overflow-hidden here (the design file has it): it would make this
             a scroll container and pin the sticky Google bar to it, not the viewport. */}
         <div className="relative flex min-h-screen w-full flex-col bg-ivory text-bewerten-m-ink">
@@ -142,20 +142,20 @@ const BewertenPage: React.FC = () => {
           <ReviewLetter ctaRef={mobileCtaRef} />
 
           {/* 2. Text helper + private feedback */}
-          <section className="mx-auto flex w-full max-w-[480px] flex-col px-6 pb-8 pt-6">
-            <div className="mb-5 rounded-2xl border border-bewerten-m-card-border bg-bewerten-m-card px-[18px]">
+          <section className="mx-auto flex w-full max-w-[480px] flex-col px-5 pb-8 pt-7 duo-tall:max-w-none duo-tall:px-8 duo:grid duo:max-w-[884px] duo:grid-cols-2 duo:items-start duo:gap-x-8 duo:px-8">
+            <div className="mb-5 rounded-xl border border-bewerten-m-card-border bg-bewerten-m-card px-[18px]">
               <button
                 type="button"
                 onClick={() => setHelperOpen((o) => !o)}
                 aria-expanded={helperOpen}
                 aria-controls="bewerten-helper-m"
-                className={`flex min-h-[60px] w-full cursor-pointer items-center gap-3 rounded-xl text-left text-bewerten-m-ink ${focusRing}`}
+                className={`flex min-h-[68px] w-full cursor-pointer items-center gap-3 rounded-xl text-left text-bewerten-m-ink ${focusRing}`}
               >
                 <span className="flex flex-1 flex-col gap-px">
-                  <span className="text-[16px] font-semibold">Brauchen Sie Inspiration?</span>
-                  <span className="text-[13px] text-bewerten-m-mute">Ein Textvorschlag zum Kopieren</span>
+                  <span className="text-[17px] font-semibold">Brauchen Sie Inspiration?</span>
+                  <span className="text-[15px] text-bewerten-m-text">Ein Textvorschlag zum Kopieren</span>
                 </span>
-                <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-bewerten-m-icon-bg text-[20px] text-bewerten-red">{helperIcon}</span>
+                <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-ivory-deep text-[20px] text-burgundy">{helperIcon}</span>
               </button>
               {helperOpen && (
                 <div id="bewerten-helper-m" className="flex flex-col gap-[14px] pb-[18px] pt-[2px]">
@@ -168,9 +168,9 @@ const BewertenPage: React.FC = () => {
                           type="button"
                           aria-pressed={on}
                           onClick={() => toggleChip(c.key)}
-                          className={`flex min-h-10 cursor-pointer items-center rounded-full border px-[14px] text-[14px] font-medium ${focusRing} ${
+                          className={`flex min-h-[44px] cursor-pointer items-center rounded-full border px-[14px] text-[16px] font-medium ${focusRing} ${
                             on
-                              ? 'border-bewerten-blue bg-bewerten-blue text-white'
+                              ? 'border-burgundy bg-burgundy text-white'
                               : 'border-bewerten-m-chip-border bg-bewerten-m-card text-bewerten-m-text'
                           }`}
                         >
@@ -179,13 +179,13 @@ const BewertenPage: React.FC = () => {
                       );
                     })}
                   </div>
-                  <p aria-live="polite" className="m-0 rounded-xl bg-bewerten-m-bg px-4 py-[14px] font-garamond text-[18px] italic leading-[1.5] text-bewerten-m-ink [text-wrap:pretty]">
+                  <p aria-live="polite" className="m-0 rounded-xl bg-ivory px-4 py-[14px] font-garamond text-[18px] italic leading-[1.5] text-bewerten-m-ink [text-wrap:pretty]">
                     „{suggestion}“
                   </p>
                   <button
                     type="button"
                     onClick={copySuggestion}
-                    className={`flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-bewerten-red text-[15px] font-semibold text-bewerten-red ${focusRing}`}
+                    className={`flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-burgundy text-[17px] font-semibold text-burgundy ${focusRing}`}
                   >
                     {copyLabel}
                   </button>
@@ -193,24 +193,23 @@ const BewertenPage: React.FC = () => {
               )}
             </div>
 
-
-            <p className="m-0 text-[16px] leading-[1.6] text-bewerten-m-text [text-wrap:pretty]">{privateFeedback}</p>
+            <p className="m-0 text-[16px] leading-[1.6] text-bewerten-m-text [text-wrap:pretty] [&_a]:!text-burgundy">{privateFeedback}</p>
           </section>
 
           {/* 3. Ornament */}
           <div aria-hidden="true" className="flex flex-col items-center gap-[10px] px-5 pb-[26px] pt-1">
             <div className="flex items-center gap-[14px]">
               <span className="h-px w-12 bg-bewerten-m-ornament" />
-              <Flower size={18} stroke={RED} strokeWidth={1.6} centerFill={BLUE} />
-              <Flower size={26} stroke={BLUE} strokeWidth={1.3} centerFill={RED} />
-              <Flower size={18} stroke={RED} strokeWidth={1.6} centerFill={BLUE} />
+              <Flower size={18} stroke={BURGUNDY} strokeWidth={1.6} centerFill={BRASS} />
+              <Flower size={26} stroke={BURGUNDY} strokeWidth={1.3} centerFill={BRASS} />
+              <Flower size={18} stroke={BURGUNDY} strokeWidth={1.6} centerFill={BRASS} />
               <span className="h-px w-12 bg-bewerten-m-ornament" />
             </div>
             <span className="font-garamond text-[19px] italic text-bewerten-m-mute">Vielen Dank und bis bald in Prag</span>
           </div>
 
           {/* 4. Footer */}
-          <footer className="flex flex-col items-center gap-2 border-t border-bewerten-m-rule px-5 pb-7 pt-5 text-center text-[13px] text-bewerten-m-mute">
+          <footer className="flex flex-col items-center gap-2 border-t border-bewerten-m-rule px-5 pb-7 pt-5 text-center text-[15px] text-bewerten-m-mute">
             <span>Zuza Prague Tours · {BRAND.personName}</span>
             <span className="flex flex-wrap justify-center gap-[14px]">
               <a href={TEL} className={`text-bewerten-m-mute underline ${focusRing}`}>{BRAND.phone}</a>
@@ -222,12 +221,12 @@ const BewertenPage: React.FC = () => {
 
           {/* 5. Sticky Google bar — only once the main button is scrolled past */}
           {showSticky && (
-            <div className="sticky bottom-0 z-[5] animate-bewerten-sticky border-t border-bewerten-m-rule bg-[rgba(247,240,228,.94)] px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-[8px] motion-reduce:animate-none">
+            <div className="sticky bottom-0 z-[5] animate-bewerten-sticky border-t border-bewerten-m-rule bg-[rgba(245,239,228,.94)] px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-[8px] motion-reduce:animate-none">
               <a
                 href={BRAND.googleReview}
                 target="_blank"
                 rel="noopener"
-                className={`flex min-h-[52px] items-center justify-center gap-[10px] rounded-[14px] bg-bewerten-red text-[16px] font-semibold text-white no-underline active:bg-bewerten-red-hover ${focusRing}`}
+                className={`flex min-h-[52px] items-center justify-center gap-[10px] rounded-[14px] bg-burgundy text-[16px] font-semibold text-white no-underline active:bg-burgundy-deep ${focusRing}`}
               >
                 <span aria-hidden="true" className="tracking-[0.08em] text-bewerten-gold">★★★★★</span>
                 <span>Bei Google bewerten</span>
@@ -237,150 +236,18 @@ const BewertenPage: React.FC = () => {
         </div>
       </div>
 
-      {/* ════════════════ DESKTOP (≥ md) — cool ivory, two columns ════════════════ */}
-      <div className="hidden min-h-screen flex-col overflow-hidden bg-bewerten-bg text-bewerten-ink md:flex">
-        <header className="flex flex-wrap items-center justify-between gap-4 px-[clamp(20px,5vw,64px)] py-[22px]">
-          <Link href="/" className={`text-[16px] font-semibold tracking-[-0.01em] text-bewerten-ink no-underline ${focusRing}`}>ZuzaPragTour</Link>
-          <span className="text-[14px] font-medium tabular-nums text-bewerten-blue">{RATING_LONG}</span>
-        </header>
-
-        {/* div, not <main> — the root layout already wraps every page in <main> */}
-        <div className="relative mx-auto box-border grid w-full max-w-[1200px] flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-start gap-[clamp(40px,7vw,104px)] px-[clamp(20px,5vw,64px)] pb-[clamp(40px,6vw,96px)] pt-[clamp(24px,6vw,80px)]">
-          {/* Watermark flowers */}
-          <div aria-hidden="true" className="pointer-events-none absolute right-[-120px] top-[-40px] z-0 h-[520px] w-[520px] rotate-[18deg] opacity-[.09]">
-            <Flower size={520} stroke={RED} strokeWidth={0.5} />
-          </div>
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-[-60px] left-[-90px] z-0 h-[300px] w-[300px] rotate-[-12deg] opacity-10">
-            <Flower size={300} stroke={BLUE} strokeWidth={0.6} />
-          </div>
-
-          {/* Left column */}
-          <section className="relative z-[1] flex flex-col gap-7">
-            <Flower size={96} stroke={RED} strokeWidth={1} centerFill={BLUE} />
-            <h1 className="m-0 text-[clamp(40px,6vw,72px)] font-medium leading-none tracking-[-0.035em] [text-wrap:balance]">
-              Wie war Ihre Tour mit mir?
-            </h1>
-            <p className="m-0 max-w-[26em] text-[19px] leading-[1.55] text-bewerten-text [text-wrap:pretty]">
-              Ihre Zufriedenheit ist mir wichtig.
-            </p>
-            <div className="flex items-center gap-[14px]">
-              <img
-                src="/images/thumbs/zuzana-portrait.jpg"
-                alt="Zuzana Manová"
-                className="h-[52px] w-[52px] object-cover [object-position:center_32%]"
-              />
-              <div className="flex flex-col gap-[2px] text-[14px]">
-                <span className="font-semibold">Zuzana Manová</span>
-                <span className="text-bewerten-blue">Zertifizierte Stadtführerin, Prag</span>
-              </div>
-            </div>
-          </section>
-
-          {/* Right column */}
-          <section className="relative z-[1] flex flex-col">
-            <p className="mb-6 text-[clamp(22px,2.4vw,28px)] font-medium leading-[1.25] tracking-[-0.015em] text-bewerten-ink [text-wrap:pretty]">
-              Fünf Sterne von Ihnen helfen mir sehr – bewerten Sie mich auf <span className="text-bewerten-red">Google</span>!
-            </p>
-
-            <a
-              href={BRAND.googleReview}
-              target="_blank"
-              rel="noopener"
-              className={`flex min-h-[96px] items-center justify-between gap-4 bg-bewerten-red px-[26px] py-[18px] text-white no-underline shadow-[0_10px_24px_-12px_rgba(163,35,27,.7)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-bewerten-red-hover hover:text-white hover:shadow-[0_16px_30px_-12px_rgba(163,35,27,.8)] motion-reduce:hover:translate-y-0 ${focusRing}`}
-            >
-              <span className="flex flex-col gap-[6px]">
-                <span aria-hidden="true" className="text-[18px] tracking-[0.12em]">★★★★★</span>
-                <span className="text-[clamp(22px,2.2vw,26px)] font-semibold tracking-[-0.015em]">Jetzt bei Google bewerten</span>
-                <span className="text-[14px] text-bewerten-on-red">Mit Ihrem Google-Konto · dauert 1 Minute</span>
-              </span>
-              <span aria-hidden="true" className="text-[30px] leading-none">→</span>
-            </a>
-
-            <a
-              href={BRAND.tripadvisorWriteReview}
-              target="_blank"
-              rel="noopener"
-              className={`mt-3 flex min-h-[72px] items-center justify-between gap-4 bg-bewerten-blue px-[26px] py-[14px] text-white no-underline transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-bewerten-blue-hover hover:text-white motion-reduce:hover:translate-y-0 ${focusRing}`}
-            >
-              <span className="flex flex-col gap-[3px]">
-                <span className="text-[19px] font-semibold">Oder bei TripAdvisor bewerten</span>
-                <span className="text-[14px] text-bewerten-on-blue">Mit Ihrem TripAdvisor-Konto</span>
-              </span>
-              <span aria-hidden="true" className="text-[24px] leading-none">→</span>
-            </a>
-
-            <div className="h-7" />
-
-            {/* Text helper */}
-            <div className="border-y border-bewerten-rule">
-              <button
-                type="button"
-                onClick={() => setHelperOpen((o) => !o)}
-                aria-expanded={helperOpen}
-                aria-controls="bewerten-helper-d"
-                className={`grid min-h-[72px] w-full cursor-pointer grid-cols-[40px_1fr_auto] items-center gap-3 text-left text-bewerten-ink ${focusRing}`}
-              >
-                <span className="text-[14px] font-semibold text-bewerten-blue">Tipp</span>
-                <span className="text-[18px] font-medium">Formulierungshilfe</span>
-                <span aria-hidden="true" className="text-[22px] text-bewerten-red">{helperIcon}</span>
-              </button>
-              {helperOpen && (
-                <div id="bewerten-helper-d" className="flex flex-col gap-[14px] pb-6 pl-[52px]">
-                  <div className="flex flex-wrap gap-2">
-                    {CHIPS.map((c) => {
-                      const on = selectedChips.includes(c.key);
-                      return (
-                        <button
-                          key={c.key}
-                          type="button"
-                          aria-pressed={on}
-                          onClick={() => toggleChip(c.key)}
-                          className={`flex min-h-[44px] cursor-pointer items-center border px-[13px] py-2 text-[14px] font-medium ${focusRing} ${
-                            on
-                              ? 'border-bewerten-blue bg-bewerten-blue text-bewerten-bg'
-                              : 'border-bewerten-rule bg-transparent text-bewerten-text'
-                          }`}
-                        >
-                          {c.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p aria-live="polite" className="m-0 text-[17px] leading-[1.55] text-bewerten-ink [text-wrap:pretty]">{suggestion}</p>
-                  <button
-                    type="button"
-                    onClick={copySuggestion}
-                    className={`flex min-h-[44px] cursor-pointer items-center self-start text-[14px] font-semibold text-bewerten-red ${focusRing}`}
-                  >
-                    {copyLabel}
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <p className="m-0 pl-[52px] pt-6 text-[15px] leading-[1.6] text-bewerten-text [text-wrap:pretty]">{privateFeedback}</p>
-          </section>
-        </div>
-
-        {/* Ornament */}
-        <div aria-hidden="true" className="flex items-center justify-center gap-[18px] pb-7 pt-2">
-          <span className="h-px w-[72px] bg-bewerten-rule" />
-          <Flower size={22} stroke={RED} strokeWidth={1.4} centerFill={BLUE} />
-          <Flower size={30} stroke={BLUE} strokeWidth={1.2} centerFill={RED} />
-          <Flower size={22} stroke={RED} strokeWidth={1.4} centerFill={BLUE} />
-          <span className="h-px w-[72px] bg-bewerten-rule" />
-        </div>
-
-        <footer className="flex flex-wrap justify-between gap-3 border-t border-bewerten-rule-soft px-[clamp(20px,5vw,64px)] py-[22px] text-[13px] text-bewerten-mute">
-          <span>
-            Zuza Prague Tours · <a href={TEL} className={`text-bewerten-mute underline ${focusRing}`}>{BRAND.phone}</a>
-            {' · '}<a href={MAIL} className={`text-bewerten-mute underline ${focusRing}`}>{BRAND.email}</a>
-          </span>
-          <span className="flex gap-[14px]">
-            <Link href="/privacy" className={`text-bewerten-mute underline ${focusRing}`}>Datenschutz</Link>
-            <Link href="/terms" className={`text-bewerten-mute underline ${focusRing}`}>AGB</Link>
-          </span>
-        </footer>
+      {/* ════════════════ DESKTOP (≥ md) — felt-pen heart by day, neon heart by night ════════════════ */}
+      <div className="hidden flex-col md:flex duo:!hidden">
+        <ReviewDesktop
+          chips={CHIPS}
+          selected={selectedChips}
+          onToggle={toggleChip}
+          suggestion={suggestion}
+          onCopy={copySuggestion}
+          copyLabel={copyLabel}
+          helperOpen={helperOpen}
+          onToggleHelper={() => setHelperOpen((o) => !o)}
+        />
       </div>
     </div>
   );

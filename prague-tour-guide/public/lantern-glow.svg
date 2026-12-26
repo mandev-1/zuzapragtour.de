@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1282 1920">
+  <!-- Coordinates match the two glass panes in the portrait hero. -->
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ffb440" stop-opacity=".36"/>
+      <stop offset=".48" stop-color="#ff6025" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff4020" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glass" gradientUnits="userSpaceOnUse" cx="870" cy="355" r="118">
+      <stop stop-color="#fffacf" stop-opacity=".72"/>
+      <stop offset=".58" stop-color="#ffe260" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ff922b" stop-opacity=".88"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="870" cy="345" rx="182" ry="207" fill="url(#glow)"/>
+  <path fill="url(#glass)" d="M790 248 Q825 236 864 242 L864 445 H826 Z M875 241 Q915 240 953 247 L917 445 H878 Z"/>
+</svg>
