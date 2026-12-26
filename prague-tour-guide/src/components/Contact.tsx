@@ -179,7 +179,7 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
 
   return (
     <div className="premium-inner text-ink antialiased duo:grid duo:grid-cols-2 duo:grid-rows-[auto_1fr_auto] duo:bg-[linear-gradient(to_right,var(--ivory-deep)_50%,var(--canvas)_50%)]">
-      {/* Upright iPhone Duo: a letter instead of the form below */}
+      {/* Upright iPhone Duo and Galaxy Z Fold front display: a letter instead of the form below */}
       {!submitted && (
         <LetterEnquiry
           formName={isBooking ? 'booking' : 'contact'}
@@ -193,7 +193,7 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
         />
       )}
       {/* ── Banner (keeps #contact-title anchor) ─────────────────────── */}
-      <header className={`border-b border-rule pb-[clamp(2.5rem,5vh,4rem)] pt-[clamp(2.5rem,6vw,4.5rem)] duo:col-start-1 duo:row-start-1 duo:border-0 duo:pb-4 duo:pt-6 duo-tall:hidden ${submitted ? 'duo:hidden' : ''}`}>
+      <header className={`border-b border-rule pb-[clamp(2.5rem,5vh,4rem)] pt-[clamp(2.5rem,6vw,4.5rem)] duo:col-start-1 duo:row-start-1 duo:border-0 duo:pb-4 duo:pt-6 duo-tall:hidden fold:hidden ${submitted ? 'duo:hidden' : ''}`}>
         <div className={`${SHELL} duo:pr-6`}>
           <Kicker className="duo:hidden">{de ? 'Kontakt & Buchung' : 'Contact & booking'}</Kicker>
           <h1
@@ -215,14 +215,14 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
       </header>
 
       {/* ── Body: aside (left) + enquiry form (right) ────────────────── */}
-      <section className={`pb-[clamp(4rem,9vh,7rem)] pt-[clamp(2.5rem,5vh,4rem)] duo:contents duo-tall:pb-0 duo-tall:pt-3 ${submitted ? '' : 'duo-tall:hidden'}`}>
+      <section className={`pb-[clamp(4rem,9vh,7rem)] pt-[clamp(2.5rem,5vh,4rem)] duo:contents duo-tall:pb-0 duo-tall:pt-3 fold:pt-3 ${submitted ? '' : 'duo-tall:hidden fold:hidden'}`}>
         <div className={`${SHELL} duo:contents duo-tall:px-0`}>
           <div className="grid grid-cols-1 duo:contents gap-x-[clamp(2.5rem,6vw,5rem)] gap-y-[clamp(2.5rem,6vw,3.5rem)] duo-tall:gap-0 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
 
             {/* Aside — personal intro, portrait trust card, contact rows (sticky on desktop) */}
             <div
               data-track-section="contact-direct"
-              className={`lg:sticky lg:top-[100px] lg:self-start duo-tall:order-2 duo:col-span-2 duo:row-start-3 duo:grid-cols-2 duo:bg-paper ${submitted ? 'duo:hidden' : 'duo:grid'}`}
+              className={`lg:sticky lg:top-[100px] lg:self-start duo-tall:order-2 fold:order-2 duo:col-span-2 duo:row-start-3 duo:grid-cols-2 duo:bg-paper ${submitted ? 'duo:hidden' : 'duo:grid'}`}
             >
               <div className="relative hidden overflow-hidden duo:block">
                 <Portrait alt="" sizes="560px" className="absolute inset-0 h-full w-full origin-[40%_25%] scale-[1.22] object-cover [object-position:center_12%]" />
@@ -433,8 +433,8 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
                       </div>
 
                       {/* Trust + submit + phone-first */}
-                      <div className="grid gap-4 border-t border-rule pt-[1.5rem] duo:col-span-2 duo:gap-[9px] duo:border-0 duo:pt-0">
-                        <div className="flex flex-wrap items-center justify-center gap-[0.55rem] duo:flex-nowrap duo:whitespace-nowrap">
+                      <div className="grid grid-cols-1 gap-4 border-t border-rule pt-[1.5rem] duo:col-span-2 duo:gap-[9px] duo:border-0 duo:pt-0">
+                        <div className="flex flex-wrap items-center justify-center gap-[0.55rem] duo:gap-y-0 duo:whitespace-nowrap">
                           <Stars size={17} />
                           <span className="font-sans text-[0.98rem] text-ink-soft duo:text-[0.83rem]">
                             {de ? '4,9 von 5 · 19 Bewertungen auf TripAdvisor' : '4.9 of 5 · 19 reviews on TripAdvisor'}
@@ -488,7 +488,7 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
         <nav
           aria-label={de ? 'Kontakt' : 'Contact'}
           data-track-section="contact-bar"
-          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-[rgba(217,207,188,0.9)] bg-[rgba(250,246,236,0.94)] px-[clamp(0.75rem,3vw,1.5rem)] pb-[calc(10px+env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-[12px] min-[900px]:hidden duo:hidden duo-tall:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-[rgba(217,207,188,0.9)] bg-[rgba(250,246,236,0.94)] px-[clamp(0.75rem,3vw,1.5rem)] pb-[calc(10px+env(safe-area-inset-bottom))] pt-[10px] backdrop-blur-[12px] min-[900px]:hidden duo:hidden duo-tall:hidden fold:hidden"
         >
           {[
             { href: `tel:${BRAND.phoneRaw}`, icon: 'call', label: de ? 'Anrufen' : 'Call', ext: false },

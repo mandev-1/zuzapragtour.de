@@ -167,7 +167,7 @@ const Home: React.FC = () => {
       <SeasonNote
         className={`pb-[clamp(4rem,9vh,7rem)] ${SHELL}`}
         lineClass="mt-8 max-w-[40rem] font-italic text-[clamp(1.8rem,3vw,2.6rem)] italic leading-[1.2] text-ink"
-        link={(href, label) => <ULink href={href} className="mt-6">{label}</ULink>}
+        link={(href, label) => <Btn href={href} arrow className="mt-9 !text-[13px]">{label}</Btn>}
       />
 
       {/* ── About ────────────────────────────────────────────── */}

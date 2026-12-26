@@ -231,13 +231,18 @@ module.exports = {
     },
   },
   plugins: [
-    // iPhone Duo unfolded (890×626 / 626×890). `duo:` = landscape, laid out as an
+    // iPhone Duo unfolded (890×626 / 626×890) and Galaxy Z Fold 8
+    // (about 816×616 / 616×816, less the browser bars). `duo:` = landscape, laid out as an
     // open book with the gutter on the fold; `duo-tall:` = portrait. Plugin variants
     // are emitted before min-[…] ones, so overriding those needs `duo:!…`.
     // Keep `duo` in sync with DUO_QUERY in src/config/duo.ts.
+    // `fold:` = short, wide front display of a book-style foldable (Galaxy Z
+    // Fold 8: 416×657). The device ratio keeps ordinary phones out when a browser
+    // bar or the keyboard makes their window short.
     plugin(({ addVariant }) => {
       addVariant('duo', '@media (min-width: 760px) and (max-width: 899px) and (min-height: 460px) and (max-height: 700px)');
-      addVariant('duo-tall', '@media (min-width: 600px) and (max-width: 759px) and (min-height: 760px)');
+      addVariant('duo-tall', '@media (min-width: 600px) and (max-width: 759px) and (min-height: 680px)');
+      addVariant('fold', '@media (min-width: 360px) and (max-width: 599px) and (min-aspect-ratio: 3/5) and (min-device-aspect-ratio: 3/5)');
     }),
   ],
 };

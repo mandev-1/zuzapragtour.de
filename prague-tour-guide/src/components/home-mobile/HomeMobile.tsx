@@ -76,25 +76,31 @@ export default function HomeMobile() {
 
       {/* ── Tours ── */}
       <section id="touren" data-track-section="tours" className="scroll-mt-20 px-4">
-        <h2 className={`${SERIF} mb-8 text-[2.6rem] leading-[1.02] [text-wrap:balance] min-[600px]:mb-10 min-[600px]:text-[3.5rem]`}>
+        <h2 className={`${SERIF} mb-8 text-[2.6rem] leading-[1.02] [text-wrap:balance] fold:mb-5 fold:text-[2.2rem] min-[600px]:mb-10 min-[600px]:text-[3.5rem]`}>
           {de ? 'Jede Tour beginnt mit Ihrer Neugier.' : 'Every tour begins with your curiosity.'}
         </h2>
-        <div className="grid gap-x-4 gap-y-14 min-[600px]:grid-cols-2">
+        <div className="grid gap-x-4 gap-y-12 min-[600px]:grid-cols-2">
           {tours.map((tour) => (
-            <Reveal key={tour.id}>
-              <Link href={tour.href} className="group block text-ink no-underline hover:text-ink">
-                <TourPhoto
-                  tour={tour}
-                  box="aspect-[5/4] rounded-lg"
-                  sizes={`(min-width: 600px) ${Math.round(40 * Math.max(1.25, tour.photo.ratio))}vw, ${Math.round(74 * Math.max(1.25, tour.photo.ratio))}vw`}
-                  className="transition-transform duration-[1200ms] ease-brand group-hover:scale-[1.03]"
-                />
-                <h3 className={`${SERIF} mt-4 text-[2.1rem] leading-[1.06]`}>{tour.title}</h3>
-                <p className={`${TEXT} mt-2 text-ink-soft`}>{tour.places}</p>
-                <p className="mt-4 flex gap-1.5 font-hanken text-base text-ink">
-                  <span className={`${PANEL} px-3 py-1`}>{tour.duration}</span>
-                  <span className={`${PANEL} px-3 py-1`}>{de ? 'Privat' : 'Private'}</span>
-                </p>
+            <Reveal key={tour.id} className="h-full">
+              <Link href={tour.href} className="group flex h-full flex-col text-ink no-underline hover:text-ink">
+                <span className="relative block">
+                  <TourPhoto
+                    tour={tour}
+                    box="aspect-[3/2] rounded-lg fold:aspect-[16/9]"
+                    sizes={`(min-width: 600px) ${Math.round(40 * Math.max(1.5, tour.photo.ratio))}vw, ${Math.round(62 * Math.max(1.5, tour.photo.ratio))}vw`}
+                    className="transition-transform duration-[1200ms] ease-brand group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute bottom-2.5 left-2.5 rounded-md bg-paper/95 px-3 py-1 font-hanken text-base font-medium text-ink">
+                    {tour.duration} · {de ? 'privat' : 'private'}
+                  </span>
+                </span>
+                <h3 className={`${SERIF} mt-4 text-[2.1rem] leading-[1.06] fold:mt-3 fold:text-[1.9rem]`}>{tour.title}</h3>
+                <p className={`${TEXT} mb-4 mt-2 text-ink-soft fold:mb-3 fold:mt-1 fold:text-[1.0625rem] fold:leading-[1.45]`}>{tour.places}</p>
+                {/* Looks like the button it is; the whole card is the link. */}
+                <span className="mt-auto flex min-h-[52px] items-center justify-center gap-2 rounded-lg border-[1.5px] border-solid border-burgundy font-hanken text-[1.0625rem] font-semibold text-burgundy transition-colors duration-300 group-hover:bg-burgundy group-hover:text-white group-active:bg-burgundy group-active:text-white">
+                  {de ? 'Tour ansehen' : 'View tour'}
+                  <span className="material-symbols-outlined text-[20px]" aria-hidden>arrow_forward</span>
+                </span>
               </Link>
             </Reveal>
           ))}

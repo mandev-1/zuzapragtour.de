@@ -15,6 +15,7 @@ import { BRAND } from '../../brand';
 import manifest from '../../data/responsiveImages.json';
 import { ResponsivePicture } from '../site/ResponsivePicture';
 import { DUO_QUERY } from '../../config/duo';
+import { TOUR_PHOTOS } from '../../data/tourPhotos';
 import { currentSeason, isChristmas } from '../../config/season';
 import { REVIEWS } from '../Home';
 
@@ -24,20 +25,6 @@ export const TEXT = 'font-hanken text-[1.125rem] leading-[1.55]';
 export const LANTERN = '/images/prague-castle-sunset-street-lamp-portrait-pixabay-original-name__zef51-prague-4031956_1920.jpg';
 export const SQUARE = '/images/prague-old-town-square-tourist.jpg';
 export const FOG = '/images/charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg';
-
-/** Photos for the large mobile cards; `ratio` = width / height of the original. */
-const TOUR_PHOTOS: Record<string, { src: string; pos: string; ratio: number }> = {
-  castle: { src: '/images/prague-castle-best.jpg', pos: '46% 50%', ratio: 1.5 },
-  oldtown: { src: '/images/old-town-square-horse-carriage-dusk.jpg', pos: '40% 50%', ratio: 1.5 },
-  custom: {
-    src: '/images/couple-watching-vltava-prague-castle-cloudy-pixabay-original-name__tomasha73-bench-7227972_1920.jpg',
-    pos: '40% 60%',
-    ratio: 1.5,
-  },
-  hidden: { src: '/images/blog-night-prague-min.jpg', pos: '50% 58%', ratio: 0.75 },
-  german: { src: '/images/prague-thousands-towers-sunset.jpg', pos: '42% 60%', ratio: 1.5 },
-  havel: { src: '/images/havel-tour.jpg', pos: '62% 40%', ratio: 1.09 },
-};
 
 export function useHome() {
   const { t, language } = useLanguage();

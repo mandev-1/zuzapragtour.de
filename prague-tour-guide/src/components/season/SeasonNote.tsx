@@ -15,13 +15,13 @@ const NOTES = {
     de: 'Leise Gassen, frühe Lichter und danach ein heißer Glühwein.',
     en: 'Quiet lanes, early lights and a hot mulled wine afterwards.',
     href: '/blog/prag-im-winter',
-    link: 'Prag im Winter',
+    link: 'Elf Erlebnisse für den Winter',
   },
   summer: {
     de: 'Goldenes Licht, stille Gärten und danach ein kühles Pils.',
     en: 'Golden light, quiet gardens and a cold lager afterwards.',
     href: '/blog/waldstein-garten-prag',
-    link: 'Der Waldstein-Garten',
+    link: 'Den Waldstein-Garten entdecken',
   },
 };
 

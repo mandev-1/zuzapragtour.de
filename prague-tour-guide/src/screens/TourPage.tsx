@@ -4,9 +4,9 @@
  * TourPage — single tour detail, 0005 "quiet-luxury editorial" facelift.
  *
  * Rebuilt 1:1 from the handoff prototype (Zuza Prague Tours.dc.html · #/tour):
- * (1) an image hero (74svh) under a single top scrim, a premium eyebrow
- * breadcrumb (gold rule · "Touren" · "Privatführung Nr. NN"), the SEO H1 and a
- * 1.05rem gold-icon meta row; (2) a two-column body — burgundy Cormorant lead
+ * (1) a photo hero (the same photo as on the homepage card) with the SEO H1, a
+ * gold-icon meta row and an enquiry button, under the photo below 900px and on
+ * it from 900px; (2) a two-column body — burgundy Cormorant lead
  * over a 64px brass hairline, intro prose at 1.1rem, a numbered "Was wir sehen"
  * itinerary whose rows lift onto a white card on hover, plus the retained
  * (restyled) "Im Preis enthalten" list and FAQ accordion; (3) a sticky frosted-
@@ -23,6 +23,8 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { getTourBySlug, tours } from '../data/tours';
+import { TOUR_PHOTOS } from '../data/tourPhotos';
+import { ResponsivePicture } from '../components/site/ResponsivePicture';
 import { BRAND } from '../brand';
 import { Kicker, Btn, Reveal, Stars, GLASS_CARD_STYLE, SHELL } from '../components/site/SiteUI';
 
@@ -84,14 +86,15 @@ const TourPage: React.FC = () => {
     );
   }
 
-  const heroTitle = tx(tour.seoTitleKey);
+  // "Prager Burg – Private Stadtführung …": the name large, the rest under it.
+  const [titleHead, titleRest] = tx(tour.seoTitleKey).split(/ [–—] /);
+  const photo = TOUR_PHOTOS[tour.id] ?? { src: tour.image, pos: '50% 50%' };
   const shortTitle = tx(tour.titleKey);
   const description = tx(tour.descriptionKey);
   const duration = tx(tour.durationKey);
   const meetingPoint = tx(tour.meetingPointKey);
   const languageValue = tx('tourpage.languageValue');
   const groupValue = tx('tourpage.groupSizeValue');
-  const num = String(tours.findIndex((x) => x.id === tour.id) + 1).padStart(2, '0');
 
   // Canonical booking link — preserved exactly (title query + #contact-title).
   const bookDest = `/book?tour=${encodeURIComponent(shortTitle)}#contact-title`;
@@ -113,52 +116,75 @@ const TourPage: React.FC = () => {
 
   return (
     <div className="premium-inner">
-      {/* ── Hero band ────────────────────────────────────────── */}
-      <section data-track-section="hero" className="relative flex min-h-[74svh] items-end overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={tour.image}
+      {/* ── Hero ─────────────────────────────────────────────────
+          Below 900px the photo stays clean and everything to read is under it on
+          paper (iPhone Duo in landscape: next to it). From 900px the text is on
+          the photo, over a dark side that carries it. */}
+      <section
+        data-track-section="hero"
+        className="relative overflow-hidden duo:grid duo:min-h-[calc(100svh-65px)] duo:grid-cols-2 min-[900px]:flex min-[900px]:min-h-[74svh] min-[900px]:items-end"
+      >
+        <div className="relative aspect-[3/2] overflow-hidden fold:aspect-[16/9] duo:aspect-auto min-[900px]:absolute min-[900px]:inset-0 min-[900px]:aspect-auto">
+          <ResponsivePicture
+            src={photo.src}
             alt={shortTitle}
-            className="h-full w-full animate-kenburns object-cover motion-reduce:animate-none"
+            sizes="100vw"
+            loading="eager"
             fetchPriority="high"
+            className="absolute inset-0 h-full w-full animate-kenburns object-cover motion-reduce:animate-none"
+            style={{ objectPosition: photo.pos }}
           />
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 hidden min-[900px]:block"
             style={{
               background:
-                'linear-gradient(to top, rgba(20,16,12,0.82) 0%, rgba(20,16,12,0.15) 55%, rgba(20,16,12,0.30) 100%)',
+                'linear-gradient(to right, rgba(20,16,12,0.86) 0%, rgba(20,16,12,0.68) 38%, rgba(20,16,12,0.08) 74%), linear-gradient(to top, rgba(20,16,12,0.5) 0%, transparent 45%)',
             }}
             aria-hidden
           />
         </div>
 
-        <div className={`relative z-[2] w-full pb-[clamp(2.5rem,6vh,4.5rem)] pt-[clamp(2rem,5vh,3.5rem)] ${SHELL}`}>
-          <nav
-            aria-label={de ? 'Pfad' : 'Breadcrumb'}
-            className="mb-[1.4rem] flex flex-wrap items-center gap-[0.9rem] font-sans text-[11px] font-medium uppercase tracking-[0.28em]"
-          >
-            <span aria-hidden className="h-px w-7 bg-gold-lamp/80" />
-            <Link href="/tours" className="text-ivory/[0.78] no-underline transition-colors duration-300 hover:text-ivory">
-              {de ? 'Touren' : 'Tours'}
+        <div className={`relative z-[2] w-full pb-2 pt-5 duo:self-center duo:py-6 min-[900px]:pb-[clamp(2.5rem,6vh,4.5rem)] min-[900px]:pt-[clamp(2rem,5vh,3.5rem)] ${SHELL}`}>
+          <nav aria-label={de ? 'Pfad' : 'Breadcrumb'} className="font-sans text-base font-medium">
+            <Link
+              href="/tours"
+              className="-ml-1 inline-flex min-h-[32px] items-center gap-1 text-ink-soft no-underline transition-colors duration-300 hover:text-burgundy min-[900px]:mb-4 min-[900px]:text-ivory/85 min-[900px]:hover:text-ivory"
+            >
+              <span className="material-symbols-outlined rotate-180 text-[18px]" aria-hidden>arrow_forward</span>
+              {de ? 'Alle Touren' : 'All tours'}
             </Link>
-            <span aria-hidden className="text-ivory/45">·</span>
-            <span className="text-gold-lamp">{de ? `Privatführung Nr. ${num}` : `Private tour no. ${num}`}</span>
           </nav>
 
-          <h1 className="m-0 max-w-[18ch] font-display text-[clamp(2.6rem,6vw,5rem)] font-normal leading-[1.02] tracking-[-0.02em] text-ivory">
-            {heroTitle}
+          <h1 className="m-0 mt-1 max-w-[34rem] font-display font-normal text-ink min-[900px]:max-w-[40rem] min-[900px]:text-ivory">
+            <span className="block text-[clamp(2.2rem,9.5vw,3rem)] leading-[1.04] tracking-[-0.015em] [text-wrap:balance] duo:text-[2.5rem] min-[900px]:text-[clamp(3.2rem,5vw,4.6rem)]">
+              {titleHead}
+            </span>
+            {titleRest && (
+              <>
+                <span className="sr-only"> – </span>
+                <span className="mt-1.5 block font-sans text-[1.125rem] leading-[1.4] text-ink-soft min-[900px]:mt-4 min-[900px]:text-[1.35rem] min-[900px]:text-ivory/90">{titleRest}</span>
+              </>
+            )}
           </h1>
 
-          <div className="mt-[1.6rem] flex flex-wrap gap-x-8 gap-y-[1.4rem]">
+          <div className="mt-3.5 flex flex-wrap gap-x-6 gap-y-1.5 min-[900px]:mt-6 min-[900px]:gap-x-8">
             {heroMeta.map((m) => (
-              <span key={m.icon} className="inline-flex items-center gap-[0.55rem] font-sans text-[1.05rem] text-ivory/[0.94]">
-                <span className="material-symbols-outlined text-[19px] text-gold-lamp" aria-hidden>
+              <span key={m.icon} className="inline-flex items-center gap-2 font-sans text-[1.0625rem] text-ink min-[900px]:text-ivory">
+                <span className="material-symbols-outlined text-[19px] text-brass-deep min-[900px]:text-gold-lamp" aria-hidden>
                   {m.icon}
                 </span>
                 {m.label}
               </span>
             ))}
           </div>
+
+          <Link
+            href={bookDest}
+            className="mt-5 flex min-h-[56px] items-center justify-center gap-2 rounded-md bg-burgundy px-7 font-sans text-[1.125rem] font-semibold text-white no-underline transition-colors duration-300 hover:bg-burgundy-deep hover:text-white min-[900px]:mt-8 min-[900px]:inline-flex"
+          >
+            {de ? 'Unverbindlich anfragen' : 'Send free enquiry'}
+            <span className="material-symbols-outlined text-[20px]" aria-hidden>arrow_forward</span>
+          </Link>
         </div>
       </section>
 
