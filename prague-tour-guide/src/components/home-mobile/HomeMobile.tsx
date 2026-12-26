@@ -14,7 +14,7 @@ import { Reveal } from '../site/SiteUI';
 import { Portrait } from '../site/Portrait';
 import { ResponsivePicture } from '../site/ResponsivePicture';
 import { SeasonNote } from '../season/SeasonNote';
-import { Action, EnquiryBar, FOG, HeroPhoto, HomeFooter, LANTERN, PhoneLink, SantaHat, SERIF, SQUARE, TEXT, TourPhoto, useHome } from './parts';
+import { Action, EnquiryBar, FOG, HeroPhoto, HomeFooter, LANTERN, PhoneLink, SantaHat, SERIF, SQUARE, TEXT, TourPhoto, useHome, WhatsAppButton } from './parts';
 import '../../styles/home-mobile.css';
 
 const FOG_FADE = 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 28%, #000 62%)';
@@ -53,7 +53,9 @@ export default function HomeMobile() {
           </h1>
           <div>
             <p className={`${TEXT} mt-5 max-w-[30rem] text-ivory/85 duo:mt-0`}>{tx('home.m.sub')}</p>
-            <div className="mt-7 flex gap-2">
+            {/* Phones: one big WhatsApp button. iPhone Duo: form + tours. */}
+            <WhatsAppButton className="relative mt-7 w-full min-h-[64px] !text-[1.1875rem] min-[600px]:hidden"><SantaHat /></WhatsAppButton>
+            <div className="mt-7 hidden gap-2 min-[600px]:flex">
               <Action href="/book#contact-title" tone="ivory">{tx('hero.sendEnquiry')}</Action>
               <Action href="#touren" tone="glass" className="relative">{de ? 'Touren' : 'Tours'}<SantaHat /></Action>
             </div>

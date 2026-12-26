@@ -33,7 +33,7 @@ const ABOUT = {
   zmenyNaWebu: [
     { den: DATA_START, zmena: 'Začátek vlastní statistiky.' },
     { den: AB_PHASE_START, zmena: 'A/B test na mobilu: A vede na formulář, B na WhatsApp. Starší data testu nejsou srovnatelná.' },
-    { den: '2026-12-26', zmena: 'A/B test ukončen v kódu, na mobilu zůstává nová úvodní stránka vedoucí na formulář. Platí až od nasazení webu.' },
+    { den: '2026-12-26', zmena: 'A/B test ukončen v kódu, na mobilu zůstává nová úvodní stránka. Na telefonu má nahoře jediné tlačítko na WhatsApp, v liště po posunutí telefon a formulář. Platí až od nasazení webu.' },
   ],
 };
 

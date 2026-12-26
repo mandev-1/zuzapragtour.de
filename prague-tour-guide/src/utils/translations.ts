@@ -2224,6 +2224,11 @@ export const translations = {
     en: 'Your pace, your interests. Personalised route planning before the tour',
     de: 'Ihr Tempo, Ihre Interessen. Persönliche Routenplanung vor der Tour',
   },
+  'home.m.ctaWhatsapp': { en: 'Ask on WhatsApp', de: 'Per WhatsApp anfragen' },
+  'home.m.waMsg': {
+    en: 'Hello Ms Manová, I’m interested in a private city tour in Prague.',
+    de: 'Guten Tag Frau Manová, ich interessiere mich für eine private Stadtführung in Prag.',
+  },
   'home.m.about.text': {
     en: 'I’m Ing. Zuzana Manová, a certified Prague expert guide. I’ve been guiding people through Prague since 1986.',
     de: 'Ich bin Ing. Zuzana Manová – deutschsprachige Prag-Expertin und zertifizierte Stadtführerin. Seit 1986 führe ich Besucher durch Prag.',

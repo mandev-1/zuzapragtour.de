@@ -129,7 +129,7 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - `/images/ZDROJE.md` and `/images/README.md` are forced to 404 in production.
 
 ### Homepage A/B test (ended 2026-12-26)
-- Below 900px, A led to the enquiry form and B (`HomeMobileV2`) to WhatsApp, 50/50, comparable since 2026-10-15. The owner had it removed on 2026-12-26 (live once deployed). **`HomeMobile` (A, form-led) stays**: it is the new luxurious mobile homepage the owner commissioned; B is only in git (last in `85e79ca`).
+- Below 900px, A led to the enquiry form and B (`HomeMobileV2`) to WhatsApp, 50/50, comparable since 2026-10-15. The owner had it removed on 2026-12-26 (live once deployed). **`HomeMobile` (A, form-led) stays**: it is the new luxurious mobile homepage the owner commissioned; B is only in git (last in `85e79ca`). The same day the owner asked for **one big WhatsApp button** in its first screen on phones (<600px, `WhatsAppButton`); the Duo keeps "Anfrage senden" + "Touren", and the sticky bar keeps phone + form.
 - **No proven winner.** The owner first read it as a WhatsApp win, but the site-wide export has no A/B split. 2026-10-06 to 12-26: 556 visits, 23 with contact (4.1 %), 10 **sent** forms, 12 WhatsApp **clicks**, 5 e-mail clicks, 1 phone click. Since 10-15: 440 visits, 19 with contact (4.3 %), 9 forms, 10 WhatsApp, 3 e-mail, 1 phone. How many WhatsApp clicks became messages is unknown.
 - Low traffic was the bigger limit: about 11 visits a day in the second half of October, about 4 in December. 31 October (52 visits, 0 contacts) looks like bots or own visits.
 - The counts stay in the Netlify Blobs store `ab-home`, read by `ab-results.mjs` (needs header `x-ab-key` = `STATS_KEY`) for the admin's "Pro agenta" export. Nothing writes to it any more.
@@ -151,10 +151,10 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - Three directions were tried (light "Galerie", dark "Abend", letter "Dopis"). The owner picked **the dark full-screen hero from Abend with everything below it from Galerie**. The other parts were deleted.
 - `src/components/home-mobile/HomeMobile.tsx` + `parts.tsx` show below 900px (phones and Duo). `Home.tsx` is desktop only now, its earlier Duo spreads were removed.
 - `src/styles/home-mobile.css` restyles the shared header on this page (invisible over the hero, floating panel after it) and hides the site footer.
-- Rules: Newsreader Light + Hanken Grotesk only, burgundy as the only accent, one coloured button on the first screen ("Tour buchen" in the header is plain text), text at least 16px, tap targets at least 48px, no WhatsApp in the page body.
+- Rules: Newsreader Light + Hanken Grotesk only, burgundy as the only accent, one coloured button on the first screen ("Tour buchen" in the header is plain text), text at least 16px, tap targets at least 48px, WhatsApp only as the hero button on phones.
 - Hero photo: street lamp with the castle on phones and upright Duo, Old Town Square on the Duo in landscape. The Old Town tour card uses another photo of the square so the hero is not repeated.
 - The closing section ("Bereit, Prag zu entdecken?") repeats the desktop one on the owner's wish: same bridge photo, burgundy overlay, gold line and text, set in the mobile typefaces.
-- `SantaHat` (`parts.tsx`) sits on the hero's "Touren" button from 1 December and comes off on Three Kings' Day (6 January), on the owner's wish. Dates in `src/config/season.ts`.
+- `SantaHat` (`parts.tsx`) sits on the hero's "Touren" button (on phones on the WhatsApp button) from 1 December and comes off on Three Kings' Day (6 January), on the owner's wish. Dates in `src/config/season.ts`.
 - Mobile menu (`src/components/MobileMenu.tsx`, all pages below 1024px): the owner called the old white list ugly. Now a full-screen evening photo (Castle steps, `blog-night-prague-min.jpg`) with very large page names at the bottom, "Tour buchen" and the phone number. In landscape from 760px it is split like a book, photo left, menu right. The current page is in italics (an underline ran into the dots of "Über"). The close button says "Schließen" in words. No WhatsApp.
 - `HomeHeroPicture` (desktop hero) loads nothing below 900px. `loading="lazy"` was tried against that and dropped: the first screen stayed dark for too long.
 
