@@ -180,6 +180,17 @@
     "w": 1200,
     "h": 1600
   },
+  "/images/national-museum-prague-night-portrait-wikimedia-original-name__2026-National-Museum-Prague.jpg": {
+    "base": "/images/sized/national-museum-prague-night-portrait-wikimedia-original-name__2026-National-Museum-Prague",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600
+    ],
+    "w": 1800,
+    "h": 2400
+  },
   "/images/charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg": {
     "base": "/images/sized/charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920",
     "widths": [

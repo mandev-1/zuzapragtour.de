@@ -35,7 +35,7 @@ export default function HomeMobile() {
   return (
     <div data-home-mobile className="bg-paper text-ink antialiased">
       {/* ── Hero: Prague at dusk, edge to edge ── */}
-      <section data-track-section="hero" className="relative flex min-h-[100svh] items-end overflow-hidden text-ivory" style={{ background: NIGHT }}>
+      <section data-track-section="hero" className="relative flex min-h-[100svh] items-end overflow-hidden pt-20 text-ivory" style={{ background: NIGHT }}>
         <HeroPhoto
           alt={de ? 'Prag im letzten Abendlicht' : 'Prague in the last evening light'}
           portrait={LANTERN}
@@ -43,14 +43,11 @@ export default function HomeMobile() {
           sizes="125vw"
           className="absolute inset-x-0 top-0 h-[calc(100%-2px)] w-full object-cover object-[52%_0%] duo:object-[50%_40%]"
         />
-        <div
-          className="absolute inset-0"
-          style={{ background: `linear-gradient(to bottom, rgba(27,17,18,0.5) 0%, transparent 20%, transparent 38%, rgba(27,17,18,0.82) 72%, ${NIGHT} 99%)` }}
-        />
+        <div className="absolute inset-x-0 top-0 h-[clamp(8rem,22svh,14rem)] bg-gradient-to-b from-[#1B1112]/65 to-transparent" />
         {/* Match the portrait crop exactly. Duo uses a different photograph. */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-2px)] bg-[url(/lantern-glow.svg)] bg-cover bg-[52%_0%] duo:hidden" />
-        <div className="relative w-full px-6 pb-8 duo:grid duo:grid-cols-2 duo:items-end duo:gap-12 duo:pb-10">
-          <h1 className={`${SERIF} text-[clamp(3rem,15vw,4rem)] leading-[0.98] min-[600px]:text-[4.6rem] duo:!text-[4.2rem]`}>
+        <div className="home-hero-copy relative isolate w-full px-6 pb-8 duo:grid duo:grid-cols-2 duo:items-end duo:gap-12 duo:pb-10">
+          <h1 className={`${SERIF} text-[clamp(2.5rem,min(15vw,8.5svh),4rem)] leading-[0.98] min-[600px]:text-[clamp(2.5rem,8.5svh,4.6rem)] duo:!text-[4.2rem]`}>
             {tx('home.m.h1')} <span className="block">{tx('home.m.h1Em')}</span>
           </h1>
           <div>

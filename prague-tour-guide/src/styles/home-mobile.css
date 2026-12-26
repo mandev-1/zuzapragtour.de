@@ -16,3 +16,32 @@
   :root body:has([data-home-mobile]) > header.bg-transparent button[aria-expanded='false'] { background: #B3222C; }
   :root body:has([data-home-mobile]) > header button[aria-expanded='true'] { width: auto; margin-right: -8px; background: none; }
 }
+
+/* Keep the dark part of the fade behind the first line as the copy wraps
+   or browser controls reduce the available height. */
+.home-hero-copy::before {
+  --fade: clamp(7rem, 23svh, 15rem);
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--fade)) 0 0;
+  background: linear-gradient(to bottom,
+    transparent, rgba(27, 17, 18, 0.6) var(--fade),
+    rgba(27, 17, 18, 0.8) calc(var(--fade) + 12rem), #1B1112);
+}
+
+@media (max-height: 700px) and (max-width: 759px), (max-height: 459px) {
+  .home-hero-copy { padding-bottom: 20px; }
+  .home-hero-copy p { margin-top: 12px; font-size: 1rem; line-height: 1.45; }
+  .home-hero-copy p ~ :is(a, div) { margin-top: 20px; }
+}
+
+/* On a phone turned sideways the lantern sits alongside the text. */
+@media (min-width: 600px) and (max-height: 459px) {
+  .home-hero-copy { padding-right: 42%; }
+  .home-hero-copy h1 { font-size: min(5.25vw, 2.5rem); }
+  .home-hero-copy::before {
+    top: -100svh;
+    background: linear-gradient(80deg, rgba(27, 17, 18, 0.9), rgba(27, 17, 18, 0.7) 52%, transparent 66%);
+  }
+}

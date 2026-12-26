@@ -161,6 +161,14 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - Mobile menu (`src/components/MobileMenu.tsx`, all pages below 1024px): the owner called the old white list ugly. Now a full-screen evening photo (Castle steps, `blog-night-prague-min.jpg`) with very large page names at the bottom, "Tour buchen" and the phone number. In landscape from 760px it is split like a book, photo left, menu right. The current page is in italics (an underline ran into the dots of "Über"). The close button says "Schließen" in words. No WhatsApp.
 - `HomeHeroPicture` (desktop hero) loads nothing below 900px. `loading="lazy"` was tried against that and dropped: the first screen stayed dark for too long.
 
+### Desktop homepage tours section (2026-12-26, four versions, owner has not picked yet)
+- The owner asked for a complete upgrade of "Jede Tour beginnt mit Ihrer Neugier" (`#tours`, from 900px). `src/components/home-tours/` holds four versions behind the Gui switch `touren`; visitors still get the original list in `Home.tsx`. When one is picked, delete the others, the switch, their CSS in `src/styles/home-tours.css` and the state that only the original uses.
+- `leporello` (fold-out strip, one panel opens), `buehne` (dark stage, photo of the active tour), `salon` (picture gallery with brass frames and lamps), `grossformat` (large light cards with buttons, like mobile and `/tours`).
+- All use the short names and places of the mobile cards; the rest of the SEO title is `sr-only` in the H3. Keep `id="tours"`: menu links and statistics use it.
+- Weak points of the original: SEO titles on three lines, small thin text, photos of 502–747 px, no visible button.
+- `havel-tour.jpg` is only 747 px wide. The new versions use the CC0 photo of the National Museum at night, where the Havel tour starts. Mobile, `/tours` and the tour page still have the old one.
+- Hover effects must not change widths or heights: Chrome counts it as layout shift (the first Leporello with `flex-grow` scored about 0.1 per hover). Use transforms and clips.
+
 ### Winter and summer mode (2026-12-26)
 - Owner's wish: snowflakes and mulled wine over the winter, and the whole site switches to summer mode at the end of February. Winter = 1 December to the last day of February, summer = the rest of the year (the 1 December start was our choice, not the owner's). Dates live only in `src/config/season.ts` and go by the visitor's clock, because the site is a static export.
 - `SeasonLayer` (canvas): a few snowflakes over the first screen of the homepage in winter, drifting golden light over the first screen of every page and in the mobile menu in summer. It scrolls away so nothing moves over long texts. Flakes are slightly blue, because white ones vanished or looked like rings on the cream pages.

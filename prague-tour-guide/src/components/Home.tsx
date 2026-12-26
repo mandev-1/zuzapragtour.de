@@ -25,6 +25,7 @@ import { Kicker, Reveal, Btn, ULink, Stat, SHELL } from './site/SiteUI';
 import { Portrait } from './site/Portrait';
 import { ResponsivePicture } from './site/ResponsivePicture';
 import { SeasonNote } from './season/SeasonNote';
+import { HomeTours } from './home-tours/HomeTours';
 
 /* ─── Static testimonial data ────────────────────────────────── */
 /* Real guest reviews, quoted word for word from the public profiles (seen by the
@@ -110,7 +111,8 @@ const Home: React.FC = () => {
       <HomeManifesto de={de} />
 
       {/* ── Tours (real catalogue: list ↔ sticky preview) ────── */}
-      <section id="tours" className="border-t border-rule py-[clamp(3rem,7vh,6rem)] pb-[clamp(4rem,9vh,7rem)]">
+      <HomeTours original={
+      <section id="tours" data-gui-variation="touren" data-gui-variant="original" className="border-t border-rule py-[clamp(3rem,7vh,6rem)] pb-[clamp(4rem,9vh,7rem)]">
         <div className={SHELL}>
           <div className="mb-[clamp(2.5rem,5vh,4rem)] flex flex-wrap items-end justify-between gap-8">
             <div>
@@ -163,6 +165,7 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+      } />
 
       <SeasonNote
         className={`pb-[clamp(4rem,9vh,7rem)] ${SHELL}`}

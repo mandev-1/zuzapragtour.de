@@ -53,6 +53,8 @@ const IMAGES = [
   { file: 'couple-watching-vltava-prague-castle-cloudy-pixabay-original-name__tomasha73-bench-7227972_1920.jpg', widths: [480, 780, 1080, 1600] },
   { file: 'prague-thousands-towers-sunset.jpg', widths: [480, 780, 1080, 1600] },
   { file: 'photo-guests-mala-strana.jpeg', widths: [480, 780, 1080] },
+  // Desktop tours section (src/components/home-tours)
+  { file: 'national-museum-prague-night-portrait-wikimedia-original-name__2026-National-Museum-Prague.jpg', widths: [480, 780, 1080, 1600] },
   // Full-bleed quote band (HomeManifesto)
   { file: 'charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg', widths: [640, 960, 1280, 1920] },
   // Full-bleed CTA / enquiry background (under a dark overlay)
