@@ -6,32 +6,9 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 
 const PROMO_SLUG = 'vaclav-havel-tour-prague';
-const STORAGE_CLICKED = 'zpt.promo.havel.clicked';
-const STORAGE_LAST_SHOWN = 'zpt.promo.havel.lastShown';
-const ONE_HOUR_MS = 60 * 60 * 1000;
 const SHOW_DELAY_MS = 4000;
-
-function hasClickedArticle(): boolean {
-  try { return localStorage.getItem(STORAGE_CLICKED) === '1'; } catch { return false; }
-}
-
-function wasShownWithinLastHour(): boolean {
-  try {
-    const raw = localStorage.getItem(STORAGE_LAST_SHOWN);
-    if (!raw) return false;
-    const last = parseInt(raw, 10);
-    if (Number.isNaN(last)) return false;
-    return Date.now() - last < ONE_HOUR_MS;
-  } catch { return false; }
-}
-
-function markShown(): void {
-  try { localStorage.setItem(STORAGE_LAST_SHOWN, String(Date.now())); } catch { /* ignore */ }
-}
-
-function markClicked(): void {
-  try { localStorage.setItem(STORAGE_CLICKED, '1'); } catch { /* ignore */ }
-}
+// A reminder is shown at most once while this page is open, without persistent tracking.
+let shown = false;
 
 const BlogPromo: React.FC = () => {
   const pathname = usePathname();
@@ -40,7 +17,7 @@ const BlogPromo: React.FC = () => {
   const [exiting, setExiting] = React.useState(false);
 
   const isHidden =
-    pathname === '/' ||
+    ['/', '/privacy', '/terms', '/impressum'].includes(pathname) ||
     pathname === `/blog/${PROMO_SLUG}` ||
     (pathname ?? '').startsWith('/bewerten') ||
     // Landing pages: their mobile contact bar sits where the promo would.
@@ -52,11 +29,10 @@ const BlogPromo: React.FC = () => {
 
   React.useEffect(() => {
     if (isHidden) return;
-    if (hasClickedArticle()) return;
-    if (wasShownWithinLastHour()) return;
+    if (shown) return;
     const timer = window.setTimeout(() => {
       setVisible(true);
-      markShown();
+      shown = true;
     }, SHOW_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [isHidden]);
@@ -76,7 +52,7 @@ const BlogPromo: React.FC = () => {
 
   return (
     <div data-track-section="blog-promo" className={`fixed bottom-5 right-5 z-40 w-72 overflow-hidden bg-paper shadow-md ring-1 ring-stone-200 transition-all duration-300 sm:w-80 ${exiting ? 'translate-y-4 scale-95 opacity-0' : 'animate-[slideUp_0.4s_ease-out]'}`}>
-      <Link href={`/blog/${PROMO_SLUG}`} className="group block" onClick={() => markClicked()}>
+      <Link href={`/blog/${PROMO_SLUG}`} className="group block">
         <div className="relative h-28 overflow-hidden">
           <img src="/images/blog-havel.jpg" alt={title} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />

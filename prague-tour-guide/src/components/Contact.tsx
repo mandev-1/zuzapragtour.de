@@ -28,11 +28,13 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
 import { BRAND } from '../brand';
 import { tours } from '../data/tours';
 import { Kicker, Reveal, Stars, btnClass, GLASS_CARD_STYLE, SHELL } from './site/SiteUI';
 import { track } from '../utils/analytics';
+import { trackAbTours } from '../config/abTours';
 import { AVATAR_SRC, Portrait } from './site/Portrait';
 import { DUO_QUERY } from '../config/duo';
 import LetterEnquiry from './contact/LetterEnquiry';
@@ -133,7 +135,8 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
         body: encode(payload),
       });
       if (res.ok) {
-        track('enquiry', { label: formData.tour || '(ohne Tour)', area: formName });
+        track('enquiry', { label: tourOptions.find(o => o.title === formData.tour)?.title || '(ohne Tour)', area: formName });
+        trackAbTours('enquiry');
         setSubmitted(true);
       } else setSubmitError(true);
     } catch {
@@ -456,7 +459,8 @@ const Contact: React.FC<ContactProps> = ({ variant = 'default', selectedTourTitl
 
                         <p className="m-0 flex items-center justify-center gap-[0.45rem] text-center font-sans text-[0.95rem] text-ink-soft duo:block duo:text-[0.82rem] duo:leading-[1.4] duo:[text-wrap:balance]">
                           <span className="material-symbols-outlined duo:mr-1 duo:align-[-3px] text-[16px] text-brass-deep" aria-hidden>lock</span>
-                          {de ? 'Unverbindlich & kostenlos · Ihre Daten werden vertraulich behandelt' : 'No obligation & free · your data is treated confidentially'}
+                          {de ? 'Unverbindlich & kostenlos · ' : 'Free, no obligation · '}
+                          <Link href="/privacy" className="text-ink underline underline-offset-2">{de ? 'Datenschutz' : 'Privacy'}</Link>
                         </p>
 
                         <div className="border-t border-rule-soft pt-[1.15rem] text-center duo:hidden">

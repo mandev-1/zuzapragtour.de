@@ -1,0 +1,163 @@
+/* Editorial scroll checkpoint for the homepage reviews section (HomeReviews.tsx). */
+
+.reviews-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Defaults show the settled, crisp state (used on short windows & reduced motion). */
+.reviews-checkpoint {
+  --rv-in: 1;
+  --rv-p: 1;
+  --rv-bloom: 0;
+  --rv-settled: 1;
+  --rv-c0: 0;
+  --rv-c1: 0;
+  --rv-c2: 0;
+  --rv-s0: 0;
+  --rv-s1: 0;
+  --rv-s2: 0;
+  --rv-s3: 0;
+  --rv-s4: 0;
+}
+
+.reviews-pin {
+  position: relative;
+  padding-block: clamp(4rem, 9vh, 7rem) clamp(2.5rem, 5vh, 4rem);
+}
+
+/* Soft afternoon light drifting across the paper behind the quotes */
+.reviews-light {
+  position: absolute;
+  inset: -48px -8vw;
+  z-index: 0;
+  pointer-events: none;
+  opacity: calc(0.18 + 0.82 * var(--rv-bloom));
+  background:
+    radial-gradient(38% 58% at 50% 54%, rgba(253, 195, 77, 0.14), rgba(168, 134, 84, 0.05) 48%, transparent 76%),
+    radial-gradient(24% 38% at 50% 42%, rgba(255, 250, 238, 0.48), transparent 72%);
+  transform: translate3d(calc((var(--rv-p) - 0.5) * 44%), 0, 0);
+  will-change: transform, opacity;
+}
+
+/* Delicate vertical stillness — only runs where sticky checkpoints fit comfortably */
+@media (min-width: 820px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+  /* Use a content-box spacer (not padding-bottom) so sticky stays pinned for the full runway. */
+  .reviews-checkpoint::after {
+    content: '';
+    display: block;
+    height: clamp(300px, 44vh, 400px);
+  }
+  .reviews-pin {
+    position: sticky;
+    top: max(76px, calc(50svh - 270px));
+    padding-block: clamp(2.75rem, 5.5vh, 4.25rem) clamp(2.25rem, 4.5vh, 3.25rem);
+  }
+}
+
+/* Header entrance — whisper of lift + hairline lengthening */
+.reviews-head {
+  opacity: calc(0.35 + 0.65 * var(--rv-in));
+  transform: translate3d(0, calc((1 - var(--rv-in)) * 14px), 0);
+  will-change: transform, opacity;
+}
+
+.reviews-kicker > span[aria-hidden] {
+  transform: scaleX(calc(0.35 + 0.65 * var(--rv-in)));
+  transition: none;
+}
+.reviews-kicker > span[aria-hidden]:first-child {
+  transform-origin: right center;
+}
+.reviews-kicker > span[aria-hidden]:last-child {
+  transform-origin: left center;
+}
+
+.reviews-star {
+  display: inline-block;
+  color: #7b5800;
+  opacity: calc(0.5 + 0.5 * var(--rv-in));
+  transform: scale(calc(0.94 + 0.06 * var(--rv-in) + 0.14 * var(--rv-s, 0)));
+  filter: brightness(calc(1 + 0.28 * var(--rv-s, 0)));
+  will-change: transform, opacity, filter;
+}
+
+/* Hairline brass trace along the top rule of the quotes grid */
+.reviews-grid {
+  position: relative;
+}
+.reviews-rule-trace {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(168, 134, 84, 0.22), rgba(140, 106, 60, 0.78) 55%, rgba(168, 134, 84, 0.92));
+  transform: scaleX(var(--rv-p));
+  transform-origin: left center;
+  opacity: calc(0.25 + 0.75 * var(--rv-in));
+  will-change: transform, opacity;
+}
+
+/* Each quote column subtly brightens and lifts as the light brushes past it */
+.reviews-card {
+  position: relative;
+  opacity: calc(0.45 + 0.55 * var(--rv-in));
+  transform: translate3d(0, calc((1 - var(--rv-in)) * 16px - var(--rv-c, 0) * 3px), 0);
+  will-change: transform, opacity;
+}
+
+/* Whisper-soft brass wash behind the column currently in focus */
+.reviews-card::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(to bottom, rgba(253, 195, 77, 0.085), rgba(168, 134, 84, 0.03) 42%, transparent 88%);
+  opacity: var(--rv-c, 0);
+  will-change: opacity;
+}
+
+/* Razor-thin warm brass highlight along the active column's top edge */
+.reviews-card::after {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1.5px;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(90deg, transparent, rgba(140, 106, 60, 0.85) 20%, rgba(168, 134, 84, 0.95) 50%, rgba(140, 106, 60, 0.85) 80%, transparent);
+  opacity: var(--rv-c, 0);
+  transform: scaleX(calc(0.4 + 0.6 * var(--rv-c, 0)));
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.reviews-quote {
+  opacity: calc(0.76 + 0.24 * max(var(--rv-c, 0), var(--rv-settled, 0)));
+  will-change: opacity;
+}
+
+/* Motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .reviews-light {
+    display: none;
+  }
+  .reviews-rule-trace,
+  .reviews-card::before,
+  .reviews-card::after {
+    display: none;
+  }
+  .reviews-head,
+  .reviews-star,
+  .reviews-card,
+  .reviews-quote {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

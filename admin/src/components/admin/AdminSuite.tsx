@@ -6,6 +6,7 @@ import { MediaLibrary } from './MediaLibrary';
 import { ToursList } from './ToursList';
 import { ReviewsPanel } from './ReviewsPanel';
 import { StatsDashboard } from './stats/StatsDashboard';
+import { AgentExportModal } from './stats/AgentExportModal';
 import { ArticleGenerator } from './ArticleGenerator';
 import { DuplicateDialog } from './DuplicateDialog';
 import { Overview, type OverviewHandle, type Range } from './Overview';
@@ -99,6 +100,7 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   const [gen, setGen] = React.useState(false);
   const [dup, setDup] = React.useState<JournalArticle | null>(null);
   const [search, setSearch] = React.useState(false);
+  const [agentExportOpen, setAgentExportOpen] = React.useState(false);
   const [toast, setToast] = React.useState<{ msg: string; err?: boolean } | null>(null);
   const toastTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const overviewRef = React.useRef<OverviewHandle>(null);
@@ -339,7 +341,8 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
     subtitle = SUBTITLE.overview;
     actions = (
       <>
-        <button type="button" className="zcc-btn ghost" onClick={() => overviewRef.current?.exportCsv()}><span className="material-symbols-outlined">download</span>Export</button>
+        <button type="button" className="zcc-btn ghost" onClick={() => overviewRef.current?.exportCsv()}><span className="material-symbols-outlined">download</span>Export CSV</button>
+        <button type="button" className="zcc-btn ghost" onClick={() => setAgentExportOpen(true)}><span className="material-symbols-outlined">smart_toy</span>Pro agenta</button>
         <button type="button" className="zcc-btn primary" onClick={newArticle}><span className="material-symbols-outlined">add</span>Nový článek</button>
       </>
     );
@@ -460,6 +463,12 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
           onConfirm={doDuplicate}
         />
       )}
+      <AgentExportModal
+        open={agentExportOpen}
+        onClose={() => setAgentExportOpen(false)}
+        defaultRange={([7, 30, 90].includes(range) ? range : 'all') as 7 | 30 | 90 | 'all'}
+        onNotify={flash}
+      />
       {toast && (
         <div className={`zsuite-toast ${toast.err ? 'err' : ''}`} role="status">
           <span className="material-symbols-outlined">{toast.err ? 'error' : 'check_circle'}</span>

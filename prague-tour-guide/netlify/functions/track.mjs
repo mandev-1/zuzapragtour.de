@@ -19,6 +19,9 @@ const field = (value, max) => encodeURIComponent(String(value ?? '').replace(/\s
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response(null, { status: 405 });
+  if (!/(?:^|;\s*)zpt_consent=v1\.yes(?:;|$)/.test(req.headers.get('cookie') || '')) {
+    return new Response(null, { status: 204 });
+  }
   if (BOT.test(req.headers.get('user-agent') || '')) return new Response(null, { status: 204 });
 
   let b;

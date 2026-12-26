@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200, initial-scale=1.0">
+<title>ZuzaPragTour — Facebook &amp; Web Banner (1200×628)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 628px;
+    overflow: hidden;
+    background: #111317;
+    color: #f5f1ea;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .banner {
+    position: relative;
+    width: 1200px;
+    height: 628px;
+    overflow: hidden;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 48%;
+    filter: contrast(1.04) saturate(1.05);
+  }
+
+  /* Left dark gradient preserving glowing tree & Týn spires unobstructed on the right */
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10, 13, 19, 0.90) 0%, rgba(10, 13, 19, 0.74) 40%, rgba(10, 13, 19, 0.22) 68%, rgba(10, 13, 19, 0.08) 100%),
+      linear-gradient(180deg, rgba(10, 13, 19, 0.45) 0%, transparent 28%, rgba(10, 13, 19, 0.55) 100%);
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 40px 56px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wordmark {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #f5f1ea;
+    letter-spacing: 0.02em;
+  }
+  .top-pill {
+    border: 1px solid rgba(223, 192, 117, 0.8);
+    background: rgba(14, 17, 22, 0.58);
+    backdrop-filter: blur(8px);
+    padding: 8px 18px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #dfc075;
+    font-weight: 500;
+  }
+
+  .hero-copy {
+    max-width: 615px;
+    margin: auto 0;
+    padding-top: 8px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #dfc075;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: #c9a24b;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: 66px;
+    line-height: 0.96;
+    letter-spacing: -0.01em;
+    color: #f5f1ea;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.42);
+  }
+  h1 em {
+    font-style: italic;
+    color: #dfc075;
+  }
+
+  .sub {
+    font-size: 17px;
+    line-height: 1.48;
+    font-weight: 300;
+    color: rgba(245, 241, 234, 0.84);
+    max-width: 525px;
+    margin-bottom: 24px;
+  }
+
+  .price-line {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 26px;
+    font-size: 14px;
+    color: rgba(245, 241, 234, 0.82);
+  }
+  .price-line strong {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: #dfc075;
+    vertical-align: middle;
+    margin-right: 4px;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #c9a24b;
+  }
+
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .cta-group {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .btn {
+    border: 1px solid #f5f1ea;
+    padding: 15px 28px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f5f1ea;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(17, 19, 23, 0.35);
+  }
+  .link-text {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245, 241, 234, 0.88);
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(245, 241, 234, 0.55);
+  }
+
+  .seal {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 1px solid rgba(245, 241, 234, 0.45);
+    background: rgba(14, 17, 22, 0.38);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .seal-sm {
+    font-size: 8px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245, 241, 234, 0.80);
+  }
+  .seal-lg {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    color: #f5f1ea;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <img class="bg" src="../assets/prague-staromak-hero.jpg" alt="Prager Altstädter Ring Weihnachtsmarkt im Januar">
+  <div class="scrim"></div>
+
+  <div class="inner">
+    <div class="topbar">
+      <div class="wordmark">ZuzaPragTour</div>
+      <div class="top-pill">Sonderangebot · 2.–6. Januar</div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="eyebrow">Insider-Tipp · Top-Angebot</div>
+      <h1>Weihnachtsmarkt<br>noch bis <em>6. Januar.</em></h1>
+      <p class="sub">In Deutschland längst vorbei — in Prag leuchtet der Altstädter Ring weiter. Entspannte Privatführungen auf Deutsch, wenn alle abgereist sind.</p>
+      <div class="price-line">
+        <span><strong>ab 220–250 €</strong> / 2 Std. Gruppe</span>
+        <span class="dot"></span>
+        <span>3. Jan. noch frei</span>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="cta-group">
+        <div class="btn">Anfrage senden <span>→</span></div>
+        <div class="link-text">zuzapragtour.de</div>
+      </div>
+      <div class="seal">
+        <span class="seal-sm">Certified</span>
+        <span class="seal-lg">PRAGUE</span>
+        <span class="seal-sm">Est. 1986</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

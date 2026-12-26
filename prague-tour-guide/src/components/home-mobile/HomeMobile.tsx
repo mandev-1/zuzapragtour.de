@@ -14,7 +14,8 @@ import { Reveal } from '../site/SiteUI';
 import { Portrait } from '../site/Portrait';
 import { ResponsivePicture } from '../site/ResponsivePicture';
 import { SeasonNote } from '../season/SeasonNote';
-import { Action, EnquiryBar, FOG, HeroPhoto, HomeFooter, LANTERN, PhoneLink, SantaHat, SERIF, SQUARE, TEXT, TourPhoto, useHome, WhatsAppButton } from './parts';
+import { Action, EnquiryBar, FOG, HeroPhoto, HomeFooter, LANTERN, SantaHat, SERIF, SQUARE, TEXT, TourPhoto, useHome, WhatsAppButton } from './parts';
+import MobileClosing from './MobileClosing';
 import '../../styles/home-mobile.css';
 
 const FOG_FADE = 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 28%, #000 62%)';
@@ -132,17 +133,21 @@ export default function HomeMobile() {
       </section>
 
       {/* ── Zuzana ── */}
-      <section data-track-section="about" className="grid gap-x-4 px-4 pt-[clamp(5rem,14vh,7rem)] duo:grid-cols-2">
-        <div className="aspect-[4/5] overflow-hidden rounded-lg min-[600px]:aspect-[4/3] duo:!aspect-auto duo:sticky duo:top-[76px] duo:h-[calc(100svh-92px)]">
-          <Portrait alt="Zuzana Manová" sizes="(min-width: 760px) 55vw, 122vw" className="h-full w-full origin-[38%_30%] scale-[1.18] object-cover object-[center_20%]" />
+      <section data-track-section="about" className="grid gap-x-4 px-4 pt-[clamp(5rem,14vh,7rem)] duo-tall:grid-cols-[0.95fr_1.05fr] duo-tall:items-stretch duo-tall:gap-x-7 duo-tall:gap-y-6 duo:grid-cols-2">
+        <div className="aspect-[4/5] overflow-hidden rounded-lg min-[600px]:aspect-[4/3] duo-tall:relative duo-tall:col-start-1 duo-tall:row-start-2 duo-tall:!aspect-auto duo-tall:min-h-[340px] duo-tall:[&>picture]:absolute duo-tall:[&>picture]:inset-0 duo-tall:[&>picture]:h-full duo-tall:[&>picture]:w-full duo:!aspect-auto duo:sticky duo:top-[76px] duo:h-[calc(100svh-92px)]">
+          <Portrait alt="Zuzana Manová" sizes="(min-width: 760px) 55vw, 122vw" className="h-full w-full origin-[38%_30%] scale-[1.18] object-cover object-[center_20%] duo-tall:origin-[48%_32%] duo-tall:scale-[1.06] duo-tall:[object-position:50%_20%]" />
         </div>
-        <div className="pt-8 duo:self-center duo:py-10 duo:pl-6 duo:pr-2">
-          <h2 className={`${SERIF} text-[2.6rem] leading-[1.02] [text-wrap:balance] min-[600px]:text-[3.2rem]`}>
+        <div className="pt-8 duo-tall:contents duo:self-center duo:py-10 duo:pl-6 duo:pr-2">
+          <h2 className={`${SERIF} text-[2.6rem] leading-[1.02] [text-wrap:balance] min-[600px]:text-[3.2rem] duo-tall:col-span-2 duo-tall:row-start-1 duo-tall:!text-[2.95rem]`}>
             {de ? 'Prag, erzählt mit Leidenschaft.' : 'Prague, told with passion.'}
           </h2>
-          <p className={`${TEXT} mt-5 text-ink-soft`}>{tx('home.m.about.text')}</p>
-          <p className={`${TEXT} mt-4 text-ink-soft`}>{tx('about.promise')}</p>
-          <Action href="/zuzana-manova" tone="quiet" className="mt-7">{tx('home.m.about.more')}</Action>
+          <div className="duo-tall:col-start-2 duo-tall:row-start-2 duo-tall:flex duo-tall:flex-col duo-tall:justify-between">
+            <div>
+              <p className={`${TEXT} mt-5 text-ink-soft duo-tall:mt-0`}>{tx('home.m.about.text')}</p>
+              <p className={`${TEXT} mt-4 text-ink-soft`}>{tx('about.promise')}</p>
+            </div>
+            <Action href="/zuzana-manova" tone="quiet" className="mt-7 duo-tall:self-start">{tx('home.m.about.more')}</Action>
+          </div>
         </div>
       </section>
 
@@ -199,32 +204,7 @@ export default function HomeMobile() {
       </section>
 
       {/* ── Closing: same scene and words as on the desktop homepage ── */}
-      <section ref={closing} data-track-section="closing-cta" className="relative mt-[clamp(6rem,16vh,8rem)] flex min-h-[86svh] items-center justify-center overflow-hidden bg-burgundy-deep px-6 py-24 text-center text-ivory min-[600px]:min-h-[70svh] duo:!min-h-[100svh] duo:pb-14">
-        <ResponsivePicture
-          src="/images/charles-bridge-statue.jpg"
-          alt=""
-          sizes="(min-width: 600px) 110vw, 640px"
-          className="absolute inset-0 h-full w-full object-cover object-[39%_50%] min-[600px]:object-[23%_50%] duo:!object-center"
-        />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(rgba(79,22,32,0.78), rgba(20,16,12,0.86))' }} />
-        <div className="relative">
-          <p className="flex items-center justify-center gap-3 whitespace-nowrap font-hanken text-base text-gold-lamp before:h-px before:w-7 before:bg-gold-lamp after:h-px after:w-7 after:bg-gold-lamp">
-            {de ? 'Zertifizierte Expertin · 40 Jahre' : 'Certified Expert · 40 Years'}
-          </p>
-          <h2 className={`${SERIF} mx-auto mt-6 max-w-[14ch] text-[3.4rem] leading-[1] [text-wrap:balance] min-[600px]:text-[4.6rem]`}>
-            {de ? <>Bereit, Prag zu <em>entdecken?</em></> : <>Ready to <em>discover</em> Prague?</>}
-          </h2>
-          <p className={`${TEXT} mx-auto mt-6 max-w-[32rem] text-ivory/85 [text-wrap:balance]`}>
-            {de
-              ? 'Begrenzte Verfügbarkeit für private Buchungen. Kontaktieren Sie Zuzana noch heute, um Ihre individuelle Reiseroute zu planen.'
-              : 'Limited availability for private bookings. Contact Zuzana today to plan your personal itinerary.'}
-          </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-            <Action href="/book#contact-title" tone="ivory">{tx('hero.sendEnquiry')}</Action>
-            <PhoneLink className="text-ivory hover:text-ivory" />
-          </div>
-        </div>
-      </section>
+      <MobileClosing ref={closing} de={de} ctaLabel={tx('hero.sendEnquiry')} />
 
       <HomeFooter />
       <EnquiryBar until={closing} />

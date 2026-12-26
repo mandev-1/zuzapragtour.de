@@ -96,41 +96,62 @@ function initMap(node: HTMLElement, spec: JMapSpec) {
   setTimeout(() => map.invalidateSize(), 60);
 }
 
-/** Hydrate every `.jmap-wrap[data-jmap]` inside `root` into a live map. */
-export function mountJournalMaps(root: HTMLElement | null) {
-  if (!root || typeof window === 'undefined') return;
-  const wraps = Array.from(root.querySelectorAll<HTMLElement>('.jmap-wrap[data-jmap]'));
-  if (!wraps.length) return;
+/** A separate, one-time request for each embed. Independent of statistics. */
+function offerContent(host: HTMLElement, provider: string, de: boolean, load: () => void, video = false) {
+  const box = document.createElement('div');
+  box.className = 'external-content';
+  box.dataset.noTrack = '';
+  const info = document.createElement('span');
+  info.textContent = de
+    ? `Beim Laden erhält ${provider} Ihre IP-Adresse und Browserdaten. Der Anbieter kann Cookies setzen.`
+    : `Loading this content shares your IP address and browser details with ${provider}. The provider may set cookies.`;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = video ? (de ? 'Video einmal laden' : 'Load video once') : (de ? 'Karte einmal laden' : 'Load map once');
+  const privacy = document.createElement('a');
+  privacy.href = '/privacy';
+  privacy.textContent = de ? 'Datenschutz' : 'Privacy';
+  box.append(info, button, privacy);
+  button.onclick = () => { box.remove(); load(); };
+  host.appendChild(box);
+}
 
-  wraps.forEach((wrap) => {
-    if (wrap.dataset.jmapInit === '1') return;
+export function mountJournalMaps(root: HTMLElement | null, de: boolean) {
+  if (!root) return;
+  root.querySelectorAll<HTMLIFrameElement>('iframe[data-external-src]').forEach(frame => {
+    const src = frame.dataset.externalSrc;
+    const host = frame.parentElement;
+    if (!src || !host || frame.dataset.offered) return;
+    frame.dataset.offered = '1';
+    const url = new URL(src, location.href);
+    const video = /youtube(-nocookie)?\.com$/.test(url.hostname);
+    const provider = url.origin === location.origin ? 'OpenStreetMap / unpkg' : url.hostname;
+    frame.hidden = true;
+    offerContent(host, provider, de, () => {
+      frame.hidden = false;
+      frame.src = src;
+      frame.focus();
+    }, video);
+  });
+  root.querySelectorAll<HTMLElement>('.jmap-wrap[data-jmap]').forEach(wrap => {
     const node = wrap.querySelector<HTMLElement>('.jmap');
-    if (!node) return;
-
+    if (!node || wrap.dataset.jmapInit) return;
     let spec: JMapSpec;
-    try {
-      spec = JSON.parse(wrap.dataset.jmap || '{}');
-    } catch {
-      return;
-    }
+    try { spec = JSON.parse(wrap.dataset.jmap || '{}'); } catch { return; }
     wrap.dataset.jmapInit = '1';
-
-    if (spec.mode === 'embed') {
-      if (spec.embedUrl) {
+    const embed = spec.mode === 'embed' ? spec.embedUrl : null;
+    offerContent(node, embed ? new URL(embed, location.href).hostname : 'CARTO / unpkg', de, () => {
+      if (embed) {
         const f = document.createElement('iframe');
         f.className = 'jmap-iframe';
-        f.src = spec.embedUrl;
-        f.title = 'Karte';
-        f.loading = 'lazy';
+        f.src = embed;
+        f.title = de ? 'Karte' : 'Map';
         node.appendChild(f);
+      } else {
+        loadLeaflet().then(() => initMap(node, spec)).catch(() => {
+          node.textContent = de ? 'Die Karte konnte nicht geladen werden.' : 'The map could not be loaded.';
+        });
       }
-      return;
-    }
-
-    loadLeaflet()
-      .then(() => initMap(node, spec))
-      .catch(() => {
-        // CDN blocked / offline — leave the stop list (already rendered) as the fallback.
-      });
+    });
   });
 }

@@ -45,3 +45,91 @@
     background: linear-gradient(80deg, rgba(27, 17, 18, 0.9), rgba(27, 17, 18, 0.7) 52%, transparent 66%);
   }
 }
+
+/* ── Closing CTA: brief demure Lenis scroll checkpoint (MobileClosing.tsx) ── */
+.m-closing {
+  --mc-in: 1;
+  --mc-p: 1;
+  --mc-bloom: 0;
+  --mc-sheen: 0;
+  overflow: clip;
+}
+
+.m-closing-pin {
+  overflow: clip;
+}
+
+@media (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+  /* Content-box spacer keeps sticky pinned for the full runway with 0px gap after release. */
+  .m-closing::after {
+    content: '';
+    display: block;
+    height: clamp(480px, 66vh, 630px);
+  }
+  .m-closing-pin {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+.m-closing-photo {
+  transform: translate3d(0, calc((var(--mc-p) - 0.5) * -18px), 0) scale(calc(1.06 - 0.06 * var(--mc-p)));
+  will-change: transform;
+}
+
+/* Soft warm lantern glow drifting gently across the burgundy dusk */
+.m-closing-light {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  opacity: calc(0.16 + 0.84 * var(--mc-bloom));
+  background:
+    radial-gradient(56% 42% at 50% 42%, rgba(253, 195, 77, 0.16), rgba(168, 134, 84, 0.06) 46%, transparent 74%),
+    radial-gradient(40% 34% at 50% 62%, rgba(245, 239, 228, 0.08), transparent 70%);
+  transform: translate3d(calc((var(--mc-p) - 0.5) * 32%), calc((var(--mc-p) - 0.5) * -12%), 0);
+  will-change: transform, opacity;
+}
+
+.m-closing-copy {
+  opacity: calc(0.5 + 0.5 * var(--mc-in));
+  transform: translate3d(0, calc((1 - var(--mc-in)) * 16px), 0);
+  will-change: transform, opacity;
+}
+
+.m-closing-kicker::before,
+.m-closing-kicker::after {
+  transform: scaleX(calc(0.35 + 0.65 * var(--mc-in)));
+}
+.m-closing-kicker::before { transform-origin: right center; }
+.m-closing-kicker::after { transform-origin: left center; }
+
+/* Single quiet diagonal light sheen gliding across the ivory button */
+.m-closing-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.m-closing-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(var(--mc-bloom) * 0.9);
+  background: linear-gradient(108deg, transparent 30%, rgba(253, 195, 77, 0.28) 50%, transparent 70%);
+  transform: translate3d(calc(-120% + var(--mc-sheen) * 240%), 0, 0);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-closing-light,
+  .m-closing-cta::after {
+    display: none;
+  }
+  .m-closing-photo,
+  .m-closing-copy,
+  .m-closing-kicker::before,
+  .m-closing-kicker::after {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -14,9 +14,10 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
+import { ProviderDetails, DisputeResolution } from '../components/ProviderDetails';
 import { PageBanner, Reveal } from '../components/site/SiteUI';
 
-const LAST_UPDATED = '2026-04-12';
+const LAST_UPDATED = '2026-12-26';
 
 /* Shared literal class strings (kept static so Tailwind JIT can see them).
    Values mirror PrivacyPage so the two legal pages render identically. */
@@ -25,8 +26,6 @@ const H2 = 'mb-[0.85rem] font-display text-[clamp(1.5rem,2.6vw,2rem)] font-norma
 const P = 'font-body text-[1.05rem] leading-[1.75] text-ink-soft';
 const UL =
   'list-disc space-y-3 pl-[1.3rem] font-body text-[1.05rem] leading-[1.7] text-ink-soft marker:text-brass';
-const LINK =
-  'rounded-sm text-burgundy underline decoration-burgundy/40 underline-offset-2 transition-colors hover:decoration-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy';
 
 const TermsPage: React.FC = () => {
   const { language } = useLanguage();
@@ -55,29 +54,7 @@ const TermsPage: React.FC = () => {
         {/* ── Anbieter / Provider ─────────────────────────────────── */}
         <Reveal as="section" className={SECTION}>
           <h2 className={H2}>{isDe ? 'Anbieter' : 'Provider'}</h2>
-          <div className="space-y-[1.1rem]">
-            <p className={P}>
-              Ing. Zuzana Manová · Zuza Prague Tours
-              <br />
-              {isDe ? 'Tätigkeitsort' : 'Place of business'}: Prague, Czech Republic
-              <br />
-              IČ: 18897398
-              <br />
-              {isDe
-                ? 'Rechtsform: selbstständige Gewerbetreibende (tschechisches Einzelunternehmen).'
-                : 'Legal form: sole trader (Czech trade licence).'}
-              <br />
-              {isDe ? 'Gewerbeanmeldung seit' : 'Registered since'}: 1 June 1991
-            </p>
-            <p className={P}>
-              Email:{' '}
-              <a className={LINK} href="mailto:zuzanamanova@email.cz">
-                zuzanamanova@email.cz
-              </a>
-              <br />
-              {isDe ? 'Telefon / WhatsApp' : 'Phone / WhatsApp'}: +420 721 231 933
-            </p>
-          </div>
+          <ProviderDetails de={isDe} />
         </Reveal>
 
         {/* ── Leistungsgegenstand / Services ──────────────────────── */}
@@ -120,6 +97,15 @@ const TermsPage: React.FC = () => {
                 : 'In case of late payment we may charge statutory default consequences and refuse performance after a reasonable period where permitted by law.'}
             </li>
           </ul>
+        </Reveal>
+
+        <Reveal as="section" className={SECTION}>
+          <h2 className={H2}>{isDe ? 'Widerruf bei festen Terminen' : 'Withdrawal for fixed dates'}</h2>
+          <p className={P}>
+            {isDe
+              ? 'Für eine Freizeitführung an einem fest vereinbarten Termin gilt grundsätzlich kein gesetzliches 14-tägiges Widerrufsrecht (§ 1837 Buchst. j des tschechischen Bürgerlichen Gesetzbuchs). Die folgenden Stornierungsmöglichkeiten und zwingende Verbraucherrechte bleiben bestehen.'
+              : 'A leisure tour booked for a specific date is generally exempt from the statutory 14-day right of withdrawal (section 1837(j) of the Czech Civil Code). The cancellation terms below and mandatory consumer rights still apply.'}
+          </p>
         </Reveal>
 
         {/* ── Stornierung und Umbuchung / Cancellation and changes ── */}
@@ -198,27 +184,14 @@ const TermsPage: React.FC = () => {
           </p>
         </Reveal>
 
-        {/* ── Online-Streitbeilegung / Online dispute resolution ── */}
         <Reveal as="section" className={SECTION}>
-          <h2 className={H2}>
-            {isDe ? 'Online-Streitbeilegung (EU-Verbraucher)' : 'Online dispute resolution (EU consumers)'}
-          </h2>
+          <h2 className={H2}>{isDe ? 'Reklamationen und Verbraucherschlichtung' : 'Complaints and consumer disputes'}</h2>
           <p className={P}>
             {isDe
-              ? 'Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: '
-              : 'The European Commission provides a platform for online dispute resolution: '}
-            <a
-              className={LINK}
-              href="https://ec.europa.eu/consumers/odr"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              https://ec.europa.eu/consumers/odr
-            </a>
-            {isDe
-              ? ' Wir sind weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen, es sei denn, wir sind dazu gesetzlich verpflichtet.'
-              : ' We are neither obliged nor willing to participate in dispute resolution before a consumer arbitration board unless we are legally required to do so.'}
+              ? 'Bitte teilen Sie uns Mängel möglichst schon während der Führung mit, damit wir Abhilfe schaffen können. Sie können Ihre Reklamation auch per E-Mail oder Post an die oben genannte Adresse richten. Beschreiben Sie die Führung, den Mangel und die gewünschte Lösung. Wir bestätigen den Eingang schriftlich und informieren Sie über die Erledigung innerhalb von 30 Kalendertagen, sofern wir keine längere Frist mit Ihnen vereinbaren. Ihre gesetzlichen Rechte bleiben unberührt.'
+              : 'Please tell us about any problem during the tour if possible so we can put it right. You can also complain by email or post using the details above. Describe the tour, the problem and your preferred remedy. We will confirm receipt in writing and inform you of the outcome within 30 calendar days unless we agree a longer period with you. Your statutory rights remain unaffected.'}
           </p>
+          <div className="mt-4"><DisputeResolution de={isDe} /></div>
         </Reveal>
 
         {/* ── Schlussbestimmungen / Final provisions ──────────────── */}

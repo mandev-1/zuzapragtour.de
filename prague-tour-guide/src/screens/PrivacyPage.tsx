@@ -3,9 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
+import { ProviderDetails } from '../components/ProviderDetails';
+import { CookieSettings } from '../components/PrivacyControls';
 import { PageBanner, Reveal } from '../components/site/SiteUI';
 
-const LAST_UPDATED = '2026-10-07';
+const LAST_UPDATED = '2026-12-26';
 
 /* ── Shared prose typography (premium editorial, narrow measure) ── */
 const SECTION = 'mt-[clamp(2rem,4vh,3rem)] border-t border-rule pt-[clamp(2rem,4vh,3rem)]';
@@ -13,7 +15,6 @@ const H2 = 'font-display text-[clamp(1.5rem,2.6vw,2rem)] font-normal leading-[1.
 const BODY = 'mt-[0.85rem] space-y-[1.1rem]';
 const P = 'font-body text-[1.05rem] leading-[1.75] text-ink-soft';
 const UL = 'list-disc space-y-3 pl-[1.3rem] font-body text-[1.05rem] leading-[1.7] text-ink-soft marker:text-brass';
-const STRONG = 'font-bold text-ink';
 const LINK =
   'rounded-sm text-burgundy underline decoration-burgundy/40 underline-offset-2 outline-none transition-colors hover:decoration-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy';
 
@@ -41,156 +42,84 @@ const PrivacyPage: React.FC = () => {
           </p>
         </Reveal>
 
-        {/* ── Controller ──────────────────────────────────────────── */}
         <Reveal as="section" className={SECTION}>
-          <h2 className={H2}>{isDe ? 'Verantwortliche Stelle' : 'Controller'}</h2>
+          <h2 className={H2}>{isDe ? 'Verantwortliche' : 'Controller'}</h2>
+          <ProviderDetails de={isDe} />
+        </Reveal>
+
+        <Reveal as="section" className={SECTION}>
+          <h2 className={H2}>{isDe ? 'Anfragen und Buchungen' : 'Enquiries and bookings'}</h2>
           <div className={BODY}>
-            <p className={P}>
-              Ing. Zuzana Manová
-              <br />
-              Zuza Prague Tours
-              <br />
-              {isDe ? 'Tätigkeitsort' : 'Place of business'}: Prague, Czech Republic
-              <br />
-              IČ: 18897398
-              <br />
-              {isDe
-                ? 'Rechtsform: selbstständige Gewerbetreibende (tschechisches Einzelunternehmen / živnostenský rejstřík).'
-                : 'Legal form: sole trader registered in the Czech trade licensing register (živnostenský rejstřík).'}
-              <br />
-              {isDe ? 'Gewerbeanmeldung seit' : 'Registered since'}: 1 June 1991
-            </p>
-            <p className={P}>
-              Email:{' '}
-              <a className={LINK} href="mailto:zuzanamanova@email.cz">
-                zuzanamanova@email.cz
-              </a>
-              <br />
-              {isDe ? 'Telefon / WhatsApp' : 'Phone / WhatsApp'}: +420 721 231 933
-            </p>
-            <p className="font-body text-[0.95rem] leading-[1.6] text-ink-mute">
-              {isDe
-                ? 'Für Anfragen zum Datenschutz nutzen Sie bitte dieselbe E-Mail-Adresse und setzen Sie „Datenschutz“ in den Betreff.'
-                : 'For privacy requests, please use the same email address and include “Privacy” in the subject line.'}
+            <p className={P}>{isDe
+              ? 'Wenn Sie uns kontaktieren, verwenden wir Ihre Angaben zur Beantwortung Ihrer Anfrage und zur Planung und Durchführung der Führung (Art. 6 Abs. 1 Buchst. b DSGVO). Das Formular benötigt Ihren Namen und Ihre E-Mail-Adresse. Telefon, Tour, Termin und Nachricht sind freiwillig. Netlify Forms nimmt die Angaben für uns entgegen. Sie können uns auch direkt anrufen oder eine E-Mail schreiben.'
+              : 'We use your details to respond to your enquiry and arrange and provide your tour (GDPR Art. 6(1)(b)). The form requires a name and email address. Phone, tour, date and message are optional. Netlify Forms receives the details on our behalf. You can also call or email us directly.'}</p>
+            <p className={P}>{isDe
+              ? 'Bei allgemeinen Fragen beruht die Antwort auf unserem berechtigten Interesse an der Kommunikation mit Interessierten (Art. 6 Abs. 1 Buchst. f DSGVO). Bei E-Mails verarbeitet unser Postfachanbieter Seznam.cz die Nachricht. Wenn Sie WhatsApp wählen, verarbeitet WhatsApp Ireland Ihre Kontaktdaten und Verbindungsdaten nach eigenen Regeln. WhatsApp ist freiwillig.'
+              : 'For general questions, we rely on our legitimate interest in responding to people interested in our services (GDPR Art. 6(1)(f)). Our email provider Seznam.cz processes email messages. If you choose WhatsApp, WhatsApp Ireland processes contact and connection data under its own terms. Using WhatsApp is optional.'}{' '}
+              <a className={LINK} href="https://www.whatsapp.com/legal/privacy-policy-eea" rel="noreferrer">WhatsApp · {isDe ? 'Datenschutz' : 'Privacy'}</a>
             </p>
           </div>
         </Reveal>
 
-        {/* ── Categories of personal data ─────────────────────────── */}
         <Reveal as="section" className={SECTION}>
-          <h2 className={H2}>{isDe ? 'Welche Daten wir verarbeiten' : 'Categories of personal data'}</h2>
+          <h2 className={H2}>{isDe ? 'Hosting und technische Daten' : 'Hosting and technical data'}</h2>
           <div className={BODY}>
+            <p className={P}>{isDe
+              ? 'Netlify, Inc. (USA) betreibt diese Website und verarbeitet für uns Formulare und Statistiken. Beim Aufruf erhält Netlify unter anderem IP-Adresse, Browserdaten, angeforderte URL und Zeitpunkt. Für die Auslieferung, Fehleranalyse und Abwehr von Missbrauch verarbeiten wir diese Daten aufgrund unseres berechtigten Interesses an einem sicheren Betrieb (Art. 6 Abs. 1 Buchst. f DSGVO). Technische Protokolle sind von den optionalen Besuchsstatistiken getrennt.'
+              : 'Netlify, Inc. (USA) hosts this site and processes forms and statistics on our behalf. Requests transmit the IP address, browser details, requested URL and time to Netlify. Our legitimate interest in delivering and securing the website, troubleshooting and preventing abuse is the basis for this processing (GDPR Art. 6(1)(f)). Technical logs are separate from optional visitor statistics.'}</p>
+            <p className={P}>{isDe
+              ? 'Daten können in den USA verarbeitet werden. Netlifys Auftragsverarbeitungsbedingungen sehen für erfasste Übermittlungen den EU-US-Datenschutzrahmen und andernfalls die Standardvertragsklauseln der EU-Kommission vor. Informationen und eine Kopie der Garantien erhalten Sie bei uns oder über diesen Link.'
+              : 'Data may be processed in the US. Netlify’s data processing terms provide for the EU-US Data Privacy Framework for covered transfers and otherwise the European Commission’s standard contractual clauses. For details and a copy of the safeguards, contact us or follow this link.'}{' '}
+              <a className={LINK} href="https://www.netlify.com/pdf/netlify-dpa.pdf" rel="noreferrer">Netlify DPA (PDF)</a>
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className={SECTION}>
+          <h2 className={H2}>{isDe ? 'Cookies und Ihre Wahl' : 'Cookies and your choice'}</h2>
+          <div className={BODY}>
+            <p className={P}>{isDe
+              ? 'Statistik ist freiwillig und zunächst ausgeschaltet. Erst nach Ihrer Zustimmung werten wir Besuche aus und testen die Tourenauswahl (Art. 6 Abs. 1 Buchst. a DSGVO). Sie können ebenso einfach ablehnen und die Website einschließlich der Buchungsanfrage weiter nutzen. Ein Widerruf wirkt für die Zukunft. Die bisherige Verarbeitung bleibt rechtmäßig.'
+              : 'Statistics are optional and off by default. Only with your consent do we measure visits and compare tour layouts (GDPR Art. 6(1)(a)). You can decline and still use the site and enquiry form. Withdrawal takes effect for the future without affecting the lawfulness of processing before withdrawal.'}</p>
+            <CookieSettings className="rounded-md bg-burgundy px-5 py-3 font-hanken font-semibold text-white" />
+            <p className={P}>{isDe
+              ? 'Das notwendige Cookie zpt_consent speichert Ihre Entscheidung für 180 Tage. Schließen ohne Auswahl beim ersten Besuch gilt als Ablehnung. Frühere Widersprüche (zpt_notrack) bleiben bis zu einer Änderung wirksam. Wenn Sie eine Sprache auswählen, merkt sich der Browser diese lokal (zpt.lang), bis Sie sie ändern oder löschen. Eine ausdrücklich gewählte Saisonvorschau (zpt.season) gilt nur im aktuellen Tab. Diese Einstellungen dienen der Umsetzung Ihrer Wünsche (Art. 6 Abs. 1 Buchst. f DSGVO).'
+              : 'The necessary zpt_consent cookie remembers your choice for 180 days. Closing the initial notice counts as declining. Previous opt-outs (zpt_notrack) remain effective until changed. A language you select is stored locally (zpt.lang) until changed or cleared. A requested seasonal preview (zpt.season) is limited to the current tab. Our legitimate interest is to honour your settings (GDPR Art. 6(1)(f)).'}</p>
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className={SECTION}>
+          <h2 className={H2}>{isDe ? 'Was die Statistik erfasst' : 'What statistics record'}</h2>
+          <div className={BODY}>
+            <p className={P}>{isDe
+              ? 'Mit Ihrer Einwilligung vergeben wir pro Tab eine zufällige Kennung mit Ereigniszähler (zpt_visit im Sitzungsspeicher). Sie gilt für die Sitzung dieses Tabs. So können wir einzelne Besuchsabläufe und zusammengefasste Ergebnisse ansehen, um Navigation und Angebote zu verbessern. Wir verwenden dafür keine besuchsübergreifende Personenkennung.'
+              : 'With consent we assign a random ID and event counter to each tab (zpt_visit in session storage) for that tab’s session. We review individual visit timelines and aggregated results to improve navigation and our tours. We do not assign a personal ID across visits.'}</p>
             <ul className={UL}>
-              <li>
-                {isDe
-                  ? 'Kontakt- und Buchungsdaten, die Sie uns freiwillig mitteilen (z. B. Name, E-Mail-Adresse, Telefonnummer, gewünschter Tourtermin, Nachrichteninhalt), wenn Sie uns per E-Mail, Telefon, WhatsApp oder über unser Kontakt-/Buchungsformular erreichen.'
-                  : 'Contact and booking details you voluntarily provide (e.g. name, email, phone, preferred tour date, message content) when you contact us by email, phone, WhatsApp, or through our contact/booking form.'}
-              </li>
-              <li>
-                {isDe
-                  ? 'Technische Informationen beim Aufruf der Website (z. B. IP-Adresse in verkürzter Form, Datum und Uhrzeit des Zugriffs, angeforderte Seite, Browsertyp), soweit diese in Server- oder Hosting-Logs des Anbieters anfallen.'
-                  : 'Technical information when you load the website (e.g. truncated IP address, date and time of access, requested page, browser type), insofar as this is recorded in server or hosting logs.'}
-              </li>
-              <li>
-                {isDe
-                  ? 'Spracheinstellung der Website: Wir speichern Ihre gewählte Sprache (Deutsch/Englisch) lokal in Ihrem Browser (localStorage, Schlüssel „zpt.lang“), damit die Seite beim nächsten Besuch in derselben Sprache erscheint. Es werden keine Profile erstellt und keine Werbe-Cookies gesetzt.'
-                  : 'Website language: we store your selected language (German/English) locally in your browser (localStorage key “zpt.lang”) so the site opens in the same language on your next visit. We do not use this to build profiles or serve advertising cookies.'}
-              </li>
-              <li>
-                {isDe
-                  ? 'Anonyme Nutzungsdaten (aufgerufene Seiten, angeklickte Links und Schaltflächen, Gerätetyp). Einzelheiten unten unter „Nutzungsstatistik“.'
-                  : 'Anonymous usage data (pages viewed, links and buttons clicked, device type). Details below under “Usage statistics”.'}
-              </li>
+              <li>{isDe ? 'Seitenpfad, Uhrzeit, Herkunftsdomain, Bildschirmbreite als Kategorie (unter oder ab 900 Pixel), sichtbare Zeit und Lesefortschritt bei Artikeln in Vierteln.' : 'Page path, time, referring domain, screen category (below or from 900 pixels), time visible and article reading progress in quarters.'}</li>
+              <li>{isDe ? 'Klicks auf Links und Schaltflächen mit Bezeichnung und Position im Seitenbereich, etwa WhatsApp oder Telefon. Beim Kopieren erkennen wir nur die Kategorie E-Mail oder Telefonnummer und den Seitenbereich. Den kopierten Text übertragen wir nicht.' : 'Clicks on links and buttons, including their labels and section, such as WhatsApp or phone. For copies we send only the email or phone category and section, never the copied text.'}</li>
+              <li>{isDe ? 'Erfolgreiches Absenden, Formularart und gewählte Tour. Name, Kontaktdaten, Termin und Nachricht aus dem Formular werden nicht in die Statistik übernommen. Die Statistik speichert keine IP-Adressen oder Browserkennungen.' : 'Successful submission, form type and selected tour. Form names, contact details, dates and messages from guests are excluded. We do not store IP addresses or browser identifiers in the statistics.'}</li>
             </ul>
+            <p className={P}>{isDe
+              ? 'Auf großen Bildschirmen vergleichen wir zwei Tourenansichten. Das Cookie zpt_ab_tours merkt sich A oder B für 60 Tage. zpt_ab_tours_seen merkt sich lokal, welche Variante bereits gezählt wurde. Bei einer Testvorschau kann zpt_ab_tours_qa die Zählung für 60 Tage ausschließen. Wir zählen Aufrufe, Klicks und Anfragen je Variante und vermerken die Variante im Besuchsablauf. Ein Widerruf entfernt diese Einstellungen und die Tab-Kennung.'
+              : 'On large screens we compare two tour layouts. The zpt_ab_tours cookie keeps A or B for 60 days. Local storage zpt_ab_tours_seen remembers which version has been counted. A test preview can exclude a browser for 60 days with zpt_ab_tours_qa. We count views, clicks and enquiries by layout and include the layout in the visit timeline. Withdrawal clears these settings and the tab ID.'}</p>
           </div>
         </Reveal>
 
-        {/* ── Purposes and legal bases ────────────────────────────── */}
         <Reveal as="section" className={SECTION}>
-          <h2 className={H2}>{isDe ? 'Zwecke und Rechtsgrundlagen' : 'Purposes and legal bases'}</h2>
-          <div className={BODY}>
-            <ul className={UL}>
-              <li>
-                <strong className={STRONG}>
-                  {isDe ? 'Anbahnung und Durchführung von Verträgen:' : 'Contract preparation and performance:'}
-                </strong>{' '}
-                {isDe
-                  ? 'Beantwortung von Anfragen, Terminabstimmung und Organisation von Führungen (Art. 6 Abs. 1 lit. b DSGVO, soweit anwendbar).'
-                  : 'responding to inquiries, scheduling, and delivering guided tours (GDPR Art. 6(1)(b), where applicable).'}
-              </li>
-              <li>
-                <strong className={STRONG}>{isDe ? 'Berechtigte Interessen:' : 'Legitimate interests:'}</strong>{' '}
-                {isDe
-                  ? 'Betrieb und Sicherheit der Website, Missbrauchsbekämpfung, technische Administration sowie die anonyme Auswertung der Nutzung, um unser Angebot und Ihr Nutzungserlebnis zu verbessern (Art. 6 Abs. 1 lit. f DSGVO).'
-                  : 'operating and securing the website, preventing abuse, technical administration, and anonymous analysis of website use to improve our services and your experience (GDPR Art. 6(1)(f)).'}
-              </li>
-              <li>
-                <strong className={STRONG}>{isDe ? 'Einwilligung:' : 'Consent:'}</strong>{' '}
-                {isDe
-                  ? 'Soweit wir eine Einwilligung einholen (z. B. für nicht notwendige Cookies oder Newsletter), ist Art. 6 Abs. 1 lit. a DSGVO maßgeblich; Sie können eine erteilte Einwilligung mit Wirkung für die Zukunft widerrufen.'
-                  : 'where we ask for consent (e.g. for non-essential cookies or a newsletter), we rely on GDPR Art. 6(1)(a); you may withdraw consent at any time with future effect.'}{' '}
-                {isDe
-                  ? '(Derzeit setzen wir keine Marketing-Newsletter-Cookies ohne Ihre ausdrückliche Zustimmung.)'
-                  : '(We currently do not use marketing newsletter cookies without your explicit consent.)'}
-              </li>
-            </ul>
-          </div>
+          <h2 className={H2}>{isDe ? 'Karten, Videos und externe Links' : 'Maps, videos and outside links'}</h2>
+          <p className={P}>{isDe
+            ? 'Karten und Videos werden erst auf Ihren ausdrücklichen Wunsch für die jeweilige Ansicht geladen. Je nach Inhalt erhalten OpenStreetMap oder CARTO und das Netzwerk unpkg für die Kartensoftware bzw. YouTube (Google) Ihre IP-Adresse und Browserdaten. Diese Anbieter können Cookies setzen und Daten außerhalb des EWR, insbesondere in den USA, verarbeiten. Ihre Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO) gilt nur für diesen Aufruf. Durch Neuladen schließen Sie den Inhalt. Externe Links, etwa zu TripAdvisor oder Instagram, führen erst beim Anklicken zum Anbieter.'
+            : 'We load each map or video only when you request it. Depending on the content, OpenStreetMap or CARTO and the unpkg network for map software, or YouTube (Google), receive your IP address and browser details. They may use cookies and process data outside the EEA, including the US. Your consent (GDPR Art. 6(1)(a)) applies only to this view. Reload to close the content. External links, such as TripAdvisor and Instagram, take you to the provider only when clicked.'}</p>
         </Reveal>
 
-        {/* ── Hosting and processors ──────────────────────────────── */}
-        <Reveal as="section" className={SECTION}>
-          <h2 className={H2}>{isDe ? 'Hosting und Auftragsverarbeiter' : 'Hosting and processors'}</h2>
-          <div className={BODY}>
-            <p className={P}>
-              {isDe
-                ? 'Die Website wird bei einem Hosting-Anbieter betrieben (derzeit Netlify, Inc., USA). Dabei kann eine Verarbeitung personenbezogener Daten (z. B. technische Logdaten) in einem Drittland stattfinden. Soweit erforderlich stützen wir Übermittlungen auf geeignete Garantien im Sinne der DSGVO (z. B. Standardvertragsklauseln und/oder Angemessenheitsbeschluss, je nach aktuellem Rechtsstand).'
-                : 'The site is hosted with a hosting provider (currently Netlify, Inc., USA). This may involve processing personal data (e.g. technical logs) outside the EU/EEA. Where required, we rely on appropriate safeguards under the GDPR (e.g. Standard Contractual Clauses and/or an adequacy decision, depending on current law).'}
-            </p>
-            <p className={P}>
-              {isDe
-                ? 'Auf unserer Website können Inhalte von Drittanbietern eingebunden sein (z. B. Bewertungs-Widgets, Karten). Diese Anbieter können eigene Cookies oder ähnliche Technologien verwenden und sind für ihre Datenverarbeitung selbst verantwortlich; bitte beachten Sie deren Datenschutzhinweise.'
-                : 'Our site may embed third-party content (e.g. review widgets, maps). Those providers may use their own cookies or similar technologies and are responsible for their own processing; please read their privacy notices.'}
-            </p>
-          </div>
-        </Reveal>
-
-        {/* ── Usage statistics ────────────────────────────────────── */}
-        <Reveal as="section" className={SECTION}>
-          <h2 className={H2}>{isDe ? 'Nutzungsstatistik' : 'Usage statistics'}</h2>
-          <div className={BODY}>
-            <p className={P}>
-              {isDe
-                ? 'Um zu verstehen, welche Inhalte und Angebote unseren Gästen weiterhelfen, und um die Website zu verbessern, betreiben wir eine eigene Nutzungsstatistik ohne Drittanbieter. Erfasst werden: aufgerufene Seiten, angeklickte Links und Schaltflächen (z. B. WhatsApp, Telefonnummer, Tourseiten) und die Stelle der Seite, an der sie stehen, der Gerätetyp (Bildschirm schmaler oder breiter als 900 Pixel), der Domainname der Website, von der Sie gekommen sind, Uhrzeit des Aufrufs, wie lange eine Seite sichtbar war und bei Artikeln, wie weit sie gelesen wurden (in Vierteln), sowie die Tatsache, dass ein Anfrageformular abgeschickt wurde, mit der gewählten Tour, aber ohne Ihre Angaben. Damit wir die Reihenfolge der Seiten innerhalb eines Besuchs auswerten können, erhält jeder geöffnete Browser-Tab eine zufällige Kennung, die im Sitzungsspeicher des Browsers („zpt_visit“, sessionStorage) liegt und beim Schließen des Tabs automatisch gelöscht wird.'
-                : 'To understand which content and offers help our guests, and to improve the website, we run our own usage statistics without third-party providers. We record: pages viewed, links and buttons clicked (e.g. WhatsApp, phone number, tour pages) and where on the page they are, the device type (screen narrower or wider than 900 pixels), the domain name of the website you came from, the time of the visit, how long a page was visible and, for articles, how far they were read (in quarters), and the fact that an enquiry form was sent, with the chosen tour but without your details. So that we can analyse the order of pages within a visit, each open browser tab gets a random identifier kept in the browser’s session storage (“zpt_visit”, sessionStorage), which is deleted automatically when the tab is closed.'}
-            </p>
-            <p className={P}>
-              {isDe
-                ? 'Für diese Statistik werden keine Cookies gesetzt; außer der genannten Tab-Kennung wird nichts auf Ihrem Gerät gespeichert. Wir speichern keine IP-Adressen, Browserkennungen oder andere Merkmale, mit denen Sie identifiziert werden könnten, und bilden keine Profile über mehrere Besuche hinweg. Die Daten liegen bei unserem Hosting-Anbieter Netlify und werden nur zusammengefasst ausgewertet. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots und Ihres Nutzungserlebnisses (Art. 6 Abs. 1 lit. f DSGVO).'
-                : 'These statistics set no cookies; apart from the tab identifier mentioned above, nothing is stored on your device. We do not store IP addresses, browser identifiers or any other attributes that could identify you, and we do not build profiles across visits. The data is kept with our hosting provider Netlify and analysed only in aggregate. The legal basis is our legitimate interest in improving our services and your experience (GDPR Art. 6(1)(f)).'}
-            </p>
-            <p className={P}>
-              <strong className={STRONG}>{isDe ? 'Nicht gezählt werden:' : 'Opting out:'}</strong>{' '}
-              {isDe ? 'Wenn Sie nicht in der Statistik erscheinen möchten, öffnen Sie einmal ' : 'If you do not want to be included in the statistics, open '}
-              <a className={LINK} href="/?track=off">
-                zuzapragtour.de/?track=off
-              </a>
-              {isDe
-                ? '. Ihr Browser merkt sich diese Entscheidung im lokalen Speicher („zpt_notrack“); danach werden von diesem Browser weder Seitenaufrufe noch Klicks gezählt. Mit „?track=on“ heben Sie das wieder auf.'
-                : ' once. Your browser remembers this choice in local storage (“zpt_notrack”); after that, no page views or clicks from this browser are counted. “?track=on” reverses it.'}
-            </p>
-          </div>
-        </Reveal>
-
-        {/* ── Retention ───────────────────────────────────────────── */}
         <Reveal as="section" className={SECTION}>
           <h2 className={H2}>{isDe ? 'Speicherdauer' : 'Retention'}</h2>
-          <div className={BODY}>
-            <p className={P}>
-              {isDe
-                ? 'Wir speichern personenbezogene Daten nur so lange, wie dies für die jeweiligen Zwecke erforderlich ist oder eine gesetzliche Aufbewahrungspflicht besteht (z. B. steuer- oder handelsrechtliche Fristen für Buchhaltungsunterlagen). Anfragen ohne Vertragsabschluss löschen oder anonymisieren wir in der Regel, sobald die Kommunikation abgeschlossen ist, sofern keine berechtigten Interessen oder Pflichten einer längeren Aufbewahrung entgegenstehen.'
-                : 'We keep personal data only as long as needed for the relevant purposes or as required by law (e.g. tax or accounting retention periods). If no contract is concluded, we generally delete or anonymise inquiry data once the conversation has ended, unless a legitimate interest or legal duty requires longer retention.'}
-            </p>
-          </div>
+          <p className={P}>{isDe
+            ? 'Der lokale Testvermerk bleibt bis zum Widerruf, zum Löschen im Browser oder bis zum nächsten Aufruf ohne gültige Einwilligung gespeichert. Technische Protokolle werden für Betrieb, Fehleranalyse und Sicherheitsvorfälle nach den Fristen des Hostings vorgehalten.'
+            : 'The local test marker remains until withdrawal, browser deletion or the next visit without valid consent. Hosting logs are retained under the hosting service’s policies for operation, troubleshooting and security incidents.'}</p>
+          <p className={P}>{isDe
+            ? 'Anfragen ohne Buchung löschen wir nach Abschluss der Kommunikation, sobald wir sie nicht mehr zur Klärung offener Fragen oder Ansprüche benötigen. Bei Buchungen bewahren wir Unterlagen für die Vertragsabwicklung und die geltenden gesetzlichen Aufbewahrungsfristen auf (Art. 6 Abs. 1 Buchst. c DSGVO). Bei Streitigkeiten können wir erforderliche Unterlagen bis zur Klärung oder Verjährung zum Schutz unserer Rechte aufbewahren (Art. 6 Abs. 1 Buchst. f DSGVO).'
+            : 'We delete enquiries without a booking once correspondence ends and we no longer need them for unresolved questions or claims. We retain booking documents to perform the contract and for statutory retention periods (GDPR Art. 6(1)(c)). In a dispute we may retain necessary documents until resolution or the limitation period expires to protect our rights (GDPR Art. 6(1)(f)).'}</p>
         </Reveal>
 
         {/* ── Your rights ─────────────────────────────────────────── */}

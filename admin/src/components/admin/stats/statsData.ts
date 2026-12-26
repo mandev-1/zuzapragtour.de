@@ -146,12 +146,24 @@ function decodeVisit(parts, todayNum) {
     const shift = raw[1] - start;
     for (const r of raw[4]) {
       const [k, p, c, l, a, at, t, dp] = r;
-      if (k === 'p') ev.push({ k: 'page', p: normPath(S(p)), t: t || undefined, depth: dp || undefined, at: at + shift, ref: S(a) });
-      else if (k === 'y') ev.push({ k: 'copy', c: S(c), l: 'kopie', a: S(a), p: normPath(S(p)), at: at + shift });
-      else if (k === 'e') ev.push({ k: 'enquiry', c: 'enquiry', l: S(l), a: S(a), p: normPath(S(p)), at: at + shift });
-      else {
+      const rawP = S(p) || '/';
+      const normP = normPath(rawP);
+      if (k === 'p') {
+        const row = { k: 'page', p: normP, t: t || undefined, depth: dp || undefined, at: at + shift, ref: S(a) };
+        if (rawP !== normP && rawP.replace(/\/+$/, '') !== normP) row.rawPath = rawP;
+        ev.push(row);
+      } else if (k === 'y') {
+        ev.push({ k: 'copy', c: S(c), l: 'kopie', a: S(a), p: normP, at: at + shift });
+      } else if (k === 'e') {
+        ev.push({ k: 'enquiry', c: 'enquiry', l: S(l), a: S(a), p: normP, at: at + shift });
+      } else {
         const cat = S(c) || 'button';
-        ev.push({ k: 'click', c: cat, l: cat === 'tour' ? normTour(S(l)) : S(l), a: S(a), p: normPath(S(p)), at: at + shift });
+        const rawL = S(l);
+        const normL = cat === 'tour' ? normTour(rawL) : rawL;
+        const row = { k: 'click', c: cat, l: normL, a: S(a), p: normP, at: at + shift };
+        if (cat === 'tour' && rawL && rawL !== normL) row.rawTour = rawL;
+        if (k && k !== 'c') row.rawKind = k;
+        ev.push(row);
       }
     }
   }
@@ -159,10 +171,13 @@ function decodeVisit(parts, todayNum) {
   ev.forEach((e, i) => {
     if (e.k !== 'page' || e.t) return;
     const nextPage = ev.slice(i + 1).find((x) => x.k === 'page');
-    if (nextPage && nextPage.at > e.at) e.t = nextPage.at - e.at;
+    if (nextPage && nextPage.at > e.at) {
+      e.t = nextPage.at - e.at;
+      e.tEst = true;
+    }
   });
   // A visit always starts with a page view in the handoff model.
-  if (!ev.length || ev[0].k !== 'page') ev.unshift({ k: 'page', p: ev[0] ? ev[0].p : '/', at: 0 });
+  if (!ev.length || ev[0].k !== 'page') ev.unshift({ k: 'page', p: ev[0] ? ev[0].p : '/', at: 0, synth: true });
   const ref = ev[0].ref || '';
   ev.forEach((e) => delete e.ref);
   return { id: String(id).slice(0, 6), fullId: id, day, hour: when.hour, minute: when.minute, start, dev, ab, ref, ev };
@@ -177,7 +192,16 @@ function rebuild() {
     list.push(x);
     byId.set(x.raw[0], list);
   }
-  ds.visits = Array.from(byId.values()).map((parts) => decodeVisit(parts, todayNum)).filter((v) => v.day >= 0 && v.day < 800);
+  const visits = Array.from(byId.values()).map((parts) => decodeVisit(parts, todayNum)).filter((v) => v.day >= 0);
+  // Ensure ds.dates covers every loaded visit day (even beyond the initial 800 days).
+  const maxDay = visits.reduce((m, v) => Math.max(m, v.day), 0);
+  if (maxDay >= ds.dates.length) {
+    const base = ds.dates[0];
+    for (let d = ds.dates.length; d <= maxDay; d++) {
+      ds.dates[d] = new Date(base.getFullYear(), base.getMonth(), base.getDate() - d);
+    }
+  }
+  ds.visits = visits;
   ds.now = new Date();
   DS = ds;
   version++;
@@ -185,6 +209,24 @@ function rebuild() {
 }
 
 const utcDay = (t) => new Date(t).toISOString().slice(0, 10);
+
+async function readJsonStrict(r, fallbackErr) {
+  const ct = (r.headers.get('content-type') || '').toLowerCase();
+  const text = await r.text();
+  if (!r.ok) {
+    let msg = fallbackErr;
+    try { const parsed = JSON.parse(text); if (parsed && parsed.error) msg = parsed.error; } catch { /* ignore */ }
+    throw new Error(msg);
+  }
+  if (!ct.includes('json') && /^\s*</.test(text)) {
+    throw new Error('Endpoint analytiky nevrací JSON (v lokálním Vite nejsou spuštěny Netlify Functions).');
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(fallbackErr);
+  }
+}
 
 /** Fetch UTC days [from, to] in chunks of ≤ 31 days through the admin proxy. */
 async function fetchDays(from, to, force) {
@@ -199,8 +241,7 @@ async function fetchDays(from, to, force) {
   for (let i = 0; i < want.length; i += 31) chunks.push([want[i], want[Math.min(i + 30, want.length - 1)]]);
   for (const [f, t] of chunks) {
     const r = await fetch(`/.netlify/functions/visits?from=${f}&to=${t}`, { credentials: 'same-origin' });
-    const body = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(body.error || 'Statistiku se nepodařilo načíst.');
+    const body = await readJsonStrict(r, 'Statistiku se nepodařilo načíst.');
     for (const day of body.days || []) {
       for (const k of Array.from(visitsByKey.keys())) if (k.startsWith(day.day + '|')) visitsByKey.delete(k);
       (day.visits || []).forEach((raw) => visitsByKey.set(day.day + '|' + raw[0], { raw, strings: day.strings }));
@@ -214,10 +255,18 @@ let catalogLoaded = false;
 async function loadCatalog() {
   if (catalogLoaded) return;
   const r = await fetch('/.netlify/functions/visits?catalog=1', { credentials: 'same-origin' });
-  const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(body.error || 'Katalog článků se nepodařilo načíst.');
+  const body = await readJsonStrict(r, 'Katalog článků se nepodařilo načíst.');
   setCatalog(body);
   catalogLoaded = true;
+}
+
+function getCatalogMeta() {
+  return {
+    loaded: catalogLoaded,
+    tours: TOURS,
+    articles: ARTICLES,
+    aliases: { blog: { ...ALIAS.blog }, tours: { ...ALIAS.tours } },
+  };
 }
 
 /**
@@ -337,5 +386,5 @@ function activeVisits(minutes) {
   return ds.visits.filter((v) => v.day <= 1 && v.start + (v.ev.length ? v.ev[v.ev.length - 1].at || 0 : 0) >= cut);
 }
 
-const api = { TOURS, ARTICLES, ART, TOUR, GOALS, GOAL_META, GOAL_L, CATS, CAT_L, AREAS, pageName, pageKind, areaName, clickLabel, dataset, aggregate, sessions, srcGroup, happened, nowMinute, ensure, activeVisits, version };
+const api = { TOURS, ARTICLES, ART, TOUR, GOALS, GOAL_META, GOAL_L, CATS, CAT_L, AREAS, pageName, pageKind, areaName, clickLabel, dataset, aggregate, sessions, srcGroup, happened, nowMinute, ensure, activeVisits, getCatalogMeta, version };
 export default api;

@@ -7,6 +7,7 @@
  * smaller than 16px and every tap target is at least 48px high.
  */
 
+import { LegalLinks } from '../PrivacyControls';
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
@@ -215,10 +216,7 @@ export function HomeFooter() {
       </div>
       <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 font-hanken text-base text-ink-mute">
         <span>© {new Date().getFullYear()} Ing. Zuzana Manová</span>
-        <span className="flex gap-6">
-          <Link href="/privacy" className="flex min-h-[48px] items-center text-inherit no-underline hover:underline">{tx('footer.privacy')}</Link>
-          <Link href="/terms" className="flex min-h-[48px] items-center text-inherit no-underline hover:underline">{tx('footer.terms')}</Link>
-        </span>
+        <LegalLinks />
       </div>
       <Wordmark className="mt-4" />
     </div>

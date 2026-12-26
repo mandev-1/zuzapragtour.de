@@ -12,6 +12,7 @@
  * Layout lives in src/styles/journal-index.css.
  */
 
+import { LegalLinks } from './PrivacyControls';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -435,6 +436,7 @@ const Blog: React.FC = () => {
             {de ? 'Tour anfragen' : 'Request a tour'}
           </Link>
         </aside>
+        <div className="my-8 font-hanken text-ink"><LegalLinks /></div>
       </div>
     </div>
   );

@@ -54,14 +54,15 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
 
   const post = page ?? blogPosts.find((p: any) => p.slug === slug || p.slugDe === slug);
 
-  const isJournal = !!post?.isJournal;
   const rawContent = post?.contentKey ? postText(post.contentKey, language) : '';
-  const processedContent = React.useMemo(() => injectHeadingIds(rawContent), [rawContent]);
+  const processedContent = React.useMemo(() =>
+    // Keep iframe URLs inert in the static HTML, before hydration or lazy loading.
+    injectHeadingIds(rawContent).replace(/(<iframe\b[^>]*?\s)src=/gi, '$1data-external-src='), [rawContent]);
 
   const contentRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
-    if (isJournal) mountJournalMaps(contentRef.current);
-  }, [processedContent, isJournal]);
+    mountJournalMaps(contentRef.current, de);
+  }, [processedContent, de]);
 
   if (!post) {
     notFound();

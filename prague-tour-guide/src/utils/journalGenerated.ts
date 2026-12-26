@@ -4,6 +4,77 @@ import type { BlogPost } from './blogData';
 
 export const journalPosts: BlogPost[] = [
   {
+    "id": "j-prag-kostenlos-fahren-ab-65",
+    "slug": "prag-kostenlos-fahren-ab-65",
+    "titleKey": "journal.prag-kostenlos-fahren-ab-65.title",
+    "excerptKey": "journal.prag-kostenlos-fahren-ab-65.excerpt",
+    "dateKey": "journal.prag-kostenlos-fahren-ab-65.date",
+    "date": "2026-12-26",
+    "image": "/images/web/blog-prague-tram-with-prague-castle.webp",
+    "ogImage": "/images/blog-prague-tram-with-prague-castle.jpg",
+    "contentKey": "journal.prag-kostenlos-fahren-ab-65.content",
+    "titleHtmlDe": "Ab 65 kostenlos durch Prag – <em>reicht der Personalausweis?</em>",
+    "author": "Ing. Zuzana Manová",
+    "tags": [],
+    "tagsDe": [
+      "Prag ab 65",
+      "ÖPNV Prag",
+      "Senioren Prag",
+      "Flughafen Prag",
+      "Straßenbahn 23",
+      "Prager Burg"
+    ],
+    "language": "de",
+    "isJournal": true,
+    "category": "Reiseplanung",
+    "kickerKey": "journal.prag-kostenlos-fahren-ab-65.kicker",
+    "heroCapKey": "journal.prag-kostenlos-fahren-ab-65.heroCap",
+    "heroCredit": "Denisa-Elena Ficau / Unsplash",
+    "sourcesKey": "journal.prag-kostenlos-fahren-ab-65.sources",
+    "dekKey": "journal.prag-kostenlos-fahren-ab-65.dek",
+    "seo": {
+      "de": {
+        "title": "Prag ab 65 – kostenlos mit Tram, Metro und Bus",
+        "description": "Ab 65 fahren Sie in Prag mit dem Personalausweis kostenlos. Wann Sie am Flughafen und in der Tram doch zahlen und welche Tickets sich mit 60 bis 64 lohnen."
+      }
+    },
+    "faq": {
+      "de": [
+        {
+          "q": "Gilt die Freifahrt auch für Urlauber aus Österreich und der Schweiz?",
+          "a": "Ja. Entscheidend ist Ihr Alter. Ein gültiger Reisepass genügt. Sie brauchen weder einen Wohnsitz in Prag noch einen Rentenbescheid."
+        },
+        {
+          "q": "Mein Ausweis liegt im Hotelsafe. Kann ich trotzdem kostenlos fahren?",
+          "a": "Wenn Sie keinen anderen anerkannten Altersnachweis dabeihaben, kaufen Sie vor der Fahrt eine Fahrkarte zum vollen Preis. Das gilt auch für die Ermäßigung von 60 bis 64 Jahren."
+        },
+        {
+          "q": "Fährt mein Koffer am Flughafen ebenfalls kostenlos mit?",
+          "a": "In der Linie 59 und der Metro ist Gepäck bis 25 × 45 × 70 cm kostenlos. Für einen größeren Koffer kostet der Gepäckschein regulär 25 Kč auf Papier oder 23 Kč in der App. Mit einer gültigen Prager Tageskarte ist ein großes Gepäckstück auf dieser Strecke inbegriffen."
+        },
+        {
+          "q": "Wie weit gilt die Freifahrt bei einem Ausflug ins Umland?",
+          "a": "Sie gilt im Prager Tarifgebiet (P, 0 und B). Für die Außenzonen des Prager Verkehrsverbunds PID brauchen Sie eine Fahrkarte. Ab 65 zahlen Sie dort in der Regel den halben Preis. Mit 60 bis 64 zahlen Sie für die Außenzonen den regulären Tarif."
+        }
+      ]
+    },
+    "layout": "v2",
+    "datePrefix": true,
+    "readMinutes": 4,
+    "heroAlt": {
+      "de": "Rot-weiße Straßenbahn der Linie 23 mit dem Zielschild Královka auf der Prager Kleinseite"
+    },
+    "heroLook": {
+      "pos": "center 56%",
+      "maxH": 590
+    },
+    "floatingCta": true,
+    "sourcesTitle": {
+      "de": "Fahrpreise und Wege zum Nachlesen"
+    },
+    "hasCtaBlock": true
+  },
+  {
     "id": "j-prag-besichtigen-stadtfuehrer",
     "slug": "prag-besichtigen-stadtfuehrer",
     "titleKey": "journal.prag-besichtigen-stadtfuehrer.title",
@@ -671,6 +742,31 @@ export const journalPages: BlogPost[] = [
 ];
 
 export const journalContent: Record<string, { de?: string; en?: string }> = {
+  "journal.prag-kostenlos-fahren-ab-65.title": {
+    "de": "Ab 65 kostenlos durch Prag – <em>reicht der Personalausweis?</em>"
+  },
+  "journal.prag-kostenlos-fahren-ab-65.excerpt": {
+    "de": "Sie sind 67, Ihre Begleitung ist 63. Wer braucht am Flughafen eine Fahrkarte? Und welche der alten roten Straßenbahnen bringt Sie kostenlos zur Burg?"
+  },
+  "journal.prag-kostenlos-fahren-ab-65.date": {
+    "de": "26. Dezember 2026",
+    "en": "26. Dezember 2026"
+  },
+  "journal.prag-kostenlos-fahren-ab-65.content": {
+    "de": "<p class=\"lead\">Sie sind 67, Ihre Begleitung ist 63. Sie kommen am Flughafen in Prag an, haben beide nur einen kleinen Rucksack dabei und möchten zum Hotel in der Altstadt. Wie viele Fahrkarten ziehen Sie am Automaten? <strong>Eine einzige für 25 Kč.</strong></p>\n<h2 class=\"j-section\" id=\"flughafen\">Mit der Linie 59 vom Flughafen in die Altstadt</h2>\n<p>Für Ihre Begleitung wählen Sie am Automaten die ermäßigte Papierfahrkarte für <strong>90 Minuten</strong>. Auf Tschechisch heißt „ermäßigt“ <em>zvýhodněné</em>. Sie selbst können den Geldbeutel gleich wieder einstecken. Nur Ihren Ausweis sollten Sie griffbereit haben.</p>\n<ol><li>Nehmen Sie am Terminal den <strong>Oberleitungsbus 59</strong> bis zur Endstation <strong>Nádraží Veleslavín</strong>. Ihre Begleitung stempelt die Papierfahrkarte gleich beim Einsteigen ab.</li><li>Folgen Sie dort dem grünen A zur Metro. Mit der bereits abgestempelten Karte können Sie innerhalb der 90 Minuten umsteigen. Ein zweiter Stempel macht sie ungültig.</li><li>Für die Altstadt steigen Sie an der Station <strong>Staroměstská</strong> aus. Vom Flughafen bis hierher dauert die Fahrt ungefähr 35 Minuten.</li></ol>\n<p>Sind Sie beide schon 65, können Sie direkt zur Haltestelle gehen. Bei einer Kontrolle zeigt jeder den eigenen Personalausweis oder Reisepass vor. Sie brauchen dafür weder eine App noch eine Prager Kundenkarte.</p>\n<div class=\"callout-box callout-box--tip\"><p class=\"callout-box__label\">Wenn Ihr Hotel am Hauptbahnhof liegt</p><div class=\"callout-box__text\">Der <strong>Airport Express (AE)</strong> fährt ohne Umsteigen zum Hauptbahnhof. Das kann mit schweren Koffern angenehm sein. Für diese direkte Verbindung zahlen Sie auch mit 65 oder 75 Jahren <strong>200 Kč pro Person</strong>. Für das Paar aus meinem Beispiel sind das 400 Kč.</div></div>\n<h2 class=\"j-section\" id=\"fahrkarten\">Welche Fahrkarte lohnt sich mit 60 bis 64 Jahren?</h2>\n<p>Wenn ich mit Gästen einen Tag in Prag plane, zähle ich zuerst die Fahrten. Wer morgens mit der Tram zur Burg fährt, durch die Kleinseite zur Karlsbrücke spaziert und erst nach dem Abendessen wieder einsteigt, braucht oft nur zwei kurze Fahrkarten.</p>\n<div class=\"facts-table facts-table--v2\"><p class=\"facts-table__header\">Ermäßigte Fahrkarten für Prag von 60 bis 64 Jahren</p><div class=\"facts-table__row\"><div class=\"facts-table__k\">30 Minuten</div><div class=\"facts-table__v\">19 Kč auf Papier · 18 Kč in der App</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">90 Minuten</div><div class=\"facts-table__v\">25 Kč auf Papier · 23 Kč in der App</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">24 Stunden</div><div class=\"facts-table__v\">75 Kč auf Papier · 70 Kč in der App</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">72 Stunden</div><div class=\"facts-table__v\">Keine ermäßigte Karte</div></div><p class=\"facts-table__note\">Stand Dezember 2026. Die App heißt PID Lítačka. Nehmen Sie auch zur ermäßigten Fahrkarte Ihren Ausweis mit.</p></div>\n<p>Bleiben beide Fahrten jeweils unter 30 Minuten, zahlen Sie auf Papier zusammen <strong>38 Kč</strong>. Ab vier solchen Fahrten in 24 Stunden ist die Tageskarte günstiger. Und wenn Sie für drei volle Tage planen? Drei ermäßigte Tageskarten kosten auf Papier <strong>225 Kč</strong>. Die reguläre 72-Stunden-Karte kostet 350 Kč.</p>\n<aside class=\"j-inline-cta\" data-track-section=\"mobile-inline\"><div class=\"j-inline-cta__who\"><img src=\"/images/hero/zuzana-avatar-192.jpg\" alt=\"\"><div><div class=\"j-inline-cta__t\">Diese Orte mit Zuzana sehen</div><div class=\"j-inline-cta__s\">Privat, auf Deutsch, in Ihrem Tempo</div></div></div><a class=\"j-inline-cta__main\" href=\"/book#contact-title\">Unverbindlich anfragen</a><div class=\"j-inline-cta__row\"><a href=\"https://wa.me/420721231933\">WhatsApp</a><a href=\"mailto:zuzanamanova@email.cz\">E-Mail</a></div></aside>\n<h2 class=\"j-section\" id=\"burg\">Mit der alten Straßenbahn zur Prager Burg</h2>\n<p>Für die Fahrt zur Burg empfehle ich Ihnen einen Fensterplatz auf der rechten Seite. Steigen Sie am Nationaltheater (<strong>Národní divadlo</strong>) in die <strong>23 Richtung Královka</strong>. Sobald die Bahn auf die Brücke fährt, sehen Sie flussabwärts die Karlsbrücke und darüber die Burg. Ein paar Minuten später hält die Bahn mitten auf dem Kleinseitner Ring.</p>\n<p>So schön der Platz ist, hier würde ich sitzen bleiben. Hinter der Station <strong>Malostranská</strong> nimmt Ihnen die Straßenbahn den steilsten Teil des Weges ab. Steigen Sie erst bei <strong>Pražský hrad</strong> aus. Über die Pulverbrücke sind es von dort etwa fünf Minuten bis zum Brunnen im zweiten Burghof.</p>\n<p>Die alten Wagen der 23 haben Stufen. Wenn Ihnen ein niedriger Einstieg lieber ist, nehmen Sie eine im Fahrplan als Niederflurbahn gekennzeichnete <strong>22</strong> zur selben Haltestelle. Für beide Linien gilt der normale Stadttarif. Die historische Rundfahrt mit der <strong>42</strong> kostet dagegen auch ab 65 extra.</p>\n<div class=\"callout-box callout-box--tip\"><p class=\"callout-box__label\">Mein Tipp für den Rückweg</p><div class=\"callout-box__text\">Wer ungern bergab geht, kann nach der <a href=\"/tours/prager-burg\">Führung durch die Prager Burg</a> zur Haltestelle Pražský hrad zurückgehen. Fahren Sie bis <strong>Malostranské náměstí</strong>. Von dort führt die Mostecká direkt zum Brückenturm der Karlsbrücke. So sparen Sie sich auch die lange Schlosstreppe hinunter.</div></div>\n<h2 class=\"j-section\" id=\"fragen\">Was gilt bei einer Kontrolle und bei Ausflügen?</h2>\n<div class=\"j-faq j-faq--v2\"><div class=\"j-faq__item\"><h3 class=\"j-faq__q\">Gilt die Freifahrt auch für Urlauber aus Österreich und der Schweiz?</h3><p class=\"j-faq__a\">Ja. Entscheidend ist Ihr Alter. Ein gültiger Reisepass genügt. Sie brauchen weder einen Wohnsitz in Prag noch einen Rentenbescheid.</p></div><div class=\"j-faq__item\"><h3 class=\"j-faq__q\">Mein Ausweis liegt im Hotelsafe. Kann ich trotzdem kostenlos fahren?</h3><p class=\"j-faq__a\">Wenn Sie keinen anderen anerkannten Altersnachweis dabeihaben, kaufen Sie vor der Fahrt eine Fahrkarte zum vollen Preis. Das gilt auch für die Ermäßigung von 60 bis 64 Jahren.</p></div><div class=\"j-faq__item\"><h3 class=\"j-faq__q\">Fährt mein Koffer am Flughafen ebenfalls kostenlos mit?</h3><p class=\"j-faq__a\">In der Linie 59 und der Metro ist Gepäck bis 25 × 45 × 70 cm kostenlos. Für einen größeren Koffer kostet der <a href=\"https://pid.cz/en/luggage-and-dogs/\">Gepäckschein</a> regulär 25 Kč auf Papier oder 23 Kč in der App. Mit einer gültigen Prager Tageskarte ist ein großes Gepäckstück auf dieser Strecke inbegriffen.</p></div><div class=\"j-faq__item\"><h3 class=\"j-faq__q\">Wie weit gilt die Freifahrt bei einem Ausflug ins Umland?</h3><p class=\"j-faq__a\">Sie gilt im Prager Tarifgebiet (P, 0 und B). Für die Außenzonen des Prager Verkehrsverbunds PID brauchen Sie eine Fahrkarte. Ab 65 zahlen Sie dort in der Regel den halben Preis. Mit 60 bis 64 zahlen Sie für die Außenzonen den regulären Tarif.</p></div></div>\n<aside class=\"j-cta\" data-track-section=\"article-cta\"><div class=\"j-cta__body\"><div class=\"j-cta__title\">Wie viel möchten Sie zu Fuß gehen?</div><p class=\"j-cta__text\">Schreiben Sie mir, wo Sie in Prag wohnen und was Sie gern sehen würden. Für Ihre private Führung auf Deutsch schlage ich Ihnen einen Treffpunkt und einen Weg vor, der zu Ihrem Tempo passt.</p></div><a class=\"j-cta__btn\" href=\"/book#contact-title\">Private Führung anfragen</a></aside>\n<section class=\"j-links\" data-track-section=\"related\"><h2 class=\"j-links__title\">Weiterlesen</h2><div class=\"j-links__list\"><a href=\"/blog/prague-visitor-pass-lohnt-sich-nicht\">Fünf Gründe, die gegen den Prague Visitor Pass sprechen</a><a href=\"/blog/was-man-in-prag-nicht-tun-sollte\">Was man in Prag nicht tun sollte</a></div></section>"
+  },
+  "journal.prag-kostenlos-fahren-ab-65.kicker": {
+    "de": "Öffentliche Verkehrsmittel in Prag"
+  },
+  "journal.prag-kostenlos-fahren-ab-65.dek": {
+    "de": "Ja, Ihr deutscher Personalausweis genügt. Ab dem 65. Geburtstag fahren Sie in Prag kostenlos mit Metro, Straßenbahn und Stadtbus. Schon am Flughafen kommt es allerdings darauf an, in welchen Bus Sie steigen."
+  },
+  "journal.prag-kostenlos-fahren-ab-65.heroCap": {
+    "de": "Achten Sie auf die kleine Zahl über der Windschutzscheibe. In der 23 fahren Sie ab 65 kostenlos, in der historischen Linie 42 brauchen Sie eine eigene Fahrkarte."
+  },
+  "journal.prag-kostenlos-fahren-ab-65.sources": {
+    "de": "<li>Prager Verkehrsverbund (PID) · <a href=\"https://pid.cz/en/discounts/\">Altersnachweise und Ermäßigungen</a> · <a href=\"https://pid.cz/jizdne-a-tarif/\">Preise für Papier- und App-Tickets</a></li><li>PID · <a href=\"https://pid.cz/en/travel-information/airport-and-stations/\">Flughafenverbindungen und Entwertung</a> · <a href=\"https://pid.cz/en/luggage-and-dogs/\">Gepäckbestimmungen</a></li><li>Prager Verkehrsbetriebe (DPP) · <a href=\"https://www.dpp.cz/en/entertainment-and-experience/dpp-history/nostalgic-line-no-23\">Linie 23</a> · <a href=\"https://www.dpp.cz/en/entertainment-and-experience/dpp-history/historic-tram-lines-nos-42-and-43\">Linie 42</a> · PID · <a href=\"https://pid.cz/en/trams/\">Niederflurbahnen</a></li><li>Prager Burg · <a href=\"https://www.hrad.cz/de/prager-burg-fur-besucher/wie-gelangt-man-zur-burg\">Wege von den Haltestellen zu den Burghöfen</a></li>"
+  },
   "journal.prag-besichtigen-stadtfuehrer.title": {
     "de": "Prag besichtigen: Stadtführer, Reiseführer oder Besichtigungsfahrt?"
   },

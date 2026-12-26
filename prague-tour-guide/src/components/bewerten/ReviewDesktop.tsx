@@ -1,5 +1,6 @@
 'use client';
 
+import { LegalLinks } from '../PrivacyControls';
 import React from 'react';
 import Link from 'next/link';
 import { Covered_By_Your_Grace } from 'next/font/google';
@@ -142,8 +143,7 @@ export function ReviewDesktop({ chips, selected, onToggle, suggestion, onCopy, c
       <footer className="relative flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] opacity-80">
         <a href={`tel:${BRAND.phoneRaw}`} className="text-current no-underline hover:text-current hover:underline">{BRAND.phone}</a>
         <a href={`mailto:${BRAND.email}`} className="text-current no-underline hover:text-current hover:underline">{BRAND.email}</a>
-        <Link href="/privacy" className="text-current no-underline hover:text-current hover:underline">Datenschutz</Link>
-        <Link href="/terms" className="text-current no-underline hover:text-current hover:underline">AGB</Link>
+        <LegalLinks />
       </footer>
     </div>
   );

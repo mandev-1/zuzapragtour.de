@@ -1,23 +1,9 @@
-/**
- * Click & user-flow analytics (own, anonymous, no third parties).
- *
- * Every page view, every click on a link or button, every sent form, every
- * copied e-mail address or phone number and — when
- * a page is left — how long it was visible and how far an article was read are
- * sent to netlify/functions/track.mjs; the admin dashboard "Kliky a poptávky"
- * builds its numbers, paths and per-visit timelines from them.
- *
- * Privacy: no cookies, no IP addresses, no user agents, no cross-visit
- * identity. A visit is one browser tab: a random ID kept in sessionStorage,
- * which the browser deletes when the tab is closed.
- *
- * Own visits: open any page with `?track=off` once per device/browser to stop
- * counting yourself (`?track=on` undoes it).
- */
+import { mayMeasure } from './consent';
+
+/** Opt-in, per-tab visit timelines for the first-party dashboard. */
 export type TrackKind = 'page' | 'click' | 'enquiry' | 'leave' | 'copy';
 export type ClickCategory = 'whatsapp' | 'phone' | 'email' | 'form' | 'tour' | 'anchor' | 'nav' | 'external' | 'button';
 
-const OPT_OUT_KEY = 'zpt_notrack';
 const VISIT_KEY = 'zpt_visit';
 const MOBILE_MAX = 899;
 
@@ -47,17 +33,7 @@ function nextSeq(): { id: string; n: number } {
   return out;
 }
 
-/** True on devices where the owner opened `?track=off`. */
-export function trackingOff(): boolean {
-  try {
-    const flag = new URLSearchParams(window.location.search).get('track');
-    if (flag === 'off') localStorage.setItem(OPT_OUT_KEY, '1');
-    if (flag === 'on') localStorage.removeItem(OPT_OUT_KEY);
-    return localStorage.getItem(OPT_OUT_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
+export function forgetVisit() { memory = null; }
 
 /**
  * Send one event and return its sequence number (-1 when not sent). `cat` and
@@ -69,7 +45,8 @@ export function track(
   kind: TrackKind,
   data: { cat?: string; label?: string; area?: string; ref?: string; path?: string; seconds?: number; depth?: number } = {},
 ): number {
-  if (typeof window === 'undefined' || navigator.webdriver || trackingOff()) return -1;
+  if (!mayMeasure()) return -1;
+  const root = document.documentElement.dataset; // A/B variant set by ab-tours edge fn / AbToursTracker
   const { id, n } = nextSeq();
   const body = JSON.stringify({
     s: id,
@@ -80,6 +57,7 @@ export function track(
     a: (data.area ?? data.ref ?? '').slice(0, 40),
     p: (data.path ?? window.location.pathname).slice(0, 80),
     d: window.innerWidth <= MOBILE_MAX ? 'm' : 'd',
+    v: root.abToursQa ? '' : root.abTours || '',
     ...(kind === 'leave' ? { t: Math.round(data.seconds ?? 0), dp: data.depth ?? 0 } : {}),
   });
   try {
@@ -116,7 +94,7 @@ export function areaOf(el: Element): string {
 /** Category + readable label of a clicked link or button, or null for non-interactive clicks. */
 export function describeClick(target: EventTarget | null): { cat: ClickCategory; label: string; area: string } | null {
   const el = (target as Element | null)?.closest?.('a[href], button, [role="button"]');
-  if (!el) return null;
+  if (!el || el.closest('[data-no-track]')) return null;
   const named = (el.closest('[data-track]') as HTMLElement | null)?.dataset.track;
   const text = named || el.getAttribute('aria-label') || visibleText(el);
   const area = areaOf(el);

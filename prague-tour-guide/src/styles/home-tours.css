@@ -1,45 +1,63 @@
 /* Homepage tours from 900px up (src/components/home-tours). */
 
+/* ── A/B visibility before hydration (src/config/abTours.ts) ──
+   The Netlify edge function sets data-ab-tours="a|b" on <html> before the first
+   paint. Without it (crawlers, no-JS) Bühne (b) is shown so all six tour names stay visible. */
+.ab-tours-panel[data-ab-panel='a'] { display: none; }
+html[data-ab-tours='a'] .ab-tours-panel[data-ab-panel='a'] { display: block; }
+html[data-ab-tours='a'] .ab-tours-panel[data-ab-panel='b'] { display: none; }
+
+/* ── Both versions: the section stays on screen while the page scrolls through the tours ──
+   scrollStory.ts writes the variables; these values show the first tour. */
+.story { --pos: 0; --in: 1; --o0: 1; --o1: 0; --o2: 0; --o3: 0; --o4: 0; --o5: 0; }
+.story-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  overflow: clip; /* focus can scroll a hidden box, not a clipped one */
+}
+/* In a very low window and with reduced motion it is an ordinary section: the mouse and the keyboard open the tours. */
+@media (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .story { height: calc(100vh + 5.7 * clamp(240px, 36vh, 400px)); }
+  .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+}
+
 /* ── Leporello: a strip of photos folded in a zigzag; the open panel lies flat ──
    Every panel is as wide as an open one, clipped and moved by the shares --g0…--g5.
    Only transforms and clips change, so opening never moves the layout. */
-@property --g0 { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --g1 { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --g2 { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --g3 { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --g4 { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --g5 { syntax: '<number>'; inherits: true; initial-value: 1; }
-
-/* The boxes of closed panels reach past the page. Clip can't be scrolled by focus, hidden can. */
-.lep-section { overflow: hidden; overflow: clip; }
+.lep-pin { gap: clamp(0.9rem, 2.5vh, 1.75rem); padding-block: calc(76px + clamp(0.75rem, 3vh, 2.25rem)) clamp(1rem, 3vh, 2.25rem); }
 .lep {
   --pad: clamp(1.5rem, 3vw, 3.5rem);
   --strip: calc(min(100vw, 1760px) - 2 * var(--pad));
-  --grow: 2.2;
-  --parts: 4.2; /* one open panel and two closed */
-  --open: calc(var(--strip) * var(--grow) / var(--parts));
-  --closed: calc(var(--strip) / var(--parts));
-  --fold: 14px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --g0: 1; --g1: 1; --g2: 1; --g3: 1; --g4: 1; --g5: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  --grow: 7; /* width of the open panel, in closed ones */
+  --open: calc(var(--strip) * var(--grow) / (var(--grow) + 5));
+  --closed: calc(var(--strip) / (var(--grow) + 5));
+  --unfold: calc(0.8 + 0.2 * var(--in));
+  --fold: calc(14px + 34px * (1 - var(--in)));
+  --g0: calc(1 + (var(--grow) - 1) * var(--o0));
+  --g1: calc(1 + (var(--grow) - 1) * var(--o1));
+  --g2: calc(1 + (var(--grow) - 1) * var(--o2));
+  --g3: calc(1 + (var(--grow) - 1) * var(--o3));
+  --g4: calc(1 + (var(--grow) - 1) * var(--o4));
+  --g5: calc(1 + (var(--grow) - 1) * var(--o5));
+  --sum: calc(var(--g0) + var(--g1) + var(--g2) + var(--g3) + var(--g4) + var(--g5));
   position: relative;
   isolation: isolate;
+  flex: 1 1 clamp(420px, 66vh, 700px);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
   max-width: 1760px;
-  margin-inline: auto;
-  padding-inline: var(--pad);
-  transition: --g0 0.9s var(--ease), --g1 0.9s var(--ease), --g2 0.9s var(--ease), --g3 0.9s var(--ease), --g4 0.9s var(--ease), --g5 0.9s var(--ease);
+  max-height: 800px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  list-style: none;
 }
 /* Without the width of a scrollbar, which 100vw includes */
 @supports (width: 1cqw) { .lep { --strip: 100cqw; container-type: inline-size; } }
-.lep[data-open='0'] { --g0: var(--grow); }
-.lep[data-open='1'] { --g1: var(--grow); }
-.lep[data-open='2'] { --g2: var(--grow); }
-.lep[data-open='3'] { --g3: var(--grow); }
-.lep[data-open='4'] { --g4: var(--grow); }
-.lep[data-open='5'] { --g5: var(--grow); }
+@media (min-width: 1200px) { .lep { --grow: 3.4; } }
 /* The strip stands on the page: a soft shadow under its lower edge. */
 .lep::after {
   position: absolute;
@@ -51,44 +69,27 @@
   border-radius: 50%;
   background: rgba(52, 32, 18, 0.5);
   filter: blur(20px);
+  transform: scaleX(var(--unfold));
   content: '';
 }
 
-.lep-row {
-  --lead: 0;
-  --sum: calc(var(--a) + var(--b) + var(--c));
-  position: relative;
-  height: clamp(400px, 56vh, 520px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.lep-row:nth-child(1) { --a: var(--g0); --b: var(--g1); --c: var(--g2); }
-.lep-row:nth-child(2) { --a: var(--g3); --b: var(--g4); --c: var(--g5); }
 .lep-fold {
-  --wd: calc(var(--strip) * var(--g) / var(--sum));
-  --cut: calc((var(--open) - var(--wd)) / 2);
+  --share: calc(var(--unfold) * (1 + (var(--grow) - 1) * var(--o)) / var(--sum) * (var(--grow) + 5) / var(--grow)); /* visible part of the panel */
+  --cut: calc(var(--open) * (1 - var(--share)) / 2);
   position: absolute;
   inset-block: 0;
-  left: 0;
+  left: var(--pad);
   width: calc(var(--open) + 1px); /* 1px under the next panel, so no gap can shine through */
-  transform: translateX(calc(var(--strip) * (var(--lead) + var(--before)) / var(--sum) - var(--cut)));
+  transform: translateX(calc(var(--strip) * ((1 - var(--unfold)) / 2 + var(--unfold) * var(--before) / var(--sum)) - var(--cut)));
 }
-.lep-fold:nth-child(1) { --g: var(--a); --before: 0; }
-.lep-fold:nth-child(2) { --g: var(--b); --before: var(--a); }
-.lep-fold:nth-child(3) { --g: var(--c); --before: calc(var(--a) + var(--b)); }
-@media (min-width: 1200px) {
-  .lep {
-    --grow: 3.4;
-    --parts: 8.4; /* one open panel and five closed */
-    --fold: 18px;
-    display: block;
-    height: clamp(560px, 72vh, 720px);
-  }
-  .lep-row { --sum: calc(var(--g0) + var(--g1) + var(--g2) + var(--g3) + var(--g4) + var(--g5)); display: contents; }
-  .lep-row:nth-child(2) { --lead: calc(var(--g0) + var(--g1) + var(--g2)); }
-  .lep-fold { left: var(--pad); }
-}
+.lep-fold:nth-child(1) { --o: var(--o0); --before: 0; }
+.lep-fold:nth-child(2) { --o: var(--o1); --before: var(--g0); }
+.lep-fold:nth-child(3) { --o: var(--o2); --before: calc(var(--g0) + var(--g1)); }
+.lep-fold:nth-child(4) { --o: var(--o3); --before: calc(var(--g0) + var(--g1) + var(--g2)); }
+.lep-fold:nth-child(5) { --o: var(--o4); --before: calc(var(--g0) + var(--g1) + var(--g2) + var(--g3)); }
+.lep-fold:nth-child(6) { --o: var(--o5); --before: calc(var(--sum) - var(--g5)); }
+.lep-fold[data-side='front'] { clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) var(--fold), calc(100% - var(--cut)) calc(100% - var(--fold)), var(--cut) 100%); }
+.lep-fold[data-side='back'] { clip-path: polygon(var(--cut) var(--fold), calc(100% - var(--cut)) 0, calc(100% - var(--cut)) 100%, var(--cut) calc(100% - var(--fold))); }
 
 .lep-link {
   position: absolute;
@@ -99,8 +100,6 @@
   color: #f5efe4;
 }
 .lep-link:hover { color: #f5efe4; }
-.lep-fold[data-side='front'] { clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) var(--fold), calc(100% - var(--cut)) calc(100% - var(--fold)), var(--cut) 100%); }
-.lep-fold[data-side='back'] { clip-path: polygon(var(--cut) var(--fold), calc(100% - var(--cut)) 0, calc(100% - var(--cut)) 100%, var(--cut) calc(100% - var(--fold))); }
 /* An outline would lie under the photo */
 .lep-link:focus-visible { outline: none; }
 .lep-link:focus-visible::after { position: absolute; inset: 22px calc(var(--cut) + 12px); border: 4px solid #fdc34d; content: ''; }
@@ -112,126 +111,91 @@
 .lep-crease::before,
 .lep-crease::after { position: absolute; inset: 0; content: ''; }
 .lep-crease { background: linear-gradient(to top, rgba(20, 13, 10, 0.92) 0%, rgba(20, 13, 10, 0.5) 30%, rgba(20, 13, 10, 0) 62%); }
-.lep-crease::before,
-.lep-crease::after { transition: opacity 0.9s var(--ease); }
 /* Darker ground under the larger text of the open panel */
-.lep-crease::after { background: linear-gradient(to top, rgba(20, 13, 10, 0.5) 0%, rgba(20, 13, 10, 0.62) 34%, rgba(20, 13, 10, 0) 68%); opacity: 0; }
-.lep-fold[data-open='true'] .lep-crease::after { opacity: 1; }
+.lep-crease::after { background: linear-gradient(to top, rgba(20, 13, 10, 0.5) 0%, rgba(20, 13, 10, 0.62) 34%, rgba(20, 13, 10, 0) 68%); opacity: var(--o); }
 /* Light on the panels that face it, shade on the others, across the visible part */
-.lep-fold[data-side='front'] .lep-crease::before { background: linear-gradient(90deg, rgba(255, 248, 230, 0.22) var(--cut), rgba(255, 248, 230, 0.04) calc(var(--cut) + 0.22 * var(--wd)), rgba(0, 0, 0, 0.08) calc(var(--cut) + 0.55 * var(--wd)), rgba(0, 0, 0, 0.42) calc(var(--cut) + var(--wd))); }
-.lep-fold[data-side='back'] .lep-crease::before { background: linear-gradient(90deg, rgba(0, 0, 0, 0.56) var(--cut), rgba(0, 0, 0, 0.24) calc(var(--cut) + 0.45 * var(--wd)), rgba(0, 0, 0, 0.06) calc(var(--cut) + var(--wd))); }
-.lep-fold[data-open='true'] .lep-crease::before { opacity: 0.35; }
+.lep-crease::before { opacity: calc(1 - 0.65 * var(--o)); transform: scaleX(var(--share)); }
+.lep-fold[data-side='front'] .lep-crease::before { background: linear-gradient(90deg, rgba(255, 248, 230, 0.22), rgba(255, 248, 230, 0.04) 22%, rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0.42)); }
+.lep-fold[data-side='back'] .lep-crease::before { background: linear-gradient(90deg, rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.24) 45%, rgba(0, 0, 0, 0.06)); }
 
 .lep-label {
   position: absolute;
   bottom: 40px;
-  left: 18px;
-  width: calc(var(--closed) - 26px);
-  font-size: 1.5rem;
-  line-height: 1.12;
+  opacity: calc(1 - 4 * var(--o));
   translate: var(--cut) 0;
-  transition: opacity 0.3s ease 0.25s;
+}
+/* Narrow closed panels carry their names like the spines of German books, from the bottom up. */
+@media (max-width: 1199px) {
+  .lep-label { left: 0; font-size: 1.625rem; line-height: var(--closed); rotate: 180deg; white-space: nowrap; writing-mode: vertical-rl; }
+}
+@media (min-width: 1200px) {
+  .lep-label { left: 18px; width: calc(var(--closed) - 26px); font-size: clamp(1.375rem, 1.8vw, 2rem); line-height: 1.12; }
 }
 .lep-card {
   position: absolute;
-  bottom: 38px;
+  bottom: clamp(26px, 4.2vh, 38px);
   left: 30px;
   width: calc(var(--open) - 60px);
-  opacity: 0;
+  opacity: calc(2.5 * var(--o) - 1.5);
   translate: var(--cut) 0;
-  transform: translateY(14px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translateY(calc(14px * (1 - var(--o))));
 }
-@media (min-width: 1200px) { .lep-label { font-size: clamp(1.375rem, 1.8vw, 2rem); } }
-.lep-fold[data-open='true'] .lep-label { opacity: 0; transition-delay: 0s; transition-duration: 0.15s; }
-.lep-fold[data-open='true'] .lep-card { opacity: 1; transform: none; transition: opacity 0.5s ease 0.28s, transform 0.8s var(--ease) 0.28s; }
+@media (max-height: 699px) { .lep-note { display: none; } }
 
-/* ── Stage: the photo fades out where the list of tours begins, at every width ── */
-.stage-photo {
+/* ── Stage: a ticket glides down the list, the photo behind changes from below ── */
+.stage-pin { isolation: isolate; padding-block: calc(76px + clamp(0.5rem, 2vh, 2rem)) clamp(1rem, 4vh, 3rem); }
+.stage-photo { position: absolute; inset: 0 0 0 36vw; z-index: -1; overflow: hidden; opacity: calc(0.3 + 0.7 * var(--in)); }
+/* The photos fade into the ground where the list begins, at every width. */
+.stage-photo::after {
   /* End of the list, measured from the left edge of the photo (36vw) */
   --end: calc(max(0px, (100vw - 1240px) / 2) + clamp(1.5rem, 5vw, 5rem) + 582px - 36vw);
-  --fade: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.08) calc(var(--end) * 0.5), rgba(0, 0, 0, 0.21) var(--end), rgba(0, 0, 0, 0.37) calc(var(--end) + 60px), rgba(0, 0, 0, 0.59) calc(var(--end) + 120px), rgba(0, 0, 0, 0.79) calc(var(--end) + 180px), rgba(0, 0, 0, 0.94) calc(var(--end) + 240px), #000 calc(var(--end) + 310px));
-  -webkit-mask-image: var(--fade);
-  mask-image: var(--fade);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #1b1112, rgba(27, 17, 18, 0.92) calc(var(--end) * 0.5), rgba(27, 17, 18, 0.79) var(--end), rgba(27, 17, 18, 0.63) calc(var(--end) + 60px), rgba(27, 17, 18, 0.41) calc(var(--end) + 120px), rgba(27, 17, 18, 0.21) calc(var(--end) + 180px), rgba(27, 17, 18, 0.06) calc(var(--end) + 240px), rgba(27, 17, 18, 0) calc(var(--end) + 310px));
+  content: '';
+}
+/* The frame of a photo rises from below while the photo in it almost stands still.
+   The 2px hide fractions of a pixel: at the side of the fade and of the photo waiting below. */
+.stage-shot { position: absolute; inset: 0 0 0 2px; overflow: hidden; transform: translateY(calc((100% + 2px) * (1 - var(--r)))); will-change: transform; }
+.stage-shot picture { display: contents; }
+.stage-shot img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 112%;
+  object-fit: cover;
+  transform: translateY(calc(-83.9% * (1 - var(--r)) - 5.35% * (1 + var(--next))));
+  will-change: transform;
 }
 
-/* ── Salon: burgundy wall, brass picture rail, framed photos under small lamps ── */
-.salon {
-  background:
-    radial-gradient(75% 46% at 50% 12%, rgba(255, 206, 140, 0.13), transparent 72%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.016) 0 2px, transparent 2px 34px),
-    linear-gradient(#46161f, #2c0d13);
-}
-.salon-rail {
-  height: 7px;
-  margin-top: clamp(2.5rem, 5vh, 3.5rem);
-  background: linear-gradient(#f0dba9, #b58e4e 38%, #7c5b2b 72%, #4a3315);
-  box-shadow: 0 7px 12px rgba(0, 0, 0, 0.4);
-}
-.salon-wall { padding-top: 96px; clip-path: inset(0 -100vw -200px -100vw); }
-.salon-frame {
-  position: relative;
-  padding: 11px;
-  background: linear-gradient(135deg, #f0dba9 0%, #b98f4c 22%, #7f5c2a 48%, #c9a362 72%, #efd9a5 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 246, 214, 0.55),
-    inset 0 0 0 9px rgba(94, 64, 24, 0.22),
-    0 1px 0 #1d070b,
-    0 30px 44px -14px rgba(0, 0, 0, 0.72);
-}
-/* Two wires up to the rail; what is above the rail is cut off by the wall. */
-.salon-hung::before {
+.stage-list { --row: clamp(54px, 9.6vh, 90px); --stub: 196px; position: relative; width: min(100% + 1.25rem, 820px); margin: clamp(0.75rem, 2.8vh, 2rem) 0 0 -1.25rem; }
+.stage-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: center; height: var(--row); padding: 0 calc(var(--stub) + 1.5rem) 0 1.25rem; }
+/* Outside the ticket, which lies over the links */
+.stage-row:focus-visible { border-radius: 10px; outline: 3px solid #fdc34d; outline-offset: 3px; }
+.stage-card {
+  --perforation: calc(100% - var(--stub));
   position: absolute;
-  right: 22%;
-  bottom: 100%;
-  left: 22%;
-  height: 700px;
-  border: solid rgba(226, 198, 141, 0.55);
-  border-width: 0 1px;
-  content: '';
-}
-.salon-mat { padding: clamp(12px, 1.35vw, 20px); background: #f6efe0; box-shadow: inset 0 3px 8px rgba(70, 45, 15, 0.4), inset 0 0 0 1px rgba(70, 45, 15, 0.35); }
-.salon-photo { position: relative; overflow: hidden; box-shadow: 0 0 0 1px rgba(70, 45, 15, 0.45), 0 0 0 3px #fffaf0; }
-/* Lamp light over the frame and the wall around it, fading out above the lamp */
-.salon-frame::after {
-  position: absolute;
-  inset: -110px -70px -50px;
-  background: radial-gradient(52% 66% at 50% 96px, rgba(255, 221, 150, 0.62), rgba(255, 205, 120, 0.2) 48%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 100px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 100px);
-  mix-blend-mode: soft-light;
-  opacity: 0;
-  content: '';
+  inset: 0 0 auto;
+  height: var(--row);
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f8f2e6;
+  transform: translateY(calc(var(--pos) * var(--row)));
   pointer-events: none;
+  will-change: transform;
+  -webkit-mask: radial-gradient(circle 8px at var(--perforation) 0, transparent 96%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at var(--perforation) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 8px at var(--perforation) 0, transparent 96%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at var(--perforation) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
 }
-.salon-lamp {
+.stage-ink { transform: translateY(calc(var(--pos) * -1 * var(--row))); will-change: transform; }
+.stage-stub {
   position: absolute;
-  top: -19px;
-  left: 50%;
-  z-index: 1;
-  width: 38%;
-  max-width: 190px;
-  height: 9px;
-  border-radius: 5px 5px 2px 2px;
-  background: linear-gradient(#f4e0b0, #a97f3f 55%, #5f431c);
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45);
-  transform: translateX(-50%);
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: var(--stub);
 }
-.salon-lamp::before { position: absolute; top: 5px; left: calc(50% - 2px); width: 4px; height: 17px; background: linear-gradient(90deg, #7c5b2b, #e8cf97, #7c5b2b); content: ''; }
-.salon-lamp::after { position: absolute; top: 100%; right: 4px; left: 4px; height: 3px; border-radius: 0 0 3px 3px; background: #fff3cf; box-shadow: 0 2px 14px 3px rgba(255, 214, 130, 0.85); opacity: 0; content: ''; }
-.salon-photo picture { display: contents; }
-.salon-photo img { filter: brightness(0.42); }
-.salon-frame::after,
-.salon-lamp::after { transition: opacity 0.9s ease var(--d, 0ms); }
-.salon-photo img { transition: filter 0.9s ease var(--d, 0ms), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
-[data-lit='true'] .salon-frame::after { opacity: 0.8; }
-[data-lit='true'] .salon-lamp::after { opacity: 0.9; }
-[data-lit='true'] .salon-photo img { filter: brightness(0.94); }
-[data-lit='true'] .salon-piece:is(:hover, :focus-visible) .salon-frame::after { opacity: 1; transition: opacity 0.3s ease; }
-[data-lit='true'] .salon-piece:is(:hover, :focus-visible) .salon-photo img { filter: brightness(1.08); transition: filter 0.3s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.salon-piece:focus-visible { outline: 3px solid #fdc34d; outline-offset: 12px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .lep, .lep-crease::before, .lep-crease::after, .lep-label, .lep-card,
-  .salon-frame::after, .salon-lamp::after, .salon-photo img { transition: none !important; }
-}
+.stage-stub::before { position: absolute; inset: 12px auto 12px -1px; border-left: 2px dotted rgba(248, 242, 230, 0.7); content: ''; }

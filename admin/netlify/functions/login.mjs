@@ -13,12 +13,15 @@ export const handler = async (event) => {
   const secret = process.env.SESSION_SECRET;
   const expected = process.env.ADMIN_PASSWORD;
   if (!secret || !expected) {
-    return json(500, { error: 'Server nicht konfiguriert (ADMIN_PASSWORD / SESSION_SECRET fehlen).' });
+    return json(500, { error: 'Server není nakonfigurován (chybí ADMIN_PASSWORD / SESSION_SECRET).' });
   }
 
   let password = '';
+  let remember = true;
   try {
-    password = JSON.parse(event.body || '{}').password || '';
+    const body = JSON.parse(event.body || '{}');
+    password = body.password || '';
+    if (typeof body.remember === 'boolean') remember = body.remember;
   } catch {
     /* ignore */
   }
@@ -26,7 +29,7 @@ export const handler = async (event) => {
   const a = Buffer.from(String(password));
   const b = Buffer.from(expected);
   const ok = a.length === b.length && crypto.timingSafeEqual(a, b);
-  if (!ok) return json(401, { error: 'Falsches Passwort.' });
+  if (!ok) return json(401, { error: 'Nesprávné heslo.' });
 
-  return json(200, { ok: true }, { 'Set-Cookie': cookie(makeToken(secret), MAX_AGE) });
+  return json(200, { ok: true }, { 'Set-Cookie': cookie(makeToken(secret), remember ? MAX_AGE : undefined) });
 };

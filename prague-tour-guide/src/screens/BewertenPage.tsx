@@ -17,8 +17,8 @@
  * hidden for this route via `.bewerten-root` in src/index.css.
  */
 
+import { LegalLinks } from '../components/PrivacyControls';
 import React from 'react';
-import Link from 'next/link';
 import { BRAND } from '../brand';
 import { ReviewLetter } from '../components/bewerten/ReviewLetter';
 import { ReviewDesktop } from '../components/bewerten/ReviewDesktop';
@@ -214,9 +214,8 @@ const BewertenPage: React.FC = () => {
             <span className="flex flex-wrap justify-center gap-[14px]">
               <a href={TEL} className={`text-bewerten-m-mute underline ${focusRing}`}>{BRAND.phone}</a>
               <a href={MAIL} className={`text-bewerten-m-mute underline ${focusRing}`}>E-Mail</a>
-              <Link href="/privacy" className={`text-bewerten-m-mute underline ${focusRing}`}>Datenschutz</Link>
-              <Link href="/terms" className={`text-bewerten-m-mute underline ${focusRing}`}>AGB</Link>
             </span>
+            <LegalLinks />
           </footer>
 
           {/* 5. Sticky Google bar — only once the main button is scrolled past */}

@@ -6,7 +6,9 @@
 import React from 'react';
 import Stats from './statsData';
 import { DashboardView, DASHBOARD_CSS } from './DashboardView';
-import { downloadAgentExport } from './agentExport';
+import { AgentExportModal } from './AgentExportModal';
+import { WaPlaceThumb, WaPlaceModal } from './WaPlacePreview';
+import { ToursView } from './ToursView';
 
 const h = React.createElement;
 const fmt = (n) => Math.round(n || 0).toLocaleString('cs-CZ');
@@ -315,7 +317,7 @@ export class StatsDashboard extends React.Component<any, any> {
   scatter(rows) {
     const pts = rows.filter((r) => r.views > 0);
     if (!pts.length) return null;
-    const W = 860, H = 330, L = 50, R = 16, T = 26, B = 34;
+    const W = 1120, H = 260, L = 54, R = 28, T = 24, B = 32;
     const vs = pts.map((r) => r.views).sort((x, y) => x - y), med = vs[Math.floor(vs.length / 2)];
     const minV = Math.max(1, vs[0]), maxV = Math.max(minV * 2, vs[vs.length - 1]);
     const tv = pts.reduce((s, r) => s + r.views, 0), tc = pts.reduce((s, r) => s + r.conv, 0), avg = tv ? tc / tv : 0;
@@ -323,20 +325,20 @@ export class StatsDashboard extends React.Component<any, any> {
     const X = (v) => L + ((Math.log(v) - Math.log(minV)) / (Math.log(maxV) - Math.log(minV))) * (W - L - R);
     const Y = (q) => T + (1 - q / maxR) * (H - T - B);
     const qx = X(med), qy = Y(avg), k = [];
-    k.push(h('rect', { key: 'q1', x: qx, y: T, width: W - R - qx, height: qy - T, fill: '#E5F5EF', opacity: 0.55 }), h('rect', { key: 'q2', x: qx, y: qy, width: W - R - qx, height: H - B - qy, fill: '#ECF1F7', opacity: 0.55 }));
-    [0, 0.5, 1].forEach((f, i) => { const yy = Y(maxR * f); k.push(h('line', { key: 'gy' + i, x1: L, x2: W - R, y1: yy, y2: yy, stroke: '#ECEEF2' }), h('text', { key: 'ty' + i, x: L - 6, y: yy + 3.5, textAnchor: 'end', fontSize: 10, fill: '#6F747E' }, pc1(maxR * f * 100) + ' %')); });
-    [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].filter((v) => v >= minV && v <= maxV).forEach((v) => k.push(h('text', { key: 'tx' + v, x: X(v), y: H - B + 16, textAnchor: 'middle', fontSize: 10, fill: '#6F747E' }, fmt(v))));
+    k.push(h('rect', { key: 'q1', x: qx, y: T, width: W - R - qx, height: qy - T, fill: '#E5F5EF', opacity: 0.65 }), h('rect', { key: 'q2', x: qx, y: qy, width: W - R - qx, height: H - B - qy, fill: '#ECF1F7', opacity: 0.65 }));
+    [0, 0.5, 1].forEach((f, i) => { const yy = Y(maxR * f); k.push(h('line', { key: 'gy' + i, x1: L, x2: W - R, y1: yy, y2: yy, stroke: '#ECEEF2' }), h('text', { key: 'ty' + i, x: L - 6, y: yy + 3.5, textAnchor: 'end', fontSize: 10.5, fill: '#6F747E' }, pc1(maxR * f * 100) + ' %')); });
+    [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].filter((v) => v >= minV && v <= maxV).forEach((v) => k.push(h('text', { key: 'tx' + v, x: X(v), y: H - B + 16, textAnchor: 'middle', fontSize: 10.5, fill: '#6F747E' }, fmt(v))));
     k.push(h('line', { key: 'qx', x1: qx, x2: qx, y1: T, y2: H - B, stroke: '#A2A6B0', strokeDasharray: '3 4' }), h('line', { key: 'qy', x1: L, x2: W - R, y1: qy, y2: qy, stroke: '#A2A6B0', strokeDasharray: '3 4' }));
     [['Skryté poklady', L + 8, T + 14, 'start'], ['Hvězdy', W - R - 8, T + 14, 'end'], ['Provoz bez efektu', W - R - 8, H - B - 8, 'end'], ['Zatím slabé', L + 8, H - B - 8, 'start']].forEach(([t, xx, yy, an], i) => k.push(h('text', { key: 'ql' + i, x: xx, y: yy, textAnchor: an, fontSize: 10.5, fontWeight: 700, letterSpacing: '0.08em', fill: '#A87833' }, t.toUpperCase())));
-    k.push(h('text', { key: 'ax', x: W - R, y: H - 2, textAnchor: 'end', fontSize: 10, fill: '#6F747E' }, 'zobrazení →'), h('text', { key: 'ay', x: 2, y: 10, fontSize: 10, fill: '#6F747E' }, '↑ míra kontaktu'));
+    k.push(h('text', { key: 'ax', x: W - R, y: H - 2, textAnchor: 'end', fontSize: 10.5, fill: '#6F747E' }, 'zobrazení →'), h('text', { key: 'ay', x: 2, y: 11, fontSize: 10.5, fill: '#6F747E' }, '↑ míra kontaktu'));
     let label = null;
     pts.slice().sort((x, y) => x.conv - y.conv).forEach((r) => {
       const on = this.state.scHover === r.art.slug, cx = X(r.views), cy = Y(r.conv / r.views);
-      k.push(h('circle', { key: r.art.slug, cx, cy, r: 4 + Math.sqrt(r.conv) * 3.2, fill: r.conv ? '#14427B' : '#A2A6B0', fillOpacity: on ? 0.95 : 0.55, stroke: on ? '#17191F' : '#FFFFFF', strokeWidth: on ? 2 : 1, style: { cursor: 'pointer' }, onMouseEnter: () => this.setState({ scHover: r.art.slug }), onClick: this.openArt(r.art.slug) }, h('title', null, r.art.title)));
-      if (on) label = h('text', { key: 'lbl', x: cx > W * 0.7 ? cx - 12 : cx + 12, y: cy - 10, textAnchor: cx > W * 0.7 ? 'end' : 'start', fontSize: 11.5, fontWeight: 600, fill: '#17191F', stroke: '#FFFFFF', strokeWidth: 3, paintOrder: 'stroke' }, clip(r.art.title, 46));
+      k.push(h('circle', { key: r.art.slug, cx, cy, r: 4.5 + Math.sqrt(r.conv) * 3.4, fill: r.conv ? '#14427B' : '#A2A6B0', fillOpacity: on ? 0.95 : 0.62, stroke: on ? '#17191F' : '#FFFFFF', strokeWidth: on ? 2 : 1.2, style: { cursor: 'pointer' }, onMouseEnter: () => this.setState({ scHover: r.art.slug }), onClick: this.openArt(r.art.slug) }, h('title', null, r.art.title)));
+      if (on) label = h('text', { key: 'lbl', x: cx > W * 0.7 ? cx - 12 : cx + 12, y: cy - 10, textAnchor: cx > W * 0.7 ? 'end' : 'start', fontSize: 12, fontWeight: 600, fill: '#17191F', stroke: '#FFFFFF', strokeWidth: 3, paintOrder: 'stroke' }, clip(r.art.title, 46));
     });
     if (label) k.push(label);
-    return h('svg', { viewBox: '0 0 ' + W + ' ' + H, style: { width: '100%', height: 'auto', display: 'block' }, onMouseLeave: () => this.setState({ scHover: null }) }, k);
+    return h('svg', { viewBox: '0 0 ' + W + ' ' + H, style: { width: '100%', maxHeight: 310, height: 'auto', display: 'block', margin: '0 auto' }, onMouseLeave: () => this.setState({ scHover: null }) }, k);
   }
   sankey(a, onlyConv) {
     const fl = Object.entries(a.flows).map(([key, n]) => { const [s, e, o] = key.split('|'); return { s, e, o, n }; }).filter((f) => !onlyConv || f.o !== 'none');
@@ -685,34 +687,66 @@ export class StatsDashboard extends React.Component<any, any> {
     const uvOf = (arr) => new Set(arr.map((x) => x.v)).size, conv = (arr) => uvOf(arr.filter((x) => x.goal));
     const tv = uvOf(T), tc = conv(T), enq = T.filter((x) => x.enq).length;
     const p1 = P ? { tv: uvOf(P), tc: conv(P), enq: P.filter((x) => x.enq).length, V: this.visitsIn(1).length } : null;
+    const kpiVM = (label, value, sub, cur, prv, isRate) => {
+      const k = this.kpi(label, value, sub, cur, prv, isRate, '');
+      return { label: k.label, value: k.value, sub: k.sub, showDelta: k.showDelta !== 'none', delta: k.delta, dbg: k.dbg, dfg: k.dfg };
+    };
     const tKpis = [
-      this.kpi('Zobrazení prohlídek', fmt(T.length), 'v ' + fmt(tv) + ' návštěvách', T.length, P && P.length, 0, ''),
-      this.kpi('Návštěv s prohlídkou', pct(tv, D.V), 'otevřelo aspoň jednu prohlídku', D.V ? tv / D.V : 0, p1 && (p1.V ? p1.tv / p1.V : 0), 1, ''),
-      this.kpi('Kontakt potom', pct(tc, tv), fmt(tc) + ' návštěv se pak ozvalo', tv ? tc / tv : 0, p1 && (p1.tv ? p1.tc / p1.tv : 0), 1, ''),
-      this.kpi('Poptávky na prohlídku', fmt(enq), 'formulář s vybranou prohlídkou', enq, p1 && p1.enq, 0, ''),
+      kpiVM('Zobrazení', fmt(T.length), 'v ' + fmt(tv) + ' návštěvách', T.length, P && P.length, 0),
+      kpiVM('S prohlídkou', pct(tv, D.V), 'otevřelo aspoň jednu', D.V ? tv / D.V : 0, p1 && (p1.V ? p1.tv / p1.V : 0), 1),
+      kpiVM('Kontakt potom', pct(tc, tv), fmt(tc) + ' návštěv se ozvalo', tv ? tc / tv : 0, p1 && (p1.tv ? p1.tc / p1.tv : 0), 1),
+      kpiVM('Poptávky', fmt(enq), 'formulář s prohlídkou', enq, p1 && p1.enq, 0),
     ];
     const by = {}; T.forEach((x) => (by[x.slug] || (by[x.slug] = [])).push(x));
     const slugs = Object.keys(by).sort((a, b) => by[b].length - by[a].length), mx = slugs.length ? by[slugs[0]].length : 1;
     const sel = st.tsel && by[st.tsel] ? st.tsel : null, L = sel ? by[sel] : T, n = L.length;
-    const bar = (label, cnt, m, color, sub) => ({ label, n: fmt(cnt), share: pct(cnt, n), w: (cnt / Math.max(1, m)) * 100 + '%', color, sub: sub || '', subD: sub ? 'block' : 'none' });
-    const block = (title, keyOf, lab, col, sub, lim) => { const o = {}; L.forEach((x) => { const k = keyOf(x); (o[k] || (o[k] = [])).push(x); }); const ks = Object.keys(o).sort((a, b) => o[b].length - o[a].length).slice(0, lim || 8), m = ks.length ? o[ks[0]].length : 1; return { title, rows: ks.map((k) => bar(lab(k), o[k].length, m, col(k), sub ? sub(k, o[k]) : '')) }; };
+    const bar = (label, cnt, m, color, sub) => ({ label, n: cnt, nFmt: fmt(cnt), share: pct(cnt, n), w: (cnt / Math.max(1, m)) * 100 + '%', color, sub: sub || '' });
+    const block = (key, title, keyOf, lab, col, sub, lim) => { const o = {}; L.forEach((x) => { const k = keyOf(x); (o[k] || (o[k] = [])).push(x); }); const ks = Object.keys(o).sort((a, b) => o[b].length - o[a].length).slice(0, lim || 8), m = ks.length ? o[ks[0]].length : 1; return { key, title, rows: ks.map((k) => bar(lab(k), o[k].length, m, col(k), sub ? sub(k, o[k]) : '')) }; };
     const fromKey = (x) => (x.entry ? '' : x.from || '?');
-    const fromLab = (k) => (!k ? 'Přímo na stránku prohlídky' : k === '?' ? 'Neznámé' : k.startsWith('/tours/') ? 'Jiná prohlídka: ' + this.tourName(k.slice(7)) : clip(S.pageName(k, 'cs'), 56));
+    const fromLab = (k) => (!k ? 'Přímo na prohlídku' : k === '?' ? 'Neznámé' : k.startsWith('/tours/') ? 'Jiná prohlídka: ' + this.tourName(k.slice(7)) : clip(S.pageName(k, 'cs'), 50));
     const fromCol = (k) => (!k ? '#17191F' : k.startsWith('/blog/') ? '#B68645' : k.startsWith('/tours/') ? '#5B5F6B' : '#A87833');
     const goalK = (x) => x.goal || 'none';
-    const tWho = [
-      block('Z jaké stránky přišli', fromKey, fromLab, fromCol, (k, arr) => (!k ? 'první stránka návštěvy · nejčastěji ' + (arr[0].v.ref ? Object.entries(arr.reduce((o, x) => ((o[x.v.ref || 'přímo'] = (o[x.v.ref || 'přímo'] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([h]) => h).join(', ') : 'přímo') : S.pageKind(k, 'cs'))),
-      block('Přes jaké tlačítko', (x) => (x.btn ? x.btn.l + '\t' + x.btn.a : ''), (k) => (k ? '„' + clip(S.clickLabel('tour', k.split('\t')[0]), 40) + '“ · ' + S.areaName(k.split('\t')[1], 'cs') : 'Bez kliku – vstup z vyhledávače, odkazu…'), (k) => (k ? '#A87833' : '#E6E8EE')),
-      block('Zdroj návštěvy', (x) => S.srcGroup(x.v.ref), (k) => (SRC[k] || SRC.other)[0], (k) => (SRC[k] || SRC.other)[1], null, 6),
-      block('Co udělali potom', goalK, (k) => (k === 'none' ? 'Bez kontaktu' : GM[k].l), (k) => (k === 'none' ? '#E6E8EE' : GM[k].c), null, 5),
-      block('Zařízení', (x) => x.v.dev, (k) => (k === 'm' ? 'Mobil' : 'Počítač'), (k) => (k === 'm' ? '#168568' : '#454954')),
+    const blocks = [
+      block('page', 'Z jaké stránky přišli', fromKey, fromLab, fromCol, (k, arr) => (!k ? 'vstupní stránka · ' + (arr[0].v.ref ? Object.entries(arr.reduce((o, x) => ((o[x.v.ref || 'přímo'] = (o[x.v.ref || 'přímo'] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([h]) => h).join(', ') : 'přímo') : S.pageKind(k, 'cs')), 6),
+      block('btn', 'Přes jaké tlačítko', (x) => (x.btn ? x.btn.l + '\t' + x.btn.a : ''), (k) => (k ? '„' + clip(S.clickLabel('tour', k.split('\t')[0]), 38) + '“ · ' + S.areaName(k.split('\t')[1], 'cs') : 'Bez kliku (vyhledávač, odkaz…)'), (k) => (k ? '#A87833' : '#C9CCD3'), null, 6),
+      block('src', 'Zdroj návštěvy', (x) => S.srcGroup(x.v.ref), (k) => (SRC[k] || SRC.other)[0], (k) => (SRC[k] || SRC.other)[1], null, 6),
+      block('goal', 'Co udělali potom', goalK, (k) => (k === 'none' ? 'Bez kontaktu' : GM[k].s), (k) => (k === 'none' ? '#DCE0E8' : GM[k].c), null, 5),
+      block('dev', 'Zařízení', (x) => x.v.dev, (k) => (k === 'm' ? 'Mobil' : 'Počítač'), (k) => (k === 'm' ? '#168568' : '#454954')),
     ];
+    const tRows = slugs.map((s) => {
+      const a = by[s], c = conv(a), uv = uvOf(a), on = s === sel;
+      const rObj = this.rate(c, uv, 0.3);
+      return {
+        slug: s,
+        title: this.tourName(s),
+        url: '/tours/' + s,
+        views: a.length,
+        w: (a.length / mx) * 100 + '%',
+        entries: a.filter((x) => x.entry).length,
+        time: dur(median(a.map((x) => x.t))),
+        enq: a.filter((x) => x.enq).length,
+        wa: a.filter((x) => x.goal === 'whatsapp' || x.goal === 'phone').length,
+        rateNum: uv ? c / uv : 0,
+        rate: rObj.rate,
+        rateW: rObj.rateW,
+        rateColor: rObj.rateColor,
+        rateBar: rObj.rateBar,
+        rateTitle: rObj.rateTitle,
+        selected: on,
+        pick: () => this.setState({ tsel: on ? null : s }),
+      };
+    });
     return {
-      tKpis,
-      tRows: slugs.map((s) => { const a = by[s], c = conv(a), on = s === sel; return Object.assign({ title: this.tourName(s), url: '/tours/' + s, n: fmt(a.length), w: (a.length / mx) * 100 + '%', entries: fmt(a.filter((x) => x.entry).length), time: dur(median(a.map((x) => x.t))), enq: fmt(a.filter((x) => x.enq).length), enqC: a.some((x) => x.enq) ? '#14427B' : '#A2A6B0', wa: fmt(a.filter((x) => x.goal === 'whatsapp' || x.goal === 'phone').length), bg: on ? '#FAFAFC' : 'transparent', bl: on ? '#14427B' : 'transparent', pick: () => this.setState({ tsel: on ? null : s }) }, this.rate(c, uvOf(a), 0.3)); }),
-      tEmpty: !slugs.length,
-      tSelName: sel ? this.tourName(sel) : 'Všechny prohlídky', tSelSub: fmt(n) + ' zobrazení' + (sel ? ' · klikněte znovu na řádek pro všechny prohlídky' : ' · vyberte řádek v tabulce pro jednu prohlídku'),
-      tClear: () => this.setState({ tsel: null }), tClearD: sel ? 'inline-flex' : 'none', tWho,
+      toursNode: h(ToursView, {
+        kpis: tKpis,
+        rows: tRows,
+        empty: !slugs.length,
+        selName: sel ? this.tourName(sel) : 'Všechny prohlídky',
+        selSub: fmt(n) + ' zobrazení' + (sel ? ' · filtr aktivní' : ' · vyber prohlídku vlevo'),
+        selUrl: sel ? '/tours/' + sel : null,
+        onClear: () => this.setState({ tsel: null }),
+        blocks,
+      }),
     };
   }
   tourName(slug) { const t = this.S.TOUR[slug]; return t ? t.title : slug; }
@@ -804,7 +838,38 @@ export class StatsDashboard extends React.Component<any, any> {
     const list = (wf === 'all' ? A : A.filter((c) => pgType(c.e.p) === wf)).slice().sort((x, y) => x.v.day - y.v.day || y.v.hour - x.v.hour || y.v.minute - x.v.minute || y.at - x.at);
     return {
       waKpis, waChart: ch.svg, waChartInfo: ch.info, prevLegend: P ? 'flex' : 'none',
-      waPlaces: places.map((g) => Object.assign({ label: '„' + g.label + '“', where: S.areaName(g.area, 'cs'), page: clip(S.pageName(g.page, 'cs'), 48), kind: S.pageKind(g.page, 'cs') + ' · ' + g.page, n: fmt(g.n), m: fmt(g.m), d: fmt(g.n - g.m), mW: (g.m / g.n) * 100 + '%', share: pct(g.n, n), shareW: Math.max(2, (g.n / pmax) * 56) + 'px' }, this.rate(g.vs.size, D.page[g.page] || 0, 0.25))),
+      waPlaces: places.map((g) => {
+        const rateObj = this.rate(g.vs.size, D.page[g.page] || 0, 0.25);
+        const openPreview = () => this.setState({
+          waPreview: {
+            label: g.label,
+            area: g.area,
+            areaName: S.areaName(g.area, 'cs'),
+            page: g.page,
+            pageName: S.pageName(g.page, 'cs'),
+            kind: S.pageKind(g.page, 'cs'),
+            clicks: g.n,
+            mobile: g.m,
+            desktop: g.n - g.m,
+            share: pct(g.n, n),
+            rate: rateObj.rate,
+          },
+        });
+        return Object.assign({
+          thumb: h(WaPlaceThumb, { page: g.page, area: g.area, device: g.m >= g.n - g.m ? 'm' : 'd', onClick: openPreview }),
+          openPreview,
+          label: '„' + g.label + '“',
+          where: S.areaName(g.area, 'cs'),
+          page: clip(S.pageName(g.page, 'cs'), 48),
+          kind: S.pageKind(g.page, 'cs') + ' · ' + g.page,
+          n: fmt(g.n),
+          m: fmt(g.m),
+          d: fmt(g.n - g.m),
+          mW: (g.m / g.n) * 100 + '%',
+          share: pct(g.n, n),
+          shareW: Math.max(2, (g.n / pmax) * 56) + 'px',
+        }, rateObj);
+      }),
       waEmpty: !n, waWho,
       hourLabels: Array.from({ length: 24 }, (_, i) => (i % 3 ? '' : String(i))),
       waHours: hrs.map((v, i) => Object.assign({ title: two(i) + ':00–' + two(i) + ':59 · ' + fmt(v) + ' ' + kl(v) }, barOf(v, hmx))),
@@ -924,21 +989,29 @@ export class StatsDashboard extends React.Component<any, any> {
   }
 
   async exportAgent() {
-    if (this.state.agentBusy) return;
-    this.setState({ agentBusy: true, error: '' });
-    try {
-      await downloadAgentExport();
-      this.setState({ agentBusy: false });
-    } catch (e) {
-      this.setState({ agentBusy: false, error: e.message || 'Export se nepodařilo připravit.' });
-    }
+    this.setState({ agentModal: true });
   }
 
   nav(key) { return () => this.props.onNavigate && this.props.onNavigate(key); }
 
   render() {
     const V = this.renderVals();
-    return h(React.Fragment, null, h('style', null, DASHBOARD_CSS), h(DashboardView, { V }));
+    const defaultRange = [7, 30, 90].includes(this.state.range) ? this.state.range : 'all';
+    return h(
+      React.Fragment,
+      null,
+      h('style', null, DASHBOARD_CSS),
+      h(DashboardView, { V }),
+      h(AgentExportModal, {
+        open: !!this.state.agentModal,
+        defaultRange,
+        onClose: () => this.setState({ agentModal: false }),
+      }),
+      h(WaPlaceModal, {
+        item: this.state.waPreview || null,
+        onClose: () => this.setState({ waPreview: null }),
+      }),
+    );
   }
 
   renderVals() {
@@ -965,7 +1038,7 @@ export class StatsDashboard extends React.Component<any, any> {
       openPalette: () => this.setState({ palette: true, pq: '', psel: 0 }),
       closePalette: () => this.setState({ palette: false }),
       exportCsv: () => this.exportCsv(),
-      exportAgent: () => this.exportAgent(), agentLabel: st.agentBusy ? 'Připravuje se …' : 'Pro agenta',
+      exportAgent: () => this.exportAgent(), agentLabel: 'Pro agenta',
       refresh: () => { if (this.state.loading) return; this.setState({ loading: true }); this.load(true); },
       refreshLabel: st.loading ? 'Načítá se …' : 'Obnovit',
       notReady: !st.ready, subtitle: st.error || 'Statistika se načítá …',

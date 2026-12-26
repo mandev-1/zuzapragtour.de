@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, initial-scale=1.0">
+<title>ZuzaPragTour — Story / Reels Ad (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0d1016;
+    color: #f5f1ea;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .story {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+
+  .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    filter: contrast(1.05) saturate(1.04);
+  }
+
+  .scrim-top {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 820px;
+    background: linear-gradient(180deg, rgba(10, 14, 22, 0.80) 0%, rgba(10, 14, 22, 0.56) 46%, rgba(10, 14, 22, 0) 100%);
+  }
+  .scrim-bottom {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 760px;
+    background: linear-gradient(0deg, rgba(10, 12, 16, 0.94) 0%, rgba(10, 12, 16, 0.78) 48%, rgba(10, 12, 16, 0) 100%);
+  }
+
+  /* Safe-zone aware content container */
+  .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 185px 72px 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Top section */
+  .top-head { display: flex; flex-direction: column; gap: 28px; }
+  .brand-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wordmark {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 40px;
+    font-weight: 500;
+    color: #f5f1ea;
+    letter-spacing: 0.02em;
+  }
+  .badge-date {
+    border: 1px solid rgba(223, 192, 117, 0.8);
+    padding: 10px 20px;
+    font-size: 16px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #dfc075;
+    font-weight: 500;
+    background: rgba(10, 14, 22, 0.45);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #dfc075;
+    margin-top: 24px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 44px;
+    height: 1.5px;
+    background: #c9a24b;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: 104px;
+    line-height: 0.94;
+    letter-spacing: -0.015em;
+    color: #f5f1ea;
+    text-shadow: 0 4px 28px rgba(0,0,0,0.42);
+  }
+  h1 em {
+    font-style: italic;
+    color: #dfc075;
+  }
+
+  .sub-top {
+    font-size: 30px;
+    line-height: 1.38;
+    font-weight: 300;
+    color: rgba(245, 241, 234, 0.92);
+    max-width: 820px;
+    text-shadow: 0 2px 18px rgba(8, 11, 18, 0.72);
+  }
+
+  /* Bottom glass card + CTA */
+  .bottom-block {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .info-card {
+    background: rgba(14, 17, 22, 0.72);
+    border: 1px solid rgba(245, 241, 234, 0.24);
+    backdrop-filter: blur(14px);
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(245, 241, 234, 0.14);
+  }
+  .card-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .card-label {
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245, 241, 234, 0.66);
+  }
+  .card-val {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 44px;
+    font-weight: 500;
+    color: #f5f1ea;
+    line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .card-val.gold { color: #dfc075; }
+
+  .cta-btn {
+    background: #c9a24b;
+    color: #111317;
+    padding: 30px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .cta-arrow {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .contact-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    color: rgba(245, 241, 234, 0.78);
+    letter-spacing: 0.04em;
+    padding: 0 4px;
+  }
+  .contact-line strong {
+    color: #f5f1ea;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="story">
+  <img class="bg-img" src="../assets/prague-market-vertical.jpg" alt="Ruhiger Weihnachtsmarkt in der Prager Altstadt mit Glühwein">
+  <div class="scrim-top"></div>
+  <div class="scrim-bottom"></div>
+
+  <div class="content">
+    <div class="top-head">
+      <div class="brand-line">
+        <div class="wordmark">ZuzaPragTour</div>
+        <div class="badge-date">2.–6. Januar</div>
+      </div>
+
+      <div class="eyebrow">Insider-Tipp · Top-Angebot</div>
+      <h1>Prag gehört<br>wieder <em>Ihnen.</em></h1>
+      <p class="sub-top">In Deutschland ist der Baum längst weg. Auf dem Altstädter Ring leuchtet der Weihnachtsmarkt bis 6. Januar.</p>
+    </div>
+
+    <div class="bottom-block">
+      <div class="info-card">
+        <div class="card-row">
+          <span class="card-label">2 Std. Privatgruppe</span>
+          <span class="card-val gold">ab 220–250 €</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">VIP / Wunschroute</span>
+          <span class="card-val">ab 250 € / Std.</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">Exklusiv auf Deutsch</span>
+          <span class="card-val">3. Jan. noch frei</span>
+        </div>
+      </div>
+
+      <div class="cta-btn">
+        <span>Termin sichern · Anfrage</span>
+        <span class="cta-arrow">→</span>
+      </div>
+
+      <div class="contact-line">
+        <strong>zuzapragtour.de</strong>
+        <span>WhatsApp +420 721 231 933</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

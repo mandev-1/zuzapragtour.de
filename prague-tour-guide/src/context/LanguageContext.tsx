@@ -26,22 +26,21 @@ interface LanguageProviderProps {
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
   // Always start with 'de' to match server-rendered HTML (avoids hydration mismatch).
   // localStorage is read after mount in useEffect.
-  const [language, setLanguage] = useState<Language>('de');
+  const [language, changeLanguage] = useState<Language>('de');
+  const setLanguage = (next: Language) => {
+    changeLanguage(next);
+    try { localStorage.setItem('zpt.lang', next); } catch {}
+  };
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem('zpt.lang') as Language | null;
-      if (saved === 'en' || saved === 'de') setLanguage(saved);
+      if (saved === 'en' || saved === 'de') changeLanguage(saved);
     } catch {}
   }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem('zpt.lang', language);
-      if (typeof document !== 'undefined') {
-        document.documentElement.lang = language;
-      }
-    } catch {}
+    document.documentElement.lang = language;
   }, [language]);
 
   const t = (key: TranslationKey): string => {

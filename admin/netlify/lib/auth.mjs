@@ -28,4 +28,4 @@ export function verify(cookieHeader, secret) {
 }
 
 export const cookie = (token, maxAge) =>
-  `${COOKIE}=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${maxAge}`;
+  `${COOKIE}=${token}; HttpOnly; Secure; SameSite=Strict; Path=/${maxAge != null ? `; Max-Age=${maxAge}` : ''}`;

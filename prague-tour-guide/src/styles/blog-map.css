@@ -130,3 +130,22 @@
   line-height: 1.45;
 }
 .jmap .leaflet-popup-tip { background: #FAF6EC; }
+
+.external-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow: auto;
+  gap: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 18px;
+  text-align: center;
+  font: 1rem/1.45 var(--font-hanken), sans-serif;
+}
+.external-content span { max-width: 46ch; }
+.external-content button { background: var(--burgundy); color: white; padding: 12px 20px; border-radius: 6px; }
+.external-content a { text-decoration: underline; }

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440, initial-scale=1.0">
+<title>ZuzaPragTour — Finanční plán (Leden &amp; Únor)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111317;
+    --surface: #171a20;
+    --surface-2: #1c2028;
+    --ivory: #f5f1ea;
+    --muted: rgba(245, 241, 234, 0.64);
+    --dim: rgba(245, 241, 234, 0.42);
+    --line: rgba(245, 241, 234, 0.14);
+    --line-strong: rgba(245, 241, 234, 0.28);
+    --gold: #c9a24b;
+    --gold-bright: #dfc075;
+    --gold-soft: rgba(201, 162, 75, 0.14);
+    --danger: #d96b6b;
+    --danger-soft: rgba(217, 107, 107, 0.14);
+    --ok: #79b88b;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1440px;
+    height: 1250px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 1440px;
+    height: 1250px;
+    padding: 36px 52px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background:
+      radial-gradient(ellipse 900px 420px at 82% -8%, rgba(201, 162, 75, 0.08), transparent 65%),
+      radial-gradient(ellipse 680px 360px at 8% 105%, rgba(62, 86, 128, 0.09), transparent 60%),
+      var(--bg);
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .eyebrow strong { color: var(--gold-bright); font-weight: 500; }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--ivory);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold-bright);
+  }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .brand-mark {
+    font-family: var(--serif);
+    font-size: 20px;
+    letter-spacing: 0.03em;
+    color: var(--ivory);
+  }
+  .brand-mark span {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-left: 10px;
+  }
+
+  .scenario-switch {
+    display: flex;
+    border: 1px solid var(--line-strong);
+  }
+  .scenario-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-right: 1px solid var(--line);
+    padding: 9px 18px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .scenario-btn:last-child { border-right: none; }
+  .scenario-btn:hover { color: var(--ivory); background: rgba(255,255,255,0.03); }
+  .scenario-btn.active {
+    background: var(--gold);
+    color: #111317;
+    font-weight: 600;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 18px 22px 16px;
+    position: relative;
+  }
+  .kpi.featured {
+    border-color: rgba(201, 162, 75, 0.45);
+    background: linear-gradient(160deg, rgba(201, 162, 75, 0.09), var(--surface) 60%);
+  }
+  .kpi-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .kpi-value {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ivory);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .kpi.featured .kpi-value { color: var(--gold-bright); }
+  .kpi-sub {
+    margin-top: 9px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .kpi-pill {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border: 1px solid rgba(201, 162, 75, 0.4);
+    color: var(--gold-bright);
+    background: var(--gold-soft);
+  }
+  .kpi-pill.ok {
+    border-color: rgba(121, 184, 139, 0.45);
+    color: var(--ok);
+    background: rgba(121, 184, 139, 0.1);
+  }
+
+  /* Main middle grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.72fr 1fr;
+    gap: 18px;
+    height: 368px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .panel-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--ivory);
+  }
+  .panel-meta {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  /* Chart */
+  .chart-wrap {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+  }
+  svg#curveChart {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .chart-legend {
+    display: flex;
+    gap: 18px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .dot-gold { width: 10px; height: 2px; background: var(--gold-bright); }
+  .dot-bar { width: 9px; height: 9px; background: rgba(201, 162, 75, 0.32); border: 1px solid var(--gold); }
+  .dot-cost { width: 9px; height: 9px; background: rgba(245, 241, 234, 0.14); border: 1px solid var(--line-strong); }
+
+  /* Simulator sliders */
+  .sim-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    justify-content: center;
+  }
+  .slider-row { display: flex; flex-direction: column; gap: 6px; }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .slider-val {
+    color: var(--ivory);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--line-strong);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--gold-bright);
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .sim-note {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    color: var(--dim);
+    line-height: 1.4;
+  }
+
+  /* Bottom grid */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 18px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Pricing bars */
+  .price-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .price-row {
+    display: grid;
+    grid-template-columns: 175px 1fr 140px;
+    gap: 14px;
+    align-items: center;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.015);
+  }
+  .price-row.target {
+    border-color: rgba(201, 162, 75, 0.38);
+    background: rgba(201, 162, 75, 0.06);
+  }
+  .price-row.reject {
+    opacity: 0.78;
+    border-color: rgba(217, 107, 107, 0.28);
+    background: rgba(217, 107, 107, 0.04);
+  }
+  .pr-name { font-size: 12.5px; color: var(--ivory); font-weight: 500; }
+  .pr-name small { display: block; font-size: 10.5px; color: var(--dim); font-weight: 400; margin-top: 2px; }
+  .bar-track {
+    height: 10px;
+    background: rgba(245, 241, 234, 0.07);
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    background: rgba(245, 241, 234, 0.45);
+  }
+  .price-row.reject .bar-fill { background: var(--danger); }
+  .price-row.target .bar-fill { background: var(--gold); }
+  .price-row.vip .bar-fill { background: linear-gradient(90deg, var(--gold), #f0d797); }
+  .pr-rate {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tag-reject {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 2px 5px;
+    margin-left: 6px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .tag-ok {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 2px 5px;
+    margin-left: 6px;
+    background: var(--gold-soft);
+    color: var(--gold-bright);
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  /* P&L table */
+  table.pnl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.pnl th {
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-weight: 500;
+    text-align: right;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.pnl th:first-child { text-align: left; }
+  table.pnl td {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(245, 241, 234, 0.07);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  table.pnl td:first-child { text-align: left; color: var(--ivory); }
+  table.pnl tr.minus td:not(:first-child) { color: #d89b9b; }
+  table.pnl tr.total td {
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid rgba(201, 162, 75, 0.4);
+    padding: 12px 0;
+    color: var(--gold-bright);
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  table.pnl tr.total td:first-child { color: var(--ivory); }
+  table.pnl tr.net td {
+    border-bottom: none;
+    padding-top: 12px;
+    color: var(--ok);
+    font-weight: 600;
+  }
+  table.pnl tr.net td:first-child { color: var(--ivory); }
+  .scaling-box {
+    margin-top: auto;
+    padding: 11px 14px;
+    border-left: 2px solid var(--gold);
+    background: rgba(201, 162, 75, 0.07);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .scaling-box strong { color: var(--ivory); font-weight: 500; }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    color: var(--dim);
+  }
+  footer strong { color: var(--muted); font-weight: 500; }
+
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #0d0f13;
+    border: 1px solid var(--gold);
+    padding: 8px 11px;
+    font-size: 11px;
+    color: var(--ivory);
+    display: none;
+    z-index: 10;
+    white-space: nowrap;
+  }
+  .tooltip strong { color: var(--gold-bright); display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Strategie &amp; Finanční plán · Issue <strong>#10</strong></div>
+      <h1>Leden &amp; Únor: <em>Vánoční akce 2.–6. ledna</em></h1>
+    </div>
+    <div class="header-right">
+      <div class="brand-mark">ZuzaPragTour <span>zuzapragtour.de · Est. 1986</span></div>
+      <div class="scenario-switch" role="tablist" aria-label="Scénář">
+        <button class="scenario-btn" data-scenario="low">Konzervativní</button>
+        <button class="scenario-btn active" data-scenario="base">Realistický ★</button>
+        <button class="scenario-btn" data-scenario="high">Optimistický VIP</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi featured">
+      <div class="kpi-label">Vlna 2.–6. ledna (5 dní)</div>
+      <div class="kpi-value" id="kpiWaveRev">2 000 €</div>
+      <div class="kpi-sub">
+        <span id="kpiWaveTours">8 prohlídek · 3× externista</span>
+        <span class="kpi-pill">Peak Staromák</span>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Celkové tržby (Leden + Únor)</div>
+      <div class="kpi-value" id="kpiTotalRev">9 000 €</div>
+      <div class="kpi-sub">
+        <span id="kpiTotalTours">36 prohlídek za 8 týdnů</span>
+        <span class="kpi-pill" id="kpiAvgPrice">Ø 250 €</span>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Zisk před daní (po nákladech)</div>
+      <div class="kpi-value" id="kpiProfit">7 300 €</div>
+      <div class="kpi-sub">
+        <span id="kpiCosts">Náklady: 1 700 €</span>
+        <span class="kpi-pill ok" id="kpiMargin">81 % marže</span>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Bod zvratu reklamy</div>
+      <div class="kpi-value" id="kpiBreakeven">1 tour</div>
+      <div class="kpi-sub">
+        <span id="kpiRoas">ROAS 12,9×</span>
+        <span class="kpi-pill ok">Nízké riziko</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="main-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Odhadovaná křivka tržeb (1. 1. – 28. 2.)</div>
+        <div class="panel-meta">Modelovaný vývoj poptávky · 9 týdnů</div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="curveChart" viewBox="0 0 800 260" preserveAspectRatio="none"></svg>
+        <div class="tooltip" id="chartTooltip"></div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><span class="dot-gold"></span>Křivka poptávky (tržba / týden)</div>
+        <div class="legend-item"><span class="dot-bar"></span>Tržby za týden (€)</div>
+        <div class="legend-item"><span class="dot-cost"></span>Náklady (reklama + externisté)</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Interaktivní simulátor</div>
+        <div class="panel-meta">Upravte vstupy</div>
+      </div>
+      <div class="sim-list">
+        <div class="slider-row">
+          <div class="slider-top"><span>Průměrná cena / prohlídka</span><span class="slider-val" id="valPrice">250 €</span></div>
+          <input type="range" id="slPrice" min="220" max="500" step="10" value="250">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Prohlídek 2.–6. ledna</span><span class="slider-val" id="valWave">8 tour</span></div>
+          <input type="range" id="slWave" min="2" max="16" step="1" value="8">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Prohlídek v únoru (celý měsíc)</span><span class="slider-val" id="valFeb">18 tour</span></div>
+          <input type="range" id="slFeb" min="6" max="30" step="1" value="18">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Podíl externích průvodců</span><span class="slider-val" id="valExt">28 %</span></div>
+          <input type="range" id="slExt" min="0" max="70" step="2" value="28">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Rozpočet na reklamu (2 měs.)</span><span class="slider-val" id="valAds">700 €</span></div>
+          <input type="range" id="slAds" min="200" max="1500" step="50" value="700">
+        </div>
+      </div>
+      <div class="sim-note">
+        Honorář externího DE průvodce modelován na <strong>100 € / 2h</strong> (marže ZuzaPragTour: <strong>120–150 € / tour</strong>).
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Cenová pravidla &amp; hodinový výnos</div>
+        <div class="panel-meta">Zadání z Issue #10</div>
+      </div>
+      <div class="price-rows">
+        <div class="price-row reject">
+          <div class="pr-name">160 € / 3h · Pár <small>Původní požadavek klienta</small></div>
+          <div class="bar-track"><div class="bar-fill" style="width:21%"></div></div>
+          <div class="pr-rate" style="color:var(--danger)">53 €/h <span class="tag-reject">Nebrat</span></div>
+        </div>
+        <div class="price-row">
+          <div class="pr-name">180 € / 3h · Pár <small>Jen výjimka / celodenní upsell</small></div>
+          <div class="bar-track"><div class="bar-fill" style="width:24%"></div></div>
+          <div class="pr-rate" style="color:var(--muted)">60 €/h</div>
+        </div>
+        <div class="price-row">
+          <div class="pr-name">220 € / 2h · Skupina <small>Spodní hranice „220 € a výš“</small></div>
+          <div class="bar-track"><div class="bar-fill" style="width:44%"></div></div>
+          <div class="pr-rate">110 €/h</div>
+        </div>
+        <div class="price-row target">
+          <div class="pr-name">250 € / 2h · Skupina <small>Ideální cíl akce 2.–6. ledna</small></div>
+          <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+          <div class="pr-rate" style="color:var(--gold-bright)">125 €/h <span class="tag-ok">Cíl</span></div>
+        </div>
+        <div class="price-row vip">
+          <div class="pr-name">250 € / 1h · VIP / Privát <small>Horní sazba „250 €/h a výš“</small></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <div class="pr-rate" style="color:#f0d797">250 €/h <span class="tag-ok">VIP</span></div>
+        </div>
+      </div>
+      <div class="scaling-box" style="margin-top: 14px;">
+        <strong>Pravidlo pro páry:</strong> Pod <strong>180 € / 3h</strong> nebrat. Pro dvojice nabízet buď <em>celodenní balíček</em> (např. 6h = 360–420 €), nebo je přesměrovat na 2h prémiovou trasu.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Rozpočet &amp; P&amp;L přehled</div>
+        <div class="panel-meta">EUR · Bez DPH</div>
+      </div>
+      <table class="pnl">
+        <thead>
+          <tr>
+            <th>Položka</th>
+            <th>2.–6. 1.</th>
+            <th>Celý leden</th>
+            <th>Únor</th>
+            <th>Celkem</th>
+          </tr>
+        </thead>
+        <tbody id="pnlBody"></tbody>
+      </table>
+      <div class="scaling-box" style="margin-top: 14px;">
+        <strong>Škálování týmu:</strong> Dne <strong>3. ledna</strong> má Zuzana volný slot. Při <strong>5+ poptávkách</strong> najímá externí certifikované DE průvodce — tržba tak není limitována vlastní kapacitou.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>Zdroj vstupů:</strong> Issue #10 („Na leden a na unor praci“) · ceník 220–250 €/2h, VIP 250 €/h, odmítnutí 160 €/3h</span>
+    <span><strong>Upozornění:</strong> Křivka poptávky a objemy jsou ilustrativní odhad — interaktivně upravitelné v simulátoru.</span>
+  </footer>
+</div>
+
+<script>
+const SCENARIOS = {
+  low:  { price: 220, wave: 4,  janRest: 6,  feb: 12, extPct: 18, ads: 450, extFee: 100 },
+  base: { price: 250, wave: 8,  janRest: 10, feb: 18, extPct: 28, ads: 700, extFee: 100 },
+  high: { price: 350, wave: 12, janRest: 14, feb: 24, extPct: 36, ads: 1100, extFee: 110 }
+};
+
+let state = { ...SCENARIOS.base };
+
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+const el = id => document.getElementById(id);
+
+function setScenario(key) {
+  state = { ...SCENARIOS[key] };
+  document.querySelectorAll('.scenario-btn').forEach(b => b.classList.toggle('active', b.dataset.scenario === key));
+  el('slPrice').value = state.price;
+  el('slWave').value = state.wave;
+  el('slFeb').value = state.feb;
+  el('slExt').value = state.extPct;
+  el('slAds').value = state.ads;
+  render();
+}
+
+function render() {
+  const { price, wave, janRest, feb, extPct, ads, extFee } = state;
+  el('valPrice').textContent = price + ' €';
+  el('valWave').textContent = wave + ' tour';
+  el('valFeb').textContent = feb + ' tour';
+  el('valExt').textContent = extPct + ' %';
+  el('valAds').textContent = fmt(ads);
+
+  const janTotalTours = wave + janRest;
+  const totalTours = janTotalTours + feb;
+
+  const waveRev = wave * price;
+  const janRev = janTotalTours * price;
+  const febRev = feb * price;
+  const totalRev = janRev + febRev;
+
+  const waveExtTours = Math.max(0, Math.round(wave * (extPct / 100)));
+  const totalExtTours = Math.round(totalTours * (extPct / 100));
+  const janExtTours = Math.max(waveExtTours, Math.round(janTotalTours * (extPct / 100)));
+  const febExtTours = Math.max(0, totalExtTours - janExtTours);
+
+  const waveAds = Math.round(ads * 0.36);
+  const janAds = Math.round(ads * 0.57);
+  const febAds = ads - janAds;
+
+  const waveExtCost = waveExtTours * extFee;
+  const janExtCost = janExtTours * extFee;
+  const febExtCost = febExtTours * extFee;
+  const totalExtCost = janExtCost + febExtCost;
+
+  const totalCosts = totalExtCost + ads;
+  const waveProfit = waveRev - waveExtCost - waveAds;
+  const janProfit = janRev - janExtCost - janAds;
+  const febProfit = febRev - febExtCost - febAds;
+  const totalProfit = totalRev - totalCosts;
+
+  const margin = totalRev > 0 ? Math.round((totalProfit / totalRev) * 100) : 0;
+  const roas = ads > 0 ? (totalRev / ads).toFixed(1).replace('.', ',') : '∞';
+  const beTours = Math.max(1, Math.ceil(waveAds / price));
+
+  el('kpiWaveRev').textContent = fmt(waveRev);
+  el('kpiWaveTours').textContent = `${wave} prohlídek · ${waveExtTours}× externista`;
+  el('kpiTotalRev').textContent = fmt(totalRev);
+  el('kpiTotalTours').textContent = `${totalTours} prohlídek za 8 týdnů`;
+  el('kpiAvgPrice').textContent = `Ø ${price} €`;
+  el('kpiProfit').textContent = fmt(totalProfit);
+  el('kpiCosts').textContent = `Náklady: ${fmt(totalCosts)}`;
+  el('kpiMargin').textContent = `${margin} % marže`;
+  el('kpiBreakeven').textContent = `${beTours} ${beTours === 1 ? 'tour' : 'toury'}`;
+  el('kpiRoas').textContent = `ROAS ${roas}×`;
+
+  // P&L Table
+  const tax = p => Math.round(Math.max(0, p) * 0.20);
+  const rows = [
+    { cls: '', label: 'Hrubé tržby (DE hosté)', vals: [waveRev, janRev, febRev, totalRev] },
+    { cls: 'minus', label: `Externí průvodci (${extFee} €/2h)`, vals: [-waveExtCost, -janExtCost, -febExtCost, -totalExtCost] },
+    { cls: 'minus', label: 'Meta / Google reklama', vals: [-waveAds, -janAds, -febAds, -ads] },
+    { cls: 'total', label: 'Zisk před daní', vals: [waveProfit, janProfit, febProfit, totalProfit] },
+    { cls: 'minus', label: 'Rezerva na daň / odvody (20 %)', vals: [-tax(waveProfit), -tax(janProfit), -tax(febProfit), -tax(totalProfit)] },
+    { cls: 'net', label: 'Čisté cash-flow', vals: [waveProfit - tax(waveProfit), janProfit - tax(janProfit), febProfit - tax(febProfit), totalProfit - tax(totalProfit)] }
+  ];
+  el('pnlBody').innerHTML = rows.map(r =>
+    `<tr class="${r.cls}"><td>${r.label}</td>${r.vals.map(v => `<td>${v < 0 ? '−' + fmt(-v) : fmt(v)}</td>`).join('')}</tr>`
+  ).join('');
+
+  renderChart({ price, wave, janRest, feb, extFee, extPct, ads });
+}
+
+function renderChart({ price, wave, janRest, feb, extFee, extPct, ads }) {
+  // 9 weeks: W1 (2-6 Jan peak), W2-W4 (Jan rest), W5-W9 (Feb with DE winter holidays + Valentine peak in W6-W7)
+  const wJanRest = [0.28, 0.32, 0.40];
+  const wFeb = [0.16, 0.25, 0.27, 0.17, 0.15];
+  const weeks = [
+    { label: '2.–6. 1.', note: 'Peak: Vánoční trh', tours: wave },
+    { label: '7.–12. 1.', note: 'Po svátcích · útlum', tours: janRest * wJanRest[0] },
+    { label: '13.–19. 1.', note: 'Nízké ceny hotelů', tours: janRest * wJanRest[1] },
+    { label: '20.–26. 1.', note: 'Víkendové pobyty', tours: janRest * wJanRest[2] * 0.65 },
+    { label: '27.–31. 1.', note: 'Náběh na únor', tours: janRest * wJanRest[2] * 0.35 + feb * 0.04 },
+    { label: '1.–7. 2.', note: 'Prázdniny DE (Sachsen)', tours: feb * wFeb[0] },
+    { label: '8.–14. 2.', note: 'Valentýn & prázdniny', tours: feb * wFeb[1] },
+    { label: '15.–21. 2.', note: 'Prázdniny DE (Bayern)', tours: feb * wFeb[2] },
+    { label: '22.–28. 2.', note: 'Start předprodeje jaro', tours: feb * (wFeb[3] + wFeb[4] - 0.12) }
+  ];
+
+  const data = weeks.map((w, i) => {
+    const rev = w.tours * price;
+    const adShare = i === 0 ? ads * 0.36 : (ads * 0.64) / 8;
+    const extCost = w.tours * (extPct / 100) * extFee;
+    return { ...w, rev, cost: adShare + extCost };
+  });
+
+  const maxRev = Math.max(1200, ...data.map(d => d.rev)) * 1.24;
+  const W = 800, H = 260;
+  const padL = 52, padR = 20, padT = 28, padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const stepX = plotW / data.length;
+  const y = v => padT + plotH - (v / maxRev) * plotH;
+
+  let svg = `<defs>
+    <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9a24b" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#c9a24b" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>`;
+
+  // Grid lines
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxRev / 4) * i;
+    const py = y(val);
+    svg += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="rgba(245,241,234,0.08)" stroke-dasharray="${i === 0 ? '' : '3 4'}"/>`;
+    svg += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="10" fill="rgba(245,241,234,0.42)" font-family="Inter,sans-serif">${Math.round(val / 100) * 100} €</text>`;
+  }
+
+  // Bars
+  data.forEach((d, i) => {
+    const cx = padL + i * stepX + stepX / 2;
+    const bw = stepX * 0.42;
+    const bh = Math.max(2, padT + plotH - y(d.rev));
+    const ch = Math.max(2, padT + plotH - y(d.cost));
+    svg += `<rect x="${cx - bw / 2}" y="${y(d.rev)}" width="${bw}" height="${bh}" fill="${i === 0 ? 'rgba(201,162,75,0.42)' : 'rgba(201,162,75,0.20)'}" stroke="${i === 0 ? '#dfc075' : '#c9a24b'}" stroke-width="1"/>`;
+    svg += `<rect x="${cx - bw / 2 + 4}" y="${y(d.cost)}" width="${Math.max(4, bw - 8)}" height="${ch}" fill="rgba(245,241,234,0.14)"/>`;
+    svg += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10" fill="${i === 0 ? '#dfc075' : 'rgba(245,241,234,0.52)'}" font-family="Inter,sans-serif" font-weight="${i === 0 ? '600' : '400'}">${d.label}</text>`;
+  });
+
+  // Smooth curve
+  const pts = data.map((d, i) => ({ x: padL + i * stepX + stepX / 2, y: y(d.rev) }));
+  let pathD = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i], p1 = pts[i + 1];
+    const mx = (p0.x + p1.x) / 2;
+    pathD += ` C ${mx} ${p0.y}, ${mx} ${p1.y}, ${p1.x} ${p1.y}`;
+  }
+  const areaD = `${pathD} L ${pts[pts.length - 1].x} ${padT + plotH} L ${pts[0].x} ${padT + plotH} Z`;
+  svg += `<path d="${areaD}" fill="url(#goldArea)"/>`;
+  svg += `<path d="${pathD}" fill="none" stroke="#dfc075" stroke-width="2.2"/>`;
+
+  // Points & peak labels
+  pts.forEach((p, i) => {
+    svg += `<circle class="chart-pt" data-idx="${i}" cx="${p.x}" cy="${p.y}" r="${i === 0 || i === 7 ? 5 : 3.5}" fill="#111317" stroke="#dfc075" stroke-width="2" style="cursor:pointer"/>`;
+    if (i === 0) {
+      svg += `<text x="${p.x + 12}" y="${p.y - 10}" font-size="10" fill="#dfc075" font-family="Inter,sans-serif" font-weight="600">PEAK: Staromák do 6. 1. (${fmt(data[i].rev)})</text>`;
+    } else if (i === 7) {
+      svg += `<text x="${p.x}" y="${p.y - 14}" text-anchor="middle" font-size="9.5" fill="rgba(245,241,234,0.78)" font-family="Inter,sans-serif">DE prázdniny + Valentýn</text>`;
+    }
+  });
+
+  // Hitboxes
+  data.forEach((d, i) => {
+    svg += `<rect class="chart-hit" data-idx="${i}" x="${padL + i * stepX}" y="${padT}" width="${stepX}" height="${plotH}" fill="transparent" style="cursor:pointer"/>`;
+  });
+
+  const svgEl = el('curveChart');
+  svgEl.innerHTML = svg;
+
+  const tip = el('chartTooltip');
+  svgEl.querySelectorAll('.chart-hit, .chart-pt').forEach(node => {
+    node.addEventListener('mouseenter', e => {
+      const idx = +node.dataset.idx;
+      const d = data[idx];
+      tip.innerHTML = `<strong>${d.label} · ${d.note}</strong>Tržby: ${fmt(d.rev)} (${d.tours.toFixed(1).replace('.', ',')} tour)<br>Náklady: ${fmt(d.cost)}`;
+      tip.style.display = 'block';
+      const rect = svgEl.getBoundingClientRect();
+      const xPos = Math.min(rect.width - 190, Math.max(10, (pts[idx].x / W) * rect.width - 70));
+      tip.style.left = xPos + 'px';
+      tip.style.top = Math.max(0, (pts[idx].y / H) * rect.height - 62) + 'px';
+    });
+    node.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+document.querySelectorAll('.scenario-btn').forEach(btn => {
+  btn.addEventListener('click', () => setScenario(btn.dataset.scenario));
+});
+
+['slPrice', 'slWave', 'slFeb', 'slExt', 'slAds'].forEach(id => {
+  el(id).addEventListener('input', () => {
+    state.price = +el('slPrice').value;
+    state.wave = +el('slWave').value;
+    state.feb = +el('slFeb').value;
+    state.extPct = +el('slExt').value;
+    state.ads = +el('slAds').value;
+    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>

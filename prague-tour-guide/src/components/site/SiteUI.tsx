@@ -36,7 +36,7 @@ export function Kicker({
   const text = tone === 'lamp' ? 'text-gold-lamp' : 'text-brass-deep';
   return (
     <span
-      className={`inline-flex items-center gap-[0.9rem] font-sans text-[11px] font-medium uppercase tracking-[0.28em] ${text} ${center ? 'justify-center' : ''} ${className}`}
+      className={`kicker inline-flex items-center gap-[0.9rem] font-sans text-[11px] font-medium uppercase tracking-[0.28em] ${text} ${center ? 'justify-center' : ''} ${className}`}
     >
       {!solo && <span className={`h-px w-7 ${line}`} aria-hidden />}
       {children}
@@ -60,7 +60,7 @@ export function ULink({
   arrow?: boolean;
 }) {
   const external = /^https?:|^tel:|^mailto:/.test(href);
-  const cls = `group relative inline-flex items-center gap-[0.55rem] whitespace-nowrap pb-1 font-sans text-xs font-semibold uppercase tracking-[0.16em] ${onDark ? 'text-ivory' : 'text-ink'} after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-brand after:content-[''] hover:after:origin-right hover:after:scale-x-0 ${className}`;
+  const cls = `ulink group relative inline-flex items-center gap-[0.55rem] whitespace-nowrap pb-1 font-sans text-xs font-semibold uppercase tracking-[0.16em] ${onDark ? 'text-ivory' : 'text-ink'} after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-brand after:content-[''] hover:after:origin-right hover:after:scale-x-0 ${className}`;
   const inner = (
     <>
       {children}
@@ -83,7 +83,7 @@ export function ULink({
 }
 
 /* ── Button (uppercase-tracked marketing button) ──────────────── */
-const BTN_BASE = `group inline-flex items-center gap-[0.7rem] border font-sans font-semibold uppercase tracking-[0.18em] transition-[background-color,color,border-color] duration-300 ease-brand`;
+const BTN_BASE = `site-btn group inline-flex items-center gap-[0.7rem] border font-sans font-semibold uppercase tracking-[0.18em] transition-[background-color,color,border-color] duration-300 ease-brand`;
 const BTN_VARIANT = {
   ink: 'border-ink text-ink hover:bg-ink hover:text-paper',
   cream: 'border-ivory text-ivory hover:bg-ivory hover:text-ink',
@@ -144,7 +144,7 @@ export function Btn({
 /* ── Stat block ───────────────────────────────────────────────── */
 export function Stat({ n, label }: { n: React.ReactNode; label: React.ReactNode }) {
   return (
-    <div>
+    <div className="stat">
       <div className="font-display text-[clamp(2rem,3.4vw,2.9rem)] leading-none text-burgundy">{n}</div>
       <div className="mt-[0.6rem] font-sans text-[10px] uppercase tracking-[0.2em] text-ink-mute">{label}</div>
     </div>
@@ -259,7 +259,7 @@ export function PageBanner({
 }
 
 /* Shared editorial shell width helper (max-w 1240px, fluid gutters). */
-export const SHELL = 'mx-auto w-full max-w-[1240px] px-[clamp(1.5rem,5vw,5rem)]';
+export const SHELL = 'shell mx-auto w-full max-w-[1240px] px-[clamp(1.5rem,5vw,5rem)]';
 
 /* Frosted-glass surface used by the tour-detail booking card and the enquiry
    form card — lifted verbatim from the handoff prototype (135° highlight sweep

@@ -1,5 +1,6 @@
 'use client';
 
+import { LegalLinks } from './PrivacyControls';
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -150,11 +151,7 @@ const Footer: React.FC = () => {
         <div className="border-t border-stone-200">
           <div className="mx-auto flex max-w-editorial flex-col items-center justify-between gap-3 px-5 py-5 md:flex-row md:px-10">
             <p className="font-label text-xs text-stone-400">© {currentYear} Zuza Prague Tours – Zuzana Manová. {t('footer.rights')}</p>
-            <div className="flex items-center gap-4">
-              <Link href="/privacy" className="py-[10px] font-label text-xs text-stone-400 underline-offset-4 hover:text-ink hover:underline md:py-0">{t('footer.privacy')}</Link>
-              <span className="text-stone-300" aria-hidden>·</span>
-              <Link href="/terms" className="py-[10px] font-label text-xs text-stone-400 underline-offset-4 hover:text-ink hover:underline md:py-0">{t('footer.terms')}</Link>
-            </div>
+            <div className="text-stone-700"><LegalLinks /></div>
           </div>
         </div>
       </div>

@@ -6,12 +6,11 @@ import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
 import BlogPromo from '../src/components/BlogPromo';
 import ScrollToTop from '../src/components/ScrollToTop';
-import AnalyticsTracker from '../src/components/AnalyticsTracker';
+import PrivacyControls from '../src/components/PrivacyControls';
 import InternalLinks from '../src/components/InternalLinks';
 import { SeasonLayer } from '../src/components/season/SeasonLayer';
-import Script from 'next/script';
 import { BRAND } from '../src/brand';
-import { ADSENSE_CLIENT, ADSENSE_ENABLED } from '../src/config/adsense';
+import { ADSENSE_CLIENT } from '../src/config/adsense';
 import 'lenis/dist/lenis.css';
 import '../src/index.css';
 import '../src/styles/site-tokens.css';
@@ -134,17 +133,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* AdSense site verification — a plain meta tag (no script, no cookies),
             kept even while ads are switched off so the account stays verified. */}
         <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
-        {ADSENSE_ENABLED && (
-          /* lazyOnload: fetched once the page is idle, so it never competes
-             with the hero image for bandwidth. */
-          <Script
-            id="adsbygoogle-loader"
-            async
-            strategy="lazyOnload"
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          />
-        )}
       </head>
       <body>
         {/* Netlify Forms hidden declarations */}
@@ -164,7 +152,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SeasonLayer snow className="absolute inset-x-0 top-0 z-30 h-[100svh] w-full [mask-image:linear-gradient(#000_70%,transparent)]" />
           <BlogPromo />
           <ScrollToTop />
-          <AnalyticsTracker />
+          <PrivacyControls />
           <InternalLinks />
         </LanguageProvider>
       </body>

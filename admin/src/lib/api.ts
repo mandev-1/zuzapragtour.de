@@ -29,19 +29,19 @@ export async function checkSession(): Promise<boolean> {
   }
 }
 
-export async function login(password: string): Promise<{ ok: boolean; error?: string }> {
+export async function login(password: string, remember = true): Promise<{ ok: boolean; error?: string }> {
   try {
     const r = await fetch(fn('login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
-      body: JSON.stringify({ password }),
+      body: JSON.stringify({ password, remember }),
     });
     if (r.ok) return { ok: true };
     const d = await r.json().catch(() => ({}));
-    return { ok: false, error: d.error || 'Anmeldung fehlgeschlagen.' };
+    return { ok: false, error: d.error || 'Přihlášení se nepodařilo.' };
   } catch {
-    return { ok: false, error: 'Netzwerkfehler.' };
+    return { ok: false, error: 'Chyba sítě. Zkus to prosím znovu.' };
   }
 }
 

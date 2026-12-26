@@ -15,7 +15,7 @@ const FADE = 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 28%, #
 
 export default function HomeManifesto({ de }: { de: boolean }) {
   return (
-    <section className="relative overflow-hidden text-center">
+    <section className="hw-quote relative overflow-hidden text-center">
       <div className={`relative z-[1] pt-[clamp(4.5rem,10vh,7rem)] ${SHELL}`}>
         <Reveal>
           <Kicker center>{de ? 'Eine persönliche Einladung' : 'A personal invitation'}</Kicker>
@@ -32,7 +32,7 @@ export default function HomeManifesto({ de }: { de: boolean }) {
         src={PHOTO}
         alt=""
         sizes="(min-width: 652px) 115vw, 533px"
-        className="pointer-events-none relative z-0 -mt-[clamp(1.5rem,4vw,4rem)] block h-[clamp(300px,46vw,640px)] w-full object-cover object-[50%_70%] mix-blend-multiply"
+        className="hw-quote-photo pointer-events-none relative z-0 -mt-[clamp(1.5rem,4vw,4rem)] block h-[clamp(300px,46vw,640px)] w-full object-cover object-[50%_70%] mix-blend-multiply"
         style={{ maskImage: FADE, WebkitMaskImage: FADE }}
       />
     </section>

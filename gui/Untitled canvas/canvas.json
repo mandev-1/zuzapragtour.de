@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "name": "Untitled canvas",
+  "createdAt": 1798308002100,
+  "frames": [
+    {
+      "id": "financni-plan-leden-unor",
+      "name": "Finanční plán — Leden & Únor",
+      "x": 0,
+      "y": 2120,
+      "width": 1440,
+      "height": 1250
+    },
+    {
+      "id": "akcni-plan-texty-reklam",
+      "name": "Akční plán & Texty reklam",
+      "x": 1520,
+      "y": 2120,
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "id": "instagram-feed-4-5-1080-1350",
+      "name": "Instagram Feed 4:5 (1080×1350)",
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "story-reels-9-16-1080-1920",
+      "name": "Story / Reels 9:16 (1080×1920)",
+      "x": 1160,
+      "y": 0,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "id": "facebook-web-banner-1200-628",
+      "name": "Facebook & Web Banner (1200×628)",
+      "x": 2320,
+      "y": 0,
+      "width": 1200,
+      "height": 628
+    }
+  ],
+  "sections": [
+    {
+      "id": "reklamni-kampan-2-6-ledna-de",
+      "name": "Reklamní kampaň — 2.–6. ledna (DE)",
+      "frames": [
+        "instagram-feed-4-5-1080-1350",
+        "story-reels-9-16-1080-1920",
+        "facebook-web-banner-1200-628"
+      ]
+    },
+    {
+      "id": "strategie-financni-plan-cz",
+      "name": "Strategie & Finanční plán (CZ)",
+      "frames": [
+        "financni-plan-leden-unor",
+        "akcni-plan-texty-reklam"
+      ]
+    }
+  ]
+}

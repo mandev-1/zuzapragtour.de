@@ -30,35 +30,37 @@ const MANIFEST = path.join(ROOT, 'src', 'data', 'responsiveImages.json');
 const AVIF_CRF = 32;
 const WEBP_QUALITY = 75;
 const DEFAULT_WIDTHS = [320, 640, 960, 1280];
+// Photos that fill much of the screen on displays from 1600px up.
+const LARGE_WIDTHS = [...DEFAULT_WIDTHS, 1920];
 
 // Images on the homepage (both variants). Widths are capped at the original's width.
 const IMAGES = [
   // Tour catalogue (src/data/tours.ts)
   { file: 'prague-castle.jpg' },
   { file: 'blog-jewish-quarter-2-min.jpg' },
-  { file: 'blog-night-prague-min.jpg' },
+  { file: 'blog-night-prague-min.jpg', widths: LARGE_WIDTHS },
   { file: 'blog-hidden-gems-min.jpg' },
   { file: 'prague-castle-cathedral.jpg' },
   { file: 'havel-tour.jpg' },
   // Guest gallery (Home GALLERY)
-  { file: 'guest-tourguide.jpg' },
-  { file: 'guest-night.jpeg' },
-  { file: 'guest-food.jpeg' },
-  { file: 'boat-vltava.jpg' },
+  { file: 'guest-tourguide.jpg', widths: LARGE_WIDTHS },
+  { file: 'guest-night.jpeg', widths: LARGE_WIDTHS },
+  { file: 'guest-food.jpeg', widths: LARGE_WIDTHS },
+  { file: 'boat-vltava.jpg', widths: LARGE_WIDTHS },
   // Mobile + Duo homepage (src/components/home-mobile)
   { file: 'prague-castle-sunset-street-lamp-portrait-pixabay-original-name__zef51-prague-4031956_1920.jpg', widths: [480, 780, 1080, 1280] },
-  { file: 'prague-castle-best.jpg', widths: [480, 780, 1080, 1600] },
+  { file: 'prague-castle-best.jpg', widths: [480, 780, 1080, 1600, 2560] },
   { file: 'prague-old-town-square-tourist.jpg', widths: [480, 780, 1080, 1920] },
-  { file: 'old-town-square-horse-carriage-dusk.jpg', widths: [480, 780, 1080, 1600] },
-  { file: 'couple-watching-vltava-prague-castle-cloudy-pixabay-original-name__tomasha73-bench-7227972_1920.jpg', widths: [480, 780, 1080, 1600] },
-  { file: 'prague-thousands-towers-sunset.jpg', widths: [480, 780, 1080, 1600] },
+  { file: 'old-town-square-horse-carriage-dusk.jpg', widths: [480, 780, 1080, 1600, 2560] },
+  { file: 'couple-watching-vltava-prague-castle-cloudy-pixabay-original-name__tomasha73-bench-7227972_1920.jpg', widths: [480, 780, 1080, 1600, 1920] },
+  { file: 'prague-thousands-towers-sunset.jpg', widths: [480, 780, 1080, 1600, 2560] },
   { file: 'photo-guests-mala-strana.jpeg', widths: [480, 780, 1080] },
   // Desktop tours section (src/components/home-tours)
-  { file: 'national-museum-prague-night-portrait-wikimedia-original-name__2026-National-Museum-Prague.jpg', widths: [480, 780, 1080, 1600] },
+  { file: 'national-museum-prague-night-portrait-wikimedia-original-name__2026-National-Museum-Prague.jpg', widths: [480, 780, 1080, 1600, 1800] },
   // Full-bleed quote band (HomeManifesto)
   { file: 'charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg', widths: [640, 960, 1280, 1920] },
   // Full-bleed CTA / enquiry background (under a dark overlay)
-  { file: 'charles-bridge-statue.jpg', widths: [640, 1280, 1920] },
+  { file: 'charles-bridge-statue.jpg', widths: [640, 1280, 1920, 2560] },
 ];
 
 const force = process.argv.includes('--force');

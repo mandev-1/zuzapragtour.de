@@ -4,7 +4,7 @@
  * Sends page views, every link/button click, copied e-mail addresses / phone
  * numbers and — when a page is left or the
  * tab is hidden — how long the page was visible and how far an article was
- * read, to our own anonymous analytics (src/utils/analytics.ts). Form
+ * read, to our own opt-in analytics (src/utils/analytics.ts). Form
  * submissions are tracked in Contact.tsx.
  */
 
@@ -100,6 +100,7 @@ export default function AnalyticsTracker() {
     // Only the kind is sent, never the copied text.
     const onCopy = () => {
       const sel = document.getSelection();
+      if (sel?.anchorNode?.parentElement?.closest('form, [data-no-track]')) return;
       const text = sel?.toString() || '';
       const cat = /@/.test(text) ? 'email' : /\+?\d[\d\s]{7,}/.test(text) ? 'phone' : '';
       if (!cat) return;

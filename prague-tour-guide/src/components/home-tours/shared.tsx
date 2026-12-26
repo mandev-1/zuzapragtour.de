@@ -45,13 +45,16 @@ export function TourName({ tour, className = '' }: { tour: HomeTourItem; classNa
   );
 }
 
-export function Heading({ de, dark, center, className = '' }: { de: boolean; dark?: boolean; center?: boolean; className?: string }) {
+/** Its size follows the height of the window too: the pinned section has to fit into it. */
+export function Heading({ de, dark, oneLine }: { de: boolean; dark?: boolean; oneLine?: boolean }) {
   const em = `font-italic italic ${dark ? 'text-gold-lamp' : 'text-burgundy'}`;
+  const size = oneLine ? 'whitespace-nowrap text-[clamp(1.85rem,min(3.3vw,5.8vh),3.1rem)]' : 'text-[clamp(2.1rem,min(4.2vw,6.9vh),3.75rem)]';
+  const br = oneLine ? ' ' : <br />;
   return (
-    <div className={`${center ? 'text-center' : ''} ${className}`}>
-      <Kicker tone={dark ? 'lamp' : 'brass'} center={center}>{de ? 'Sechs private Touren auf Deutsch' : 'Six private tours in German'}</Kicker>
-      <h2 className={`mb-0 mt-4 font-display text-[clamp(2.4rem,4.2vw,3.75rem)] font-normal leading-[1.04] tracking-[-0.015em] ${dark ? 'text-ivory' : 'text-ink'}`}>
-        {de ? <>Jede Tour beginnt<br />mit Ihrer <em className={em}>Neugier</em>.</> : <>Every tour begins<br />with your <em className={em}>curiosity</em>.</>}
+    <div>
+      <Kicker tone={dark ? 'lamp' : 'brass'}>{de ? 'Sechs private Touren auf Deutsch' : 'Six private tours in German'}</Kicker>
+      <h2 className={`mb-0 mt-[clamp(0.5rem,1.7vh,1rem)] font-display font-normal leading-[1.04] tracking-[-0.015em] ${size} ${dark ? 'text-ivory' : 'text-ink'}`}>
+        {de ? <>Jede Tour beginnt{br}mit Ihrer <em className={em}>Neugier</em>.</> : <>Every tour begins{br}with your <em className={em}>curiosity</em>.</>}
       </h2>
     </div>
   );

@@ -10,12 +10,8 @@
 /** AdSense publisher ID (data-ad-client / loader ?client=). */
 export const ADSENSE_CLIENT = 'ca-pub-4497386236985187';
 
-/**
- * Master switch: the Netlify environment variable ADSENSE_ENABLED (exposed to
- * client code in next.config.mjs). Only "true" loads AdSense; unset or anything
- * else keeps it off. Read at build time — change it, then redeploy.
- */
-export const ADSENSE_ENABLED = process.env.ADSENSE_ENABLED === 'true';
+// The current consent covers only first-party statistics. Never load ad scripts.
+export const ADSENSE_ENABLED = false;
 
 /**
  * Placement → ad-unit slot ID (the numeric string AdSense gives each unit).
