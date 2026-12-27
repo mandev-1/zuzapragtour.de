@@ -10,6 +10,7 @@
 //   /clanky/novy                      new article
 //   /clanky/<slug>                    editor                     ?jazyk=en
 //   /klienti/<id>                     detail of one enquiry
+//   /klienti/kalendar                 confirmed tours by month
 //   /media /prohlidky /hodnoceni /rezervace /klienti /nastaveni
 //
 // Path prefixes must stay in sync with the rewrites in admin/netlify.toml.

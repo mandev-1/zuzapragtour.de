@@ -3,7 +3,9 @@
 // disables here is only a courtesy. Pasted e-mails and WhatsApp messages are read
 // in the browser; their text is guest content, never instructions.
 
-import { todayIso } from './bookings';
+import { attention, collision, isClosed, turn } from '../../netlify/lib/followup.mjs';
+
+export { ASSUMED_MINUTES, attention, collision, isClosed, turn } from '../../netlify/lib/followup.mjs';
 
 export type Role = 'admin' | 'lead_agent';
 export type Status = 'new' | 'in_review' | 'contacted' | 'awaiting_client' | 'quote_sent' | 'confirmed' | 'completed' | 'declined' | 'cancelled';
@@ -26,12 +28,21 @@ export interface LeadFields {
   groupTotal: number | null;
   requirements: string | null;
   status: Status;
+  /** Whose turn it is; null = follows from the status, see turn(). */
+  waitingOn: 'us' | 'client' | null;
   assignedTo: 'Martin' | 'Zuzana' | null;
   lastContactAt: string | null;
   nextFollowUpAt: string | null;
   nextAction: string | null;
   sourceReference: string | null;
-  quoteAmount: number | null;
+  guide: string | null;
+  durationMinutes: number | null;
+  guideFee: number | null;
+  ticketAdult: number | null; // per person
+  ticketMinor: number | null;
+  extraLabel: string | null;
+  extraCost: number | null;
+  quoteAmount: number | null; // the approved price; the calculation only suggests it
   currency: 'EUR' | 'CZK' | null;
   duplicateOf: string | null;
 }
@@ -40,6 +51,7 @@ export interface LeadEvent {
   id: string;
   at: string;
   author: string;
+  via?: 'api';
   type: 'created' | 'note' | 'change';
   text?: string;
   fields?: Record<string, [unknown, unknown]>;
@@ -92,13 +104,15 @@ export const ADMIN_STATUSES: Status[] = ['confirmed', 'completed'];
 
 export const SOURCE_LABEL: Record<LeadSource, string> = { web: 'Formulář na webu', email: 'E-mail', manual: 'Ručně (telefon, WhatsApp)' };
 export const LANG_LABEL: Record<Lang, string> = { de: 'Němčina', en: 'Angličtina', cs: 'Čeština' };
-export const AUTHOR = (a: string) => (a === 'admin' ? 'Správce' : a === 'karla-agent' ? 'Karla' : a);
+export const AUTHOR = (a: string, via?: string) => (a === 'admin' ? 'Správce' : a === 'karla-agent' ? 'Karla' : a) + (via === 'api' ? ' přes API' : '');
 export const FIELD_LABEL: Record<keyof LeadFields, string> = {
   contactName: 'Jméno', contactEmail: 'E-mail', contactPhone: 'Telefon', organization: 'Organizace', language: 'Jazyk',
   preferredDateFrom: 'Požadovaný termín od', preferredDateTo: 'Požadovaný termín do', confirmedDateTime: 'Potvrzený termín', tourType: 'Prohlídka',
   groupAdults: 'Dospělí', groupMinors: 'Děti a mladiství', groupTotal: 'Osob celkem', requirements: 'Požadavky',
   status: 'Stav', assignedTo: 'Řeší', lastContactAt: 'Poslední kontakt', nextFollowUpAt: 'Ozvat se', nextAction: 'Další krok',
-  sourceReference: 'Odkaz na zprávu', quoteAmount: 'Cena', currency: 'Měna', duplicateOf: 'Duplicita',
+  waitingOn: 'Kdo je na řadě', guide: 'Průvodce', durationMinutes: 'Délka',
+  guideFee: 'Průvodce, cena celkem', ticketAdult: 'Vstup, dospělý', ticketMinor: 'Vstup, dítě', extraLabel: 'Další náklady, popis', extraCost: 'Další náklady, částka',
+  sourceReference: 'Odkaz na zprávu', quoteAmount: 'Cena pro klienta', currency: 'Měna', duplicateOf: 'Duplicita',
 };
 
 /* ── API ── */
@@ -129,9 +143,9 @@ export const deleteLead = (id: string) => call(one(id), 'DELETE');
 export const dismissEnquiry = (id: string) => call('leads', 'POST', { dismiss: id });
 export const exportLeads = () => call<{ csv: string }>('leads?export=csv');
 
-export interface Account { username: string; role: Role; active: boolean; createdAt: string; updatedAt: string }
+export interface Account { username: string; role: Role; active: boolean; createdAt: string; updatedAt: string; token: { createdAt: string; expiresAt: string } | null }
 export const fetchAccount = () => call<{ account: Account | null }>('accounts');
-export const saveAccount = (change: { password: string } | { active: boolean }) => call<{ account: Account }>('accounts', 'POST', change);
+export const saveAccount = (change: { password: string } | { active: boolean } | { token: 'create' | 'revoke' }) => call<{ account: Account; token?: string }>('accounts', 'POST', change);
 
 /* ── reading the records ── */
 /** Last 9 digits, so +49 171…, 0049 171… and 0171… are the same number. */
@@ -146,20 +160,34 @@ export function findSame<T extends Who & { id: string; duplicateOf: string | nul
   return list.filter((l) => l.id !== exceptId && !l.duplicateOf && ((email && l.contactEmail === email) || (phone && phoneKey(l.contactPhone) === phone)));
 }
 
-export const isClosed = (l: LeadSummary) => !!l.duplicateOf || ['completed', 'declined', 'cancelled'].includes(l.status);
-export const isDue = (l: LeadSummary) => !!l.nextFollowUpAt && !isClosed(l) && l.nextFollowUpAt <= todayIso();
+/** Short reason why someone has to look at it now, or ''. */
+export function attentionText(l: LeadSummary): string {
+  const a = attention(l);
+  if (!a) return '';
+  const days = `${a.days} ${a.days === 1 ? 'den' : a.days < 5 ? 'dny' : 'dní'}`;
+  if (a.kind === 'due') return a.days === 0 ? 'Ozvat se dnes' : `Ozvat se, ${days} po termínu`;
+  return a.kind === 'past' ? 'Po prohlídce, označ jako dokončenou' : `Bez pohybu ${days}`;
+}
+export const TURN_LABEL = { us: 'Čeká na nás', client: 'Čeká na klienta' };
 export const leadName = (l: Pick<LeadSummary, 'contactName' | 'contactEmail' | 'contactPhone'>) => l.contactName || l.contactEmail || l.contactPhone || 'Bez jména';
 
-export type ViewKey = 'all' | 'new' | 'us' | 'client' | 'due' | 'confirmed' | 'closed';
+export type ViewKey = 'all' | 'us' | 'client' | 'attention' | 'new' | 'confirmed' | 'closed';
+/** The first three are always visible, the rest sits behind the filter button. */
 export const VIEWS: { key: ViewKey; label: string; test: (l: LeadSummary) => boolean }[] = [
   { key: 'all', label: 'Vše', test: () => true },
-  { key: 'due', label: 'Po termínu', test: isDue },
+  { key: 'us', label: 'Na nás', test: (l) => turn(l) === 'us' },
+  { key: 'client', label: 'Na klienta', test: (l) => turn(l) === 'client' },
+  { key: 'attention', label: 'Zapomenuté a po termínu', test: (l) => !!attention(l) },
   { key: 'new', label: 'Nové', test: (l) => !l.duplicateOf && l.status === 'new' },
-  { key: 'us', label: 'Čeká na nás', test: (l) => !l.duplicateOf && l.status === 'in_review' },
-  { key: 'client', label: 'Čeká na klienta', test: (l) => !l.duplicateOf && ['contacted', 'awaiting_client', 'quote_sent'].includes(l.status) },
   { key: 'confirmed', label: 'Potvrzené', test: (l) => !l.duplicateOf && l.status === 'confirmed' },
   { key: 'closed', label: 'Uzavřené', test: isClosed },
 ];
+
+/** Confirmed tours overlapping this one. */
+export const collisions = (list: LeadSummary[], l: Partial<LeadFields>, exceptId = '') => list
+  .filter((x) => x.id !== exceptId && !x.duplicateOf && x.status === 'confirmed')
+  .map((lead) => ({ lead, kind: collision({ confirmedDateTime: l.confirmedDateTime, guide: l.guide, durationMinutes: l.durationMinutes }, lead) }))
+  .filter((x) => x.kind);
 
 /** Groups already confirmed on a day this enquiry asks for (or has agreed). */
 export function termConflicts(list: LeadSummary[], l: Partial<LeadFields>, exceptId = ''): LeadSummary[] {

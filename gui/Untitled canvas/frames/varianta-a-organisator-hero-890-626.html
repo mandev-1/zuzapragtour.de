@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=890, initial-scale=1.0">
+<title>Hero Varianta A — Organisator / Ganzer Prag-Tag (890×626)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 890px; height: 626px; overflow: hidden;
+    background: #121110; color: #f5f1ea;
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero { position: relative; width: 890px; height: 626px; overflow: hidden; }
+  .hero img.bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 60% 48%;
+    filter: contrast(1.04) saturate(1.02);
+  }
+  .scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(16,13,11,0.52) 0%, rgba(16,13,11,0.18) 38%, rgba(14,11,10,0.88) 100%),
+      linear-gradient(90deg, rgba(14,11,10,0.68) 0%, rgba(14,11,10,0.22) 60%, rgba(14,11,10,0.12) 100%);
+  }
+
+  .inner {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+    padding: 24px 34px 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+
+  /* Header matching Duo screenshot */
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .wm { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: #f5f1ea; letter-spacing: 0.01em; }
+  .h-right { display: flex; align-items: center; gap: 16px; }
+  .h-link { font-size: 13px; color: #f5f1ea; font-weight: 500; text-decoration: none; }
+  .menu-btn {
+    width: 40px; height: 40px; background: #9c202c;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+  }
+  .menu-btn span { width: 16px; height: 1.5px; background: #fdf9f2; display: block; }
+
+  /* Bottom editorial positioning block */
+  .bottom { display: flex; flex-direction: column; gap: 16px; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #e0b055; font-weight: 600;
+  }
+  .eyebrow::before { content: ''; width: 26px; height: 1px; background: #e0b055; }
+
+  .row-main {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: end;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 62px; font-weight: 400; line-height: 0.92; letter-spacing: -0.015em;
+    color: #fdf9f2;
+  }
+  h1 em { font-style: italic; color: #e0b055; }
+
+  .right-col { display: flex; flex-direction: column; gap: 14px; }
+  .sub { font-size: 13.5px; line-height: 1.5; color: rgba(245,241,234,0.88); font-weight: 300; }
+
+  /* Intent chips directly guiding organizers */
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid rgba(245,241,234,0.34);
+    background: rgba(16,14,13,0.48);
+    backdrop-filter: blur(6px);
+    padding: 6px 11px; font-size: 10.5px; letter-spacing: 0.04em; color: #f5f1ea;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .chip.active {
+    border-color: #e0b055; background: rgba(201,162,75,0.22); color: #f6e1ae;
+  }
+
+  .ctas { display: flex; align-items: center; gap: 10px; }
+  .btn-primary {
+    background: #fbf4e8; color: #191617;
+    padding: 12px 22px; font-size: 12.5px; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-sec {
+    background: rgba(24,20,18,0.56); color: #f5f1ea;
+    border: 1px solid rgba(245,241,234,0.28);
+    padding: 11px 18px; font-size: 12.5px; font-weight: 500; text-decoration: none;
+  }
+
+  .trust {
+    display: flex; gap: 18px; padding-top: 12px;
+    border-top: 1px solid rgba(245,241,234,0.16);
+    font-size: 11px; color: rgba(245,241,234,0.72); letter-spacing: 0.04em;
+  }
+  .trust strong { color: #e0b055; font-weight: 500; }
+  .tag-var {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(245,241,234,0.76); background: rgba(14,11,10,0.55);
+    border: 1px solid rgba(245,241,234,0.22); padding: 4px 10px;
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <img class="bg" src="../assets/image-6.png" alt="" style="display:none">
+  <img class="bg" src="../assets/prague-staromak-hero.jpg" alt="Prag Altstädter Ring">
+  <div class="scrim"></div>
+  <div class="tag-var">Varianta A · Organisator-Positionierung</div>
+  <div class="inner">
+    <header>
+      <div class="wm">ZuzaPragTour</div>
+      <div class="h-right">
+        <a class="h-link" href="#">Programm planen</a>
+        <div class="menu-btn"><span></span><span></span><span></span></div>
+      </div>
+    </header>
+
+    <div class="bottom">
+      <div class="eyebrow">Für Gruppen, Paare &amp; Firmen</div>
+      <div class="row-main">
+        <h1>Ihr ganzer<br>Prag-Tag <em>aus<br>einer Hand.</em></h1>
+        <div class="right-col">
+          <p class="sub">Führung, stille Kaffeehaus-Pause, Restaurant-Tisch und auf Wunsch der komplette Aufenthalt — persönlich organisiert auf Deutsch.</p>
+          <div class="chips" id="chips">
+            <span class="chip active" data-cta="Ganztages-Programm planen →">Ganzer Tag (6 Std.)</span>
+            <span class="chip" data-cta="2–3 Tage anfragen →">2–3 Tage Aufenthalt</span>
+            <span class="chip" data-cta="Firmen-Event anfragen →">Firma &amp; Team</span>
+          </div>
+          <div class="ctas">
+            <a class="btn-primary" id="mainCta" href="#">Ganztages-Programm planen →</a>
+            <a class="btn-sec" href="#">Ablauf</a>
+          </div>
+        </div>
+      </div>
+      <div class="trust">
+        <span><strong>2–45 Pers.</strong> · skalierbar mit DE-Guides</span>
+        <span><strong>Antwort in 24 Std.</strong> · mit Tagesvorschlag</span>
+        <span><strong>Est. 1986</strong> · direkt ohne Portal-Gebühr</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('#chips .chip').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('#chips .chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      document.getElementById('mainCta').textContent = c.dataset.cta;
+    });
+  });
+</script>
+</body>
+</html>

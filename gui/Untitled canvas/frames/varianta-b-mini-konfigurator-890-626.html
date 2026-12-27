@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=890, initial-scale=1.0">
+<title>Hero Varianta B — Mini-Konfigurator im Hero (890×626)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 890px; height: 626px; overflow: hidden;
+    background: #121110; color: #f5f1ea;
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero { position: relative; width: 890px; height: 626px; overflow: hidden; }
+  .bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 55% 44%;
+  }
+  .scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(12,11,13,0.82) 0%, rgba(12,11,13,0.52) 52%, rgba(12,11,13,0.68) 100%),
+      linear-gradient(180deg, rgba(12,11,13,0.48) 0%, rgba(12,11,13,0.18) 40%, rgba(12,11,13,0.72) 100%);
+  }
+  .inner {
+    position: relative; z-index: 2; width: 100%; height: 100%;
+    padding: 24px 34px 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  .wm { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: #f5f1ea; }
+  .h-right { display: flex; align-items: center; gap: 16px; }
+  .h-link { font-size: 12.5px; color: rgba(245,241,234,0.86); text-decoration: none; }
+  .menu-btn { width: 38px; height: 38px; background: #9c202c; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; }
+  .menu-btn span { width: 15px; height: 1.5px; background: #fdf9f2; }
+
+  .grid {
+    display: grid; grid-template-columns: 1fr 336px; gap: 34px; align-items: end;
+    flex: 1; padding-top: 22px;
+  }
+  .left { padding-bottom: 10px; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #e0b055; margin-bottom: 14px; font-weight: 600;
+  }
+  .eyebrow::before { content: ''; width: 24px; height: 1px; background: #e0b055; }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 58px; font-weight: 400; line-height: 0.94; color: #fdf9f2; margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: #e0b055; }
+  .sub { font-size: 14px; line-height: 1.52; color: rgba(245,241,234,0.84); font-weight: 300; max-width: 390px; margin-bottom: 18px; }
+  .stats { display: flex; gap: 20px; font-size: 11px; color: rgba(245,241,234,0.72); }
+  .stats strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; color: #e0b055; font-weight: 500; line-height: 1; margin-bottom: 3px; font-variant-numeric: lining-nums; }
+
+  /* Right Quick-Configurator Card */
+  .card {
+    background: rgba(17, 19, 23, 0.88);
+    border: 1px solid rgba(224, 176, 85, 0.42);
+    backdrop-filter: blur(14px);
+    padding: 20px 22px 18px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px; color: #fdf9f2; line-height: 1.05;
+  }
+  .card-sub { font-size: 11px; color: rgba(245,241,234,0.62); margin-top: -8px; }
+  .field-label { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #e0b055; font-weight: 600; margin-bottom: 5px; display: block; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(245,241,234,0.22); }
+  .seg button {
+    background: transparent; border: none; border-right: 1px solid rgba(245,241,234,0.16);
+    color: rgba(245,241,234,0.72); font-size: 10.5px; padding: 8px 4px; cursor: pointer; font-family: inherit;
+  }
+  .seg button:last-child { border-right: none; }
+  .seg button.active { background: #4a1520; color: #fdf9f2; font-weight: 600; }
+
+  .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card input, .card select {
+    width: 100%; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(245,241,234,0.22);
+    color: #fdf9f2; padding: 9px 10px; font-size: 11.5px; font-family: inherit; outline: none;
+  }
+  .card select option { background: #14171c; }
+  .cta {
+    width: 100%; background: #c9a24b; color: #111317;
+    border: none; padding: 12px; font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 700; cursor: pointer; margin-top: 2px;
+  }
+  .micro { font-size: 10px; color: rgba(245,241,234,0.52); text-align: center; }
+  .badge-top {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+    font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #e0b055; background: rgba(14,11,10,0.62);
+    border: 1px solid rgba(224,176,85,0.45); padding: 4px 10px;
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <img class="bg" src="../assets/journal-hero-spires.jpg" alt="Prag Panorama">
+  <div class="scrim"></div>
+  <div class="badge-top">Varianta B · Nejvyšší konverze ★</div>
+  <div class="inner">
+    <header>
+      <div class="wm">ZuzaPragTour</div>
+      <div class="h-right">
+        <a class="h-link" href="#">Touren</a>
+        <a class="h-link" href="#">Journal</a>
+        <div class="menu-btn"><span></span><span></span><span></span></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="left">
+        <div class="eyebrow">Für Organisatoren &amp; Gruppen</div>
+        <h1>Ein Plan für<br>Ihren <em>ganzen<br>Prag-Aufenthalt.</em></h1>
+        <p class="sub">Privatgruppe, Familie oder Firma: Ich plane Ihren Tag (oder 2–3 Tage) inklusive Führung, Restaurant-Empfehlung und ruhigen Insider-Stopps.</p>
+        <div class="stats">
+          <div><strong>40+</strong>Jahre Erfahrung</div>
+          <div><strong>24 h</strong>Antwort mit Vorschlag</div>
+          <div><strong>DE</strong>Privat &amp; skalierbar</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Tagesplan unverbindlich anfragen</div>
+        <div class="card-sub">30 Sekunden · Zuzana meldet sich persönlich</div>
+
+        <div>
+          <span class="field-label">Wer reist?</span>
+          <div class="seg" data-group="who">
+            <button class="active">Gruppe</button>
+            <button>Firma / Team</button>
+            <button>Paar</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label">Wie lange?</span>
+          <div class="seg" data-group="dur">
+            <button class="active">Ganzer Tag</button>
+            <button>2 Tage</button>
+            <button>3+ Tage</button>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div>
+            <span class="field-label">Personen</span>
+            <select id="selSize">
+              <option>2–6 Personen</option>
+              <option selected>7–15 Personen</option>
+              <option>16–30 Personen</option>
+              <option>30+ (Team/Firma)</option>
+            </select>
+          </div>
+          <div>
+            <span class="field-label">Zeitraum</span>
+            <input type="text" value="Jan. / Feb. 2027">
+          </div>
+        </div>
+
+        <input type="email" placeholder="E-Mail oder WhatsApp-Nummer">
+        <button class="cta" id="btnSub">Vorschlag erhalten →</button>
+        <div class="micro" id="hint">Direkt bei Ing. Zuzana Manová · keine Portal-Gebühr</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.seg').forEach(seg => {
+    seg.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        seg.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      });
+    });
+  });
+  document.getElementById('btnSub').addEventListener('click', () => {
+    const h = document.getElementById('hint');
+    h.style.color = '#e0b055';
+    h.textContent = '✓ Anfrage bereit — Zuzana antwortet binnen 24 Std.';
+  });
+</script>
+</body>
+</html>

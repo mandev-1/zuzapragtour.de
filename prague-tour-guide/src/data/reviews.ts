@@ -4,7 +4,7 @@ import { BRAND } from '../brand';
  * Real guest reviews, quoted word for word from the public profiles (seen by the
  * owner on 2026-12-26). The English texts are translations and say so.
  * The homepage shows the first three (its scroll scene is timed for three);
- * /bewertungen shows them all.
+ * /bewertungen picks each quote by hand to fit an answer (QA in BewertungenPage.tsx).
  */
 export const ALL_REVIEWS = [
   { site: 'TripAdvisor', href: BRAND.tripadvisor,
@@ -23,12 +23,9 @@ export const REVIEWS = ALL_REVIEWS.slice(0, 3);
 /** Where the reviews live. Ratings only where the number was seen; update both together. */
 export const PLATFORMS = [
   { site: 'TripAdvisor', href: BRAND.tripadvisor,
-    de: '4,9 von 5 aus 19 Bewertungen, Stand Oktober 2026',
-    en: '4.9 out of 5 from 19 reviews, as of October 2026' },
+    text: '4,9 von 5 aus 19 Bewertungen, Stand Oktober 2026' },
   { site: 'TourHQ', href: BRAND.tourhq,
-    de: '5,0 von 5 aus 1 Bewertung, Stand Dezember 2026',
-    en: '5.0 out of 5 from 1 review, as of December 2026' },
+    text: '5,0 von 5 aus 1 Bewertung, Stand Dezember 2026' },
   { site: 'Google', href: BRAND.googleProfile,
-    de: 'Bewertungen im Google-Unternehmensprofil',
-    en: 'Reviews in the Google business profile' },
+    text: 'Bewertungen im Google-Unternehmensprofil' },
 ];

@@ -66,7 +66,7 @@ a.zcc-item,a.zcc-subi,a.zcc-tab,a.zcc-brand{text-decoration:none}
 .zcc-ext{margin-left:auto;display:flex}
 .zcc-item .zcc-ext .material-symbols-outlined{font-size:15px;color:#6C82A3}
 .zcc-item:hover .zcc-ext .material-symbols-outlined{color:#AFCCEF}
-.zcc-tag{margin-left:auto;background:#1A365D;color:#95A7C0;font-size:9px;font-weight:700;padding:3px 6px;border-radius:5px;letter-spacing:.04em}
+.zcc-tag{margin-left:auto;background:#F2C879;color:#3A2608;font-size:13px;line-height:1.2;font-weight:750;padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
 .zcc-subs{display:flex;flex-direction:column;margin:2px 0 6px 25px;padding-left:12px;border-left:1px solid #213C62}
 .zcc-subi{display:block;border:0;background:none;color:#A3B2C8;text-align:left;font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:9px;cursor:pointer}
 .zcc-subi:hover{color:#fff;background:#183459}

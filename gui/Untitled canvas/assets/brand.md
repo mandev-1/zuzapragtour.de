@@ -32,3 +32,9 @@ Captured and extended from `https://zuzapragtour.de/` (Ing. Zuzana Manová, Prag
 - Website: `zuzapragtour.de` · Email / Kontakt · WhatsApp: `+420 721 231 933`
 - Customer-facing copy (website, blog, ads): German (`DE/AT/CH`)
 - Internal strategy & planning: Czech (`CZ`)
+
+## Website Frames (homepage heroes, group planner)
+These follow the live site (`prague-tour-guide/src/styles/`), not the ad look above.
+- **Heroes below 900px:** `Newsreader` 300 + `Hanken Grotesk`, wordmark in `Italiana`; ivory `#F5EFE4`, ink `#1A1714`, burgundy `#6B1F2A` as the only accent; 8px corners; text from 16px, tap targets from 48px. On the 890×626 foldable nothing crosses the fold at x = 445.
+- **Inner pages from 900px:** `Italiana` headings with the stressed words in `Cormorant Garamond` italic burgundy, `Inter Tight` for text; ground `#FCFBF8`, 6px buttons, 12px photos and cards.
+- **Copy:** German, whole sentences, no prices (the site says "auf Anfrage"); the site only says that a tour is charged per tour, not per person. No eyebrow labels, emoji or star glyphs.

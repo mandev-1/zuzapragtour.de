@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein, zwei oder drei Tage Prag für Ihre Gruppe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Italiana&family=Newsreader:opsz,wght@6..72,300&display=swap" rel="stylesheet">
+<style>
+  /* Site look below 900px: Newsreader Light + Hanken Grotesk, 8px corners, text from 16px, targets from 48px. */
+  :root {
+    --night: #1B1112; --ivory: #F5EFE4; --paper: #FAF6EC; --ink: #1A1714; --soft: #3A332C;
+    --burgundy: #6B1F2A; --burgundy-deep: #4F1620; --menu: #B3222C;
+    --news: 'Newsreader', Georgia, serif;
+    --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    --logo: 'Italiana', 'Cormorant Garamond', 'Times New Roman', serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  a { color: inherit; text-decoration: none; }
+  :is(a, button):focus-visible { outline: 3px solid var(--burgundy); outline-offset: 2px; }
+
+  /* An open book: the offer on the left page, the days on the right one, the gutter on the fold. */
+  .book { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 100vh; min-height: 610px; overflow: hidden; }
+
+  header { position: absolute; z-index: 3; inset: 12px 16px auto; height: 52px; padding-left: 8px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+  header > * { pointer-events: auto; }
+  .logo { font-family: var(--logo); font-size: 24px; letter-spacing: 0.02em; }
+  header nav { display: flex; align-items: center; gap: 18px; font-size: 16px; font-weight: 600; color: var(--ivory); }
+  header nav a { display: flex; align-items: center; min-height: 48px; }
+  .menu { width: 48px; height: 42px; border-radius: 6px; background: var(--menu); display: grid; place-items: center; }
+
+  .offer { display: flex; flex-direction: column; padding: 108px 30px 26px 24px; }
+  h1 { font-family: var(--news); font-weight: 300; font-size: clamp(60px, 6.7vw, 104px); line-height: 0.98; letter-spacing: -0.034em; }
+  h1 span { display: block; white-space: nowrap; }
+  .offer p { max-width: 33rem; margin-top: 24px; font-size: 18px; line-height: 28px; color: var(--soft); }
+  .offer .swap { animation: in 0.5s var(--ease); }
+  .btn { width: 100%; max-width: 33rem; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-top: auto; border-radius: 8px; background: var(--burgundy); color: #fff; font-size: 18px; font-weight: 600; transition: background-color 0.3s; }
+  .btn:hover { background: var(--burgundy-deep); }
+  .btn svg { transition: transform 0.3s var(--ease); }
+  .btn:hover svg { transform: translateX(4px); }
+  .offer .note { margin-top: 12px; font-size: 16px; line-height: 1.4; text-align: center; }
+
+  /* Three days, two tours each. A day that isn't booked yet is dark; a tap lights it. */
+  .days { display: grid; grid-template-rows: repeat(3, 1fr); background: var(--night); color: var(--ivory); list-style: none; }
+  .days li { position: relative; overflow: hidden; }
+  .days li + li { margin-top: 2px; }
+  .days button { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .days button:focus-visible { outline: 3px solid var(--ivory); outline-offset: -6px; z-index: 1; }
+  .half { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 10px 15px 18px; }
+  .half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.26; filter: saturate(0.55); transform: scale(1.04); transition: opacity 0.7s var(--ease), filter 0.7s var(--ease), transform 1.2s var(--ease); }
+  .half::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(27, 17, 18, 0.88), rgba(27, 17, 18, 0.58) 36%, rgba(27, 17, 18, 0) 72%); }
+  .half > span { position: relative; z-index: 1; font-size: 16px; font-weight: 600; line-height: 1.3; opacity: 0.72; transition: opacity 0.4s; }
+  .half > b { position: relative; z-index: 1; margin-top: 2px; font-family: var(--news); font-weight: 300; font-size: 23px; line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; opacity: 0.72; transition: opacity 0.4s; }
+  .days button[aria-pressed="true"] :is(.half > span, .half > b) { opacity: 1; }
+  .days button[aria-pressed="true"] .half img { opacity: 1; filter: none; transform: none; }
+  .days button[aria-pressed="false"]:hover .half img { opacity: 0.46; filter: saturate(0.9); }
+
+  .tab { position: absolute; z-index: 2; left: 10px; top: 14px; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px 0 8px; border-radius: 8px; font-size: 17px; font-weight: 600; transition: background-color 0.3s; }
+  .tab i { position: relative; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--ivory); color: var(--ink); }
+  .tab svg { grid-area: 1 / 1; transition: opacity 0.25s; }
+  [aria-pressed="false"] .tab { background: rgba(245, 239, 228, 0.16); }
+  [aria-pressed="false"]:hover .tab { background: rgba(245, 239, 228, 0.26); }
+  [aria-pressed="false"] .ok, [aria-pressed="true"] .plus { opacity: 0; }
+  .days li:first-child .tab { top: 14px; }
+  .days li:first-child .half::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 96px; background: linear-gradient(to bottom, rgba(27, 17, 18, 0.62), rgba(27, 17, 18, 0)); }
+  [aria-pressed="true"] .tab { background: rgba(27, 17, 18, 0.42); }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="book">
+  <header>
+    <a class="logo" href="#">ZuzaPragTour</a>
+    <nav>
+      <a href="#">Tour buchen</a>
+      <button class="menu" type="button" aria-label="Menü">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 1.5h16M2 7h16M2 12.5h16"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <section class="offer">
+    <h1 aria-live="polite"><span id="h1a">Ein ganzer</span> <span id="h1b">Tag in Prag</span> <span>für Ihre Gruppe.</span></h1>
+    <p id="say">Vormittags die Burg, nachmittags die Altstadt, dazwischen eine lange Pause. Sie bleiben länger? Tippen Sie auf den zweiten Tag.</p>
+    <a class="btn" id="cta" href="flow-2-program-pro-skupinu-1440-1500.html?tage=1"><span id="ctaText">Einen Tag anfragen</span>
+      <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h15M10.5 1.5 16 7l-5.5 5.5"/></svg>
+    </a>
+    <p class="note">Ein Preis für die ganze Gruppe, bis 50 Personen.</p>
+  </section>
+
+  <ol class="days" aria-label="Wie viele Tage bleiben Sie?">
+    <li><button type="button" aria-pressed="true">
+      <span class="tab"><i><svg class="ok" width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5 5.5 10.5 14.5 1.5"/></svg></i>Erster Tag</span>
+      <span class="half"><img src="../assets/tour-burg.jpg" alt="" style="object-position: 86% 0"><span>Vormittag<i class="sr">:</i></span> <b>Prager Burg</b></span>
+      <span class="half"><img src="../assets/tour-altstadt-himmel.jpg" alt="" style="object-position: 20% 0"><span>Nachmittag<i class="sr">:</i></span> <b>Altstadt und Jüdisches Viertel</b></span>
+    </button></li>
+    <li><button type="button" aria-pressed="false">
+      <span class="tab"><i><svg class="plus" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 8h13M8 1.5v13"/></svg><svg class="ok" width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5 5.5 10.5 14.5 1.5"/></svg></i>Zweiter Tag</span>
+      <span class="half"><img src="../assets/tour-verstecktes-prag.jpg" alt="" style="object-position: 50% 40%"><span>Vormittag<i class="sr">:</i></span> <b>Verstecktes Prag</b></span>
+      <span class="half"><img src="../assets/tour-deutsches-erbe.jpg" alt="" style="object-position: 34% 40%"><span>Nachmittag<i class="sr">:</i></span> <b>Prags Deutsches Erbe</b></span>
+    </button></li>
+    <li><button type="button" aria-pressed="false">
+      <span class="tab"><i><svg class="plus" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 8h13M8 1.5v13"/></svg><svg class="ok" width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5 5.5 10.5 14.5 1.5"/></svg></i>Dritter Tag</span>
+      <span class="half"><img src="../assets/tour-havel.jpg" alt="" style="object-position: 40% 60%"><span>Vormittag<i class="sr">:</i></span> <b>Václav-Havel-Tour</b></span>
+      <span class="half"><img src="../assets/tour-ihr-wunsch.jpg" alt="" style="object-position: 38% 70%"><span>Nachmittag<i class="sr">:</i></span> <b>Ihr Wunschthema</b></span>
+    </button></li>
+  </ol>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const STAY = {
+    1: ['Ein ganzer', 'Tag in Prag', 'Einen Tag anfragen', $('say').textContent],
+    2: ['Zwei ganze', 'Tage in Prag', 'Zwei Tage anfragen', 'Am zweiten Tag zeige ich Ihnen stille Höfe, die kaum ein Gast findet, und das Prag von Kafka und Rilke.'],
+    3: ['Drei ganze', 'Tage in Prag', 'Drei Tage anfragen', 'Am dritten Tag folgen wir den Spuren von Václav Havel. Der letzte Nachmittag gehört Ihrem Wunschthema.'],
+  };
+  let days = 1;
+  const rows = [...document.querySelectorAll('.days button')];
+  rows.forEach((b, i) => b.addEventListener('click', () => {
+    const day = i + 1;
+    days = day === days && days > 1 ? days - 1 : day; // a second tap on the last day takes it away again
+    rows.forEach((r, k) => r.setAttribute('aria-pressed', String(k < days)));
+    [$('h1a').textContent, $('h1b').textContent, $('ctaText').textContent, $('say').textContent] = STAY[days];
+    $('cta').href = 'flow-2-program-pro-skupinu-1440-1500.html?tage=' + days;
+    $('say').classList.remove('swap'); void $('say').offsetWidth; $('say').classList.add('swap');
+  }));
+</script>
+</body>
+</html>

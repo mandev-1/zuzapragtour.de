@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ihr Programm in Prag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter+Tight:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
+<style>
+  /* Look of the site's inner pages: Italiana, Inter Tight, Cormorant italic for the stressed words, burgundy as the only accent. */
+  :root {
+    --ground: #FCFBF8; --paper: #FAF6EC; --ivory: #F5EFE4; --ivory-deep: #EDE4D3; --night: #1B1112;
+    --ink: #1A1714; --soft: #3A332C; --mute: #6B6055; --rule: #D9CFBC; --field: #A08F78;
+    --burgundy: #6B1F2A; --burgundy-deep: #4F1620; --error: #BA1A1A;
+    --display: 'Italiana', 'Cormorant Garamond', 'Times New Roman', serif;
+    --italic: 'Cormorant Garamond', Georgia, serif;
+    --ui: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { position: relative; background: var(--ground); color: var(--ink); font: 400 18px/1.55 var(--ui); -webkit-font-smoothing: antialiased; }
+  body::before { content: ''; position: absolute; inset: 0 0 auto; height: 900px; pointer-events: none; background: linear-gradient(rgba(58, 51, 44, 0.032) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, rgba(58, 51, 44, 0.032) 1px, transparent 1px) 0 0 / 48px 48px; -webkit-mask-image: radial-gradient(135% 80% at 50% 0%, #000 60%, transparent 100%); mask-image: radial-gradient(135% 80% at 50% 0%, #000 60%, transparent 100%); }
+  :where(button, input, select, textarea) { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; text-align: left; }
+  fieldset { border: 0; min-width: 0; }
+  a { color: inherit; }
+  :is(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--burgundy); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  header { position: relative; display: flex; align-items: center; justify-content: space-between; height: 66px; padding: 0 72px; border-bottom: 1px solid var(--rule); }
+  .logo { font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.02em; text-decoration: none; }
+  header nav { display: flex; gap: 40px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  header nav a { display: flex; align-items: center; min-height: 48px; text-decoration: none; }
+  header nav a:hover { color: var(--burgundy); }
+
+  .page { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 394px; gap: 0 56px; align-items: start; max-width: 1440px; margin: 0 auto; padding: 44px 72px 72px; }
+
+  h1 { font: 400 clamp(40px, 4.4vw, 66px)/1.04 var(--display); letter-spacing: -0.02em; }
+  h1 em { font-family: var(--italic); font-weight: 500; color: var(--burgundy); white-space: nowrap; }
+  h1 span { display: block; }
+  .lead { max-width: 41rem; margin-top: 16px; color: var(--soft); text-wrap: pretty; }
+
+  /* One day is a strip of photos as wide as the time it takes: 3 hours, 1.5 hours, 3 hours. */
+  .day { margin-top: 34px; }
+  .day.new { animation: in 0.6s var(--ease); }
+  .day-head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+  h2 { font: 400 30px/1.12 var(--display); letter-spacing: -0.012em; }
+  .strip, .hours { display: grid; grid-template-columns: 6fr 3fr 6fr; }
+  .strip { gap: 3px; height: 188px; margin-top: 4px; border-radius: 12px; overflow: hidden; }
+  .strip img, .strip .blank { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .strip .blank { background: var(--ivory-deep); }
+  .slot { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 16px 20px 0 0; font-size: 16px; line-height: 1.5; color: var(--soft); }
+  .slot::before, .end::before { content: ''; position: absolute; top: 3px; left: 0; width: 1px; height: 11px; background: var(--field); }
+  .slot b { font-weight: 600; color: var(--ink); }
+  .slot h3 { margin: 1px 0 3px; font: 400 25px/1.14 var(--display); color: var(--ink); text-wrap: balance; }
+  .slot p { text-wrap: pretty; }
+  .end { position: absolute; top: 0; right: 0; padding-top: 16px; font-weight: 600; color: var(--ink); }
+  .end::before { left: auto; right: 0; }
+  .link { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; font-size: 16px; font-weight: 600; color: var(--burgundy); text-decoration: none; }
+  .link:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .slot .link { margin-top: auto; }
+  .day-head .link { font-weight: 500; color: var(--mute); }
+
+  /* The other tours unfold below the day they belong to. */
+  .tray { scroll-margin: 24px 0 104px; margin-top: 10px; padding: 8px 20px 20px; border-radius: 12px; background: var(--ivory); animation: in 0.4s var(--ease); }
+  .tray > div:first-child { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 600; }
+  .tray ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; list-style: none; }
+  .tray li button { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; height: 100%; border-radius: 8px; font-size: 16px; font-weight: 500; line-height: 1.25; }
+  .tray li img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 8px; border-radius: 8px; }
+  .tray li button:hover { color: var(--burgundy); }
+  .tray li [aria-pressed="true"] { color: var(--burgundy); font-weight: 600; }
+  .tray li [aria-pressed="true"] img { outline: 3px solid var(--burgundy); outline-offset: 2px; }
+
+  /* The next day, still dark. */
+  .more { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 88px; margin-top: 26px; border-radius: 12px; overflow: hidden; background: var(--night); color: var(--ivory); }
+  .more img { width: 100%; height: 100%; min-height: 0; object-fit: cover; opacity: 0.32; filter: saturate(0.6); transition: opacity 0.5s var(--ease), filter 0.5s var(--ease); }
+  .more:hover img { opacity: 0.6; filter: none; }
+  .more > span { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; padding: 0 24px; font-size: 18px; }
+  .more b { margin-right: 12px; font-weight: 600; }
+  .more i { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--ivory); color: var(--ink); }
+
+  .fine { max-width: 41rem; margin-top: 22px; font-size: 16px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+
+  .wishes { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .wishes legend { float: left; width: 100%; font: 400 30px/1.12 var(--display); letter-spacing: -0.012em; }
+  .wishes > div { clear: both; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 18px; }
+  .wish { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 14px; border: 1px solid var(--field); border-radius: 6px; font-size: 16px; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+  .wish:hover { border-color: var(--ink); }
+  .wish input { appearance: none; width: 20px; height: 20px; border: 1.5px solid var(--field); border-radius: 4px; background: #fff; cursor: pointer; }
+  .wish input:checked { border-color: var(--burgundy); background: var(--burgundy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 6.5 5.5 10.5 14.5 1.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+  .wish:has(:checked) { border-color: var(--burgundy); background: #F8EEEA; }
+  .note { display: block; margin-top: 18px; }
+
+  /* The enquiry stays next to the programme the whole way down. */
+  .ask { position: sticky; top: 24px; }
+  .card { padding: 24px 28px 22px; border: 1px solid rgba(58, 51, 44, 0.08); border-radius: 12px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 16px 44px rgba(26, 23, 20, 0.1); }
+  .card h2 { font-size: 30px; }
+  .field { display: block; margin-top: 14px; font-size: 16px; }
+  .field > span, .card legend { display: block; margin-bottom: 5px; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--ink); }
+  .field small { font-size: 16px; font-weight: 400; color: var(--mute); }
+  :where(input:not([type="checkbox"], [type="radio"]), select, textarea) { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--field); border-radius: 6px; background: #fff; font-size: 17px; }
+  textarea { height: auto; padding: 11px 14px; line-height: 1.45; resize: vertical; }
+  ::placeholder { color: var(--mute); opacity: 1; }
+  select { appearance: none; padding-right: 34px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8' fill='none' stroke='%231A1714' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 12px no-repeat; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .step { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; margin-top: 12px; border: 1px solid var(--field); border-radius: 6px; background: #fff; }
+  .step button { height: 52px; display: grid; place-items: center; color: var(--burgundy); border-radius: 6px; }
+  .step button:hover { background: var(--ivory); }
+  .step button:disabled { color: var(--rule); cursor: default; background: none; }
+  .step output { text-align: center; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kind { margin-top: 14px; }
+  .kind div { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--field); border-radius: 6px; background: #fff; }
+  .kind label { position: relative; display: grid; place-items: center; height: 48px; font-size: 16px; cursor: pointer; }
+  .kind label + label { border-left: 1px solid var(--rule); }
+  .kind input { position: absolute; inset: 0; appearance: none; border-radius: 5px; cursor: pointer; }
+  .kind input:checked { background: var(--ivory-deep); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .kind span { position: relative; pointer-events: none; }
+  .kind input:checked + span { font-weight: 600; }
+  [aria-invalid="true"] { border-color: var(--error) !important; box-shadow: inset 0 0 0 1px var(--error); }
+  .err { margin-top: 5px; font-size: 16px; line-height: 1.35; color: var(--error); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 20px; border-radius: 6px; background: var(--burgundy); color: var(--ivory); font-size: 18px; font-weight: 600; text-decoration: none; transition: background-color 0.2s; }
+  .btn:hover { background: var(--burgundy-deep); }
+  .card .small { margin-top: 12px; font-size: 16px; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+  .card a:not(.btn) { text-underline-offset: 3px; }
+  .thanks { animation: in 0.5s var(--ease); }
+  .thanks p { margin-top: 12px; color: var(--soft); }
+
+  .who { display: grid; grid-template-columns: 56px 1fr; gap: 0 14px; align-items: center; margin-top: 20px; padding: 0 8px; font-size: 16px; line-height: 1.45; color: var(--soft); }
+  .who img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .who a { font-weight: 600; color: var(--ink); white-space: nowrap; text-underline-offset: 3px; }
+
+  .voice { margin-top: 20px; padding: 18px 8px 0; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.45; color: var(--soft); }
+  .voice blockquote { font: italic 500 22px/1.28 var(--italic); color: var(--ink); text-wrap: pretty; }
+  .voice figcaption { margin-top: 8px; text-wrap: balance; }
+  .voice b { font-weight: 600; color: var(--ink); }
+
+  .jump { display: none; }
+  @media (max-width: 1100px) {
+    header { padding: 0 24px; }
+    header nav { display: none; }
+    .page { grid-template-columns: minmax(0, 1fr); padding: 28px 24px 110px; }
+    .ask { position: static; margin-top: 44px; }
+    .jump { position: fixed; z-index: 5; inset: auto 0 0; display: block; padding: 10px 24px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
+    .jump .btn { margin: 0; }
+  }
+  @media (max-width: 640px) {
+    .strip { height: 132px; }
+    .hours { grid-template-columns: 1fr; }
+    .hours .end { display: none; }
+    .slot::before { display: none; }
+    .tray ul { grid-template-columns: repeat(2, 1fr); }
+    .more { height: 104px; }
+    .more > span { padding: 0 16px; font-size: 16px; line-height: 1.35; }
+    .more b { display: block; }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">ZuzaPragTour</a>
+  <nav><a href="#">Touren</a><a href="#">Über Zuzana</a><a href="#">Journal</a><a href="#">Kontakt</a></nav>
+</header>
+
+<main class="page">
+  <section>
+    <h1 aria-live="polite"><span id="hDays"></span> <span>für <em id="hWho"></em></span></h1>
+    <p class="lead">So würde ich Ihre Gruppe führen. Tauschen Sie, was nicht zu Ihnen passt, oder schicken Sie mir das Programm einfach so.</p>
+
+    <div id="days"></div>
+    <button class="more" id="more" type="button"></button>
+
+    <p class="fine"><span id="longer">Sie bleiben länger? Schreiben Sie es unten einfach dazu. </span>Wir starten in der Regel an Ihrem Hotel oder an einem zentralen Platz. Zeiten und Tempo passe ich Ihrer Gruppe an.</p>
+    <a class="link" id="share" href="#">
+      <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="m2 3 8 6 8-6"/></svg>
+      <span>Programm vorab an die Gruppe schicken</span>
+    </a>
+
+    <fieldset class="wishes">
+      <legend>Was soll ich berücksichtigen?</legend>
+      <div>
+        <label class="wish"><input type="checkbox">Abholung im Hotel</label>
+        <label class="wish"><input type="checkbox">Empfehlung fürs Mittagessen</label>
+        <label class="wish"><input type="checkbox">Empfehlung fürs Abendessen</label>
+        <label class="wish"><input type="checkbox">Kurze Wege, wenig Treppen</label>
+        <label class="wish"><input type="checkbox">Kinder sind dabei</label>
+      </div>
+      <label class="field note"><span>Anlass, Hotel oder andere Wünsche <small>(freiwillig)</small></span><textarea rows="2"></textarea></label>
+    </fieldset>
+  </section>
+
+  <aside class="ask" id="ask">
+    <div class="card">
+      <form id="form" novalidate>
+        <h2 id="lp">Wie viele kommen mit?</h2>
+        <div class="step" role="group" aria-labelledby="lp">
+          <button type="button" id="minus" aria-label="Eine Person weniger"><svg width="18" height="2" viewBox="0 0 18 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h16"/></svg></button>
+          <output id="people" aria-live="polite"></output>
+          <button type="button" id="plus" aria-label="Eine Person mehr"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 9h16M9 1v16"/></svg></button>
+        </div>
+        <fieldset class="kind"><legend>Wer reist?</legend>
+          <div>
+            <label><input type="radio" name="kind" value="Freunde" checked><span>Freunde</span></label>
+            <label><input type="radio" name="kind" value="Familie"><span>Familie</span></label>
+            <label><input type="radio" name="kind" value="Verein"><span>Verein</span></label>
+            <label><input type="radio" name="kind" value="Firma"><span>Firma</span></label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <label class="field"><span>Monat</span><select id="month"></select></label>
+          <label class="field"><span>Tage, falls bekannt</span><input type="text" placeholder="12. bis 14."></label>
+        </div>
+        <div id="names">
+          <label class="field" id="org" hidden><span id="orgLabel">Firma</span><input type="text" autocomplete="organization"></label>
+          <label class="field"><span>Ihr Name</span><input id="name" type="text" autocomplete="name" required aria-describedby="nameErr"></label>
+        </div>
+        <p class="err" id="nameErr" hidden>Bitte tragen Sie Ihren Namen ein.</p>
+        <label class="field"><span>E-Mail</span><input id="mail" type="email" autocomplete="email" required aria-describedby="mailErr"></label>
+        <p class="err" id="mailErr" hidden>Bitte prüfen Sie die E-Mail-Adresse, dorthin schicke ich den Vorschlag.</p>
+        <button class="btn" type="submit">Vorschlag mit Preis anfordern</button>
+        <p class="small">Kostenlos und unverbindlich. Ein Preis für die ganze Gruppe, nicht pro Person. <a href="#">Datenschutz</a></p>
+      </form>
+      <div class="thanks" id="thanks" tabindex="-1" hidden>
+        <h2 id="hello"></h2>
+        <p>Ihr Programm ist bei mir. Sie bekommen in der Regel innerhalb von 24 Stunden einen Vorschlag mit dem Preis für <span id="recap"></span>.</p>
+        <p>Bis dahin können Sie das Programm schon Ihrer Gruppe zeigen.</p>
+        <a class="btn" id="share2" href="#">An die Gruppe schicken</a>
+      </div>
+    </div>
+    <div class="who">
+      <img src="../assets/site-zuzana-avatar.jpg" alt="Zuzana Manová">
+      <p><span id="promise">Ich antworte in der Regel innerhalb von 24&nbsp;Stunden. </span>Es eilt? <a href="tel:+420721231933">+420 721 231 933</a></p>
+    </div>
+    <figure class="voice">
+      <blockquote>„Zuza hat uns Prag ganz individuell erleben lassen mit wunderbaren, auch sehr persönlichen Erlebnissen und Geschichten.“</blockquote>
+      <figcaption>Ado auf TripAdvisor<br><b>4,9&nbsp;von&nbsp;5</b> aus 19&nbsp;Bewertungen</figcaption>
+    </figure>
+  </aside>
+</main>
+<div class="jump" id="jump"><a class="btn" href="#ask">Weiter zur Anfrage</a></div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const TOURS = {
+    burg: ['Prager Burg', 'Höfe der Prager Burg, Veitsdom, Goldenes Gässchen', 'tour-burg.jpg', '50% 12%'],
+    altstadt: ['Altstadt und Jüdisches Viertel', 'Altstädter Ring, Astronomische Uhr, Karlsbrücke', 'tour-altstadt.jpg', '50% 30%'],
+    geheim: ['Verstecktes Prag', 'Geheime Gärten, versteckte Innenhöfe, lokale Cafés', 'tour-verstecktes-prag.jpg', '50% 45%'],
+    erbe: ['Prags Deutsches Erbe', 'Kafka, Rilke und Mozarts Prag', 'tour-deutsches-erbe.jpg', '50% 35%'],
+    havel: ['Václav-Havel-Tour', 'Wenzelsplatz, Národní, Laterna Magika, Lucerna-Passage', 'tour-havel.jpg', '50% 45%'],
+    wunsch: ['Ihr Wunschthema', 'Ihr Tempo, Ihre Interessen', 'tour-ihr-wunsch.jpg', '50% 62%'],
+  };
+  const NOON = ['pause-terrasse.jpg', 'pause-garten.jpg', 'pause-aussicht.jpg'];
+  const ORDER = Object.keys(TOURS);
+  const NTH = ['Erster', 'Zweiter', 'Dritter'];
+  const WORD = ['', '', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'];
+  const SWAP = '<svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h15M13 1l3 3-3 3M17 10H2M5 7l-3 3 3 3"/></svg>';
+  const query = new URLSearchParams(location.search);
+  const between = (n, a, b) => Math.min(b, Math.max(a, n));
+
+  const pair = () => { // the next two tours that are not in the programme yet
+    const rest = ORDER.filter((k) => !plan.flat().includes(k));
+    return [rest[0] || 'wunsch', rest[1] || 'wunsch'];
+  };
+  let plan = [];
+  for (let i = between(+query.get('tage') || 2, 1, 3); i--;) plan.push(pair());
+  let people = between(+query.get('personen') || 12, 2, 50);
+  let counted = query.has('personen'); // the headline says "Ihre Gruppe" until somebody has really chosen a number
+  let open = null; // [day, half] whose other tours are unfolded
+  let fresh = -1;
+
+  const slot = (key, d, h) => {
+    const [name, places] = TOURS[key] || ['Frei', 'Zeit für eigene Wege'];
+    const label = TOURS[key] ? 'Tauschen' : 'Tour einplanen';
+    return `<div class="slot"><b>${h ? '14 Uhr' : '9:30 Uhr'}</b><h3>${name}</h3><p>${places}</p>
+      <button class="link" type="button" data-do="open ${d} ${h}" aria-expanded="${String(open) === [d, h].join()}">${SWAP}<span>${label}</span><i class="sr">: ${h ? 'Nachmittag' : 'Vormittag'}, ${NTH[d]} Tag</i></button>
+      ${h ? '<span class="end">17 Uhr</span>' : ''}</div>`;
+  };
+  const photo = (key) => TOURS[key] ? `<img src="../assets/${TOURS[key][2]}" alt="" style="object-position:${TOURS[key][3]}">` : '<div class="blank"></div>';
+  const tray = (d, h) => `<div class="tray"><div><span>Was zeige ich Ihnen am ${h ? 'Nachmittag' : 'Vormittag'}?</span><button class="link" type="button" data-do="pick frei"><span>Diese Zeit frei lassen</span></button></div>
+    <ul>${ORDER.map((k) => `<li><button type="button" data-do="pick ${k}" aria-pressed="${plan[d][h] === k}"><img src="../assets/${TOURS[k][2]}" alt="">${TOURS[k][0]}</button></li>`).join('')}</ul></div>`;
+
+  function render(focus) {
+    $('days').innerHTML = plan.map(([am, pm], d) => `<article class="day${d === fresh ? ' new' : ''}">
+      <div class="day-head"><h2>${NTH[d]} Tag</h2>${plan.length > 1 ? `<button class="link" type="button" data-do="drop ${d}"><span>${NTH[d].replace(/er$/, 'en')} Tag entfernen</span></button>` : ''}</div>
+      <div class="strip">${photo(am)}<img src="../assets/${NOON[d]}" alt="">${photo(pm)}</div>
+      <div class="hours">${slot(am, d, 0)}<div class="slot"><b>12:30 Uhr</b><h3>Mittagspause</h3><p>Ein passendes Lokal empfehle ich gern.</p></div>${slot(pm, d, 1)}</div>
+      ${open && open[0] === d ? tray(...open) : ''}</article>`).join('');
+    fresh = -1;
+
+    const next = plan.length;
+    $('more').hidden = next > 2;
+    $('longer').hidden = next < 3;
+    if (next < 3) {
+      const [a, b] = pair();
+      $('more').innerHTML = `${photo(a)}${photo(b)}<span><i><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 8h13M8 1.5v13"/></svg></i><span><b>${NTH[next]} Tag</b> ${TOURS[a][0]} und ${TOURS[b][0]}</span></span>`;
+    }
+
+    const half = plan.length === 1 && plan[0].includes('frei');
+    $('hDays').textContent = (half ? 'Ein halber Tag' : ['Ein ganzer Tag', 'Zwei Tage', 'Drei Tage'][next - 1]) + ' Prag';
+    $('hWho').textContent = counted ? `${WORD[people] || people} Personen` : 'Ihre Gruppe';
+    $('people').textContent = `${people} Personen`;
+    $('minus').disabled = people === 2;
+    $('plus').disabled = people === 50;
+
+    const line = (time, key) => `${time}: ${{ frei: 'frei', wunsch: 'ein Thema nach unserem Wunsch' }[key] || `${TOURS[key][0]} (${TOURS[key][1]})`}`;
+    const text = 'Hallo zusammen,\n\ndas ist unser Programm für Prag:\n\n' + plan.map(([am, pm], d) => `${NTH[d]} Tag\n${line('9:30 Uhr', am)}\n12:30 Uhr: Mittagspause\n${line('14 Uhr', pm)}`).join('\n\n') + '\n\nUns führt Zuzana Manová, privat und auf Deutsch: https://zuzapragtour.de\n\nPasst das für alle?';
+    $('share').href = $('share2').href = `mailto:?subject=${encodeURIComponent('Prag: unser Programm')}&body=${encodeURIComponent(text)}`;
+    if (focus) document.querySelector(`[data-do="${focus}"]`)?.focus({ preventScroll: true });
+  }
+
+  const act = {
+    open(d, h) { const same = String(open) === [d, h].join(); open = same ? null : [+d, +h]; render(`open ${d} ${h}`); document.querySelector('.tray')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
+    pick(key) {
+      const [d, h] = open;
+      if (key !== 'frei' && key !== 'wunsch') plan.forEach((day) => day.forEach((k, i) => { if (k === key) day[i] = plan[d][h]; })); // already planned elsewhere: the two change places
+      plan[d][h] = key; open = null; render(`open ${d} ${h}`);
+    },
+    drop(d) { plan.splice(d, 1); open = null; render(); $('more').focus({ preventScroll: true }); },
+  };
+  $('days').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-do]');
+    if (b) { const [name, ...args] = b.dataset.do.split(' '); act[name](...args); }
+  });
+  $('more').addEventListener('click', () => { fresh = plan.length; plan.push(pair()); open = null; render(`open ${fresh} 0`); });
+
+  const count = (by) => () => { people = between(people + by, 2, 50); counted = true; render(); };
+  $('minus').addEventListener('click', count(-1));
+  $('plus').addEventListener('click', count(1));
+
+  const now = new Date();
+  $('month').innerHTML = '<option>Noch offen</option>' + Array.from({ length: 12 }, (_, i) => `<option>${new Date(now.getFullYear(), now.getMonth() + i, 1).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}</option>`).join('');
+  $('form').addEventListener('change', (e) => {
+    if (e.target.name !== 'kind') return;
+    const org = ['Firma', 'Verein'].includes(e.target.value);
+    $('org').hidden = !org; $('names').classList.toggle('two', org); $('orgLabel').textContent = e.target.value;
+  });
+
+  const check = (id) => { const bad = !$(id).validity.valid; $(id).setAttribute('aria-invalid', bad); $(id + 'Err').hidden = !bad; return bad; };
+  ['name', 'mail'].forEach((id) => $(id).addEventListener('input', () => { if (!$(id + 'Err').hidden) check(id); }));
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = ['name', 'mail'].filter(check);
+    if (bad.length) return $(bad[0]).focus();
+    $('hello').textContent = `Danke, ${$('name').value.trim()}.`;
+    $('recap').textContent = `${people} Personen`;
+    $('form').hidden = $('promise').hidden = true; $('thanks').hidden = false; $('thanks').focus({ preventScroll: true });
+  });
+  new IntersectionObserver(([ask]) => { $('jump').hidden = ask.isIntersecting; }).observe($('ask')); // two equal buttons never share the screen
+  render();
+</script>
+</body>
+</html>

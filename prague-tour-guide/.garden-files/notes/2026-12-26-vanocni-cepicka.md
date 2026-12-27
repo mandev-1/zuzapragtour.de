@@ -1,7 +1,7 @@
 ---
-type: feat
+type: fix
 scope: web
-commit: přidat vánoční čepičku na tlačítko touren
+commit: zmenšit vánoční čepičku na iphonu duo
 ---
 
 ### Vánoční čepička na úvodní stránce

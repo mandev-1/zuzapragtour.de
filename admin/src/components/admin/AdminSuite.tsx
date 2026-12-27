@@ -12,6 +12,7 @@ import { DuplicateDialog } from './DuplicateDialog';
 import { Overview, type OverviewHandle, type Range } from './Overview';
 import { BookingsPanel, type BookingsHandle } from './BookingsPanel';
 import { LeadsPanel, type LeadsHandle } from './LeadsPanel';
+import { attention, fetchLeads } from '../../lib/leads';
 import { AccountPanel } from './AccountPanel';
 import type { Session } from '../../lib/api';
 import type { JournalArticle, Lang } from '../../types/journal';
@@ -67,7 +68,7 @@ const SUBTITLE: Partial<Record<View, string>> = {
   reviews: 'Žádosti o hodnocení, Google a další platformy.',
   bookings: 'Kalendář a stav rezervací.',
   clients: 'Poptávky, skupiny a komu se kdy ozvat.',
-  settings: 'Přístup pro Karlu.',
+  settings: 'Přístup pro Karlu a poptávky z formuláře.',
 };
 
 const AGENT_GROUPS: NavGroup[] = [{ title: 'Pracovní prostor', items: [{ key: 'clients', label: 'Klienti', icon: 'group' }] }];
@@ -117,6 +118,11 @@ export function AdminSuite({ session, onLogout, load, save, remove }: AdminSuite
   const overviewRef = React.useRef<OverviewHandle>(null);
   const bookingsRef = React.useRef<BookingsHandle>(null);
   const clientsRef = React.useRef<LeadsHandle>(null);
+  const [waiting, setWaiting] = React.useState(0); // enquiries that need someone now, shown in the menu
+  React.useEffect(() => {
+    if (view !== 'clients') fetchLeads().then((d) => setWaiting(d.leads.filter((l) => attention(l)).length)).catch(() => {}); // Klienti itself shows the error
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const snapshot = React.useRef('');       // editor content as last opened/saved
   const replaceNext = React.useRef(false); // next URL change replaces instead of pushing
   const lastUrl = React.useRef(window.location.pathname + window.location.search);
@@ -452,7 +458,7 @@ export function AdminSuite({ session, onLogout, load, save, remove }: AdminSuite
   else if (view === 'tours') content = <ToursList />;
   else if (view === 'reviews') content = <ReviewsPanel />;
   else if (view === 'bookings') content = <BookingsPanel ref={bookingsRef} onNotify={flash} />;
-  else if (view === 'clients') content = <LeadsPanel ref={clientsRef} role={session.role} openId={leadId} onOpen={(id) => { if (leaveLead()) setLeadId(id); }} onNotify={flash} />;
+  else if (view === 'clients') content = <LeadsPanel ref={clientsRef} role={session.role} openId={leadId} onOpen={(id) => { if (leaveLead()) setLeadId(id); }} onNotify={flash} onAttention={setWaiting} />;
   else if (view === 'settings') content = <AccountPanel onNotify={flash} />;
   else {
     content = (
@@ -474,7 +480,7 @@ export function AdminSuite({ session, onLogout, load, save, remove }: AdminSuite
     <>
       <style>{CSS}</style>
       <AdminShell
-        groups={isAgent ? AGENT_GROUPS : GROUPS}
+        groups={(isAgent ? AGENT_GROUPS : GROUPS).map((g) => ({ ...g, items: g.items.map((i) => (i.key === 'clients' && waiting ? { ...i, tag: String(waiting) } : i)) }))}
         user={isAgent ? { initials: 'KA', name: 'Karla', note: 'Evidence poptávek' } : undefined}
         active={navKey}
         activeSub={view === 'analytics' ? statsSub : undefined}

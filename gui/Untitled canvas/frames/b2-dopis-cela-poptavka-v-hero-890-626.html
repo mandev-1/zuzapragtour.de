@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schreiben Sie Zuzana: Prag für Ihre Gruppe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Italiana&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<style>
+  /* Site look below 900px: Newsreader Light + Hanken Grotesk, 8px corners, text from 16px, targets from 48px. */
+  :root {
+    --night: #1B1112; --ivory: #F5EFE4; --ivory-deep: #EDE4D3; --sheet: #FFFDF9;
+    --ink: #1A1714; --soft: #3A332C; --burgundy: #6B1F2A; --burgundy-deep: #4F1620; --brass: #A88654; --rule: #D9CFBC;
+    --news: 'Newsreader', Georgia, serif;
+    --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    --logo: 'Italiana', 'Cormorant Garamond', 'Times New Roman', serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--sheet); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  button, input, select { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  :is(a, button, input, select):focus-visible { outline: 3px solid var(--burgundy); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* An open book: Zuzana on the left page, the letter on the right one, the gutter on the fold. */
+  .book { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 100vh; min-height: 610px; overflow: hidden; }
+
+  .photo { position: relative; overflow: hidden; background: var(--night); color: var(--ivory); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 0; }
+  .photo::after { content: ''; position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(27, 17, 18, 0.5), rgba(27, 17, 18, 0) 100px),
+      linear-gradient(to top, var(--night) 40px, rgba(27, 17, 18, 0.92) 150px, rgba(27, 17, 18, 0.74) 210px, rgba(27, 17, 18, 0) 330px); }
+  .photo div { position: absolute; z-index: 1; inset: auto 24px 26px; }
+  h1 { font-family: var(--news); font-weight: 300; max-width: 7.7em; font-size: clamp(49px, 5.5vw, 84px); line-height: 0.98; letter-spacing: -0.034em; }
+  h1 span { display: block; }
+  .photo p { margin-top: 14px; font-size: 16px; line-height: 1.4; color: rgba(245, 239, 228, 0.9); }
+
+  header { position: absolute; z-index: 3; inset: 12px 16px auto; height: 52px; padding-left: 8px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--logo); font-size: 24px; letter-spacing: 0.02em; color: var(--ivory); }
+  header nav { display: flex; align-items: center; gap: 18px; font-size: 16px; font-weight: 600; }
+  header nav a { display: flex; align-items: center; min-height: 48px; }
+  .menu { width: 48px; height: 42px; border-radius: 6px; background: var(--burgundy); color: #fff; display: grid; place-items: center; }
+
+  .letter { position: relative; display: flex; flex-direction: column; padding: 82px 28px 26px 34px; }
+  .page { flex: 1; display: flex; flex-direction: column; justify-content: space-between; max-width: 40rem; }
+  .page.in { animation: in 0.6s var(--ease); }
+
+  /* The sentence with gaps */
+  .text { font-family: var(--news); font-weight: 300; font-size: clamp(27px, 2.85vw, 46px); line-height: 2.15; letter-spacing: -0.018em; }
+  .text .hello { display: block; line-height: 1.63; }
+  .text .date { display: block; }
+  .gap { display: inline-flex; align-items: baseline; height: max(48px, 1.5em); line-height: calc(max(48px, 1.5em) - 2px); border-bottom: 2px solid var(--brass); border-radius: 6px 6px 0 0; background: rgba(237, 228, 211, 0.55); color: var(--burgundy); font-weight: 400; transition: background-color 0.2s; }
+  .gap:hover, .gap:focus-within { background: var(--ivory-deep); }
+  .gap select { appearance: none; -webkit-appearance: none; field-sizing: content; height: 100%; padding: 0 34px 0 12px; border: 0; border-radius: 6px 6px 0 0; font-family: var(--news); font-size: 1em; font-weight: 400; letter-spacing: -0.018em; cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%236B1F2A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.500 1.500 7 7l5.500-5.500'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  .gap button { align-self: center; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 6px 6px 0 0; }
+  .gap button:hover { background: rgba(168, 134, 84, 0.22); }
+  .gap output { min-width: 1.35em; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
+
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; border-radius: 8px; background: var(--burgundy); color: #fff; font-size: 18px; font-weight: 600; transition: background-color 0.3s; }
+  .btn:hover { background: var(--burgundy-deep); }
+  .btn svg { transition: transform 0.3s var(--ease); }
+  .btn:hover svg { transform: translateX(4px); }
+  .note { margin-top: 12px; font-size: 16px; line-height: 1.4; text-align: center; color: var(--soft); }
+
+  /* Second page of the letter: what was written, then the signature */
+  .recap { font-family: var(--news); font-weight: 300; font-size: 21px; line-height: 1.38; letter-spacing: -0.012em; color: var(--soft); }
+  .recap button { margin-left: 4px; font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--burgundy); text-decoration: underline; text-underline-offset: 4px; min-height: 32px; }
+  .sign { display: grid; gap: 12px; }
+  .sign > p { font-family: var(--news); font-weight: 300; font-size: 27px; letter-spacing: -0.018em; }
+  .sign label { display: block; font-size: 16px; font-weight: 600; }
+  .sign input { display: block; width: 100%; height: 52px; margin-top: 4px; padding: 0 12px; border: 0; border-bottom: 2px solid var(--brass); border-radius: 6px 6px 0 0; background: rgba(237, 228, 211, 0.55); font-size: 18px; font-weight: 400; }
+  .sign input::placeholder { color: #75695C; }
+  .sign input[aria-invalid="true"] { border-color: #BA1A1A; background: #FBEDEA; }
+
+  .note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .err { margin-bottom: 10px; font-size: 16px; font-weight: 600; line-height: 1.35; color: #BA1A1A; }
+
+  .thanks { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 420px; }
+  .thanks h2 { font-family: var(--news); font-weight: 300; font-size: 46px; line-height: 1; letter-spacing: -0.034em; text-wrap: balance; }
+  .thanks p { margin-top: 18px; font-size: 18px; line-height: 1.55; color: var(--soft); }
+  .thanks a { font-weight: 600; color: var(--burgundy); white-space: nowrap; }
+  .thanks .see { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(107, 31, 42, 0.4); }
+
+  @keyframes in { from { opacity: 0; transform: translateX(14px); } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="book">
+  <header>
+    <a class="logo" href="#">ZuzaPragTour</a>
+    <nav>
+      <a href="#">Tour buchen</a>
+      <button class="menu" type="button" aria-label="Menü">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 1.500h16M2 7h16M2 12.500h16"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <section class="photo">
+    <img src="../assets/site-guest-tourguide.jpg" alt="Zuzana Manová unterwegs mit einer Gruppe, mit Mikrofon und erhobenem Stab">
+    <div>
+      <h1>Sie bringen die Gruppe mit. <span>Ich plane den Tag.</span></h1>
+      <p>Ing. Zuzana Manová, Stadtführerin in Prag seit 1986</p>
+    </div>
+  </section>
+
+  <form class="letter" novalidate>
+    <!-- 1: the sentence -->
+    <div class="page" id="write">
+      <p class="text">
+        <span class="hello">Guten Tag Frau Manová,</span>
+        wir sind
+        <span class="gap"><select id="who" aria-label="Wer reist?">
+          <option>ein Freundeskreis</option>
+          <option>eine Familie</option>
+          <option>eine Vereinsgruppe</option>
+          <option>ein Firmenteam</option>
+          <option>eine Reisegruppe</option>
+        </select></span>
+        von
+        <span class="gap" role="group" aria-label="Anzahl der Personen">
+          <button type="button" data-step="-1" aria-label="Eine Person weniger"><svg width="16" height="2" viewBox="0 0 16 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1h14"/></svg></button>
+          <output id="count">12</output>
+          <button type="button" data-step="1" aria-label="Eine Person mehr"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 8h14M8 1v14"/></svg></button>
+        </span>
+        Personen und möchten
+        <span class="gap"><select id="days" aria-label="Wie lange?">
+          <option>einen ganzen Tag</option>
+          <option>zwei Tage</option>
+          <option>drei Tage</option>
+          <option>vier Tage oder mehr</option>
+          <option>ein paar Stunden</option>
+        </select></span>
+        mit Ihnen in Prag verbringen.
+        <span class="date">Unser Termin ist <span class="gap"><select id="when" aria-label="Wann?"></select></span>.</span>
+      </p>
+      <div>
+        <button class="btn" type="button" id="next">Weiter
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h15M10.500 1.500 16 7l-5.500 5.500"/></svg>
+        </button>
+        <p class="note">Danach nur noch Name und E-Mail.</p>
+      </div>
+    </div>
+
+    <!-- 2: the signature -->
+    <div class="page" id="signature" hidden>
+      <p class="recap"><span id="recap"></span> <button type="button" id="back">Ändern</button></p>
+      <div class="sign">
+        <p>Mit freundlichen Grüßen</p>
+        <label><span id="nameLabel">Ihr Name</span><input id="name" name="name" autocomplete="name" required></label>
+        <label>Ihre E-Mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn" type="submit">Vorschlag mit Preis anfordern</button>
+        <p class="note">Kostenlos und unverbindlich. Ich antworte in der Regel innerhalb von 24 Stunden. <a href="#">Datenschutz</a></p>
+      </div>
+    </div>
+
+    <!-- 3: thank you -->
+    <div class="thanks" id="done" hidden>
+      <h2>Vielen Dank für Ihren Brief.</h2>
+      <p>Ich antworte Ihnen persönlich, in der Regel innerhalb von 24 Stunden, mit einem Programm und dem Preis für die ganze Gruppe.</p>
+      <p>Sie haben es eilig? <a href="tel:+420721231933">+420 721 231 933</a></p>
+      <p><a class="see" id="see" href="flow-2-program-pro-skupinu-1440-1500.html">So könnte Ihr Programm aussehen</a></p>
+    </div>
+  </form>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // The next twelve months, so the letter never offers one that has passed
+  const now = new Date();
+  for (let i = 1; i <= 12; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    const month = d.toLocaleDateString('de-DE', { month: 'long' });
+    $('when').add(new Option('im ' + month + (i > 6 ? ' ' + d.getFullYear() : ''), 'im ' + month + ' ' + d.getFullYear(), i === 3, i === 3));
+  }
+  $('when').add(new Option('noch offen', 'noch offen'));
+
+  document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    $('count').value = Math.min(50, Math.max(2, Number($('count').value) + Number(b.dataset.step)));
+  }));
+
+  const show = (id) => ['write', 'signature', 'done'].forEach((p) => {
+    $(p).hidden = p !== id;
+    if (p === id) { $(p).classList.remove('in'); void $(p).offsetWidth; $(p).classList.add('in'); }
+  });
+
+  $('next').addEventListener('click', () => {
+    $('recap').textContent = `Guten Tag Frau Manová, wir sind ${$('who').value} von ${$('count').value} Personen und möchten ${$('days').value} mit Ihnen in Prag verbringen. Unser Termin ist ${$('when').value}.`;
+    $('nameLabel').textContent = $('who').value === 'ein Firmenteam' ? 'Ihr Name und Ihre Firma' : 'Ihr Name';
+    show('signature');
+    $('name').focus({ preventScroll: true });
+  });
+  $('back').addEventListener('click', () => show('write'));
+
+  document.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const missing = ['name', 'email'].filter((id) => {
+      const bad = !$(id).value.trim() || !$(id).checkValidity();
+      $(id).setAttribute('aria-invalid', String(bad));
+      return bad;
+    });
+    $('err').hidden = !missing.length;
+    if (missing.length) {
+      $('err').textContent = missing[0] === 'name' ? 'Bitte tragen Sie noch Ihren Namen ein.' : 'Bitte prüfen Sie Ihre E-Mail-Adresse, damit meine Antwort ankommt.';
+      $(missing[0]).focus();
+      return;
+    }
+    const days = Math.min(3, Math.max(1, $('days').selectedIndex + 1));
+    $('see').href = `flow-2-program-pro-skupinu-1440-1500.html?tage=${$('days').selectedIndex > 3 ? 1 : days}&personen=${$('count').value}`;
+    show('done');
+  });
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react';
 import { MOCK_CATALOG, mockVisitsRange, MOCK_AB_RESULTS, MOCK_REVIEW_INFO, MOCK_TOURS, MOCK_BOOKINGS, MOCK_ENQUIRIES } from './vite.mocks.mjs';
 import { handleLeads } from './netlify/lib/leads.mjs';
 import { getSession, handleAccounts, signIn } from './netlify/lib/accounts.mjs';
+import { handleApi } from './netlify/lib/api.mjs';
 import { fileStore } from './scripts/dev-store.mjs';
 
 // Leads and accounts under plain `npm run dev`: files in the gitignored .netlify/.
@@ -31,7 +32,8 @@ function localAuthPlugin(mode: string): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const parsed = new URL(req.url || '/', 'http://localhost');
         const url = parsed.pathname;
-        if (!url.startsWith('/.netlify/functions/')) return next();
+        const isApi = /^\/api\/v1(\/|$)/.test(url);
+        if (!isApi && !url.startsWith('/.netlify/functions/')) return next();
 
         const secret = env.SESSION_SECRET || fallbackSecret;
         const expected = env.ADMIN_PASSWORD || '';
@@ -47,6 +49,13 @@ function localAuthPlugin(mode: string): Plugin {
           for await (const chunk of req) raw += chunk;
           try { return JSON.parse(raw || '{}'); } catch { return null; }
         };
+        if (isApi) {
+          const out = await handleApi({
+            method: req.method, path: url, query: Object.fromEntries(parsed.searchParams), authorization: req.headers.authorization,
+            body: req.method === 'POST' || req.method === 'PATCH' ? await readJson() : null,
+          }, { accounts: accountStore, leads: leadStore });
+          return sendJson(out.status, out.body);
+        }
         const session = await getSession(req.headers.cookie, secret, accountStore);
 
         if (url === '/.netlify/functions/session') {

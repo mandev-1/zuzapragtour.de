@@ -105,12 +105,12 @@ const hatOn = () => isChristmas(new Date()) && currentSeason() === 'winter';
 const never = () => () => {};
 
 /** Sits on the top right corner of a `relative` parent, from 1 December until Three Kings' Day (src/config/season.ts). */
-export function SantaHat() {
+export function SantaHat({ place = '-right-[21px] -top-[29px] w-[52px]' }: { place?: string }) {
   const show = React.useSyncExternalStore(never, hatOn, () => false);
   const id = React.useId(); // the hat is on the page twice (phone and Duo button)
   if (!show) return null;
   return (
-    <svg viewBox="0 0 66 54" aria-hidden className="pointer-events-none absolute -right-[21px] -top-[29px] w-[52px] rotate-[24deg] overflow-visible drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]">
+    <svg viewBox="0 0 66 54" aria-hidden className={`pointer-events-none absolute ${place} rotate-[24deg] overflow-visible drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]`}>
       <defs>
         <linearGradient id={`${id}felt`} x1="0" y1="0" x2="0.7" y2="1">
           <stop offset="0" stopColor="#D8323F" />

@@ -46,6 +46,39 @@
   }
 }
 
+/* ── Tours on the iPhone Duo: one row to swipe, the card on the left is the picked one (TourPicker.tsx) ──
+   The card's width follows the window height, so a whole card fits between the header and the enquiry bar. */
+@media (min-width: 600px) {
+  .m-tours {
+    --card: clamp(17rem, min(62vw, (100svh - 25.5rem) * 1.78), 30rem);
+    display: flex;
+    gap: 1.25rem;
+    margin-inline: -1rem;
+    padding: 0.5rem calc(100% + 1rem - var(--card)) 0.5rem 1rem; /* so the last card reaches the left edge too */
+    scroll-padding-left: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .m-tours::-webkit-scrollbar { display: none; }
+  .m-tours > * { flex: 0 0 var(--card); height: auto; scroll-snap-align: start; }
+  .m-tour { opacity: 0.45; transform: scale(0.93); transition: opacity 0.35s, transform 0.35s; }
+  .m-tour[data-picked='true'], .m-tour:focus-visible { opacity: 1; transform: none; }
+  .m-tour[data-picked='true'] .m-tour-cta { background: #6B1F2A; color: #fff; }
+  .m-tour[data-picked='false'] .m-tour-cta { background: none; color: #6B1F2A; } /* no fill left over from a tap */
+  .m-tour .m-tour-photo { aspect-ratio: 16 / 9; }
+}
+
+/* Upright there is room for a taller photo. */
+@media (min-width: 600px) and (min-height: 860px) {
+  .m-tour .m-tour-photo { aspect-ratio: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-tour { transition: none; }
+}
+
 /* ── Closing CTA: brief demure Lenis scroll checkpoint (MobileClosing.tsx) ── */
 .m-closing {
   --mc-in: 1;

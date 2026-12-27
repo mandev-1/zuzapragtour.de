@@ -106,6 +106,70 @@
       "y": 7020,
       "width": 1440,
       "height": 2420
+    },
+    {
+      "id": "varianta-a-organisator-hero-890-626",
+      "name": "Varianta A — Organisator-Hero (890×626)",
+      "x": 0,
+      "y": 10060,
+      "width": 890,
+      "height": 626
+    },
+    {
+      "id": "varianta-b-mini-konfigurator-890-626",
+      "name": "Varianta B — Mini-Konfigurator (890×626)",
+      "x": 970,
+      "y": 10060,
+      "width": 890,
+      "height": 626
+    },
+    {
+      "id": "varianta-c-3-karten-weiche-890-626",
+      "name": "Varianta C — 3-Karten-Weiche (890×626)",
+      "x": 1940,
+      "y": 10060,
+      "width": 890,
+      "height": 626
+    },
+    {
+      "id": "flow-aufenthalts-konfigurator-1440-1240",
+      "name": "Flow — Aufenthalts-Konfigurator (1440×1240)",
+      "x": 2910,
+      "y": 10060,
+      "width": 1440,
+      "height": 1240
+    },
+    {
+      "id": "a2-cely-den-v-jednom-obrazu-890-626",
+      "name": "A2 — Celý den v jednom obrazu (890×626)",
+      "x": 0,
+      "y": 11500,
+      "width": 890,
+      "height": 626
+    },
+    {
+      "id": "b2-dopis-cela-poptavka-v-hero-890-626",
+      "name": "B2 — Dopis: celá poptávka v hero (890×626)",
+      "x": 970,
+      "y": 11500,
+      "width": 890,
+      "height": 626
+    },
+    {
+      "id": "c2-pobyt-po-dnech-890-626",
+      "name": "C2 — Pobyt po dnech (890×626)",
+      "x": 1940,
+      "y": 11500,
+      "width": 890,
+      "height": 626
+    },
+    {
+      "id": "flow-2-program-pro-skupinu-1440-1500",
+      "name": "Flow 2 — Program pro skupinu (1440×1845)",
+      "x": 2910,
+      "y": 11500,
+      "width": 1440,
+      "height": 1845
     }
   ],
   "sections": [
@@ -144,6 +208,26 @@
         "journal-clanek-kaffeehauser",
         "journal-clanek-josefov",
         "journal-clanek-svarak-winterabend"
+      ]
+    },
+    {
+      "id": "iterace-homepage-celodenni-pobyt-skupiny-de",
+      "name": "Iterace homepage — Celodenní pobyt & skupiny (DE)",
+      "frames": [
+        "varianta-a-organisator-hero-890-626",
+        "varianta-b-mini-konfigurator-890-626",
+        "varianta-c-3-karten-weiche-890-626",
+        "flow-aufenthalts-konfigurator-1440-1240"
+      ]
+    },
+    {
+      "id": "iterace-2-organizator-skupiny-cely-den-az-cely-p",
+      "name": "Iterace 2 — Organizátor skupiny: celý den až celý pobyt (DE)",
+      "frames": [
+        "a2-cely-den-v-jednom-obrazu-890-626",
+        "b2-dopis-cela-poptavka-v-hero-890-626",
+        "c2-pobyt-po-dnech-890-626",
+        "flow-2-program-pro-skupinu-1440-1500"
       ]
     }
   ]

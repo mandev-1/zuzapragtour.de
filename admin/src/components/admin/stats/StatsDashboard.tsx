@@ -6,6 +6,7 @@
 import React from 'react';
 import Stats from './statsData';
 import { DashboardView, DASHBOARD_CSS } from './DashboardView';
+import { VisitsPanel } from './VisitsPanel';
 import { AgentExportModal } from './AgentExportModal';
 import { WaPlaceThumb, WaPlaceModal } from './WaPlacePreview';
 import { ToursView } from './ToursView';
@@ -164,10 +165,13 @@ export class StatsDashboard extends React.Component<any, any> {
   view() { return this.state.view || this.props.view || VIEW_PROP[this.props.startTab] || 'all'; }
   go(view) { return () => this.setState({ view, navOpen: true, drawer: null, hover: -1, dh: -1 }); }
   cmpOn() { const st = this.state; return st.range < 365 && (st.cmp != null ? st.cmp : this.props.compareDefault !== false); }
-  filt() { const s = this.state.src; return s === 'all' ? null : (v) => this.S.srcGroup(v.ref) === s; }
+  srcFilt() { const s = this.state.src; return s === 'all' ? null : (v) => this.S.srcGroup(v.ref) === s; }
+  // `excluded` is only filled by the design preview in VisitsPanel (dev server, not saved).
+  filt() { const f = this.srcFilt(), x = this.state.excluded; return x && x.size ? (v) => !x.has(v.fullId) && (!f || f(v)) : f; }
   agg() {
     const st = this.state, k = st.range + '|' + st.dev + '|' + st.src + '|' + Stats.version;
-    if (this._ak !== k) {
+    if (this._ak !== k || this._ax !== st.excluded) {
+      this._ax = st.excluded;
       const S = this.S, ds = S.dataset(), f = this.filt();
       this._ak = k; this._c = {};
       this._a = S.aggregate(ds, st.range, st.dev, { filter: f });
@@ -210,10 +214,10 @@ export class StatsDashboard extends React.Component<any, any> {
       });
     });
   }
-  sessList() {
-    return this.memo('sess', () => {
+  sessList(all = false) {
+    return this.memo('sess' + all, () => {
       const S = this.S, st = this.state;
-      return S.sessions(S.dataset(), st.range, st.dev, this.filt()).map((v) => {
+      return S.sessions(S.dataset(), st.range, st.dev, all ? this.srcFilt() : this.filt()).map((v) => {
         const pages = v.ev.filter((e) => e.k === 'page'), g = v.ev.find(isGoal);
         return { v, pages, goal: g ? goalOf(g) : null, dur: pages.reduce((s, e) => s + (e.t || 0), 0), read: pages.some((e) => e.p.startsWith('/blog/')), form: v.ev.some((e) => e.k === 'enquiry'), bounce: pages.length <= 1 && v.ev.every((e) => e.k === 'page') };
       });
@@ -515,6 +519,19 @@ export class StatsDashboard extends React.Component<any, any> {
         return { when: when(s.v), dev: s.v.dev === 'm' ? 'smartphone' : 'computer', src: s.v.ref || 'přímo', srcColor: (SRC[g] || SRC.other)[1], steps: s.pages.slice(0, 4).map((e, i) => ({ t: clip(this.short(e.p), 26), arrow: i ? 'inline' : 'none', bg: e.p.startsWith('/blog/') ? '#EEF0F4' : '#F1F2F5' })), more: s.pages.length > 4 ? '+' + (s.pages.length - 4) : '', moreD: s.pages.length > 4 ? 'inline' : 'none', pagesN: fmt(s.pages.length), dur: dur(s.dur), outcome: o ? o.s : s.bounce ? 'Odešel hned' : 'Bez kontaktu', obg: o ? o.bg : '#F5F6F8', ofg: o ? o.c : '#6F747E', open: () => this.setState({ drawer: { type: 'visit', id: s.v.id, day: s.v.day } }) };
       }),
       vEmpty: !rows.length, vMore: rows.length > st.vlimit, vMoreLabel: 'Zobrazit dalších 40 (zbývá ' + fmt(rows.length - st.vlimit) + ')', vShowMore: () => this.setState({ vlimit: st.vlimit + 40 }),
+      visitsPanel: import.meta.env.DEV ? h(VisitsPanel, {
+        excluded: st.excluded || new Set(), onExcluded: (excluded) => this.setState({ excluded }),
+        rows: this.sessList(true).map((s) => {
+          const o = s.goal ? GM[s.goal] : null;
+          return {
+            id: s.v.fullId, start: s.v.start, mobile: s.v.dev === 'm', when: when(s.v), src: s.v.ref || 'přímo', srcColor: (SRC[S.srcGroup(s.v.ref)] || SRC.other)[1],
+            steps: s.pages.slice(0, 3).map((e) => clip(this.short(e.p), 26)), more: Math.max(0, s.pages.length - 3), pages: s.pages.length, dur: dur(s.dur),
+            outcome: o ? o.s : s.bounce ? 'Odešel hned' : 'Bez kontaktu', outcomeBg: o ? o.bg : '#F5F6F8', outcomeFg: o ? o.c : '#5F646E', contact: !!s.goal,
+            tags: ['conv', 'form', 'read', 'bounce'].filter((k) => test[k](s)),
+            open: () => this.setState({ drawer: { type: 'visit', full: s.v.fullId } }),
+          };
+        }),
+      }) : null,
       vSummary: fmt(rows.length) + ' návštěv · ' + fmt(rows.filter((s) => s.goal).length) + ' s kontaktem',
     };
   }
@@ -576,7 +593,7 @@ export class StatsDashboard extends React.Component<any, any> {
         showPaths: true, paths, pathsEmpty: !paths.length,
       });
     }
-    const ds = S.dataset(), v = ds.visits.find((x) => x.id === dr.id && x.day === dr.day);
+    const ds = S.dataset(), v = ds.visits.find((x) => (dr.full ? x.fullId === dr.full : x.id === dr.id && x.day === dr.day));
     if (!v) return null;
     let sec = 0, pStart = 0, pT = 0;
     const tl = [], blank = { showDepth: 'none', depthW: '0%' };

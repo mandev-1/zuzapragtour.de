@@ -7,13 +7,14 @@
 //   ext/<source>/<externalId>   { id } — makes repeated imports idempotent;
 //                               { deleted: true } once the admin deletes the lead
 //   dismissed/<externalId>      form submission hidden from the inbox
-//   audit/<time>-<uuid>         { at, author, action, leadId, fields } — no values
+//   audit/<time>-<uuid>         { at, author, via?, action, leadId, fields } — no values
 import crypto from 'node:crypto';
 
 export const STATUSES = ['new', 'in_review', 'contacted', 'awaiting_client', 'quote_sent', 'confirmed', 'completed', 'declined', 'cancelled'];
 const AGENT_STATUSES = new Set(['new', 'in_review', 'contacted', 'awaiting_client', 'quote_sent', 'declined', 'cancelled']);
 /** Binding facts: only Martin or Zuzana (admin) may set them. */
-const ADMIN_FIELDS = new Set(['confirmedDateTime', 'quoteAmount', 'currency']);
+const MONEY = ['guideFee', 'ticketAdult', 'ticketMinor', 'extraCost', 'quoteAmount'];
+const ADMIN_FIELDS = new Set(['confirmedDateTime', 'guide', 'durationMinutes', 'currency', 'extraLabel', ...MONEY]);
 const SOURCES = ['web', 'email', 'manual'];
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -25,7 +26,8 @@ const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !
 const day = (v) => (empty(v) ? null : isDay(v) ? v : BAD);
 const localTime = (v) => (empty(v) ? null : typeof v === 'string' && /T([01]\d|2[0-3]):[0-5]\d$/.test(v) && v.length === 16 && isDay(v.slice(0, 10)) ? v : BAD);
 const count = (v) => (empty(v) ? null : Number.isInteger(v) && v >= 0 && v <= 999 ? v : BAD);
-const amount = (v) => (empty(v) ? null : typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1e7 ? v : BAD);
+const amount = (v) => (empty(v) ? null : typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1e7 ? Math.round(v * 100) / 100 : BAD);
+const length = (v) => (empty(v) ? null : Number.isInteger(v) && v >= 15 && v <= 1440 ? v : BAD);
 const email = (v) => { const t = text(200)(v); return typeof t === 'string' ? (/^\S+@\S+$/.test(t) ? t.toLowerCase() : BAD) : t; };
 
 /** Fields that can change later. Unknown is always null, never a guess. */
@@ -34,10 +36,14 @@ const EDITABLE = {
   preferredDateFrom: day, preferredDateTo: day, confirmedDateTime: localTime, tourType: text(200),
   groupAdults: count, groupMinors: count, groupTotal: count, requirements: text(3000),
   status: (v) => (STATUSES.includes(v) ? v : BAD),
-  assignedTo: oneOf(['Martin', 'Zuzana']), lastContactAt: day, nextFollowUpAt: day, nextAction: text(500),
-  sourceReference: text(500), quoteAmount: amount, currency: oneOf(['EUR', 'CZK']),
+  waitingOn: oneOf(['us', 'client']), assignedTo: oneOf(['Martin', 'Zuzana']), lastContactAt: day, nextFollowUpAt: day, nextAction: text(500),
+  sourceReference: text(500), guide: text(100), durationMinutes: length,
+  guideFee: amount, ticketAdult: amount, ticketMinor: amount, extraLabel: text(200), extraCost: amount, quoteAmount: amount, currency: oneOf(['EUR', 'CZK']),
   duplicateOf: (v) => (empty(v) ? null : UUID.test(v) ? v : BAD),
 };
+/** Records saved before a field existed read as null, like any unknown value. */
+const BLANK = Object.fromEntries(Object.keys(EDITABLE).map((k) => [k, null]));
+
 /** Where the enquiry came from and what the guest wrote: set once, never edited. */
 const ON_CREATE = {
   source: (v) => (SOURCES.includes(v) ? v : BAD), externalId: text(300), message: text(20000),
@@ -63,14 +69,14 @@ function checkWhole(l) {
   if (!l.contactName && !l.contactEmail && !l.contactPhone) return fail(400, 'Vyplň aspoň jméno, e-mail nebo telefon.');
   if (l.preferredDateTo && (!l.preferredDateFrom || l.preferredDateTo < l.preferredDateFrom)) return fail(400, 'Konec požadovaného termínu je dřív než začátek.', { field: 'preferredDateTo' });
   if (l.status === 'confirmed' && !l.confirmedDateTime) return fail(400, 'Potvrzená poptávka potřebuje potvrzený termín.', { field: 'confirmedDateTime' });
-  if ((l.quoteAmount === null) !== (l.currency === null)) return fail(400, 'Vyplň cenu i měnu.', { field: 'quoteAmount' });
+  if (!l.currency && MONEY.some((k) => l[k] !== null)) return fail(400, 'K ceně vyber měnu.', { field: 'currency' });
   return null;
 }
 
 function checkRole(session, changes, before) {
   if (session.role === 'admin') return null;
   for (const k of Object.keys(changes)) {
-    if (ADMIN_FIELDS.has(k)) return fail(403, 'Potvrzený termín a cenu mění jen Martin nebo Zuzana.', { field: k });
+    if (ADMIN_FIELDS.has(k)) return fail(403, 'Potvrzený termín, průvodce a cenu mění jen Martin nebo Zuzana.', { field: k });
   }
   if (own(changes, 'status') && (!AGENT_STATUSES.has(changes.status) || ['confirmed', 'completed'].includes(before?.status))) {
     return fail(403, 'Potvrzení a dokončení mění jen Martin nebo Zuzana.', { field: 'status' });
@@ -79,10 +85,10 @@ function checkRole(session, changes, before) {
 }
 
 const summary = ({ message, requirements, events, ...rest }) => rest;
-const event = (session, type, more) => ({ id: crypto.randomUUID(), at: new Date().toISOString(), author: session.user, type, ...more });
+const event = (session, type, more) => ({ id: crypto.randomUUID(), at: new Date().toISOString(), author: session.user, ...(session.via ? { via: session.via } : {}), type, ...more });
 
 function toCsv(leads) {
-  const cols = ['receivedAt', 'status', 'contactName', 'contactEmail', 'contactPhone', 'organization', 'language', 'tourType', 'preferredDateFrom', 'preferredDateTo', 'confirmedDateTime', 'groupAdults', 'groupMinors', 'groupTotal', 'assignedTo', 'nextAction', 'nextFollowUpAt', 'lastContactAt', 'quoteAmount', 'currency', 'source', 'id'];
+  const cols = ['receivedAt', 'status', 'contactName', 'contactEmail', 'contactPhone', 'organization', 'language', 'tourType', 'preferredDateFrom', 'preferredDateTo', 'confirmedDateTime', 'guide', 'durationMinutes', 'groupAdults', 'groupMinors', 'groupTotal', 'waitingOn', 'assignedTo', 'nextAction', 'nextFollowUpAt', 'lastContactAt', 'guideFee', 'ticketAdult', 'ticketMinor', 'extraLabel', 'extraCost', 'quoteAmount', 'currency', 'source', 'id'];
   const esc = (x) => {
     let s = String(x ?? '');
     // Guests write some of these: a leading = + - @ must not run as a formula in Excel.
@@ -92,13 +98,20 @@ function toCsv(leads) {
   return '\ufeff' + [cols, ...leads.map((l) => cols.map((c) => l[c]))].map((r) => r.map(esc).join(';')).join('\r\n');
 }
 
-export async function handleLeads({ method, query = {}, body, session }, store) {
+export async function handleLeads({ method, query = {}, body, session }, raw) {
+  const store = {
+    ...raw,
+    get: async (key) => {
+      const r = await raw.get(key);
+      return r && key.startsWith('lead/') ? { ...r, data: { ...BLANK, ...r.data } } : r;
+    },
+  };
   if (!session) return fail(401, 'Nepřihlášeno.');
   const isAdmin = session.role === 'admin';
   if (!isAdmin && session.role !== 'lead_agent') return fail(403, 'Nemáš oprávnění.');
   const audit = (action, leadId, fields = []) => {
     const at = new Date().toISOString();
-    return store.put(`audit/${at}-${crypto.randomUUID()}`, { at, author: session.user, action, leadId, fields });
+    return store.put(`audit/${at}-${crypto.randomUUID()}`, { at, author: session.user, ...(session.via ? { via: session.via } : {}), action, leadId, fields });
   };
   const all = async () => (await Promise.all((await store.list('lead/')).map((k) => store.get(k)))).filter(Boolean).map((r) => r.data);
   const id = query.id;
@@ -207,6 +220,8 @@ export async function handleLeads({ method, query = {}, body, session }, store) 
     // Refuse a forbidden field even when its value is the same.
     const denied = checkRole(session, out, cur);
     if (denied) return denied;
+    // A new status starts a new turn: an older "waiting on" would contradict it.
+    if (own(out, 'status') && out.status !== cur.status && !own(out, 'waitingOn')) out.waitingOn = null;
     const changes = Object.fromEntries(Object.entries(out).filter(([k, v]) => v !== cur[k]));
     if (!Object.keys(changes).length) return { status: 200, body: { lead: cur } };
 

@@ -1,6 +1,6 @@
 // /.netlify/functions/accounts — Karla's account, admin only (../lib/accounts.mjs).
 //   GET → { account } · POST { password } creates it or changes the password ·
-//   POST { active } switches it on or off. Changes apply to open sessions at once.
+//   POST { active } switches it on or off · POST { token: 'create' | 'revoke' } API token. Changes apply to open sessions at once.
 import { getSession, handleAccounts } from '../lib/accounts.mjs';
 import { blobStore, readBody, reply } from '../lib/blobs.mjs';
 
