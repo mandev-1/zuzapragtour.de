@@ -14,13 +14,6 @@ export const PLANNED: Record<string, { title: string; text: string; pills: strin
     today: 'Poptávky dnes chodí e-mailem a přes formulář /book (Netlify Forms). Termíny se domlouvají v e-mailu.',
     will: ['Termíny prohlídek v kalendáři', 'Stav: poptáno → potvrzeno → proběhlo', 'Po prohlídce připomenout hodnocení'],
   },
-  clients: {
-    title: 'Poznej svoje hosty.',
-    text: 'Historie komunikace, prohlídek a hodnocení u každého hosta. Modul je v plánu a zatím není napojený na žádnou databázi.',
-    pills: ['Profily hostů', 'Poznámky', 'Historie prohlídek'],
-    today: 'Kontakty a historie jsou dnes v e-mailové schránce. Statistika webu je anonymní a lidi nespojuje se jmény.',
-    will: ['Host s e-mailem, jazykem a poznámkou', 'Prohlídky a hodnocení u každého hosta', 'Propojení s budoucími rezervacemi'],
-  },
   settings: {
     title: 'Připojení a nastavení na jednom místě.',
     text: 'Stav napojených služeb, přístup a vzhled Control Center. Modul je v plánu.',

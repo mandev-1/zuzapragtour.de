@@ -17,7 +17,7 @@ const BlogPromo: React.FC = () => {
   const [exiting, setExiting] = React.useState(false);
 
   const isHidden =
-    ['/', '/privacy', '/terms', '/impressum'].includes(pathname) ||
+    ['/', '/blog', '/privacy', '/terms', '/impressum'].includes(pathname) ||
     pathname === `/blog/${PROMO_SLUG}` ||
     (pathname ?? '').startsWith('/bewerten') ||
     // Landing pages: their mobile contact bar sits where the promo would.

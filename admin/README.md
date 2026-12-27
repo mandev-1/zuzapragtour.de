@@ -38,6 +38,7 @@ Log in with the `ADMIN_PASSWORD` you set. Without `GITHUB_*`, the dashboard fall
    - `GITHUB_BRANCH` = the branch the public site builds from (e.g. `zuzapragtour.de`).
    - `ANTHROPIC_API_KEY` — *(optional)* enables the **"Aus Stichwörtern"** AI draft generator. `ANTHROPIC_MODEL` overrides the model (default `claude-sonnet-4-6`).
    - `GOOGLE_PLACES_API_KEY` + `GOOGLE_PLACE_ID` — *(optional)* pull live Google rating + recent reviews into the **Bewertungen** view.
+   - `FORMS_API_TOKEN` — *(optional)* Netlify personal access token; loads the website's form enquiries into **Klienti**. Optional `PUBLIC_SITE_ID` (default `zuzapragtour.de`).
 4. **Subdomain + SSL:** Site → Domain management → add custom domain `admin.zuzapragtour.de`.
    - Best path: keep the apex on **Netlify DNS**; then add the `admin` subdomain to this site and Netlify auto-creates the record + provisions Let's Encrypt SSL.
    - On external DNS: add a `CNAME admin → <this-site>.netlify.app`, then "Verify"/provision SSL in Netlify.

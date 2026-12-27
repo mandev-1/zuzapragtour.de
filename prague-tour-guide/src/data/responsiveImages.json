@@ -222,5 +222,300 @@
     ],
     "w": 2560,
     "h": 1706
+  },
+  "/images/guest-photo-tourguide.jpg": {
+    "base": "/images/sized/guest-photo-tourguide",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 1600,
+    "h": 1200
+  },
+  "/images/blog-prazsky-hrad-chandelier-top-square-regular-good-illustrative.jpg": {
+    "base": "/images/sized/blog-prazsky-hrad-chandelier-top-square-regular-good-illustrative",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 1920,
+    "h": 1080
+  },
+  "/images/blog-visitor-card-best-review-bad-product.png": {
+    "base": "/images/sized/blog-visitor-card-best-review-bad-product",
+    "widths": [
+      480,
+      960,
+      1536
+    ],
+    "w": 1536,
+    "h": 1024
+  },
+  "/images/blog-tropfsteinwand.png": {
+    "base": "/images/sized/blog-tropfsteinwand",
+    "widths": [
+      480,
+      960,
+      1162
+    ],
+    "w": 1162,
+    "h": 1354
+  },
+  "/images/old-town-square.jpg": {
+    "base": "/images/sized/old-town-square",
+    "widths": [
+      480,
+      960,
+      1539
+    ],
+    "w": 1539,
+    "h": 1192
+  },
+  "/images/guest-photo-food.jpeg": {
+    "base": "/images/sized/guest-photo-food",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 1600,
+    "h": 1200
+  },
+  "/images/photo-guests-mala-strana-from-castle.jpeg": {
+    "base": "/images/sized/photo-guests-mala-strana-from-castle",
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "w": 1200,
+    "h": 1600
+  },
+  "/images/blog-boat-prague.jpg": {
+    "base": "/images/sized/blog-boat-prague",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 1600,
+    "h": 1200
+  },
+  "/images/blog-gardens.jpg": {
+    "base": "/images/sized/blog-gardens",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 1833,
+    "h": 1036
+  },
+  "/images/blog-gardens-2.jpg": {
+    "base": "/images/sized/blog-gardens-2",
+    "widths": [
+      480,
+      960,
+      1368
+    ],
+    "w": 1368,
+    "h": 860
+  },
+  "/images/blog-prague-money.jpg": {
+    "base": "/images/sized/blog-prague-money",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 3923,
+    "h": 5885
+  },
+  "/images/klementinum-library.jpg": {
+    "base": "/images/sized/klementinum-library",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 1824,
+    "h": 965
+  },
+  "/images/charles-bridge-min.jpg": {
+    "base": "/images/sized/charles-bridge-min",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 5872,
+    "h": 3778
+  },
+  "/images/atriumflora-b.jpg": {
+    "base": "/images/sized/atriumflora-b",
+    "widths": [
+      480,
+      960,
+      1291
+    ],
+    "w": 1291,
+    "h": 844
+  },
+  "/images/blog-secret-of-secrets-prague.jpg": {
+    "base": "/images/sized/blog-secret-of-secrets-prague",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 6000,
+    "h": 4000
+  },
+  "/images/blog-day-trips.jpg": {
+    "base": "/images/sized/blog-day-trips",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 5328,
+    "h": 2997
+  },
+  "/images/blog-prague-castle.jpg": {
+    "base": "/images/sized/blog-prague-castle",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 3901,
+    "h": 2494
+  },
+  "/images/blog-food-prague.jpg": {
+    "base": "/images/sized/blog-food-prague",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 3500,
+    "h": 2333
+  },
+  "/images/blog-autumn-prague.jpg": {
+    "base": "/images/sized/blog-autumn-prague",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 3456,
+    "h": 4608
+  },
+  "/images/blog-summer-prague.jpg": {
+    "base": "/images/sized/blog-summer-prague",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 4608,
+    "h": 3456
+  },
+  "/images/blog-spring-prague.jpg": {
+    "base": "/images/sized/blog-spring-prague",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 5354,
+    "h": 3569
+  },
+  "/images/blog-ots-terasa.png": {
+    "base": "/images/sized/blog-ots-terasa",
+    "widths": [
+      480,
+      933
+    ],
+    "w": 933,
+    "h": 754
+  },
+  "/images/blog-winter-ots.png": {
+    "base": "/images/sized/blog-winter-ots",
+    "widths": [
+      480,
+      960,
+      967
+    ],
+    "w": 967,
+    "h": 643
+  },
+  "/images/blog-best-time-min.jpg": {
+    "base": "/images/sized/blog-best-time-min",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 3879,
+    "h": 5834
+  },
+  "/images/blog-jewish-quarter-min.jpg": {
+    "base": "/images/sized/blog-jewish-quarter-min",
+    "widths": [
+      480,
+      750
+    ],
+    "w": 750,
+    "h": 529
+  },
+  "/images/charles-bridge-2-min.jpg": {
+    "base": "/images/sized/charles-bridge-2-min",
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "w": 5017,
+    "h": 3344
+  },
+  "/images/blog-havel.jpg": {
+    "base": "/images/sized/blog-havel",
+    "widths": [
+      480,
+      581
+    ],
+    "w": 581,
+    "h": 693
+  },
+  "/images/klementinum-tower.jpg": {
+    "base": "/images/sized/klementinum-tower",
+    "widths": [
+      480,
+      862
+    ],
+    "w": 862,
+    "h": 424
+  },
+  "/images/strahov-monastery.jpg": {
+    "base": "/images/sized/strahov-monastery",
+    "widths": [
+      480,
+      960,
+      1554
+    ],
+    "w": 1554,
+    "h": 1035
+  },
+  "/images/blog-kafka.jpg": {
+    "base": "/images/sized/blog-kafka",
+    "widths": [
+      480,
+      817
+    ],
+    "w": 817,
+    "h": 763
   }
 }

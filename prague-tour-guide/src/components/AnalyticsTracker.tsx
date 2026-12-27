@@ -4,7 +4,7 @@
  * Sends page views, every link/button click, copied e-mail addresses / phone
  * numbers and — when a page is left or the
  * tab is hidden — how long the page was visible and how far an article was
- * read, to our own opt-in analytics (src/utils/analytics.ts). Form
+ * read, to our own anonymous analytics (src/utils/analytics.ts). Form
  * submissions are tracked in Contact.tsx.
  */
 

@@ -1,8 +1,8 @@
 /* Homepage tours from 900px up (src/components/home-tours). */
 
 /* ── A/B visibility before hydration (src/config/abTours.ts) ──
-   The Netlify edge function sets data-ab-tours="a|b" on <html> before the first
-   paint. Without it (crawlers, no-JS) Bühne (b) is shown so all six tour names stay visible. */
+   The browser sets data-ab-tours="a|b" on <html>. Without it (first paint, no-JS)
+   Bühne (b) is shown so all six tour names stay visible. */
 .ab-tours-panel[data-ab-panel='a'] { display: none; }
 html[data-ab-tours='a'] .ab-tours-panel[data-ab-panel='a'] { display: block; }
 html[data-ab-tours='a'] .ab-tours-panel[data-ab-panel='b'] { display: none; }

@@ -86,7 +86,7 @@ const ABOUT = {
   casovePasmo: 'Dny, hodiny a hodinová mapa návštěv jsou v pražském čase (Europe/Prague). Dny v abTest.dny jsou v UTC.',
   soukromi: 'Žádné IP adresy, žádné cookies, žádná jména, e-maily, texty poptávek ani náhodné ID návštěv. Návštěvy jsou číslovány sekvenčně 1..N jen v rámci tohoto souboru.',
   pojmy: {
-    navsteva: 'Jeden panel prohlížeče (sessionStorage). Stejný člověk může vytvořit víc návštěv.',
+    navsteva: 'Jedno načtení webu, obnovení stránky začíná novou návštěvu. Do 26. 12. 2026 jeden panel prohlížeče. Stejný člověk může vytvořit víc návštěv.',
     formular: 'Skutečně odeslaná poptávka (ověřená akce).',
     'whatsapp, email, telefon': 'Pouze klik na odkaz (neověřený záměr — web neví, zda člověk opravdu napsal nebo zavolal). Nezaměňovat s odeslaným formulářem.',
     'kopieEmail, kopieTelefon': 'Uživatel označil a zkopíroval e-mail nebo telefon. Není započítáno do sKontaktem, ale jde o silný signál záměru.',
@@ -96,7 +96,7 @@ const ABOUT = {
     okamzityOdchod: 'Návštěva s nejvýše 1 zobrazenou stránkou a bez jakékoliv interakce (klik, kopie, formulář).',
     jazykUrl: 'Odvozeno z původních URL před sloučením aliasů: "de" = výchozí/německé URL, "en_alias" = nalezena EN varianta článku/prohlídky, "smisene" = obojí.',
     zdrojSkupina: 'Kategorie odkazující domény: vyhledavace, primo, socialni_site, recenzni_weby, ai_asistenti, ostatni.',
-    varianta: 'a / b = varianta úvodní stránky během A/B testu, prázdné = mimo test.',
+    varianta: 'a / b, prázdné = mimo test. Do 26. 12. 2026 na mobilu: A formulář, B WhatsApp. Potom na počítači sekce s prohlídkami: a = leporello, b = večerní scéna.',
     abTest: 'Vlastní počítadlo testu (UTC dny): visitor = unikátní prohlížeč, view = zobrazení úvodní stránky, form = klik na formulář (ne odeslání), enquiry = odeslaný formulář, m = mobil do 899 px, d = počítač.',
   },
   jakAnalyzovat: [
@@ -111,6 +111,8 @@ const ABOUT = {
     { den: ENGAGEMENT_START, zmena: 'Začala se měřit hodina návštěvy, čas na stránce a dočtenost článků.' },
     { den: AB_PHASE_START, zmena: 'A/B test na mobilu: varianta A vede na formulář, varianta B na WhatsApp. Starší data testu nejsou srovnatelná.' },
     { den: '2026-12-26', zmena: 'A/B test ukončen v kódu, na mobilu zůstává nová úvodní stránka (nahoře WhatsApp, v liště po posunutí telefon a formulář). Platí od nasazení veřejného webu.' },
+    { den: '2026-12-26', zmena: 'Večer (asi 22:25) začal na počítači test sekce s prohlídkami (a = leporello, b = večerní scéna) a web počítal jen návštěvníky, kteří souhlasili v okně. Čísla z té doby jsou nízká.' },
+    { den: '2026-12-26', zmena: 'Okno se souhlasem odstraněno: počítají se zase všichni kromě těch, kdo statistiku vypnuli. Návštěva je nově jedno načtení webu, takže jich může být víc než dřív. Platí od nasazení, které může být o něco později.' },
   ],
   coWebZatimNemeri: [
     'Země hosta (DE/AT/CH/CZ), jazyk prohlížeče a přesná šířka obrazovky (dnes jen mobil/počítač).',

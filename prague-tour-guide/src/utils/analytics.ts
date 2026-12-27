@@ -1,10 +1,9 @@
-import { mayMeasure } from './consent';
+import { mayMeasure } from './statistics';
 
-/** Opt-in, per-tab visit timelines for the first-party dashboard. */
+/** Visit timelines for the first-party dashboard. Nothing is stored on the device. */
 export type TrackKind = 'page' | 'click' | 'enquiry' | 'leave' | 'copy';
 export type ClickCategory = 'whatsapp' | 'phone' | 'email' | 'form' | 'tour' | 'anchor' | 'nav' | 'external' | 'button';
 
-const VISIT_KEY = 'zpt_visit';
 const MOBILE_MAX = 899;
 
 const randomId = () =>
@@ -12,28 +11,12 @@ const randomId = () =>
     ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
     : (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 12);
 
-/** This tab's visit: id + next sequence number, kept across reloads of the tab. */
-let memory: { id: string; n: number } | null = null;
+/** This visit: id + next sequence number. In memory only, so a reload starts a new visit. */
+let visit = { id: '', n: 0 };
 function nextSeq(): { id: string; n: number } {
-  let v = memory;
-  try {
-    const stored = JSON.parse(sessionStorage.getItem(VISIT_KEY) || 'null');
-    if (stored && typeof stored.id === 'string' && Number.isInteger(stored.n)) v = stored;
-  } catch {
-    /* storage blocked: the visit lives in memory only */
-  }
-  if (!v || v.n > 9999) v = { id: randomId(), n: 0 };
-  const out = { id: v.id, n: v.n };
-  memory = { id: v.id, n: v.n + 1 };
-  try {
-    sessionStorage.setItem(VISIT_KEY, JSON.stringify(memory));
-  } catch {
-    /* ignore */
-  }
-  return out;
+  if (!visit.id || visit.n > 9999) visit = { id: randomId(), n: 0 };
+  return { id: visit.id, n: visit.n++ };
 }
-
-export function forgetVisit() { memory = null; }
 
 /**
  * Send one event and return its sequence number (-1 when not sent). `cat` and
@@ -46,7 +29,7 @@ export function track(
   data: { cat?: string; label?: string; area?: string; ref?: string; path?: string; seconds?: number; depth?: number } = {},
 ): number {
   if (!mayMeasure()) return -1;
-  const root = document.documentElement.dataset; // A/B variant set by ab-tours edge fn / AbToursTracker
+  const root = document.documentElement.dataset; // A/B variant, see src/config/abTours.ts
   const { id, n } = nextSeq();
   const body = JSON.stringify({
     s: id,

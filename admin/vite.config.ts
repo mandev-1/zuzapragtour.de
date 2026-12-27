@@ -3,7 +3,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { MOCK_CATALOG, mockVisitsRange, MOCK_AB_RESULTS, MOCK_REVIEW_INFO, MOCK_TOURS } from './vite.mocks.mjs';
+import { MOCK_CATALOG, mockVisitsRange, MOCK_AB_RESULTS, MOCK_REVIEW_INFO, MOCK_TOURS, MOCK_BOOKINGS, MOCK_ENQUIRIES } from './vite.mocks.mjs';
+import { handleCrm } from './netlify/lib/crm.mjs';
+
+// Contacts under plain `npm run dev`: one JSON file in the gitignored .netlify/.
+const CRM_FILE = path.resolve(process.cwd(), '.netlify/crm-dev.json');
+const readCrm = (): Record<string, unknown> => (fs.existsSync(CRM_FILE) ? JSON.parse(fs.readFileSync(CRM_FILE, 'utf8')) : {});
+const writeCrm = (data: Record<string, unknown>) => {
+  fs.mkdirSync(path.dirname(CRM_FILE), { recursive: true });
+  fs.writeFileSync(CRM_FILE, JSON.stringify(data, null, 2));
+};
+const crmFileStore = {
+  keys: async (prefix: string) => Object.keys(readCrm()).filter((k) => k.startsWith(prefix)),
+  get: async (key: string) => readCrm()[key],
+  set: async (key: string, value: unknown) => writeCrm({ ...readCrm(), [key]: value }),
+  del: async (key: string) => { const { [key]: _gone, ...rest } = readCrm(); writeCrm(rest); },
+};
 
 // Dev-only middleware for the auth (and optional mock analytics) Netlify
 // Functions so login and UI charts work on plain `npm run dev` (without
@@ -98,6 +113,25 @@ function localAuthPlugin(mode: string): Plugin {
         }
         if (url === '/.netlify/functions/ab-results') return sendJson(200, MOCK_AB_RESULTS);
         if (url === '/.netlify/functions/review-info') return sendJson(200, MOCK_REVIEW_INFO);
+        if (url === '/.netlify/functions/bookings') return sendJson(200, { bookings: MOCK_BOOKINGS });
+        if (url === '/.netlify/functions/enquiries') return sendJson(200, { configured: true, sample: true, enquiries: MOCK_ENQUIRIES });
+        if (url === '/.netlify/functions/crm') {
+          let raw = '';
+          req.setEncoding('utf8');
+          req.on('data', (chunk) => { raw += chunk; });
+          req.on('end', async () => {
+            try {
+              const out = await handleCrm(
+                { method: req.method, query: Object.fromEntries(parsed.searchParams), body: raw ? JSON.parse(raw) : null },
+                crmFileStore,
+              );
+              sendJson(out.status, { ...out.body, local: true });
+            } catch {
+              sendJson(500, { error: 'Lokální úložiště kontaktů selhalo.' });
+            }
+          });
+          return;
+        }
         if (url === '/.netlify/functions/list-tours') return sendJson(200, { tours: MOCK_TOURS });
         if (url === '/.netlify/functions/list-images') {
           const imgDir = path.resolve(process.cwd(), 'public/assets/images');

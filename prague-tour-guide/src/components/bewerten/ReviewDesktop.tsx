@@ -1,6 +1,6 @@
 'use client';
 
-import { LegalLinks } from '../PrivacyControls';
+import { LegalLinks } from '../LegalLinks';
 import React from 'react';
 import Link from 'next/link';
 import { Covered_By_Your_Grace } from 'next/font/google';

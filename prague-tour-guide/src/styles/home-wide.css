@@ -1,8 +1,23 @@
-/* Homepage from 1600px up (src/components/Home.tsx): every section is a scene from edge to edge.
-   --u is 1px in a 1600px wide window and 2.4px in a 3840px one: headlines and photos keep their share
-   of the screen. The rem grows more slowly (16px to 27px), so text, gaps and icons follow on their own. */
+/* Homepage from 2000px up (src/components/Home.tsx): every section is a scene from edge to edge.
+   --u is 1.25px in a 2000px wide window and 2.4px in a 3840px one: headlines and photos keep their share
+   of the screen. The rem grows more slowly (18px to 27px), so text, gaps and icons follow on their own. */
 
-@media (min-width: 1600px) {
+/* Full HD: the page keeps its usual column, only the hero grows with the window. It looks as it does on a
+   1280px laptop: the headline on two lines along the lower edge, starting under the logo. */
+@media (min-width: 1600px) and (max-width: 1999.98px) {
+  .home-premium-root .hw-hero picture img { object-position: 50% 100%; transform-origin: 50% 100%; } /* the square with its people stays in the picture */
+  .home-premium-root .hw-hero-text { max-width: none; padding-inline: clamp(1.5rem, 5vw, 5rem); }
+  .home-premium-root .hw-hero h1 { font-size: min(8.5vw, 17vh); }
+  .home-premium-root .hw-hero .kicker { font-size: 0.875rem; }
+  .home-premium-root .hw-hero-text > p { max-width: 28em; font-size: min(1.4vw, 1.625rem); }
+  .home-premium-root .hw-hero .site-btn { font-size: 0.875rem !important; }
+  .home-premium-root .hw-hero .ulink { font-size: 0.875rem; }
+  .home-premium-root .hw-hero .hw-actions { gap: 1.5rem; }
+  .home-premium-root .hw-seal { width: 168px; height: 168px; font-size: 11px; }
+  .home-premium-root .hw-seal .font-display { font-size: 1.9rem; }
+}
+
+@media (min-width: 2000px) {
   html:has(.home-premium-root) {
     --u: calc(min(100vw, 210vh, 3840px) / 1600);
     --edge: max(5vw, calc(50vw - 1728px));
@@ -18,9 +33,6 @@
   body:has(.home-premium-root) > header nav a { font-size: 0.8125rem; }
   body:has(.home-premium-root) > header .font-display { font-size: 1.65rem; }
   body:has(.home-premium-root) > footer a[href='/bewerten'] { min-height: 2.75rem; }
-  body:has(.home-premium-root) > aside[aria-labelledby='cookie-heading'] { max-width: 58.4rem; }
-  body:has(.home-premium-root) > aside[aria-labelledby='cookie-heading'] > div.grid { width: 17rem; }
-  body:has(.home-premium-root) > aside[aria-labelledby='cookie-heading'] > div.grid > button { min-height: 2.9rem; }
 
   .home-premium-root h2 { font-size: calc(62 * var(--u)); }
   .home-premium-root .kicker { font-size: 0.75rem; }
@@ -109,7 +121,7 @@
 }
 
 /* Guest quotes as titles in a film: one after another while the section stands still (--rv-p from HomeReviews). */
-@media (min-width: 1600px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 2000px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
   .home-premium-root .reviews-checkpoint::after { height: 130vh; }
   .home-premium-root .reviews-pin { top: 0; display: grid; align-content: center; height: 100svh; padding-block: var(--head) 0; }
   .home-premium-root .reviews-grid { grid-template-columns: minmax(0, 1fr); }

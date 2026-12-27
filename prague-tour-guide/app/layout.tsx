@@ -6,7 +6,7 @@ import Header from '../src/components/Header';
 import Footer from '../src/components/Footer';
 import BlogPromo from '../src/components/BlogPromo';
 import ScrollToTop from '../src/components/ScrollToTop';
-import PrivacyControls from '../src/components/PrivacyControls';
+import Statistics from '../src/components/Statistics';
 import InternalLinks from '../src/components/InternalLinks';
 import { SeasonLayer } from '../src/components/season/SeasonLayer';
 import { BRAND } from '../src/brand';
@@ -152,7 +152,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SeasonLayer snow className="absolute inset-x-0 top-0 z-30 h-[100svh] w-full [mask-image:linear-gradient(#000_70%,transparent)]" />
           <BlogPromo />
           <ScrollToTop />
-          <PrivacyControls />
+          <Statistics />
           <InternalLinks />
         </LanguageProvider>
       </body>

@@ -10,6 +10,8 @@ import { AgentExportModal } from './stats/AgentExportModal';
 import { ArticleGenerator } from './ArticleGenerator';
 import { DuplicateDialog } from './DuplicateDialog';
 import { Overview, type OverviewHandle, type Range } from './Overview';
+import { BookingsPanel, type BookingsHandle } from './BookingsPanel';
+import { ClientsPanel, type ClientsHandle } from './ClientsPanel';
 import { PlannedModule } from './PlannedModule';
 import type { JournalArticle, Lang } from '../../types/journal';
 import { SEED } from '../../data/seed';
@@ -35,8 +37,8 @@ const GROUPS: NavGroup[] = [
     { key: 'overview', label: 'Přehled', icon: 'grid_view' },
     { key: 'analytics', label: 'Analytika webu', icon: 'monitoring', sub: [{ key: 'all', label: 'Kliky a poptávky' }, { key: 'wa', label: 'WhatsApp tlačítko' }, { key: 'tours', label: 'Zájem o túry' }] },
     { key: 'enquiries', label: 'Poptávky', icon: 'forum' },
-    { key: 'bookings', label: 'Rezervace', icon: 'calendar_month', tag: 'PLÁN' },
-    { key: 'clients', label: 'Klienti', icon: 'group', tag: 'PLÁN' },
+    { key: 'bookings', label: 'Rezervace', icon: 'calendar_month' },
+    { key: 'clients', label: 'Klienti', icon: 'group' },
   ] },
   { title: 'Správa webu', items: [
     { key: 'tours', label: 'Prohlídky', icon: 'map' },
@@ -63,7 +65,7 @@ const SUBTITLE: Partial<Record<View, string>> = {
   tours: 'Prohlídky, jak jsou na webu (jen ke čtení).',
   reviews: 'Žádosti o hodnocení, Google a další platformy.',
   bookings: 'Kalendář a stav rezervací.',
-  clients: 'Profily hostů a historie komunikace.',
+  clients: 'Lidé z poptávek, e-mailů a WhatsAppu na jednom místě.',
   settings: 'Připojené služby, přístup a datové zdroje.',
 };
 
@@ -104,6 +106,8 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   const [toast, setToast] = React.useState<{ msg: string; err?: boolean } | null>(null);
   const toastTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const overviewRef = React.useRef<OverviewHandle>(null);
+  const bookingsRef = React.useRef<BookingsHandle>(null);
+  const clientsRef = React.useRef<ClientsHandle>(null);
   const snapshot = React.useRef('');       // editor content as last opened/saved
   const replaceNext = React.useRef(false); // next URL change replaces instead of pushing
   const lastUrl = React.useRef(window.location.pathname + window.location.search);
@@ -355,6 +359,24 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
         <button type="button" className="zcc-btn primary" onClick={newArticle}><span className="material-symbols-outlined">add</span>Nový článek</button>
       </>
     );
+  } else if (view === 'bookings') {
+    title = 'Rezervace';
+    subtitle = 'Termíny z formuláře i WhatsAppu, stavy a žádosti o recenzi na 1 klik.';
+    actions = (
+      <>
+        <button type="button" className="zcc-btn ghost" onClick={() => bookingsRef.current?.exportCsv()}><span className="material-symbols-outlined">download</span>Export CSV</button>
+        <button type="button" className="zcc-btn primary" onClick={() => bookingsRef.current?.openNew()}><span className="material-symbols-outlined">add</span>Přidat hosta</button>
+      </>
+    );
+  } else if (view === 'clients') {
+    title = 'Klienti';
+    subtitle = SUBTITLE.clients;
+    actions = (
+      <>
+        <button type="button" className="zcc-btn ghost" onClick={() => clientsRef.current?.exportCsv()}><span className="material-symbols-outlined">download</span>Export CSV</button>
+        <button type="button" className="zcc-btn primary" onClick={() => clientsRef.current?.openNew()}><span className="material-symbols-outlined">person_add</span>Přidat kontakt</button>
+      </>
+    );
   } else if (!isStats) {
     title = LABEL[view] || '';
     subtitle = SUBTITLE[view];
@@ -410,7 +432,9 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   } else if (view === 'media') content = <MediaLibrary onNotify={flash} articles={articles} onOpenArticle={userOpen} />;
   else if (view === 'tours') content = <ToursList />;
   else if (view === 'reviews') content = <ReviewsPanel />;
-  else if (view === 'bookings' || view === 'clients' || view === 'settings') content = <PlannedModule id={view} onBack={() => navigate('overview')} />;
+  else if (view === 'bookings') content = <BookingsPanel ref={bookingsRef} onNotify={flash} />;
+  else if (view === 'clients') content = <ClientsPanel ref={clientsRef} onNotify={flash} />;
+  else if (view === 'settings') content = <PlannedModule id={view} onBack={() => navigate('overview')} />;
   else {
     content = (
       <ArticleTable

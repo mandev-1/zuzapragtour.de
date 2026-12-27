@@ -10,7 +10,7 @@
 /** AdSense publisher ID (data-ad-client / loader ?client=). */
 export const ADSENSE_CLIENT = 'ca-pub-4497386236985187';
 
-// The current consent covers only first-party statistics. Never load ad scripts.
+// The site asks for no consent, so it must never load ad scripts.
 export const ADSENSE_ENABLED = false;
 
 /**

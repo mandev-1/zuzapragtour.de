@@ -12,11 +12,11 @@ const resolveTitle = (key: string): string => {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: 'Prag Reiseblog – Insider-Tipps & Reisegeschichten auf Deutsch | ZuzaPragTour' },
+  title: { absolute: 'Prag Tourguide Journal: Tipps einer Stadtführerin | ZuzaPragTour' },
   description:
-    'Prag Insider-Tipps von einer staatlich zertifizierten Stadtführerin: Touristenfallen vermeiden, beste Restaurants abseits der Altstadt, geheime Sehenswürdigkeiten und praktische Reisetipps – auf Deutsch.',
+    'Ihr Prag-Tourguide zum Lesen: Zuzana Manová, zertifizierte Stadtführerin, schreibt auf Deutsch über Geschichte, ruhige Wege, Restaurants und gute Reiseplanung.',
   keywords: [
-    'Prag Reisetipps', 'Prag Insider Tipps', 'Prag Reiseblog', 'Prag Stadtführung',
+    'Prag Tourguide', 'Prag Stadtführer', 'Prag Reisetipps', 'Prag Insider Tipps', 'Prag Reiseblog', 'Prag Stadtführung',
     'Prag Geheimtipps', 'Prag Touristenfallen', 'Prag Restaurants Empfehlung',
     'Karlsbrücke Tipps', 'Prager Altstadt', 'Prag deutsch', 'Prag Sehenswürdigkeiten',
     'böhmische Küche', 'Prag Urlaub Tipps',
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [BRAND.shareImage],
-    title: 'Prag Reiseblog – Insider-Tipps auf Deutsch | ZuzaPragTour',
-    description: 'Ehrliche Prag-Tipps von einer Pragerin: Restaurants, Geheimtipps, Touristenfallen und mehr.',
+    title: 'Prag Tourguide Journal: Tipps einer Stadtführerin | ZuzaPragTour',
+    description: 'Ihr Prag-Tourguide zum Lesen: Zuzana Manová, zertifizierte Stadtführerin, schreibt auf Deutsch über Geschichte, ruhige Wege, Restaurants und gute Reiseplanung.',
     url: `${BRAND.domain}/blog`,
     type: 'website',
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'Prag Reiseblog – Briefe aus Praha',
+  name: 'Briefe aus Praha – das Journal Ihrer Prag-Stadtführerin',
   description: 'Insider-Tipps, Reisegeschichten und ehrliche Empfehlungen für Prag-Reisende – von einer staatlich zertifizierten Stadtführerin.',
   url: `${BRAND.domain}/blog`,
   inLanguage: 'de',
@@ -53,10 +53,10 @@ const jsonLd = {
     name: 'ZuzaPragTour',
     url: BRAND.domain,
   },
-  blogPost: blogPosts.slice(0, 10).map((p) => ({
+  blogPost: [...blogPosts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => ({
     '@type': 'BlogPosting',
     headline: resolveTitle(p.titleKey),
-    url: `${BRAND.domain}/blog/${p.slug}`,
+    url: `${BRAND.domain}/blog/${p.slugDe ?? p.slug}`,
     datePublished: p.date,
     author: { '@type': 'Person', name: p.author },
     keywords: p.tagsDe?.join(', ') ?? p.tags.join(', '),

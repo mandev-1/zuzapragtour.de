@@ -46,10 +46,10 @@ export const REVIEWS = [
 
 /* `sizes` = painted width of the 4:3 photos in their object-cover tiles. */
 export const GALLERY = [
-  { src: '/images/guest-tourguide.jpg', de: 'Zuzana mit Gästen', en: 'Zuzana with guests', cls: 'col-span-2 row-span-2', sizes: '(min-width: 1600px) 50vw, (min-width: 760px) 640px, 100vw', delay: 0 },
-  { src: '/images/guest-night.jpeg', de: 'Prag bei Nacht', en: 'Prague at night', cls: '', sizes: '(min-width: 1600px) 25vw, (min-width: 760px) 310px, 50vw', delay: 80 },
-  { src: '/images/guest-food.jpeg', de: 'Böhmische Küche', en: 'Bohemian cuisine', cls: '', sizes: '(min-width: 1600px) 25vw, (min-width: 760px) 310px, 50vw', delay: 160 },
-  { src: '/images/boat-vltava.jpg', de: 'Boot auf der Moldau', en: 'Boat on the Vltava', cls: 'col-span-2', sizes: '(min-width: 1600px) 50vw, (min-width: 760px) 540px, 100vw', delay: 80 },
+  { src: '/images/guest-tourguide.jpg', de: 'Zuzana mit Gästen', en: 'Zuzana with guests', cls: 'col-span-2 row-span-2', sizes: '(min-width: 2000px) 50vw, (min-width: 760px) 640px, 100vw', delay: 0 },
+  { src: '/images/guest-night.jpeg', de: 'Prag bei Nacht', en: 'Prague at night', cls: '', sizes: '(min-width: 2000px) 25vw, (min-width: 760px) 310px, 50vw', delay: 80 },
+  { src: '/images/guest-food.jpeg', de: 'Böhmische Küche', en: 'Bohemian cuisine', cls: '', sizes: '(min-width: 2000px) 25vw, (min-width: 760px) 310px, 50vw', delay: 160 },
+  { src: '/images/boat-vltava.jpg', de: 'Boot auf der Moldau', en: 'Boat on the Vltava', cls: 'col-span-2', sizes: '(min-width: 2000px) 50vw, (min-width: 760px) 540px, 100vw', delay: 80 },
 ];
 
 const Home: React.FC = () => {
@@ -180,7 +180,7 @@ const Home: React.FC = () => {
         <div className={`hw-about ${SHELL} grid grid-cols-1 items-center gap-[clamp(2.5rem,6vw,5.5rem)] min-[820px]:grid-cols-[0.92fr_1.08fr]`}>
           <Reveal className="hw-about-photo relative">
             <div className="hw-frame absolute border border-brass" style={{ top: '14px', right: '-14px', bottom: '-14px', left: '14px' }} aria-hidden />
-            <Portrait alt="Zuzana Manová" sizes="(min-width: 1600px) 42vw, (max-width: 819px) calc(100vw - 48px), 520px" className="relative aspect-[4/5] w-full object-cover [object-position:center_18%]" />
+            <Portrait alt="Zuzana Manová" sizes="(min-width: 2000px) 42vw, (max-width: 819px) calc(100vw - 48px), 520px" className="relative aspect-[4/5] w-full object-cover [object-position:center_18%]" />
           </Reveal>
 
           <div className="hw-about-text">

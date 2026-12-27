@@ -147,10 +147,10 @@ function generate() {
       ogType: 'website',
     },
     '/blog': {
-      title: 'Prag Reiseblog — Tipps & Geschichten | ZuzaPragTour',
-      description: 'Tipps, Geschichten und Einblicke über die Erkundung Prags',
-      ogTitle: 'Prag Reiseblog — Tipps & Geschichten | ZuzaPragTour',
-      ogDescription: 'Tipps, Geschichten und Einblicke über die Erkundung Prags',
+      title: 'Prag Tourguide Journal: Tipps einer Stadtführerin | ZuzaPragTour',
+      description: 'Ihr Prag-Tourguide zum Lesen: Zuzana Manová, zertifizierte Stadtführerin, schreibt auf Deutsch über Geschichte, ruhige Wege, Restaurants und gute Reiseplanung.',
+      ogTitle: 'Prag Tourguide Journal: Tipps einer Stadtführerin | ZuzaPragTour',
+      ogDescription: 'Ihr Prag-Tourguide zum Lesen: Zuzana Manová, zertifizierte Stadtführerin, schreibt auf Deutsch über Geschichte, ruhige Wege, Restaurants und gute Reiseplanung.',
       ogImage: OG_IMAGE,
       ogUrl: `${SITE}/blog`,
       canonical: `${SITE}/blog`,
@@ -159,10 +159,10 @@ function generate() {
     '/zuzana-manova': {
       title: `Zuzana Manová \u2013 Deutschsprachige Prag-Expertin & Spezialistin | ${BRAND_NAME}`,
       description:
-        'Ing. Zuzana Manová \u2013 Ihre deutschsprachige Prag-Expertin und Spezialistin seit 1986. Zertifizierte Stadtf\u00fchrerin, akkreditiert beim J\u00fcdischen Museum. Private F\u00fchrungen auf Deutsch und Englisch.',
+        'Ing. Zuzana Manová \u2013 Ihre deutschsprachige Prag-Expertin und Spezialistin seit 1986. Zertifizierte Stadtf\u00fchrerin, akkreditiert beim J\u00fcdischen Museum. Private F\u00fchrungen auf Deutsch.',
       ogTitle: 'Zuzana Manová \u2013 Deutschsprachige Prag-Expertin & Spezialistin',
       ogDescription:
-        'Deutschsprachige Prag-Expertin mit \u00fcber 40 Jahren Erfahrung. Spezialistin f\u00fcr Stadtf\u00fchrungen auf Deutsch und Englisch.',
+        'Deutschsprachige Prag-Expertin mit \u00fcber 40 Jahren Erfahrung. Spezialistin f\u00fcr Stadtf\u00fchrungen auf Deutsch.',
       ogImage: `${SITE}/images/zuzana-portrait.jpg`,
       ogUrl: `${SITE}/zuzana-manova`,
       canonical: `${SITE}/zuzana-manova`,
@@ -198,17 +198,17 @@ function generate() {
   const tourDefs = [
     {
       slug: 'prague-castle', slugDe: 'prager-burg', image: '/images/prague-castle.jpg',
-      titleEn: `Prague Castle Private Tour in German & English | ${BRAND_NAME}`,
+      titleEn: `Prague Castle Private Tour in German | ${BRAND_NAME}`,
       titleDe: `Prager Burg – Private Stadtführung Prag auf Deutsch | ${BRAND_NAME}`,
       descEn: 'Explore Prague Castle complex, St. Vitus Cathedral, and Golden Lane with a certified private guide. Skip queues, hear real stories, see the view nobody photographs.',
       descDe: 'Erkunden Sie Prager Burgkomplex, Veitsdom und Goldenes Gässchen mit einer zertifizierten Privatführerin. Warteschlangen umgehen, echte Geschichten hören, den Aussichtspunkt finden, den niemand fotografiert.',
     },
     {
       slug: 'old-town-jewish-quarter', slugDe: 'altstadt-juedisches-viertel', image: '/images/blog-jewish-quarter-2-min.jpg',
-      titleEn: `Old Town & Jewish Quarter Private Tour in German & English | ${BRAND_NAME}`,
+      titleEn: `Old Town & Jewish Quarter Private Tour in German | ${BRAND_NAME}`,
       titleDe: `Altstadt & Jüdisches Viertel – Prag Privatführung auf Deutsch | ${BRAND_NAME}`,
-      descEn: 'Walk medieval Old Town, Astronomical Clock, and Jewish Quarter with a Jewish-Museum-accredited guide. Private tour in German and English.',
-      descDe: 'Mittelalterliche Altstadt, Astronomische Uhr und Jüdisches Viertel mit einer vom Jüdischen Museum akkreditierten Führerin. Privattour auf Deutsch und Englisch.',
+      descEn: 'Walk medieval Old Town, Astronomical Clock, and Jewish Quarter with a Jewish-Museum-accredited guide. Private tour in German.',
+      descDe: 'Mittelalterliche Altstadt, Astronomische Uhr und Jüdisches Viertel mit einer vom Jüdischen Museum akkreditierten Führerin. Privattour auf Deutsch.',
     },
     {
       slug: 'custom-private-tour', slugDe: 'individuelle-privattour', image: '/images/blog-night-prague-min.jpg',
@@ -228,8 +228,8 @@ function generate() {
       slug: 'prague-german-heritage', slugDe: 'prag-deutsches-erbe', image: '/images/prague-castle-cathedral.jpg',
       titleEn: `Prague German Heritage Private Tour | ${BRAND_NAME}`,
       titleDe: `Prag Deutsches Erbe – Privatführung auf Deutsch | ${BRAND_NAME}`,
-      descEn: 'Trace 700 years of German culture in Prague — Kafka, Mozart, Habsburg rulers, and an honest look at 20th-century history. Private tour with a bilingual Czech guide.',
-      descDe: '700 Jahre deutsches Kulturerbe in Prag — Kafka, Mozart, Habsburger Herrscher und ein ehrlicher Blick auf die Geschichte des 20. Jahrhunderts. Privattour mit einer zweisprachigen tschechischen Führerin.',
+      descEn: 'Trace 700 years of German culture in Prague — Kafka, Mozart, Habsburg rulers, and an honest look at 20th-century history. Private tour in German with a Czech guide.',
+      descDe: '700 Jahre deutsches Kulturerbe in Prag — Kafka, Mozart, Habsburger Herrscher und ein ehrlicher Blick auf die Geschichte des 20. Jahrhunderts. Privattour auf Deutsch mit einer tschechischen Führerin.',
     },
     {
       slug: 'vaclav-havel-tour', slugDe: 'vaclav-havel-tour-prag', image: '/images/havel-tour.jpg',

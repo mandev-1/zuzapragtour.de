@@ -2,8 +2,8 @@
 
 /**
  * Counts desktop homepage tours A/B test events (src/config/abTours.ts):
- * - `visitor` once per browser (localStorage `zpt_ab_tours_seen`), `view` on
- *   every homepage load;
+ * - `visitor` once per page load (a reload counts again), `view` every time
+ *   the homepage opens;
  * - `tour_home` when a tour link inside the homepage `#tours` section is clicked;
  * - `tour`, `form`, `email`, `call`, `whatsapp` clicks anywhere on the site
  *   so downstream journeys remain attributed to the visitor's variant.
@@ -19,7 +19,7 @@ import {
   type AbToursEvent,
 } from '../config/abTours';
 
-const SEEN_KEY = 'zpt_ab_tours_seen';
+let seen = false;
 
 function eventForLink(href: string): AbToursEvent | null {
   if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) return 'whatsapp';
@@ -37,13 +37,9 @@ export default function AbToursTracker() {
     syncAbToursAttribute();
     const v = getAbToursVariant();
     if (!v || pathname !== '/') return;
-    try {
-      if (localStorage.getItem(SEEN_KEY) !== v) {
-        localStorage.setItem(SEEN_KEY, v);
-        trackAbTours('visitor');
-      }
-    } catch {
-      /* storage blocked: skip unique count */
+    if (!seen) {
+      seen = true;
+      trackAbTours('visitor');
     }
     trackAbTours('view');
   }, [pathname]);

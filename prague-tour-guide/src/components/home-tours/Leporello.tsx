@@ -36,7 +36,7 @@ export function Leporello(props: React.HTMLAttributes<HTMLElement>) {
                   <ResponsivePicture
                     src={tour.photo.src}
                     alt=""
-                    sizes={`(min-width: 1600px) ${Math.round(41 * Math.max(1, tour.photo.ratio))}vw, ${Math.round(740 * Math.max(0.85, tour.photo.ratio))}px`}
+                    sizes={`(min-width: 2000px) ${Math.round(41 * Math.max(1, tour.photo.ratio))}vw, ${Math.round(740 * Math.max(0.85, tour.photo.ratio))}px`}
                     className="h-full w-full object-cover"
                     style={{ objectPosition: POS[tour.id] }}
                   />

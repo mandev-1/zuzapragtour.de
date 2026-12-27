@@ -306,6 +306,130 @@ export const MOCK_TOURS = [
   },
 ];
 
+export const MOCK_BOOKINGS = (() => {
+  const d = (offset) => {
+    const x = new Date();
+    x.setDate(x.getDate() + offset);
+    const two = (n) => String(n).padStart(2, '0');
+    return `${x.getFullYear()}-${two(x.getMonth() + 1)}-${two(x.getDate())}`;
+  };
+  return [
+    {
+      id: 'bk-1',
+      guestName: 'Sabine & Thomas Weber',
+      email: 's.weber@beispiel.de',
+      phone: '+49 171 5550192',
+      tourTitle: 'Prager Burg & Kleinseite',
+      tourSlug: 'prager-burg',
+      date: d(-2),
+      time: '10:00',
+      people: 2,
+      lang: 'de',
+      source: 'whatsapp',
+      status: 'probehlo',
+      notes: 'Přeposlala máma z WhatsAppu · moc se jim líbila vyhlídka ze zahrady.',
+      createdAt: d(-10),
+    },
+    {
+      id: 'bk-2',
+      guestName: 'Familie Hoffmann',
+      email: 'hoffmann.m@beispiel.at',
+      phone: '+43 664 5550134',
+      tourTitle: 'Altstadt & Prager Geschichte',
+      tourSlug: 'altstadt-prager-geschichte',
+      date: d(-4),
+      time: '09:30',
+      people: 4,
+      lang: 'de',
+      source: 'formular',
+      status: 'probehlo',
+      notes: 'Z formuláře /book · 2 dospělí + 2 děti (11 a 14 let).',
+      createdAt: d(-14),
+    },
+    {
+      id: 'bk-3',
+      guestName: 'Dr. Katrin Müller',
+      email: 'k.mueller@beispiel.ch',
+      phone: '+41 79 5550148',
+      tourTitle: 'Deutsches Prag & Kafka',
+      tourSlug: 'deutsches-erbe',
+      date: d(1),
+      time: '14:00',
+      people: 2,
+      lang: 'de',
+      source: 'formular',
+      status: 'potvrzeno',
+      notes: 'Sraz u Prašné brány, platba v hotovosti.',
+      createdAt: d(-5),
+    },
+    {
+      id: 'bk-4',
+      guestName: 'Michael & Petra Braun',
+      email: '',
+      phone: '+49 160 5550177',
+      tourTitle: 'Verstecktes Prag abseits der Massen',
+      tourSlug: 'verstecktes-prag',
+      date: d(3),
+      time: '10:30',
+      people: 2,
+      lang: 'de',
+      source: 'whatsapp',
+      status: 'potvrzeno',
+      notes: 'Chtějí klidnou trasu a tip na tradiční hospodu.',
+      createdAt: d(-3),
+    },
+    {
+      id: 'bk-5',
+      guestName: 'Jan & Anna Schneider',
+      email: 'schneider@beispiel.de',
+      phone: '+49 151 5550111',
+      tourTitle: 'Individuelle Stadtführung',
+      tourSlug: 'individuelle-tour',
+      date: d(6),
+      time: '09:00',
+      people: 5,
+      lang: 'de',
+      source: 'email',
+      status: 'poptano',
+      notes: 'Poptávka na 4 hodiny, čeká na potvrzení přesného času.',
+      createdAt: d(-1),
+    },
+    {
+      id: 'bk-6',
+      guestName: 'Claire & Marc Dubois',
+      email: 'claire.d@example.com',
+      phone: '',
+      tourTitle: 'Havel & Samtene Revolution',
+      tourSlug: 'havel-samtene-revolution',
+      date: d(9),
+      time: '13:30',
+      people: 2,
+      lang: 'en',
+      source: 'formular',
+      status: 'poptano',
+      notes: 'Zájem o moderní historii 1989 v angličtině.',
+      createdAt: d(0),
+    },
+    {
+      id: 'bk-7',
+      guestName: 'Wolfgang Richter',
+      email: 'w.richter@beispiel.de',
+      phone: '+49 170 5550188',
+      tourTitle: 'Altstadt & Prager Geschichte',
+      tourSlug: 'altstadt-prager-geschichte',
+      date: d(-9),
+      time: '10:00',
+      people: 3,
+      lang: 'de',
+      source: 'telefon',
+      status: 'recenze_vyzadana',
+      notes: 'Spokojení, slíbili recenzi na Googlu.',
+      createdAt: d(-22),
+      reviewRequestedAt: d(-8),
+    },
+  ];
+})();
+
 export const MOCK_REVIEW_INFO = {
   platforms: {
     google: {
@@ -320,3 +444,9 @@ export const MOCK_REVIEW_INFO = {
   },
   asks: [],
 };
+
+// Form submissions as returned by netlify/functions/enquiries.mjs.
+export const MOCK_ENQUIRIES = [
+  { id: 'demo-1', at: new Date(Date.now() - 5 * 3600e3).toISOString(), form: 'booking', name: 'Renate Vogel', email: 'r.vogel@beispiel.de', phone: '+49 151 5550121', tour: 'Prager Burg & Kleinseite', date: '14.04.2027', message: 'Guten Tag Frau Manová, wir sind vier Personen und möchten gern die Burg mit Ihnen besuchen. Mein Mann geht etwas langsamer. Ist das möglich?' },
+  { id: 'demo-2', at: new Date(Date.now() - 50 * 3600e3).toISOString(), form: 'contact', name: 'Georg Steiner', email: 'g.steiner@beispiel.at', phone: '', tour: '', date: '', message: 'Bieten Sie auch Führungen durch das jüdische Viertel am Sonntag an?' },
+];

@@ -4,25 +4,23 @@
  *   b = Bühne / Večerní scéna (evening stage with sliding ticket driven by scroll)
  *
  * How it works
- * - netlify/edge-functions/ab-tours.ts assigns a variant 50/50 on GET `/`,
- *   stores it in the `zpt_ab_tours` cookie (60 days) and injects
- *   `data-ab-tours="a|b"` into <html> before first paint.
- * - `?ab=a|b|leporello|buehne|1|2` forces a variant for QA/preview and sets
- *   `zpt_ab_tours_qa=1` so those visits are excluded from counts (`?ab=off` clears).
+ * - The browser draws a variant 50/50 when the homepage opens and keeps it in
+ *   <html data-ab-tours> until the page is reloaded. Nothing is stored on the
+ *   device, so a returning guest may see the other version.
+ * - `?ab=a|b|leporello|buehne|1|2` shows a variant without counting that visit.
+ * - Guests who switched the statistics off see the default and are not counted.
  * - Anonymous events are counted in the `ab-tours` Netlify Blobs store via
  *   netlify/functions/ab-tours-event.mjs (read via /api/ab-tours-results).
  * - Existing own analytics (src/utils/analytics.ts) also tags visits with `v`.
  *
- * To end the test: set ENABLED = false in netlify/edge-functions/ab-tours.ts
- * (everyone gets DEFAULT_AB_TOURS_VARIANT), or ship the winner and remove the loser.
+ * To stop the test, set ENABLED = false: everyone gets the default (Bühne).
  */
 
-import { cookie as readCookie, mayMeasure, setCookie } from '../utils/consent';
+import { mayMeasure } from '../utils/statistics';
 
-export const AB_TOURS_COOKIE = 'zpt_ab_tours';
-export const AB_TOURS_QA_COOKIE = 'zpt_ab_tours_qa';
+const ENABLED = true;
 export const AB_TOURS_MIN_WIDTH = 900;
-/** Shown to crawlers/bots and when the edge function has not assigned a variant. */
+/** Shown before the draw, without JavaScript and outside the test. */
 export const DEFAULT_AB_TOURS_VARIANT: AbToursVariant = 'b';
 
 export type AbToursVariant = 'a' | 'b';
@@ -50,58 +48,31 @@ export function parseAbToursParam(raw: string | null | undefined): AbToursVarian
   return null;
 }
 
-
-/**
- * Mirrors cookie / query-param overrides onto <html data-ab-tours>.
- * Needed when a visitor lands on another page and navigates client-side to `/`,
- * and when previewing locally in `next dev` without the Netlify Edge Function.
- */
+/** Draws the variant once per page load; `?ab=` wins and is not counted. */
 export function syncAbToursAttribute(): void {
-  if (!mayMeasure()) return;
   const root = document.documentElement;
-  const param = new URLSearchParams(window.location.search).get('ab');
-  if (param === 'off') {
-    delete root.dataset.abToursQa;
-    const cookie = parseAbToursParam(readCookie(AB_TOURS_COOKIE));
-    if (cookie) root.dataset.abTours = cookie;
-    return;
-  }
-  const forced = parseAbToursParam(param);
+  const forced = parseAbToursParam(new URLSearchParams(window.location.search).get('ab'));
   if (forced) {
     root.dataset.abTours = forced;
     root.dataset.abToursQa = '1';
     return;
   }
-  let stored = parseAbToursParam(readCookie(AB_TOURS_COOKIE));
-  // The initial HTML often predates the first choice. Assign without a reload.
-  if (!stored && location.pathname === '/' && window.innerWidth >= AB_TOURS_MIN_WIDTH) {
-    stored = Math.random() < 0.5 ? 'a' : 'b';
-    setCookie(AB_TOURS_COOKIE, stored, 60);
+  if (root.dataset.abTours || !ENABLED || !mayMeasure()) return;
+  if (window.location.pathname === '/' && window.innerWidth >= AB_TOURS_MIN_WIDTH) {
+    root.dataset.abTours = Math.random() < 0.5 ? 'a' : 'b';
   }
-  if (!stored) return;
-  root.dataset.abTours = stored;
-  if (readCookie(AB_TOURS_QA_COOKIE) === '1') root.dataset.abToursQa = '1';
 }
 
-/** Active variant for rendering (returns forced preview variant too). */
+/** Variant to render. */
 export function readAbToursRenderVariant(): AbToursVariant {
-  if (typeof document === 'undefined') return DEFAULT_AB_TOURS_VARIANT;
-  const forced = parseAbToursParam(new URLSearchParams(window.location.search).get('ab'));
-  if (forced) return forced;
-  if (!mayMeasure()) return DEFAULT_AB_TOURS_VARIANT;
-  const attr = parseAbToursParam(document.documentElement.dataset.abTours);
-  if (attr) return attr;
-  const cookie = parseAbToursParam(readCookie(AB_TOURS_COOKIE));
-  if (cookie) return cookie;
-  return DEFAULT_AB_TOURS_VARIANT;
+  return parseAbToursParam(document.documentElement.dataset.abTours) ?? DEFAULT_AB_TOURS_VARIANT;
 }
 
-/** The visitor's counted variant, or null when outside the test or in QA mode. */
+/** The counted variant, or null outside the test and in previews. */
 export function getAbToursVariant(): AbToursVariant | null {
   if (!mayMeasure() || window.innerWidth < AB_TOURS_MIN_WIDTH) return null;
-  if (readCookie(AB_TOURS_QA_COOKIE) === '1' || document.documentElement.dataset.abToursQa) return null;
-  const v = document.documentElement.dataset.abTours || readCookie(AB_TOURS_COOKIE);
-  return parseAbToursParam(v);
+  const { abTours, abToursQa } = document.documentElement.dataset;
+  return abToursQa ? null : parseAbToursParam(abTours);
 }
 
 /** Count one anonymous event for the visitor's variant (no-op outside the test / QA). */

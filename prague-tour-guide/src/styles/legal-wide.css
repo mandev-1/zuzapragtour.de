@@ -1,0 +1,29 @@
+/* /impressum and /privacy from 2000px up. Same scale and margin as the homepage (home-wide.css):
+   Impressum uses the whole width, Datenschutz is one narrow column on the left edge. */
+
+@media (min-width: 2000px) {
+  html:has(.legal-wide) {
+    --u: calc(min(100vw, 210vh, 3840px) / 1600);
+    --edge: max(5vw, calc(50vw - 1728px));
+    font-size: calc(50% + 8 * var(--u));
+  }
+
+  body:has(.legal-wide) > header > div,
+  body:has(.legal-wide) > footer .max-w-editorial,
+  .legal-wide > header > div { max-width: none; padding-inline: var(--edge); }
+  body:has(.legal-wide) > header nav a { font-size: 0.8125rem; }
+  body:has(.legal-wide) > header .font-display { font-size: 1.65rem; }
+
+  .legal-wide .kicker { font-size: 0.75rem; }
+  .legal-wide h1 { font-size: calc(92 * var(--u)); }
+
+  .legal-column [class*='text-[11px]'] { font-size: 0.75rem; }
+  .legal-column { max-width: calc(var(--edge) + 38rem); margin-inline: 0; padding-inline: var(--edge) 0; }
+
+  .legal-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 8vw; max-width: none; padding: calc(64 * var(--u)) var(--edge) calc(80 * var(--u)); }
+  .legal-spread > * { margin: 0 !important; }
+  .legal-spread > section { padding: 0; border: 0; }
+  .legal-spread h2 { margin-bottom: 1.75rem; font-size: calc(36 * var(--u)); line-height: 1.15; text-wrap: balance; }
+  .legal-spread section :is(div, p) { font-size: 1.25rem; }
+  .legal-spread > div { grid-column: 1 / -1; padding-top: 2rem; border-top: 1px solid var(--rule); }
+}

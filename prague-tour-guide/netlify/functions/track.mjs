@@ -1,6 +1,6 @@
 // POST /api/track — stores one page view / click / enquiry / copy / page leave of the
 // site's own analytics (src/utils/analytics.ts). Anonymous by design: every
-// event is an empty blob whose key holds day, a random per-tab visit id, the
+// event is an empty blob whose key holds day, a random visit id (one page load), the
 // event's sequence number, the time it arrived and what happened — no IP, no
 // user agent. Separate keys mean concurrent writes never overwrite each other;
 // visits.mjs reads them.
@@ -19,9 +19,6 @@ const field = (value, max) => encodeURIComponent(String(value ?? '').replace(/\s
 
 export default async (req) => {
   if (req.method !== 'POST') return new Response(null, { status: 405 });
-  if (!/(?:^|;\s*)zpt_consent=v1\.yes(?:;|$)/.test(req.headers.get('cookie') || '')) {
-    return new Response(null, { status: 204 });
-  }
   if (BOT.test(req.headers.get('user-agent') || '')) return new Response(null, { status: 204 });
 
   let b;

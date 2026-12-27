@@ -783,7 +783,7 @@ export const blogTranslations = {
 </ol>
 
 <h2>A little about me</h2>
-<p>I am <a href="/zuzana-manova">Zuzana Manová</a>, and I have been sharing Prague with visitors since 1986 — through Communism, the Velvet Revolution, and all the wonderful changes since. I hold the Czech Republic guide certification and a specialist accreditation from the Jewish Museum in Prague. I guide in German and English, both of which I use every single week.</p>
+<p>I am <a href="/zuzana-manova">Zuzana Manová</a>, and I have been sharing Prague with visitors since 1986 — through Communism, the Velvet Revolution, and all the wonderful changes since. I hold the Czech Republic guide certification and a specialist accreditation from the Jewish Museum in Prague. I guide exclusively in German.</p>
 <p>Every tour I give is private and personal. I love getting to know the people I guide — where they are from, what they are curious about, what surprises them. I have walked these streets thousands of times, and they still fill me with joy. I would love to share that with you.</p>
 
 <div class="blog-cta-box">
@@ -855,7 +855,7 @@ export const blogTranslations = {
 </ol>
 
 <h2>Ein wenig über mich</h2>
-<p>Ich bin <a href="/zuzana-manova">Zuzana Manová</a>, und ich teile Prag mit Besuchern seit 1986 — durch den Kommunismus, die Samtene Revolution und all die wunderbaren Veränderungen seither. Ich besitze die tschechische Stadtführer-Zertifizierung und eine Spezial-Akkreditierung des Jüdischen Museums in Prag. Ich führe auf Deutsch und Englisch, beides nutze ich jede einzelne Woche.</p>
+<p>Ich bin <a href="/zuzana-manova">Zuzana Manová</a>, und ich teile Prag mit Besuchern seit 1986 — durch den Kommunismus, die Samtene Revolution und all die wunderbaren Veränderungen seither. Ich besitze die tschechische Stadtführer-Zertifizierung und eine Spezial-Akkreditierung des Jüdischen Museums in Prag. Ich führe ausschließlich auf Deutsch.</p>
 <p>Jede Tour, die ich gebe, ist privat und persönlich. Ich lerne gerne die Menschen kennen, die ich führe — woher sie kommen, was sie neugierig macht, was sie überrascht. Ich bin tausende Male durch diese Straßen gegangen, und sie erfüllen mich immer noch mit Freude. Ich würde das gerne mit Ihnen teilen.</p>
 
 <div class="blog-cta-box">
@@ -4232,7 +4232,7 @@ export const blogTranslations = {
 
 <div class="blog-cta-box">
   <h3>Einen Tag gut verbringen</h3>
-  <p>Ich begleite Sie durch diese Route — auf Deutsch, Englisch oder Tschechisch, im eigenen Tempo.</p>
+  <p>Ich begleite Sie durch diese Route — auf Deutsch, im eigenen Tempo.</p>
   <div class="cta-buttons">
     <a class="btn btn-primary" href="/book?tour=Stadtf%C3%BChrung%20Prag#contact-title">Tour anfragen</a>
     <a class="btn btn-outline" href="/contact#contact-title">Frage stellen</a>
@@ -4314,7 +4314,7 @@ export const blogTranslations = {
 
 <div class="blog-cta-box">
   <h3>Make the most of your day</h3>
-  <p>I'll take you through this route — in English, German, or Czech, at your own pace.</p>
+  <p>I'll take you through this route — in German, at your own pace.</p>
   <div class="cta-buttons">
     <a class="btn btn-primary" href="/book?tour=Prague%20City%20Tour#contact-title">Book a tour</a>
     <a class="btn btn-outline" href="/contact#contact-title">Ask a question</a>

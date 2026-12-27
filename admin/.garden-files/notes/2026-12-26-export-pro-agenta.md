@@ -1,12 +1,12 @@
 ---
 type: feat
 scope: analytika
-commit: rozsirit export pro agenta na schema v2 s diagnostikou
+commit: vysvětlit v exportu test prohlídek a měření bez cookies
 ---
 
 ### Všechna data z webu připravená pro AI agenta (schema v2)
 
-- **Co je jinak:** Tlačítko „Pro agenta“ je teď jak v Analytice webu, tak na Přehledu a otevírá dialog s volbou období (`7 / 30 / 90 dní` nebo `Vše od 6. 10.`), formátu (`Souhrn JSON`, `Vše JSON`, `JSONL`, `Markdown brief`), možností vynechat podezřelé boty a živým přehledem kvality dat (chybějící dny, podezřelé špičky, pokrytí časem na stránce, velikost souboru). Export odděluje návštěvy od počtu kliků, doplňuje kopie e-mailu/telefonu, výkon článků, prohlídek, tlačítek, trychtýř formuláře, hodinovou mapu, katalog, původní URL aliasů (DE/EN) i anonymní souhrn Google hodnocení. Chybná ne-JSON odpověď endpointu se už neschová jako prázdné `0` návštěv. Záložka A/B testy z menu zmizela.
+- **Co je jinak:** Tlačítko „Pro agenta“ je teď jak v Analytice webu, tak na Přehledu a otevírá dialog s volbou období (`7 / 30 / 90 dní` nebo `Vše od 6. 10.`), formátu (`Souhrn JSON`, `Vše JSON`, `JSONL`, `Markdown brief`), možností vynechat podezřelé boty a živým přehledem kvality dat (chybějící dny, podezřelé špičky, pokrytí časem na stránce, velikost souboru). Export odděluje návštěvy od počtu kliků, doplňuje kopie e-mailu/telefonu, výkon článků, prohlídek, tlačítek, trychtýř formuláře, hodinovou mapu, katalog, původní URL aliasů (DE/EN) i anonymní souhrn Google hodnocení. Chybná ne-JSON odpověď endpointu se už neschová jako prázdné `0` návštěv. Export vysvětluje i test prohlídek na počítači a změny v měření z 26. 12. 2026. Záložka A/B testy z menu zmizela.
 - **Proč:** Předchozí jednoúčelový JSON míchal kliky s návštěvami, vynechával kopie, tabulky článků/prohlídek/tlačítek i katalog, ztrácel původní EN/DE URL a neměl kontrolu kvality dat ani heuristiku na boty.
 - **Co tím získáš:** Přesnější a bezpečnější podklady pro AI agenta — kompaktní souhrn nebo Markdown vložíš rovnou do chatu, plný JSON/JSONL dáš do analýzy a přitom v něm pořád nejsou jména, e-maily, texty poptávek, IP adresy ani náhodná ID návštěv.
 

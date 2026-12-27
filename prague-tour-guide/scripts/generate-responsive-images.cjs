@@ -63,6 +63,20 @@ const IMAGES = [
   { file: 'charles-bridge-statue.jpg', widths: [640, 1280, 1920, 2560] },
 ];
 
+// Photos of the articles, for the journal index (src/components/Blog.tsx).
+const listed = new Set(IMAGES.map((i) => i.file));
+const articleSources = [
+  fs.readFileSync(path.join(ROOT, 'src', 'utils', 'blogData.ts'), 'utf8'),
+  ...fs.readdirSync(path.join(ROOT, 'content', 'journal')).map((f) => fs.readFileSync(path.join(ROOT, 'content', 'journal', f), 'utf8')),
+];
+for (const text of articleSources) {
+  for (const [, file] of text.matchAll(/^\s*"?image"?: ['"]\/images\/([^'"]+)['"]/gm)) {
+    if (listed.has(file)) continue;
+    listed.add(file);
+    IMAGES.push({ file, widths: [480, 960, 1600] });
+  }
+}
+
 const force = process.argv.includes('--force');
 
 if (process.platform !== 'darwin') {

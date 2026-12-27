@@ -7,7 +7,6 @@ import {
   syncAbToursAttribute,
   type AbToursVariant,
 } from '../../config/abTours';
-import { CONSENT_CHANGED } from '../../utils/consent';
 import { Buehne } from './Buehne';
 import { Leporello } from './Leporello';
 import '../../styles/home-tours.css';
@@ -35,20 +34,15 @@ export function HomeTours({ original }: { original: React.ReactNode }) {
   const [forcedParam, setForcedParam] = React.useState<AbToursVariant | null>(null);
 
   React.useEffect(() => {
-    const update = () => {
-      syncAbToursAttribute();
-      setAbVariant(readAbToursRenderVariant());
-    };
-    update();
+    syncAbToursAttribute();
+    setAbVariant(readAbToursRenderVariant());
     setForcedParam(parseAbToursParam(new URLSearchParams(window.location.search).get('ab')));
     setMounted(true);
-    window.addEventListener(CONSENT_CHANGED, update);
-    return () => window.removeEventListener(CONSENT_CHANGED, update);
   }, []);
 
   // Before hydration: both panels exist so React matches the static HTML 100%,
-  // while CSS driven by edge-injected <html data-ab-tours> displays only the
-  // assigned variant from the very first paint (no flicker, lazy images skipped).
+  // while CSS shows only the variant in <html data-ab-tours>, or Bühne before the
+  // draw (lazy images of the hidden one are skipped).
   if (!mounted) {
     return (
       <div id="tours" data-track-section="tours">

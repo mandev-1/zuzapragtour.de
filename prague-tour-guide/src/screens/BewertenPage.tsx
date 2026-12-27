@@ -17,7 +17,7 @@
  * hidden for this route via `.bewerten-root` in src/index.css.
  */
 
-import { LegalLinks } from '../components/PrivacyControls';
+import { LegalLinks } from '../components/LegalLinks';
 import React from 'react';
 import { BRAND } from '../brand';
 import { ReviewLetter } from '../components/bewerten/ReviewLetter';

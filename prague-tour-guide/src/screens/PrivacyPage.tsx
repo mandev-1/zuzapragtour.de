@@ -4,8 +4,9 @@ import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
 import { ProviderDetails } from '../components/ProviderDetails';
-import { CookieSettings } from '../components/PrivacyControls';
+import { StatisticsSwitch } from '../components/Statistics';
 import { PageBanner, Reveal } from '../components/site/SiteUI';
+import '../styles/legal-wide.css';
 
 const LAST_UPDATED = '2026-12-26';
 
@@ -23,13 +24,13 @@ const PrivacyPage: React.FC = () => {
   const isDe = language === 'de';
 
   return (
-    <div className="premium-inner">
+    <div className="premium-inner legal-wide">
       <PageBanner
         kicker={isDe ? 'Rechtliches' : 'Legal'}
         title={isDe ? 'Datenschutzerklärung' : 'Privacy Policy'}
       />
 
-      <div className="mx-auto w-full max-w-[720px] px-[clamp(1.5rem,5vw,5rem)] pb-[clamp(4rem,9vh,7rem)] pt-[clamp(2.5rem,5vh,3.5rem)]">
+      <div className="legal-column mx-auto w-full max-w-[720px] px-[clamp(1.5rem,5vw,5rem)] pb-[clamp(4rem,9vh,7rem)] pt-[clamp(2.5rem,5vh,3.5rem)]">
         {/* ── Last updated + lead ─────────────────────────────────── */}
         <Reveal>
           <p className="font-sans text-[11px] uppercase tracking-[0.16em] text-ink-mute">
@@ -65,8 +66,8 @@ const PrivacyPage: React.FC = () => {
           <h2 className={H2}>{isDe ? 'Hosting und technische Daten' : 'Hosting and technical data'}</h2>
           <div className={BODY}>
             <p className={P}>{isDe
-              ? 'Netlify, Inc. (USA) betreibt diese Website und verarbeitet für uns Formulare und Statistiken. Beim Aufruf erhält Netlify unter anderem IP-Adresse, Browserdaten, angeforderte URL und Zeitpunkt. Für die Auslieferung, Fehleranalyse und Abwehr von Missbrauch verarbeiten wir diese Daten aufgrund unseres berechtigten Interesses an einem sicheren Betrieb (Art. 6 Abs. 1 Buchst. f DSGVO). Technische Protokolle sind von den optionalen Besuchsstatistiken getrennt.'
-              : 'Netlify, Inc. (USA) hosts this site and processes forms and statistics on our behalf. Requests transmit the IP address, browser details, requested URL and time to Netlify. Our legitimate interest in delivering and securing the website, troubleshooting and preventing abuse is the basis for this processing (GDPR Art. 6(1)(f)). Technical logs are separate from optional visitor statistics.'}</p>
+              ? 'Netlify, Inc. (USA) betreibt diese Website und verarbeitet für uns Formulare und Statistiken. Beim Aufruf erhält Netlify unter anderem IP-Adresse, Browserdaten, angeforderte URL und Zeitpunkt. Für die Auslieferung, Fehleranalyse und Abwehr von Missbrauch verarbeiten wir diese Daten aufgrund unseres berechtigten Interesses an einem sicheren Betrieb (Art. 6 Abs. 1 Buchst. f DSGVO). Technische Protokolle sind von den Besuchsstatistiken getrennt.'
+              : 'Netlify, Inc. (USA) hosts this site and processes forms and statistics on our behalf. Requests transmit the IP address, browser details, requested URL and time to Netlify. Our legitimate interest in delivering and securing the website, troubleshooting and preventing abuse is the basis for this processing (GDPR Art. 6(1)(f)). Technical logs are separate from visitor statistics.'}</p>
             <p className={P}>{isDe
               ? 'Daten können in den USA verarbeitet werden. Netlifys Auftragsverarbeitungsbedingungen sehen für erfasste Übermittlungen den EU-US-Datenschutzrahmen und andernfalls die Standardvertragsklauseln der EU-Kommission vor. Informationen und eine Kopie der Garantien erhalten Sie bei uns oder über diesen Link.'
               : 'Data may be processed in the US. Netlify’s data processing terms provide for the EU-US Data Privacy Framework for covered transfers and otherwise the European Commission’s standard contractual clauses. For details and a copy of the safeguards, contact us or follow this link.'}{' '}
@@ -76,15 +77,18 @@ const PrivacyPage: React.FC = () => {
         </Reveal>
 
         <Reveal as="section" className={SECTION}>
-          <h2 className={H2}>{isDe ? 'Cookies und Ihre Wahl' : 'Cookies and your choice'}</h2>
+          <h2 className={H2}>{isDe ? 'Statistik ohne Cookies' : 'Statistics without cookies'}</h2>
           <div className={BODY}>
             <p className={P}>{isDe
-              ? 'Statistik ist freiwillig und zunächst ausgeschaltet. Erst nach Ihrer Zustimmung werten wir Besuche aus und testen die Tourenauswahl (Art. 6 Abs. 1 Buchst. a DSGVO). Sie können ebenso einfach ablehnen und die Website einschließlich der Buchungsanfrage weiter nutzen. Ein Widerruf wirkt für die Zukunft. Die bisherige Verarbeitung bleibt rechtmäßig.'
-              : 'Statistics are optional and off by default. Only with your consent do we measure visits and compare tour layouts (GDPR Art. 6(1)(a)). You can decline and still use the site and enquiry form. Withdrawal takes effect for the future without affecting the lawfulness of processing before withdrawal.'}</p>
-            <CookieSettings className="rounded-md bg-burgundy px-5 py-3 font-hanken font-semibold text-white" />
+              ? 'Wir zählen Besuche und Klicks, um Navigation und Angebote zu verbessern. Dafür setzen wir keine Cookies und speichern keine Kennung dauerhaft auf Ihrem Gerät. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots (Art. 6 Abs. 1 Buchst. f DSGVO).'
+              : 'We count visits and clicks to improve navigation and our tours. We set no cookies for this and store no lasting ID on your device. The legal basis is our legitimate interest in improving our services (GDPR Art. 6(1)(f)).'}</p>
             <p className={P}>{isDe
-              ? 'Das notwendige Cookie zpt_consent speichert Ihre Entscheidung für 180 Tage. Schließen ohne Auswahl beim ersten Besuch gilt als Ablehnung. Frühere Widersprüche (zpt_notrack) bleiben bis zu einer Änderung wirksam. Wenn Sie eine Sprache auswählen, merkt sich der Browser diese lokal (zpt.lang), bis Sie sie ändern oder löschen. Eine ausdrücklich gewählte Saisonvorschau (zpt.season) gilt nur im aktuellen Tab. Diese Einstellungen dienen der Umsetzung Ihrer Wünsche (Art. 6 Abs. 1 Buchst. f DSGVO).'
-              : 'The necessary zpt_consent cookie remembers your choice for 180 days. Closing the initial notice counts as declining. Previous opt-outs (zpt_notrack) remain effective until changed. A language you select is stored locally (zpt.lang) until changed or cleared. A requested seasonal preview (zpt.season) is limited to the current tab. Our legitimate interest is to honour your settings (GDPR Art. 6(1)(f)).'}</p>
+              ? 'Sie können der Statistik jederzeit widersprechen (Art. 21 DSGVO). Schalten Sie sie hier aus, dann zählt dieser Browser nicht mehr mit. Nur diese Entscheidung merkt er sich lokal (zpt_notrack), bis Sie sie ändern oder die Browserdaten löschen. Eine frühere Ablehnung gilt weiter.'
+              : 'You can object to the statistics at any time (GDPR Art. 21). Switch them off here and this browser is no longer counted. It remembers only this decision locally (zpt_notrack) until you change it or clear your browser data. If you declined earlier, that still applies.'}</p>
+            <StatisticsSwitch />
+            <p className={P}>{isDe
+              ? 'Wenn Sie eine Sprache auswählen, merkt sich der Browser diese lokal (zpt.lang), bis Sie sie ändern oder löschen. Eine ausdrücklich gewählte Saisonvorschau (zpt.season) gilt nur im aktuellen Tab. Diese Einstellungen dienen der Umsetzung Ihrer Wünsche (Art. 6 Abs. 1 Buchst. f DSGVO).'
+              : 'A language you select is stored locally (zpt.lang) until changed or cleared. A requested seasonal preview (zpt.season) is limited to the current tab. Our legitimate interest is to honour your settings (GDPR Art. 6(1)(f)).'}</p>
           </div>
         </Reveal>
 
@@ -92,16 +96,16 @@ const PrivacyPage: React.FC = () => {
           <h2 className={H2}>{isDe ? 'Was die Statistik erfasst' : 'What statistics record'}</h2>
           <div className={BODY}>
             <p className={P}>{isDe
-              ? 'Mit Ihrer Einwilligung vergeben wir pro Tab eine zufällige Kennung mit Ereigniszähler (zpt_visit im Sitzungsspeicher). Sie gilt für die Sitzung dieses Tabs. So können wir einzelne Besuchsabläufe und zusammengefasste Ergebnisse ansehen, um Navigation und Angebote zu verbessern. Wir verwenden dafür keine besuchsübergreifende Personenkennung.'
-              : 'With consent we assign a random ID and event counter to each tab (zpt_visit in session storage) for that tab’s session. We review individual visit timelines and aggregated results to improve navigation and our tours. We do not assign a personal ID across visits.'}</p>
+              ? 'Beim Laden der Website entsteht eine zufällige Kennung mit Ereigniszähler. Ihr Browser hält sie nur im Arbeitsspeicher der geöffneten Seite, beim Neuladen oder Schließen verliert er sie. Mit ihr können wir einzelne Besuchsabläufe und zusammengefasste Ergebnisse ansehen, um Navigation und Angebote zu verbessern. Wir verwenden dafür keine besuchsübergreifende Personenkennung.'
+              : 'When the website loads, a random ID and event counter are created. Your browser keeps them only in the memory of the open page and loses them when you reload or close it. With them we review individual visit timelines and aggregated results to improve navigation and our tours. We do not assign a personal ID across visits.'}</p>
             <ul className={UL}>
               <li>{isDe ? 'Seitenpfad, Uhrzeit, Herkunftsdomain, Bildschirmbreite als Kategorie (unter oder ab 900 Pixel), sichtbare Zeit und Lesefortschritt bei Artikeln in Vierteln.' : 'Page path, time, referring domain, screen category (below or from 900 pixels), time visible and article reading progress in quarters.'}</li>
               <li>{isDe ? 'Klicks auf Links und Schaltflächen mit Bezeichnung und Position im Seitenbereich, etwa WhatsApp oder Telefon. Beim Kopieren erkennen wir nur die Kategorie E-Mail oder Telefonnummer und den Seitenbereich. Den kopierten Text übertragen wir nicht.' : 'Clicks on links and buttons, including their labels and section, such as WhatsApp or phone. For copies we send only the email or phone category and section, never the copied text.'}</li>
               <li>{isDe ? 'Erfolgreiches Absenden, Formularart und gewählte Tour. Name, Kontaktdaten, Termin und Nachricht aus dem Formular werden nicht in die Statistik übernommen. Die Statistik speichert keine IP-Adressen oder Browserkennungen.' : 'Successful submission, form type and selected tour. Form names, contact details, dates and messages from guests are excluded. We do not store IP addresses or browser identifiers in the statistics.'}</li>
             </ul>
             <p className={P}>{isDe
-              ? 'Auf großen Bildschirmen vergleichen wir zwei Tourenansichten. Das Cookie zpt_ab_tours merkt sich A oder B für 60 Tage. zpt_ab_tours_seen merkt sich lokal, welche Variante bereits gezählt wurde. Bei einer Testvorschau kann zpt_ab_tours_qa die Zählung für 60 Tage ausschließen. Wir zählen Aufrufe, Klicks und Anfragen je Variante und vermerken die Variante im Besuchsablauf. Ein Widerruf entfernt diese Einstellungen und die Tab-Kennung.'
-              : 'On large screens we compare two tour layouts. The zpt_ab_tours cookie keeps A or B for 60 days. Local storage zpt_ab_tours_seen remembers which version has been counted. A test preview can exclude a browser for 60 days with zpt_ab_tours_qa. We count views, clicks and enquiries by layout and include the layout in the visit timeline. Withdrawal clears these settings and the tab ID.'}</p>
+              ? 'Auf großen Bildschirmen vergleichen wir zwei Tourenansichten. Welche Sie sehen, entscheidet bei jedem Laden der Website der Zufall. Wir zählen Aufrufe, Klicks und Anfragen je Variante und vermerken die Variante im Besuchsablauf.'
+              : 'On large screens we compare two tour layouts. Which one you see is decided at random each time the website loads. We count views, clicks and enquiries by layout and include the layout in the visit timeline.'}</p>
           </div>
         </Reveal>
 
@@ -115,8 +119,8 @@ const PrivacyPage: React.FC = () => {
         <Reveal as="section" className={SECTION}>
           <h2 className={H2}>{isDe ? 'Speicherdauer' : 'Retention'}</h2>
           <p className={P}>{isDe
-            ? 'Der lokale Testvermerk bleibt bis zum Widerruf, zum Löschen im Browser oder bis zum nächsten Aufruf ohne gültige Einwilligung gespeichert. Technische Protokolle werden für Betrieb, Fehleranalyse und Sicherheitsvorfälle nach den Fristen des Hostings vorgehalten.'
-            : 'The local test marker remains until withdrawal, browser deletion or the next visit without valid consent. Hosting logs are retained under the hosting service’s policies for operation, troubleshooting and security incidents.'}</p>
+            ? 'Die Besuchsstatistik bewahren wir ohne feste Frist auf. Sie enthält keine Namen, Kontaktdaten oder IP-Adressen. Technische Protokolle werden für Betrieb, Fehleranalyse und Sicherheitsvorfälle nach den Fristen des Hostings vorgehalten.'
+            : 'We keep the visitor statistics without a fixed time limit. They contain no names, contact details or IP addresses. Hosting logs are retained under the hosting service’s policies for operation, troubleshooting and security incidents.'}</p>
           <p className={P}>{isDe
             ? 'Anfragen ohne Buchung löschen wir nach Abschluss der Kommunikation, sobald wir sie nicht mehr zur Klärung offener Fragen oder Ansprüche benötigen. Bei Buchungen bewahren wir Unterlagen für die Vertragsabwicklung und die geltenden gesetzlichen Aufbewahrungsfristen auf (Art. 6 Abs. 1 Buchst. c DSGVO). Bei Streitigkeiten können wir erforderliche Unterlagen bis zur Klärung oder Verjährung zum Schutz unserer Rechte aufbewahren (Art. 6 Abs. 1 Buchst. f DSGVO).'
             : 'We delete enquiries without a booking once correspondence ends and we no longer need them for unresolved questions or claims. We retain booking documents to perform the contract and for statutory retention periods (GDPR Art. 6(1)(c)). In a dispute we may retain necessary documents until resolution or the limitation period expires to protect our rights (GDPR Art. 6(1)(f)).'}</p>

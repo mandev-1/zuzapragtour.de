@@ -41,10 +41,10 @@
       "ogType": "website"
     },
     "/blog": {
-      "title": "Prag Reiseblog — Tipps & Geschichten | ZuzaPragTour",
-      "description": "Tipps, Geschichten und Einblicke über die Erkundung Prags",
-      "ogTitle": "Prag Reiseblog — Tipps & Geschichten | ZuzaPragTour",
-      "ogDescription": "Tipps, Geschichten und Einblicke über die Erkundung Prags",
+      "title": "Prag Tourguide Journal: Tipps einer Stadtführerin | ZuzaPragTour",
+      "description": "Ihr Prag-Tourguide zum Lesen: Zuzana Manová, zertifizierte Stadtführerin, schreibt auf Deutsch über Geschichte, ruhige Wege, Restaurants und gute Reiseplanung.",
+      "ogTitle": "Prag Tourguide Journal: Tipps einer Stadtführerin | ZuzaPragTour",
+      "ogDescription": "Ihr Prag-Tourguide zum Lesen: Zuzana Manová, zertifizierte Stadtführerin, schreibt auf Deutsch über Geschichte, ruhige Wege, Restaurants und gute Reiseplanung.",
       "ogImage": "https://zuzapragtour.de/images/share-zuzana-prag.jpg",
       "ogUrl": "https://zuzapragtour.de/blog",
       "canonical": "https://zuzapragtour.de/blog",
@@ -81,9 +81,9 @@
       "ogType": "website"
     },
     "/tours/prague-castle": {
-      "title": "Prague Castle Private Tour in German & English | Zuza Prague Tours",
+      "title": "Prague Castle Private Tour in German | Zuza Prague Tours",
       "description": "Explore Prague Castle complex, St. Vitus Cathedral, and Golden Lane with a certified private guide. Skip queues, hear real stories, see the view nobody photographs.",
-      "ogTitle": "Prague Castle Private Tour in German & English | Zuza Prague Tours",
+      "ogTitle": "Prague Castle Private Tour in German | Zuza Prague Tours",
       "ogDescription": "Explore Prague Castle complex, St. Vitus Cathedral, and Golden Lane with a certified private guide. Skip queues, hear real stories, see the view nobody photographs.",
       "ogImage": "https://zuzapragtour.de/images/prague-castle.jpg",
       "ogUrl": "https://zuzapragtour.de/tours/prague-castle",
@@ -101,10 +101,10 @@
       "ogType": "website"
     },
     "/tours/old-town-jewish-quarter": {
-      "title": "Old Town & Jewish Quarter Private Tour in German & English | Zuza Prague Tours",
-      "description": "Walk medieval Old Town, Astronomical Clock, and Jewish Quarter with a Jewish-Museum-accredited guide. Private tour in German and English.",
-      "ogTitle": "Old Town & Jewish Quarter Private Tour in German & English | Zuza Prague Tours",
-      "ogDescription": "Walk medieval Old Town, Astronomical Clock, and Jewish Quarter with a Jewish-Museum-accredited guide. Private tour in German and English.",
+      "title": "Old Town & Jewish Quarter Private Tour in German | Zuza Prague Tours",
+      "description": "Walk medieval Old Town, Astronomical Clock, and Jewish Quarter with a Jewish-Museum-accredited guide. Private tour in German.",
+      "ogTitle": "Old Town & Jewish Quarter Private Tour in German | Zuza Prague Tours",
+      "ogDescription": "Walk medieval Old Town, Astronomical Clock, and Jewish Quarter with a Jewish-Museum-accredited guide. Private tour in German.",
       "ogImage": "https://zuzapragtour.de/images/blog-jewish-quarter-2-min.jpg",
       "ogUrl": "https://zuzapragtour.de/tours/old-town-jewish-quarter",
       "canonical": "https://zuzapragtour.de/tours/old-town-jewish-quarter",
@@ -112,9 +112,9 @@
     },
     "/tours/altstadt-juedisches-viertel": {
       "title": "Altstadt & Jüdisches Viertel – Prag Privatführung auf Deutsch | Zuza Prague Tours",
-      "description": "Mittelalterliche Altstadt, Astronomische Uhr und Jüdisches Viertel mit einer vom Jüdischen Museum akkreditierten Führerin. Privattour auf Deutsch und Englisch.",
+      "description": "Mittelalterliche Altstadt, Astronomische Uhr und Jüdisches Viertel mit einer vom Jüdischen Museum akkreditierten Führerin. Privattour auf Deutsch.",
       "ogTitle": "Altstadt & Jüdisches Viertel – Prag Privatführung auf Deutsch | Zuza Prague Tours",
-      "ogDescription": "Mittelalterliche Altstadt, Astronomische Uhr und Jüdisches Viertel mit einer vom Jüdischen Museum akkreditierten Führerin. Privattour auf Deutsch und Englisch.",
+      "ogDescription": "Mittelalterliche Altstadt, Astronomische Uhr und Jüdisches Viertel mit einer vom Jüdischen Museum akkreditierten Führerin. Privattour auf Deutsch.",
       "ogImage": "https://zuzapragtour.de/images/blog-jewish-quarter-2-min.jpg",
       "ogUrl": "https://zuzapragtour.de/tours/altstadt-juedisches-viertel",
       "canonical": "https://zuzapragtour.de/tours/altstadt-juedisches-viertel",
@@ -162,9 +162,9 @@
     },
     "/tours/prague-german-heritage": {
       "title": "Prague German Heritage Private Tour | Zuza Prague Tours",
-      "description": "Trace 700 years of German culture in Prague — Kafka, Mozart, Habsburg rulers, and an honest look at 20th-century history. Private tour with a bilingual Czech guide.",
+      "description": "Trace 700 years of German culture in Prague — Kafka, Mozart, Habsburg rulers, and an honest look at 20th-century history. Private tour in German with a Czech guide.",
       "ogTitle": "Prague German Heritage Private Tour | Zuza Prague Tours",
-      "ogDescription": "Trace 700 years of German culture in Prague — Kafka, Mozart, Habsburg rulers, and an honest look at 20th-century history. Private tour with a bilingual Czech guide.",
+      "ogDescription": "Trace 700 years of German culture in Prague — Kafka, Mozart, Habsburg rulers, and an honest look at 20th-century history. Private tour in German with a Czech guide.",
       "ogImage": "https://zuzapragtour.de/images/prague-castle-cathedral.jpg",
       "ogUrl": "https://zuzapragtour.de/tours/prague-german-heritage",
       "canonical": "https://zuzapragtour.de/tours/prague-german-heritage",
@@ -172,9 +172,9 @@
     },
     "/tours/prag-deutsches-erbe": {
       "title": "Prag Deutsches Erbe – Privatführung auf Deutsch | Zuza Prague Tours",
-      "description": "700 Jahre deutsches Kulturerbe in Prag — Kafka, Mozart, Habsburger Herrscher und ein ehrlicher Blick auf die Geschichte des 20. Jahrhunderts. Privattour mit einer zweisprachigen tschechischen Führerin.",
+      "description": "700 Jahre deutsches Kulturerbe in Prag — Kafka, Mozart, Habsburger Herrscher und ein ehrlicher Blick auf die Geschichte des 20. Jahrhunderts. Privattour auf Deutsch mit einer tschechischen Führerin.",
       "ogTitle": "Prag Deutsches Erbe – Privatführung auf Deutsch | Zuza Prague Tours",
-      "ogDescription": "700 Jahre deutsches Kulturerbe in Prag — Kafka, Mozart, Habsburger Herrscher und ein ehrlicher Blick auf die Geschichte des 20. Jahrhunderts. Privattour mit einer zweisprachigen tschechischen Führerin.",
+      "ogDescription": "700 Jahre deutsches Kulturerbe in Prag — Kafka, Mozart, Habsburger Herrscher und ein ehrlicher Blick auf die Geschichte des 20. Jahrhunderts. Privattour auf Deutsch mit einer tschechischen Führerin.",
       "ogImage": "https://zuzapragtour.de/images/prague-castle-cathedral.jpg",
       "ogUrl": "https://zuzapragtour.de/tours/prag-deutsches-erbe",
       "canonical": "https://zuzapragtour.de/tours/prag-deutsches-erbe",

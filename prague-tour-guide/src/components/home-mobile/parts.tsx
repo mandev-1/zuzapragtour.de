@@ -7,7 +7,7 @@
  * smaller than 16px and every tap target is at least 48px high.
  */
 
-import { LegalLinks } from '../PrivacyControls';
+import { LegalLinks } from '../LegalLinks';
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
