@@ -2,14 +2,14 @@
    --u is 1.25px in a 2000px wide window and 2.4px in a 3840px one: headlines and photos keep their share
    of the screen. The rem grows more slowly (18px to 27px), so text, gaps and icons follow on their own. */
 
-/* Full HD: the page keeps its usual column, only the hero grows with the window. It looks as it does on a
-   1280px laptop: the headline on two lines along the lower edge, starting under the logo. */
+/* Full HD: the page keeps its usual column, only the hero grows with the window. It looks as it does in a
+   1540px window: the headline on three lines over the towers, well inside the left edge. */
 @media (min-width: 1600px) and (max-width: 1999.98px) {
   .home-premium-root .hw-hero picture img { object-position: 50% 100%; transform-origin: 50% 100%; } /* the square with its people stays in the picture */
-  .home-premium-root .hw-hero-text { max-width: none; padding-inline: clamp(1.5rem, 5vw, 5rem); }
-  .home-premium-root .hw-hero h1 { font-size: min(8.5vw, 17vh); }
+  .home-premium-root .hw-hero-text { max-width: none; padding-inline: 15.2vw 5vw; }
+  .home-premium-root .hw-hero h1 { max-width: 7em; font-size: min(7.1vw, 13vh); }
   .home-premium-root .hw-hero .kicker { font-size: 0.875rem; }
-  .home-premium-root .hw-hero-text > p { max-width: 28em; font-size: min(1.4vw, 1.625rem); }
+  .home-premium-root .hw-hero-text > p { max-width: 25.6em; font-size: min(1.3vw, 1.5rem); }
   .home-premium-root .hw-hero .site-btn { font-size: 0.875rem !important; }
   .home-premium-root .hw-hero .ulink { font-size: 0.875rem; }
   .home-premium-root .hw-hero .hw-actions { gap: 1.5rem; }

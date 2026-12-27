@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440, initial-scale=1.0">
+<title>ZuzaPragTour — Vizuální identita &amp; Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf4e8;
+    --parchment: #f7efe2;
+    --card: #fdf9f2;
+    --burgundy: #4a1520;
+    --wine: #340e16;
+    --obsidian: #111317;
+    --ink: #191617;
+    --muted: #5c5552;
+    --gold: #c9a24b;
+    --amber: #e0b055;
+    --ivory: #f5f1ea;
+    --line: rgba(25, 22, 23, 0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1440px;
+    height: 1760px;
+    overflow: hidden;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1440px;
+    height: 1760px;
+    padding: 46px 60px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 22px; border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--burgundy); font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 0.98; color: var(--ink); }
+  h1 em { font-style: italic; color: var(--burgundy); }
+  .meta-right { text-align: right; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); line-height: 1.7; }
+
+  .sec-title {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;
+  }
+  .sec-title h2 { font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--ink); }
+  .sec-title span { font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+
+  /* 01 Logo & Seal */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 0.72fr;
+    gap: 18px;
+  }
+  .logo-tile {
+    height: 168px;
+    padding: 22px 26px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid var(--line);
+  }
+  .logo-tile.light { background: var(--cream); color: var(--ink); }
+  .logo-tile.dark { background: var(--obsidian); color: var(--ivory); border-color: var(--obsidian); }
+  .logo-tile.burg { background: var(--burgundy); color: var(--ivory); border-color: var(--burgundy); }
+  .tile-label { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.6; }
+  .logo-mark { font-family: var(--serif); font-size: 38px; font-weight: 500; letter-spacing: 0.02em; }
+  .logo-tile.burg .logo-mark span { color: var(--amber); font-style: italic; }
+  .seal-wrap { display: flex; align-items: center; justify-content: center; flex: 1; gap: 12px; }
+  .seal {
+    width: 84px; height: 84px; border-radius: 50%; border: 1px solid rgba(74,21,32,0.42);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    flex-shrink: 0;
+  }
+  .seal small { font-size: 7.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .seal strong { font-family: var(--serif); font-size: 16px; color: var(--burgundy); letter-spacing: 0.08em; line-height: 1; font-weight: 500; }
+  .monogram {
+    width: 58px; height: 58px; border: 1px solid var(--burgundy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 26px; font-style: italic; color: var(--burgundy);
+    flex-shrink: 0;
+  }
+
+  /* 02 Color Palette */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+  }
+  .swatch {
+    background: var(--card);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .sw-color { height: 112px; }
+  .sw-info { padding: 14px 14px 15px; }
+  .sw-name { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--ink); line-height: 1.1; margin-bottom: 4px; }
+  .sw-hex { font-size: 12px; font-weight: 600; color: var(--burgundy); letter-spacing: 0.04em; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .sw-use { font-size: 10.5px; color: var(--muted); line-height: 1.38; }
+
+  /* 03 Typography */
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 26px 28px;
+  }
+  .type-specimen-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: baseline;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(25,22,23,0.08);
+  }
+  .type-specimen-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ts-meta { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.45; }
+  .ts-meta strong { display: block; color: var(--burgundy); }
+
+  /* 04 UI Components & Editorial Grammar */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .btn-a { border: 1px solid var(--ink); padding: 11px 20px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+  .btn-b { background: var(--burgundy); color: var(--ivory); padding: 12px 22px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .btn-c { background: var(--gold); color: var(--obsidian); padding: 12px 22px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .chip { border: 1px solid rgba(25,22,23,0.2); padding: 6px 13px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .chip.active { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
+  .callout-demo {
+    background: var(--parchment); border-left: 3px solid var(--gold); padding: 14px 16px;
+    font-size: 12.5px; line-height: 1.5; color: var(--ink);
+  }
+  .quote-demo {
+    background: var(--burgundy); color: var(--ivory); padding: 20px 22px;
+    font-family: var(--serif); font-size: 24px; font-style: italic; line-height: 1.25;
+  }
+  .quote-demo span { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); }
+
+  /* Tokens code block */
+  .code-block {
+    background: var(--obsidian);
+    color: #e6dfd2;
+    padding: 20px 22px;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    line-height: 1.62;
+    white-space: pre;
+    height: 100%;
+  }
+  .code-block .c { color: #7f848e; }
+  .code-block .k { color: #dfc075; }
+
+  /* 05 Photo mood strip */
+  .photo-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+  }
+  .ph-card { position: relative; overflow: hidden; border: 1px solid var(--line); }
+  .ph-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(0deg, rgba(17,19,23,0.85), transparent);
+    padding: 22px 12px 10px;
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory);
+  }
+
+  footer {
+    display: flex; justify-content: space-between;
+    padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--muted);
+  }
+  footer strong { color: var(--burgundy); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Design &amp; Brand System · Web + Journal + Reklamy</div>
+      <h1>Vizuální identita <em>ZuzaPragTour</em></h1>
+    </div>
+    <div class="meta-right">
+      Verze 1.0 · Prosinec 2026<br>
+      zuzapragtour.de · Est. 1986<br>
+      Dual Mode: Obsidian + Burgundy Editorial
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-title">
+      <h2>01 · Logo, wordmark &amp; pečeť</h2>
+      <span>Použití na světlém, tmavém i vínovém pozadí</span>
+    </div>
+    <div class="logo-grid">
+      <div class="logo-tile light">
+        <span class="tile-label">Primární · Header Cream</span>
+        <div class="logo-mark">ZuzaPragTour</div>
+        <span class="tile-label">Journal &amp; světlé sekce</span>
+      </div>
+      <div class="logo-tile dark">
+        <span class="tile-label">Reverzní · Obsidian Night</span>
+        <div class="logo-mark">ZuzaPragTour</div>
+        <span class="tile-label">Home hero, reklamy, footer</span>
+      </div>
+      <div class="logo-tile burg">
+        <span class="tile-label">Editorial · Bohemian Burgundy</span>
+        <div class="logo-mark">ZuzaPrag<span>Tour</span></div>
+        <span class="tile-label">Sekce průvodce &amp; citace</span>
+      </div>
+      <div class="logo-tile light" style="align-items:center;">
+        <span class="tile-label" style="align-self:flex-start;">Pečeť &amp; Monogram</span>
+        <div class="seal-wrap">
+          <div class="seal"><small>Certified</small><strong>PRAGUE</strong><small>Est. 1986</small></div>
+          <div class="monogram">ZP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">
+      <h2>02 · Barevná paleta</h2>
+      <span>Propojení stávajícího webu s novým blogem</span>
+    </div>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="sw-color" style="background:#4a1520;"></div>
+        <div class="sw-info"><div class="sw-name">Bohemian Burgundy</div><div class="sw-hex">#4A1520</div><div class="sw-use">Hlavní barva Journalu, zvýrazněné pásy, primární CTA</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#340e16;"></div>
+        <div class="sw-info"><div class="sw-name">Deep Wine</div><div class="sw-hex">#340E16</div><div class="sw-use">Hover stavy, karty uvnitř vínových sekcí</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#111317;"></div>
+        <div class="sw-info"><div class="sw-name">Obsidian Night</div><div class="sw-hex">#111317</div><div class="sw-use">Noční kampaně, footer, tmavé hero pozadí</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#f7efe2; border-bottom:1px solid rgba(0,0,0,0.06);"></div>
+        <div class="sw-info"><div class="sw-name">Warm Parchment</div><div class="sw-hex">#F7EFE2</div><div class="sw-use">Pozadí blogu &amp; čtecích stránek (vysoká čitelnost)</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#c9a24b;"></div>
+        <div class="sw-info"><div class="sw-name">Champagne Gold</div><div class="sw-hex">#C9A24B</div><div class="sw-use">Linky eyebrow, akcenty, ceny, VIP badge</div></div>
+      </div>
+      <div class="swatch">
+        <div class="sw-color" style="background:#e0b055;"></div>
+        <div class="sw-info"><div class="sw-name">Amber Dusk</div><div class="sw-hex">#E0B055</div><div class="sw-use">Kurzíva a odkazy na vínovém / tmavém pozadí</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="type-grid">
+    <div class="panel">
+      <div class="sec-title" style="margin-bottom:8px;">
+        <h2>03 · Typografická škála</h2>
+        <span>Cormorant Garamond + Inter</span>
+      </div>
+      <div class="type-specimen-row">
+        <div class="ts-meta"><strong>Display / H1</strong>Cormorant 300/400<br>72–112 px · lh 0.94</div>
+        <div style="font-family:var(--serif); font-size:52px; font-weight:300; line-height:0.95;">Ihr Prag <em style="color:var(--burgundy);">zum Lesen</em></div>
+      </div>
+      <div class="type-specimen-row">
+        <div class="ts-meta"><strong>H2 · Sekce</strong>Cormorant 400/500<br>38–62 px · lh 1.05</div>
+        <div style="font-family:var(--serif); font-size:34px; font-weight:400;">Geschichten hinter <em style="color:var(--burgundy);">Sandstein</em></div>
+      </div>
+      <div class="type-specimen-row">
+        <div class="ts-meta"><strong>Body · Čtení</strong>Inter 300/400<br>17–18 px · lh 1.72</div>
+        <div style="font-size:15px; line-height:1.58; color:#2b2524; font-weight:300;">Privat, persönlich und ohne Megaphon — seit 1986 zeige ich Gästen die stillen Ecken der Altstadt.</div>
+      </div>
+      <div class="type-specimen-row">
+        <div class="ts-meta"><strong>Eyebrow / Nav</strong>Inter 500/600<br>10–11 px · +0.20em</div>
+        <div style="display:flex; align-items:center; gap:12px; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--burgundy); font-weight:600;"><span style="width:28px;height:1px;background:var(--gold);"></span>INSIDER-TIPP · 2.–6. JANUAR</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-title" style="margin-bottom:10px;">
+        <h2>04 · Komponenty</h2>
+        <span>0px radius</span>
+      </div>
+      <div class="btn-row">
+        <span class="btn-a">Tour buchen</span>
+        <span class="btn-b">Anfrage senden →</span>
+        <span class="btn-c">Top-Angebot</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip active">Alle Beiträge</span>
+        <span class="chip">Insider-Tipps</span>
+        <span class="chip">Jüdisches Prag</span>
+        <span class="chip">Kulinarik</span>
+      </div>
+      <div class="callout-demo" style="margin-bottom:14px;">
+        <strong style="color:var(--burgundy); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; display:block; margin-bottom:4px;">◆ Insider-Tipp Callout</strong>
+        Používat v článcích pro praktické tipy, časy návštěv, restaurace a doporučené trasy.
+      </div>
+      <div class="quote-demo">
+        „Vierzig Jahre Geschichten, für ein Publikum von einem.“
+        <span>— Pravidlo pro Pull-Quotes v článcích</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="type-grid" style="grid-template-columns: 1.55fr 1fr;">
+    <div style="display:flex; flex-direction:column;">
+      <div class="sec-title">
+        <h2>05 · Fotografický směr</h2>
+        <span>Teplé zlato · hluboké stíny · prázdná Praha</span>
+      </div>
+      <div class="photo-strip">
+        <div class="ph-card"><img src="../assets/journal-hero-spires.jpg" alt="Hero"><div class="ph-label">Journal Hero · Amber</div></div>
+        <div class="ph-card"><img src="../assets/prague-staromak-hero.jpg" alt="Staromak"><div class="ph-label">Zimní trh · Twilight</div></div>
+        <div class="ph-card"><img src="../assets/journal-featured-cafe.jpg" alt="Cafe"><div class="ph-label">Kaffeehaus · Morgen</div></div>
+        <div class="ph-card"><img src="../assets/journal-jewish-quarter.jpg" alt="Josefov"><div class="ph-label">Josefov · Sandstein</div></div>
+        <div class="ph-card"><img src="../assets/prague-market-vertical.jpg" alt="Story"><div class="ph-label">Story · Vertical 9:16</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column;">
+      <div class="sec-title">
+        <h2>06 · CSS Tokeny</h2>
+        <span>Ready to ship</span>
+      </div>
+      <div class="code-block"><span class="c">/* ZuzaPragTour Design Tokens */</span>
+:root {
+  <span class="k">--burgundy</span>:  #4a1520;
+  <span class="k">--wine</span>:      #340e16;
+  <span class="k">--obsidian</span>:  #111317;
+  <span class="k">--cream</span>:     #fbf4e8;
+  <span class="k">--parchment</span>: #f7efe2;
+  <span class="k">--gold</span>:      #c9a24b;
+  <span class="k">--amber</span>:     #e0b055;
+  <span class="k">--radius</span>:    0px;
+  <span class="k">--serif</span>:     <span style="color:#98c379">'Cormorant Garamond'</span>, serif;
+  <span class="k">--sans</span>:      <span style="color:#98c379">'Inter'</span>, sans-serif;
+  <span class="k">--nums</span>:      lining-nums tabular-nums;
+}</div>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>ZuzaPragTour</strong> · Vizuální identita propojená s živým webem, reklamní kampaní i novým Journalem</span>
+    <span>Dokumentováno také v <strong>assets/brand.md</strong></span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440, initial-scale=1.0">
+<title>ZuzaPragTour — Journal Artikel (Detail Template)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf4e8;
+    --parchment: #f7efe2;
+    --card: #fdf9f2;
+    --burgundy: #4a1520;
+    --wine: #340e16;
+    --obsidian: #111317;
+    --ink: #191617;
+    --muted: #564f4c;
+    --dim: #8a807a;
+    --gold: #c9a24b;
+    --amber: #e0b055;
+    --ivory: #f5f1ea;
+    --line: rgba(25, 22, 23, 0.13);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1440px;
+    height: 2620px;
+    overflow: hidden;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header.site-nav {
+    height: 76px;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(25,22,23,0.08);
+    padding: 0 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wordmark { font-family: var(--serif); font-size: 27px; font-weight: 500; color: var(--ink); text-decoration: none; }
+  nav.links { display: flex; align-items: center; gap: 36px; }
+  nav.links a { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; font-weight: 500; }
+  nav.links a.active { color: var(--burgundy); font-weight: 600; }
+  .btn-nav { border: 1px solid var(--ink); padding: 11px 22px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+
+  /* Article Header */
+  .art-head {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 46px 0 34px;
+    text-align: center;
+  }
+  .breadcrumb {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); margin-bottom: 20px;
+  }
+  .breadcrumb strong { color: var(--burgundy); font-weight: 600; }
+  h1 {
+    font-family: var(--serif); font-weight: 400; font-size: 72px; line-height: 1.02; color: var(--ink);
+    max-width: 980px; margin: 0 auto 22px; letter-spacing: -0.015em;
+  }
+  h1 em { font-style: italic; color: var(--burgundy); }
+  .lead {
+    font-size: 19px; line-height: 1.54; color: var(--muted); font-weight: 300; max-width: 720px; margin: 0 auto 26px;
+  }
+  .byline {
+    display: inline-flex; align-items: center; gap: 18px;
+    padding-top: 18px; border-top: 1px solid var(--line);
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    font-variant-numeric: lining-nums;
+  }
+  .byline strong { color: var(--ink); font-weight: 600; }
+  .byline span.dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+  /* Hero photo */
+  .hero-photo {
+    max-width: 1280px;
+    height: 430px;
+    margin: 0 auto 44px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; display: block; }
+  .caption {
+    position: absolute; bottom: 0; right: 0;
+    background: rgba(17, 19, 23, 0.72);
+    color: rgba(245, 241, 234, 0.85);
+    padding: 8px 16px;
+    font-size: 11px; letter-spacing: 0.06em;
+  }
+
+  /* Two-column editorial reading layout */
+  .body-grid {
+    max-width: 1200px;
+    margin: 0 auto 46px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .prose p {
+    font-size: 17.5px;
+    line-height: 1.72;
+    color: #272221;
+    margin-bottom: 22px;
+    font-weight: 300;
+  }
+  .prose p.drop::first-letter {
+    font-family: var(--serif);
+    font-size: 76px;
+    float: left;
+    line-height: 0.78;
+    padding: 6px 14px 0 0;
+    color: var(--burgundy);
+    font-weight: 500;
+  }
+  .prose h2 {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 34px 0 14px;
+    line-height: 1.12;
+  }
+  .prose h2 em { font-style: italic; color: var(--burgundy); }
+
+  /* Insider callout */
+  .insider-box {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 24px 28px;
+    margin: 28px 0;
+  }
+  .insider-tag {
+    font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;
+  }
+  .insider-box p { font-size: 15px; line-height: 1.6; color: var(--ink); margin-bottom: 0; font-weight: 400; }
+
+  /* Burgundy pull quote */
+  .pullquote {
+    background: var(--burgundy);
+    color: var(--ivory);
+    padding: 36px 42px;
+    margin: 30px 0;
+    font-family: var(--serif);
+    font-size: 32px;
+    font-style: italic;
+    line-height: 1.28;
+    font-weight: 400;
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .toc-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 24px 26px;
+  }
+  .side-tag {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--burgundy); font-weight: 600; margin-bottom: 14px;
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .toc-list li {
+    font-size: 13.5px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid rgba(25,22,23,0.08); line-height: 1.4;
+  }
+  .toc-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .toc-list li.active { color: var(--burgundy); font-weight: 500; }
+
+  .booking-card {
+    background: var(--obsidian);
+    color: var(--ivory);
+    padding: 30px 28px;
+    border-top: 3px solid var(--gold);
+  }
+  .booking-card .side-tag { color: var(--amber); }
+  .booking-card h3 {
+    font-family: var(--serif); font-size: 32px; font-weight: 400; line-height: 1.1; margin-bottom: 14px;
+  }
+  .booking-card h3 em { font-style: italic; color: var(--amber); }
+  .booking-card p { font-size: 13.5px; line-height: 1.55; color: rgba(245,241,234,0.74); margin-bottom: 18px; font-weight: 300; }
+  .price-row {
+    display: flex; justify-content: space-between; padding: 10px 0;
+    border-top: 1px solid rgba(245,241,234,0.12);
+    font-size: 12.5px; color: rgba(245,241,234,0.78);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .price-row strong { color: var(--amber); font-weight: 500; }
+  .btn-gold {
+    margin-top: 18px;
+    width: 100%;
+    background: var(--gold);
+    color: var(--obsidian);
+    padding: 15px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+    text-decoration: none;
+  }
+  .wa-note {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 11.5px;
+    color: rgba(245,241,234,0.58);
+  }
+
+  /* Related articles strip */
+  .related-band {
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+    padding: 46px 72px;
+  }
+  .related-head {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;
+  }
+  .related-head h3 { font-family: var(--serif); font-size: 32px; font-weight: 400; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .rel-card {
+    display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); padding: 12px;
+  }
+  .rel-card img { width: 110px; height: 84px; object-fit: cover; display: block; }
+  .rel-tag { font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--burgundy); font-weight: 600; margin-bottom: 5px; }
+  .rel-title { font-family: var(--serif); font-size: 20px; line-height: 1.15; color: var(--ink); }
+
+  footer.mini {
+    background: var(--obsidian);
+    color: rgba(245,241,234,0.52);
+    padding: 22px 72px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+  }
+  footer.mini strong { font-family: var(--serif); font-size: 20px; color: var(--ivory); font-weight: 400; margin-right: 12px; }
+</style>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="wordmark" href="#">ZuzaPragTour</a>
+    <nav class="links">
+      <a href="#">Touren</a>
+      <a href="#">Über Zuzana</a>
+      <a href="#" class="active">Journal</a>
+      <a href="#">Kontakt</a>
+      <a href="#" class="btn-nav">Tour buchen</a>
+    </nav>
+  </header>
+
+  <section class="art-head">
+    <div class="breadcrumb">Journal &nbsp;/&nbsp; <strong>Saisonal &amp; Insider-Tipps</strong> &nbsp;/&nbsp; Winter in Prag</div>
+    <h1>Prag zwischen den Jahren: Warum der Weihnachtsmarkt bis <em>6. Januar</em> leuchtet</h1>
+    <p class="lead">Während in Deutschland der Weihnachtsbaum längst entsorgt ist, feiert der Altstädter Ring ruhig weiter. Ein Insider-Guide für die schönsten Tage vom 2. bis 6. Januar.</p>
+    <div class="byline">
+      <span>Von <strong>Ing. Zuzana Manová</strong></span>
+      <span class="dot"></span>
+      <span>27. Dezember 2026</span>
+      <span class="dot"></span>
+      <span>6 Min. Lesezeit</span>
+    </div>
+  </section>
+
+  <div class="hero-photo">
+    <img src="../assets/prague-staromak-hero.jpg" alt="Altstädter Ring in Prag am frühen Januarabend">
+    <div class="caption">Altstädter Ring (Staroměstské náměstí) · Abendstimmung Anfang Januar</div>
+  </div>
+
+  <div class="body-grid">
+    <article class="prose">
+      <p class="drop">In Deutschland ist die Sache jedes Jahr eindeutig: Am 25. Dezember klingt der Advent aus, spätestens zwischen den Jahren werden die Märkte abgebaut, und in vielen Wohnzimmern steht der Baum schon vor Silvester an der Straße. In Prag ticken die Uhren anders — und genau darin liegt eines der bestgehüteten Reisegeheimnisse für deutschsprachige Gäste.</p>
+
+      <p>Der große Weihnachtsmarkt auf dem Altstädter Ring (<em>Staroměstské náměstí</em>) leuchtet traditionell bis zum <strong>6. Januar</strong>, dem Fest der Heiligen Drei Könige. Sobald die großen Silvester-Reisegruppen am Neujahrstag abgereist sind, verwandelt sich die Innenstadt: kein Gedränge mehr vor der Astronomischen Uhr, spürbar günstigere Hotelpreise — und dennoch ein riesiger funkelnder Christbaum vor der Teynkirche.</p>
+
+      <div class="insider-box">
+        <div class="insider-tag">◆ Insider-Tipp für die Planung (2.–6. Januar)</div>
+        <p>Planen Sie Ihren Spaziergang über den Altstädter Ring gegen <strong>16:30 Uhr</strong>, wenn die Blaue Stunde einsetzt. Dann glänzen die gotischen Türme gegen den tiefblauen Winterhimmel, und an den Holzhütten gibt es ohne langes Warten heißen Svařák (böhmischen Glühwein) und frische Trdelník.</p>
+      </div>
+
+      <h2>Die ruhigste Woche des Jahres <em>mit Geschichte</em></h2>
+      <p>Viele meiner Gäste aus Sachsen, Bayern, Berlin oder Wien sind überrascht, wie intim sich Prag in der ersten Januarwoche anfühlt. Statt sich durch enge Gassen zu schieben, haben wir Zeit für die stillen Innenhöfe der Altstadt, den Blick durch gotische Portale und die Geschichten, die in keinem schnellen Reiseführer stehen.</p>
+
+      <blockquote class="pullquote">
+        „Wer Prag einmal zwischen dem 2. und 6. Januar im warmen Licht des Weihnachtsmarkts erlebt hat, kommt selten im Hochsommer wieder.“
+        <cite>— Ing. Zuzana Manová, Stadtführerin seit 1986</cite>
+      </blockquote>
+
+      <h2>Welche Route sich im Januar <em>wirklich lohnt</em></h2>
+      <p>Bei kühleren Temperaturen empfehle ich eine kompakte, abwechslungsreiche <strong>2-Stunden-Route</strong> für kleine Gruppen: Start am Altstädter Ring, weiter durch versteckte Passagen bis ins Jüdische Viertel (Josefov) und Abschluss an der Karlsbrücke — auf Wunsch mit einer kurzen Kaffeehaus-Pause im Warmen.</p>
+    </article>
+
+    <aside class="sidebar">
+      <div class="toc-card">
+        <div class="side-tag">In diesem Artikel</div>
+        <ul class="toc-list">
+          <li class="active">1. Warum Prag bis 6. Januar feiert</li>
+          <li>2. Insider-Tipp: Die Blaue Stunde</li>
+          <li>3. Die ruhigste Woche des Jahres</li>
+          <li>4. Empfohlene 2-Std.-Winterroute</li>
+        </ul>
+      </div>
+
+      <div class="booking-card">
+        <div class="side-tag">◆ Sonderangebot · 2.–6. Jan.</div>
+        <h3>Privatführung <em>auf Deutsch</em></h3>
+        <p>Entdecken Sie den Altstädter Ring ohne Massen — persönlich geführt seit 1986. Auch für Kurzentschlossene.</p>
+        <div class="price-row"><span>2 Std. Privatgruppe</span><strong>ab 220–250 €</strong></div>
+        <div class="price-row"><span>VIP / Wunschroute</span><strong>ab 250 € / Std.</strong></div>
+        <div class="price-row"><span>Nächster freier Termin</span><strong>3. Jan. frei</strong></div>
+        <a href="#" class="btn-gold">Wunschtermin anfragen →</a>
+        <div class="wa-note">WhatsApp: +420 721 231 933 · zuzapragtour.de</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="related-band">
+    <div class="related-head">
+      <h3>Weiterlesen im Journal</h3>
+      <span style="font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--burgundy);">Alle Beiträge →</span>
+    </div>
+    <div class="related-grid">
+      <div class="rel-card">
+        <img src="../assets/journal-featured-cafe.jpg" alt="Prager Kaffeehaus">
+        <div>
+          <div class="rel-tag">Kulinarik &amp; Cafés</div>
+          <div class="rel-title">Meine 5 liebsten historischen Kaffeehäuser</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <img src="../assets/journal-jewish-quarter.jpg" alt="Josefov">
+        <div>
+          <div class="rel-tag">Jüdisches Prag</div>
+          <div class="rel-title">Josefov im Winter: Stille Geschichten</div>
+        </div>
+      </div>
+      <div class="rel-card">
+        <img src="../assets/prague-market-vertical.jpg" alt="Svařák Abend">
+        <div>
+          <div class="rel-tag">Insider-Tipps</div>
+          <div class="rel-title">Wo man den besten Svařák trinkt</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mini">
+    <span><strong>ZuzaPragTour</strong> Certified Prague Guide est. 1986</span>
+    <span>SEO / GEO Flagship-Artikel · Optimiert für Google &amp; ChatGPT-Zitate</span>
+  </footer>
+</body>
+</html>

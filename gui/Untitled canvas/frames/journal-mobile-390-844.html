@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>ZuzaPragTour — Journal Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 390px;
+    height: 844px;
+    overflow: hidden;
+    background: #f7efe2;
+    color: #191617;
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    height: 58px;
+    background: #fbf4e8;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(25,22,23,0.08);
+  }
+  .wm { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 500; }
+  .menu-btn { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid #191617; padding: 7px 12px; }
+
+  .hero {
+    position: relative;
+    height: 262px;
+    overflow: hidden;
+    background: #1a120c;
+  }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; display: block; }
+  .hero-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(24,13,8,0.28) 0%, rgba(28,10,14,0.82) 100%);
+  }
+  .hero-copy {
+    position: absolute; inset: auto 20px 26px;
+    color: #fdf9f2;
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #e0b055; margin-bottom: 10px;
+  }
+  .eyebrow::before { content: ''; width: 22px; height: 1px; background: #e0b055; }
+  .hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; font-weight: 400; line-height: 0.94; margin-bottom: 10px; }
+  .hero h1 em { font-style: italic; }
+  .hero p { font-size: 12.5px; line-height: 1.45; color: rgba(253,249,242,0.86); font-weight: 300; }
+
+  .burg {
+    background: #4a1520;
+    color: #f5f1ea;
+    padding: 20px 20px 22px;
+  }
+  .burg h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; line-height: 1.04; font-weight: 400; margin-bottom: 8px; }
+  .burg h2 em { font-style: italic; color: #e0b055; }
+  .burg p { font-size: 12.5px; line-height: 1.5; color: rgba(245,241,234,0.78); font-weight: 300; margin-bottom: 14px; }
+  .burg a { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #e0b055; text-decoration: none; border-bottom: 1px solid rgba(224,176,85,0.5); padding-bottom: 3px; }
+
+  .feed { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .chips { display: flex; gap: 6px; overflow: hidden; }
+  .chip { font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase; padding: 6px 10px; border: 1px solid rgba(25,22,23,0.18); color: #5c5552; white-space: nowrap; }
+  .chip.active { background: #4a1520; border-color: #4a1520; color: #f5f1ea; }
+
+  .card {
+    background: #fdf9f2;
+    border: 1px solid rgba(25,22,23,0.12);
+    overflow: hidden;
+  }
+  .card img { width: 100%; height: 128px; object-fit: cover; object-position: 66% center; display: block; }
+  .card-b { padding: 14px 16px; }
+  .tag { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: #4a1520; font-weight: 600; margin-bottom: 6px; }
+  .card-b h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.12; font-weight: 500; margin-bottom: 6px; }
+  .card-b p { font-size: 11.5px; color: #5c5552; line-height: 1.44; font-weight: 300; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wm">ZuzaPragTour</div>
+    <div class="menu-btn">Menü</div>
+  </header>
+
+  <section class="hero">
+    <img src="../assets/journal-hero-spires.jpg" alt="Prag im Morgenlicht">
+    <div class="hero-scrim"></div>
+    <div class="hero-copy">
+      <div class="eyebrow">Journal</div>
+      <h1>Ihr Prag-Tourguide <em>zum Lesen</em></h1>
+      <p>Geschichten &amp; Tipps von Zuzana Manová, seit 1986.</p>
+    </div>
+  </section>
+
+  <section class="burg">
+    <h2>Den passenden Tourguide <em>in Prag finden</em></h2>
+    <p>Ruhige Ecken, große Geschichte und echte Empfehlungen vor Ihrer Reise.</p>
+    <a href="#">Touren ansehen →</a>
+  </section>
+
+  <div class="feed">
+    <div class="chips">
+      <span class="chip active">Alle</span>
+      <span class="chip">Insider-Tipps</span>
+      <span class="chip">Josefov</span>
+      <span class="chip">Cafés</span>
+    </div>
+    <article class="card">
+      <img src="../assets/prague-staromak-hero.jpg" alt="Weihnachtsmarkt Prag">
+      <div class="card-b">
+        <div class="tag">◆ Aktuell · 2.–6. Januar</div>
+        <h3>Weihnachtsmarkt bis 6. Januar: Prag zwischen den Jahren</h3>
+        <p>Warum jetzt die ruhigste und schönste Woche für eine private Führung ist.</p>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

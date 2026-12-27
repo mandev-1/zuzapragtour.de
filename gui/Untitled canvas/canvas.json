@@ -42,6 +42,46 @@
       "y": 0,
       "width": 1200,
       "height": 628
+    },
+    {
+      "id": "journal-landing-page-1440-2720",
+      "name": "Journal — Landing Page (1440×2720)",
+      "x": 0,
+      "y": 3560,
+      "width": 1440,
+      "height": 2980
+    },
+    {
+      "id": "journal-clanek-detail-1440-2180",
+      "name": "Journal — Článek Detail (1440×2180)",
+      "x": 1520,
+      "y": 3560,
+      "width": 1440,
+      "height": 2620
+    },
+    {
+      "id": "vizualni-identita-brand-system-1440-1760",
+      "name": "Vizuální identita — Brand System (1440×1760)",
+      "x": 3040,
+      "y": 3560,
+      "width": 1440,
+      "height": 1760
+    },
+    {
+      "id": "journal-mobile-390-844",
+      "name": "Journal — Mobile (390×844)",
+      "x": 4560,
+      "y": 3560,
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "journal-konverzni-clanek-prodej-zuzky",
+      "name": "Journal — Konverzní článek (Prodej Zuzky)",
+      "x": 5030,
+      "y": 3560,
+      "width": 1440,
+      "height": 3260
     }
   ],
   "sections": [
@@ -60,6 +100,17 @@
       "frames": [
         "financni-plan-leden-unor",
         "akcni-plan-texty-reklam"
+      ]
+    },
+    {
+      "id": "journal-blog-vizualni-identita",
+      "name": "Journal / Blog & Vizuální identita",
+      "frames": [
+        "journal-landing-page-1440-2720",
+        "journal-clanek-detail-1440-2180",
+        "vizualni-identita-brand-system-1440-1760",
+        "journal-mobile-390-844",
+        "journal-konverzni-clanek-prodej-zuzky"
       ]
     }
   ]

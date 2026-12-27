@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440, initial-scale=1.0">
+<title>ZuzaPragTour — Konverzní článek (Nomadic Matt Pattern)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf4e8;
+    --parchment: #f7efe2;
+    --card: #fdf9f2;
+    --burgundy: #4a1520;
+    --wine: #340e16;
+    --obsidian: #111317;
+    --ink: #191617;
+    --body: #272221;
+    --muted: #5a5350;
+    --dim: #8a807a;
+    --gold: #c9a24b;
+    --amber: #e0b055;
+    --ivory: #f5f1ea;
+    --line: rgba(25, 22, 23, 0.14);
+    --line-strong: rgba(25, 22, 23, 0.28);
+    --tint-box: #efe5d5;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1440px;
+    height: 3260px;
+    overflow: hidden;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header.site-nav {
+    height: 76px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    padding: 0 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .wordmark { font-family: var(--serif); font-size: 27px; font-weight: 500; color: var(--ink); text-decoration: none; }
+  nav.links { display: flex; align-items: center; gap: 36px; }
+  nav.links a { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; font-weight: 500; }
+  nav.links a.active { color: var(--burgundy); font-weight: 600; }
+  .btn-nav { border: 1px solid var(--ink); padding: 11px 22px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+
+  /* Two-column Nomadic Matt-inspired layout */
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 40px 0 46px;
+    display: grid;
+    grid-template-columns: 1fr 356px;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* Left main article column */
+  .main-col { min-width: 0; }
+
+  .disclosure {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .disclosure::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 1.03;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 14px;
+    font-variant-numeric: lining-nums;
+  }
+  h1 em { font-style: italic; color: var(--burgundy); }
+
+  .updated {
+    font-size: 12px;
+    color: var(--dim);
+    margin-bottom: 22px;
+    font-variant-numeric: lining-nums;
+  }
+  .updated strong { color: var(--muted); font-weight: 500; }
+
+  .hero-img {
+    width: 100%;
+    height: 410px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; display: block; }
+  .hero-cap {
+    position: absolute; bottom: 0; right: 0;
+    background: rgba(17,19,23,0.72); color: rgba(245,241,234,0.88);
+    padding: 6px 14px; font-size: 10.5px; letter-spacing: 0.05em;
+  }
+
+  .prose p {
+    font-size: 16.5px;
+    line-height: 1.68;
+    color: var(--body);
+    margin-bottom: 18px;
+    font-weight: 300;
+  }
+  .prose p strong { font-weight: 600; color: var(--ink); }
+  .prose a.inline-cta {
+    color: var(--burgundy);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 1px;
+  }
+
+  .prose h2 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.1;
+    margin: 30px 0 12px;
+    font-variant-numeric: lining-nums;
+  }
+  .prose h2 em { font-style: italic; color: var(--burgundy); }
+  .prose h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--burgundy);
+    margin: 18px 0 6px;
+    font-variant-numeric: lining-nums;
+  }
+
+  .prose ul.clean-list {
+    list-style: none;
+    margin: 12px 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .prose ul.clean-list li {
+    padding-left: 20px;
+    position: relative;
+    font-size: 15.5px;
+    line-height: 1.54;
+    color: var(--body);
+    font-weight: 300;
+    font-variant-numeric: lining-nums;
+  }
+  .prose ul.clean-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font-size: 9px;
+    color: var(--gold);
+  }
+  .prose ul.clean-list li strong { font-weight: 600; color: var(--ink); }
+
+  .note-line {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    font-style: italic;
+    border-left: 2px solid var(--burgundy);
+    padding: 4px 0 4px 16px;
+    margin: 14px 0 22px;
+  }
+  .note-line strong { color: var(--burgundy); font-style: normal; }
+
+  /* Nomadic Matt's highlighted "secret code" reader bonus box */
+  .bonus-box {
+    background: var(--parchment);
+    border: 1.5px solid var(--gold);
+    padding: 20px 24px;
+    margin: 24px 0;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .bonus-badge {
+    background: var(--burgundy);
+    color: var(--amber);
+    padding: 8px 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bonus-copy { font-size: 14.5px; line-height: 1.54; color: var(--ink); }
+  .bonus-copy strong { color: var(--burgundy); }
+
+  /* Signature Promo Box (Nomadic Matt's bordered book card -> Zuzana's Tour Card) */
+  .promo-box {
+    border: 2px solid var(--ink);
+    background: var(--card);
+    padding: 28px 30px;
+    margin: 30px 0 26px;
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .promo-seal-zone {
+    background: var(--obsidian);
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px;
+    text-align: center;
+  }
+  .seal-ring {
+    width: 104px; height: 104px; border-radius: 50%;
+    border: 1px solid rgba(224,176,85,0.55);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .seal-ring small { font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,241,234,0.72); }
+  .seal-ring strong { font-family: var(--serif); font-size: 19px; color: var(--amber); letter-spacing: 0.08em; line-height: 1; font-weight: 500; }
+  .promo-title { font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--ink); line-height: 1.08; margin-bottom: 8px; }
+  .promo-body { font-size: 14.5px; line-height: 1.56; color: var(--muted); margin-bottom: 14px; font-weight: 300; }
+  .promo-price { font-size: 12.5px; color: var(--ink); margin-bottom: 14px; font-variant-numeric: lining-nums; }
+  .promo-price strong { color: var(--burgundy); font-weight: 600; }
+  .btn-promo {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--burgundy); color: var(--ivory);
+    padding: 12px 24px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+  }
+
+  /* Iconic Bottom Logistical Tips & Tricks Box */
+  .logistics-box {
+    background: var(--tint-box);
+    border-top: 3px solid var(--burgundy);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 32px;
+    margin-top: 26px;
+  }
+  .logistics-box h3 {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(25,22,23,0.12);
+  }
+  .log-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+  }
+  .log-item h4 {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .log-item p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--body);
+    margin-bottom: 0;
+    font-weight: 400;
+  }
+  .log-item a { color: var(--burgundy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .log-full {
+    grid-column: 1 / -1;
+    padding-top: 14px;
+    border-top: 1px solid rgba(25,22,23,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* RIGHT SIDEBAR (Exact Nomadic Matt conversion engine!) */
+  aside.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  /* Lead magnet box */
+  .lead-box {
+    background: var(--parchment);
+    border: 1px solid var(--ink);
+    padding: 26px 24px 24px;
+  }
+  .lead-headline {
+    font-family: var(--serif);
+    font-size: 29px;
+    font-weight: 600;
+    line-height: 1.06;
+    text-align: center;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+  }
+  .lead-headline em { font-style: italic; color: var(--burgundy); text-transform: none; font-size: 32px; font-weight: 500; }
+  .lead-photo {
+    width: 100%;
+    height: 196px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .lead-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lead-photo-tag {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(17,19,23,0.72); color: var(--amber);
+    padding: 7px 12px; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; text-align: center;
+  }
+  .lead-box p {
+    font-size: 13.5px; line-height: 1.52; color: var(--body); margin-bottom: 12px; font-weight: 300;
+  }
+  .lead-box p strong { color: var(--ink); font-weight: 600; }
+  .lead-bullets {
+    list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px;
+  }
+  .lead-bullets li {
+    font-size: 12.5px; line-height: 1.4; color: var(--body); padding-left: 14px; position: relative;
+  }
+  .lead-bullets li::before { content: '•'; position: absolute; left: 0; color: var(--burgundy); font-weight: 700; }
+  .lead-form { display: flex; flex-direction: column; gap: 9px; }
+  .lead-form input {
+    background: #ffffff;
+    border: 1px solid rgba(25,22,23,0.22);
+    padding: 11px 13px;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+  }
+  .lead-form button {
+    background: var(--burgundy);
+    border: none;
+    color: var(--ivory);
+    padding: 13px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 2px;
+  }
+  .lead-privacy { font-size: 10px; color: var(--dim); text-align: center; margin-top: 8px; }
+
+  /* Quick booking dark card (for ready-to-buy readers!) */
+  .quick-book {
+    background: var(--obsidian);
+    color: var(--ivory);
+    padding: 26px 24px;
+    border-top: 3px solid var(--gold);
+  }
+  .qb-tag { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: 8px; }
+  .quick-book h3 { font-family: var(--serif); font-size: 29px; font-weight: 400; line-height: 1.08; margin-bottom: 12px; }
+  .quick-book h3 em { font-style: italic; color: var(--amber); }
+  .qb-row {
+    display: flex; justify-content: space-between; padding: 9px 0;
+    border-top: 1px solid rgba(245,241,234,0.12);
+    font-size: 12px; color: rgba(245,241,234,0.78);
+    font-variant-numeric: lining-nums;
+  }
+  .qb-row strong { color: var(--amber); font-weight: 600; }
+  .qb-btn {
+    display: block; text-align: center; margin-top: 16px;
+    background: var(--gold); color: var(--obsidian);
+    padding: 13px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    font-weight: 700; text-decoration: none;
+  }
+  .qb-wa { text-align: center; margin-top: 10px; font-size: 11.5px; color: rgba(245,241,234,0.62); }
+
+  /* Compact Categories index */
+  .cat-box {
+    border-top: 2px solid var(--ink);
+    padding-top: 16px;
+  }
+  .cat-box h4 {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    text-align: center; color: var(--ink); font-weight: 600; margin-bottom: 14px;
+  }
+  .cat-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cat-cols span { padding-bottom: 5px; border-bottom: 1px solid rgba(25,22,23,0.06); }
+
+  footer.mini {
+    background: var(--obsidian);
+    color: rgba(245,241,234,0.52);
+    padding: 24px 64px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    margin-top: 20px;
+  }
+  footer.mini strong { font-family: var(--serif); font-size: 20px; color: var(--ivory); font-weight: 400; margin-right: 12px; }
+</style>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="wordmark" href="#">ZuzaPragTour</a>
+    <nav class="links">
+      <a href="#">Touren</a>
+      <a href="#">Über Zuzana</a>
+      <a href="#" class="active">Journal</a>
+      <a href="#">Kontakt</a>
+      <a href="#" class="btn-nav">Tour buchen</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <!-- MAIN CONVERSION ARTICLE (Nomadic Matt Structure × ZuzaPragTour Elegance) -->
+    <main class="main-col">
+      <div class="disclosure">Insider-Guide · Conversion Article Template (Pattern: Nomadic Matt)</div>
+      <h1>Prag vom 2.–6. Januar: Mein ehrlicher Guide <em>für ruhige Tage &amp; Weihnachtsmarkt</em></h1>
+      <div class="updated">Aktualisiert: <strong>27. Dezember 2026</strong> · Von <strong>Ing. Zuzana Manová</strong> · 7 Min. Lesezeit</div>
+
+      <div class="hero-img">
+        <img src="../assets/prague-staromak-hero.jpg" alt="Altstädter Ring in Prag am frühen Januarabend">
+        <div class="hero-cap">Altstädter Ring · 16:45 Uhr Anfang Januar — kaum Gedränge, voller Lichterglanz</div>
+      </div>
+
+      <div class="prose">
+        <p>Nach fast vierzig Jahren als Stadtführerin in Prag erlebe ich jedes Jahr denselben Moment: Gäste aus Deutschland stehen am 3. Januar auf dem Altstädter Ring, halten einen heißen Svařák in der Hand und fragen ungläubig: <em>„Warum wissen das bei uns zu Hause so wenige?“</em></p>
+
+        <p>In Deutschland endet Weihnachten meist am 25. Dezember — Baum weg, Buden abgebaut. In Prag leuchtet der große Weihnachtsmarkt dagegen bis zum <strong>6. Januar</strong>. Und sobald die Silvester-Welle abgereist ist, gehört die Stadt wieder denen, die sie in Ruhe erleben wollen. Wenn Sie genau diese ruhige Woche planen, finden Sie hier meine ehrlichen Tipps — und bei Bedarf auch die Möglichkeit, mich direkt für eine <a class="inline-cta" href="#">private Stadtführung auf Deutsch</a> anzufragen.</p>
+
+        <h2>Was zwischen dem 2. und 6. Januar wirklich geöffnet ist</h2>
+        <p>Keine Sorge vor geschlossenen Türen: Die erste Januarwoche fühlt sich in Prag wie eine entspannte Verlängerung der Festtage an:</p>
+        <ul class="clean-list">
+          <li><strong>Altstädter Ring (Staroměstské náměstí):</strong> Der große Weihnachtsbaum und alle Holzhütten bleiben bis einschließlich 6. Januar geöffnet — abends bis ca. 22:00 Uhr.</li>
+          <li><strong>Museen &amp; Jüdisches Viertel (Josefov):</strong> Synagogen, Alter Jüdischer Friedhof und Prager Burg regulär geöffnet (samstags im Jüdischen Viertel geschlossen).</li>
+          <li><strong>Kaffeehäuser &amp; böhmische Gasthäuser:</strong> Ohne Warteschlangen in den historischen Sälen sitzen — perfekt für eine warme Pause zwischen zwei Etappen.</li>
+          <li><strong>Hotelpreise:</strong> Oft 25–45 % günstiger als zwischen Weihnachten und Neujahr oder im Mai.</li>
+        </ul>
+
+        <h2>Die 3 größten Vorteile einer Winter-Führung</h2>
+        <h3>1. Sie sehen Details statt Hinterköpfe</h3>
+        <p>Auf der Karlsbrücke und vor der Astronomischen Uhr stehen im Sommer oft Hunderte Menschen dicht gedrängt. Anfang Januar bleiben wir einfach stehen, schauen nach oben — und Sie hören die Geschichten hinter den Fassaden in Ruhe, ganz ohne Megaphon.</p>
+
+        <h3>2. Die beste Lichtstimmung des Jahres</h3>
+        <p>Ab etwa 16:30 Uhr beginnt die Blaue Stunde. Wenn sich die gotischen Türme der Teynkirche über dem beleuchteten Baum abzeichnen, entstehen die schönsten Erinnerungen — ohne Filter und ohne Touristenmassen im Bild.</p>
+
+        <h3>3. Faire Direktpreise für kleine Gruppen</h3>
+        <p>Statt anonymer 20-Personen-Touren mit Plattform-Aufschlägen konzentriere ich mich auf <a class="inline-cta" href="#">kompakte 2-Stunden-Privatführungen (ab 220–250 € pro Gruppe)</a> oder maßgeschneiderte Tagestouren für Paare.</p>
+
+        <p class="note-line"><strong>Ehrlicher Hinweis:</strong> Eine 3-Stunden-Schnellführung für 160 € biete ich bewusst nicht an. Gute Vorbereitung, 40 Jahre Erfahrung und echte Zeit für Ihre Fragen haben ihren fairen Wert — genau daran erkennen Sie den Unterschied zwischen einer auswendig gelernten Route und einem lebendigen Gespräch.</p>
+
+        <!-- Highlighted Reader Bonus (adapted from Nomadic Matt's hidden code!) -->
+        <div class="bonus-box">
+          <div class="bonus-badge">◆ Leser-Vorteil</div>
+          <div class="bonus-copy">
+            Schreiben Sie bei Ihrer Anfrage per WhatsApp oder Formular kurz das Stichwort <strong>„JOURNAL“</strong> dazu: Ich plane Ihnen <strong>eine stille Kaffeehaus-Empfehlung</strong> und den besten Aussichtspunkt für die Blaue Stunde gratis in Ihre Route ein. <em>(Gilt auch für den freien Termin am 3. Januar.)</em>
+          </div>
+        </div>
+
+        <h2>Für wen ist welche Führung am besten geeignet?</h2>
+        <ul class="clean-list">
+          <li><strong>Kleine Gruppen &amp; Freunde (3–6 Personen):</strong> Die ideale <strong>2-Stunden-Privatführung für 220–250 €</strong> — kompakt, warm, voller Geschichten und direkt rund um den Weihnachtsmarkt.</li>
+          <li><strong>Paare mit mehr Zeit:</strong> Statt einer kurzen Hetz-Route empfehle ich eine <strong>entspannte Tagestour</strong> durch Altstadt, Josefov, Karlsbrücke und Prager Burg inkl. Kaffeehaus-Pause.</li>
+          <li><strong>Anspruchsvolle Gäste &amp; VIP:</strong> Individuelle Wunschroute, Kunst, Architektur oder jüdische Geschichte <strong>ab 250 € / Stunde</strong>.</li>
+          <li><strong>Kurzentschlossene (2.–6. Januar):</strong> Am <strong>3. Januar</strong> habe ich aktuell noch einen freien Slot — bei mehr als 5 Anfragen arbeite ich zusätzlich mit geprüften deutschsprachigen Kolleginnen zusammen.</li>
+        </ul>
+
+        <!-- Signature Bordered Authority Promo Box -->
+        <div class="promo-box">
+          <div class="promo-seal-zone">
+            <div class="seal-ring">
+              <small>Certified</small>
+              <strong>PRAGUE</strong>
+              <small>Est. 1986</small>
+            </div>
+          </div>
+          <div>
+            <div class="promo-title">Privatführung mit Ing. Zuzana Manová</div>
+            <p class="promo-body">Vierzig Jahre Prag, fließendes Deutsch und offizielle Akkreditierung des Jüdischen Museums — direkt und persönlich gebucht, ohne Vermittler oder anonyme Buchungsportale.</p>
+            <div class="promo-price"><strong>2 Std. Privatgruppe:</strong> ab 220–250 € &nbsp;·&nbsp; <strong>VIP:</strong> ab 250 €/Std. &nbsp;·&nbsp; <strong>3. Jan. frei</strong></div>
+            <a href="#" class="btn-promo">Wunschtermin anfragen →</a>
+          </div>
+        </div>
+
+        <!-- Iconic Bottom Logistical Tips & Tricks Box -->
+        <section class="logistics-box">
+          <h3>Planen Sie Ihre Prag-Reise: Logistische Tipps &amp; Tricks</h3>
+          <div class="log-grid">
+            <div class="log-item">
+              <h4>Anreise aus Deutschland</h4>
+              <p>Bequem mit dem EuroCity oder Auto: Dresden ~2 Std., Berlin ~4,5 Std., München ~4,5 Std., Wien ~4 Std.</p>
+            </div>
+            <div class="log-item">
+              <h4>Ruhige Viertel zum Übernachten</h4>
+              <p>Malá Strana (romantisch), Vinohrady (gute Cafés &amp; Preise) oder die ruhigen Seitenstraßen von Josefov.</p>
+            </div>
+            <div class="log-item">
+              <h4>Kaffeehaus &amp; Svařák</h4>
+              <p>Morgens um 9 Uhr die historischen Cafés besuchen; ab 16:30 Uhr zum Glühwein an den Altstädter Ring.</p>
+            </div>
+            <div class="log-item">
+              <h4>Geld &amp; Bezahlung</h4>
+              <p>Fast überall geht Karte — für kleine Marktstände lohnt sich etwas Bargeld in CZK (nicht am Flughafen wechseln!).</p>
+            </div>
+            <div class="log-full">
+              <div>
+                <h4 style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--burgundy);margin-bottom:3px;">Private Stadtführung (direkt buchen)</h4>
+                <p style="font-size:13.5px;margin:0;color:var(--body);">Ohne Plattform-Provision direkt bei <a href="#">zuzapragtour.de</a> oder per WhatsApp: <strong style="white-space:nowrap;">+420 721 231 933</strong></p>
+              </div>
+              <a href="#" class="btn-promo" style="white-space:nowrap;">Kontakt &amp; Termin →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR (Exact Nomadic Matt Conversion Sidebar!) -->
+    <aside class="sidebar">
+      <!-- 1. Personal Authority + Free PDF Lead Magnet -->
+      <div class="lead-box">
+        <div class="lead-headline">Prag ohne Massen<br><em>erleben?</em></div>
+        <div class="lead-photo">
+          <img src="../assets/journal-featured-cafe.jpg" alt="Zuzanas Notizbuch im Prager Kaffeehaus">
+          <div class="lead-photo-tag">Zuzana Manová · Zertifiziert seit 1986</div>
+        </div>
+        <p><strong>Hallo! Ich bin Zuzana.</strong> Seit über vierzig Jahren zeige ich deutschsprachigen Gästen meine Heimatstadt — ruhig, persönlich und ohne Touristenfallen.</p>
+        <p><strong>Holen Sie sich meinen kostenlosen Insider-Guide als PDF:</strong></p>
+        <ul class="lead-bullets">
+          <li>10 ruhige Orte abseits der Hauptrouten</li>
+          <li>Meine 5 liebsten historischen Kaffeehäuser</li>
+          <li>Beste Uhrzeiten für Karlsbrücke &amp; Burg</li>
+          <li>Checkliste: Prag im Januar &amp; Februar</li>
+        </ul>
+        <form class="lead-form" onsubmit="return false;">
+          <input type="text" placeholder="Ihr Vorname">
+          <input type="email" placeholder="Ihre E-Mail-Adresse">
+          <button type="submit">Gratis Guide senden →</button>
+        </form>
+        <div class="lead-privacy">Kein Spam · 4× jährlich ruhige Prag-Tipps</div>
+      </div>
+
+      <!-- 2. Direct Quick-Booking Card (for high-intent visitors) -->
+      <div class="quick-book">
+        <div class="qb-tag">◆ Direkt buchen · 2.–6. Januar</div>
+        <h3>Privatführung <em>anfragen</em></h3>
+        <div class="qb-row"><span>2 Std. Privatgruppe</span><strong>ab 220–250 €</strong></div>
+        <div class="qb-row"><span>VIP / Wunschroute</span><strong>ab 250 € / Std.</strong></div>
+        <div class="qb-row"><span>Paare (Empfehlung)</span><strong>Tagestour</strong></div>
+        <div class="qb-row"><span>Freier Slot</span><strong>3. Jan. noch frei</strong></div>
+        <a href="#" class="qb-btn">Wunschtermin sichern →</a>
+        <div class="qb-wa">WhatsApp: +420 721 231 933</div>
+      </div>
+
+      <!-- 3. Compact Category Index -->
+      <div class="cat-box">
+        <h4>Rubriken im Journal</h4>
+        <div class="cat-cols">
+          <span>Insider-Tipps</span><span>Winter in Prag</span>
+          <span>Jüdisches Prag</span><span>Kaffeehäuser</span>
+          <span>Altstadt &amp; Burg</span><span>Tagestouren</span>
+          <span>Kulinarik</span><span>Praktische Tipps</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="mini">
+    <span><strong>ZuzaPragTour</strong> Certified Prague Guide est. 1986 · Ing. Zuzana Manová</span>
+    <span>Conversion-Pattern inspiriert von redaktionellen Autoritäts-Blogs · 100 % ZuzaPragTour Visual Identity</span>
+  </footer>
+</body>
+</html>
