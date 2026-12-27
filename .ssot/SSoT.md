@@ -174,7 +174,7 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - All rules are in `src/styles/home-wide.css`, plain CSS, so the look is there from the first paint. They are scoped by `.home-premium-root`, which only `Home.tsx` has. The classes `hw-*`, `kicker`, `ulink`, `site-btn`, `stat` and `shell` in the markup are hooks for this file. They look unused in the components, don't delete them.
 - `--u` is 1.25px in a 2000px window and 2.4px in a 3840px one. It also follows the height, so a low wide window doesn't get huge letters. Headlines and photos use it. The rem grows more slowly (18 to 27px), so text, gaps and icons follow on their own. `--edge` is the one margin for header, sections and footer.
 - **Sizes in px don't grow with the rem.** The review button in the footer therefore has its own rule in the file. Check every new shared part on `/` at 3840×2160. Without such a display, load the page in an iframe of that size, scaled down.
-- Values that look arbitrary but aren't: the stage photo stays 36vw wide and the list at least 51rem (see §10), the quote is `max(116vh, 52vw)` high so that its text stays in the sky above the statues in very wide windows.
+- Values that look arbitrary but aren't: the stage photo starts at 36vw (see §10), the quote is `max(116vh, 52vw)` high so that its text stays in the sky above the statues in very wide windows.
 - The guest quotes come one after another like titles in a film (130vh of scroll). Windows lower than 580px and reduced motion keep three columns.
 - **Photos that are too small for 4K:** the portrait is only 900px wide and gets drawn about 1600px wide, the guest photos are 1600px and the largest is drawn 1920px wide. Larger originals would help; ask the owner.
 
@@ -195,15 +195,19 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - `HomeTours.tsx` keeps both panels during hydration to match the static export without flicker (CSS hides the inactive one and `loading="lazy"` skips its images), then unmounts the inactive panel after mount. Gui's local switch (`gui:variation:touren`, including `original`) still overrides locally.
 - Events: `AbToursTracker.tsx` + `Contact.tsx` send anonymous counts (`visitor`, `view`, `tour_home`, `tour`, `form`, `email`, `call`, `whatsapp`, `enquiry`) to `POST /api/ab-tours-event` → Netlify Blobs store **`ab-tours`** (separate from the finished mobile test store `ab-home`). Read results via `GET /api/ab-tours-results` with header `x-ab-key: STATS_KEY` (the admin doesn't show this test yet, §7). Existing `site-stats` (`analytics.ts` → `track.mjs`) also tags visits with `v: a|b` from 2026-12-26 forward (keep that date boundary separate from the older mobile test). Disclosed in `PrivacyPage.tsx` (DE/EN).
 - To stop the test: `ENABLED = false` in `src/config/abTours.ts` (everyone gets `b`). To clean up: ship the winner, remove the loser, `ab-tours*`, `abTours.ts`, `AbToursTracker.tsx` and the passage in `PrivacyPage.tsx`. `visitor` counts page loads since the window is gone, not browsers.
-- `leporello`: a fold-out strip of photos unfolds as it comes into view, then the scroll opens one panel after another. `buehne`: a ticket glides down the list of tours and the photo changes from below.
+- `leporello`: a fold-out strip of photos unfolds as it comes into view, then the scroll opens one panel after another. `buehne` (redone 2026-12-27): on the left the six names on hairlines, each with the length of the tour. The open name turns into gold script, its line turns gold and an arrow replaces the length. On the photo a ticket with places, length, meeting point (`MEET` in `Buehne.tsx`, keep it in line with `tour.*.meetingPoint`) and the stub. List and ticket stand on one bottom line (`--foot`), `--col` is the width of the list. The whole photo is a link to the open tour (`.stage-view`, owner's wish), so a tour picked with the mouse stays open until the page scrolls. The owner turned down a ticket gliding over a list with places and lengths in every row (too big, and still not liked when smaller) and then bare names with a gliding gold line (not tuned enough).
+- **The mouse on the photo has to feel like choosing (owner's wish, 2026-12-27).** `scrollStory.ts` sets `data-held="photo"` or `"ticket"` on `.stage-pin` and the mouse position (`--mx`, `--my`, `--nx`, `--ny`), `home-tours.css` does the rest: a light follows the mouse, the other names step back, the photo comes closer, the ticket rises and its stub starts to tear, further over the ticket and most of all under a click. It ends when the mouse leaves or the page scrolls. With reduced motion nothing moves, only the light, the names and the arrow on the stub change.
+- `useScrollStory(count, { photoAside: true })` keeps the picked tour while the mouse heads for the photo (why: §10). The Leporello doesn't use it, there the way to the right leads to other tours.
 - `scrollStory.ts` drives both. The section is sticky and 100vh + 5.7 × 36vh long (the 36vh step is never below 240px or above 400px). It reads the native scroll, which Lenis moves, so it needs no access to the Lenis instance. It writes `--pos`, `--o0…--o5` and `--in`; CSS does the rest. When the scroll stops between two tours the nearer one opens; the page itself is never snapped. Mouse and keyboard take over until the next scroll; the mouse only after 16px, so a shaky hand changes nothing.
 - Windows lower than 560px and reduced motion get an ordinary section with mouse and keyboard only.
 - An `overflow: hidden` or `auto` parent would break the sticky section; use `overflow: clip`.
 - All use the short names and places of the mobile cards; the rest of the SEO title is `sr-only` in the H3. Keep `id="tours"`: links and statistics use it.
 - Weak points of the original: SEO titles on three lines, small thin text, photos of 502–747 px, no visible button.
 - `havel-tour.jpg` is only 747 px wide. The new versions use the CC0 photo of the National Museum at night, where the Havel tour starts. Mobile, `/tours` and the tour page still have the old one.
-- `prague-castle-best.jpg` shows scaffolding on the cathedral, right of the tower. The stage crops it out where the window allows.
+- `prague-castle-best.jpg` shows scaffolding on the cathedral, right of the tower. The stage crops it out where the window allows; in Full HD it stays visible at the right edge.
 - Hover and scroll effects must not change widths or heights: Chrome counts it as layout shift (the first Leporello with `flex-grow` scored about 0.1 per hover). Use transforms and clips.
+
+- **A new page must be opened through Lenis** (`toTop` in `ScrollToTop.tsx`). With `window.scrollTo` alone, a scroll that Lenis was still finishing carried on and the tour page opened near its end.
 
 ### Scroll pauses (live since 2026-12-26)
 - Two homepage sections hold still for a moment while the visitor scrolls on: the desktop reviews (`src/components/HomeReviews.tsx`, `src/styles/home-reviews.css`; 300–400px of scroll, 130vh from 2000px width, windows from 580px height) and the mobile closing section (`home-mobile/MobileClosing.tsx`, rules in `home-mobile.css`; 480–630px of scroll, from 540px height). Meanwhile soft light moves across, thin lines grow and a gleam crosses the stars or the button.
@@ -215,7 +219,7 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - `SeasonLayer` (canvas): a few snowflakes over the first screen of the homepage in winter, drifting golden light over the first screen of every page and in the mobile menu in summer. It scrolls away so nothing moves over long texts. Flakes are slightly blue, because white ones vanished or looked like rings on the cream pages.
 - The first snow (dense, on every page and in the menu) was far too intense for the owner. From two calmer versions they picked "Pár vloček": about a quarter of the flakes, smaller, slower and fainter, on the homepage only. Snow behind the hero text with scroll parallax was the one not picked. Don't add snow to other pages or the menu.
 - `SeasonNote`: mulled wine → `/blog/prag-im-winter`, lager → `/blog/waldstein-garten-prag`. The summer, spring and garden overview articles are still drafts; link `/blog/prag-im-sommer` once it is published. The line is mood, not an offer: drinks are not part of the tours.
-- Photos do not change with the season.
+- Photos do not change with the season, except on the evening stage of the desktop tours (owner's wish, 2026-12-27): castle, old town and private tour have snow photos from Pexels (`WINTER` in `Buehne.tsx`), the other three keep their evening photos. The old town shows the Christmas tree only until 5 January (`isChristmas`), then the snowy bridge tower, cropped above the faces of passers-by. `SeasonLayer` draws its few flakes over the stage photo too, and `SnowCap` lies on the ticket. The Leporello has no winter look, so the two A/B variants differ in that as well.
 - Look at the other season with `?saison=sommer` / `?saison=winter` (lasts for the tab), `?saison=auto` ends it.
 
 ### Consent and privacy
@@ -370,6 +374,13 @@ Started 2026-12-26. Earlier work is in git and in the dated notes of §3 and §4
 
 ## 10. Decisions journal
 
+### 2026-12-27 — Evening stage: list tuned, photo and ticket answer the mouse
+- **Context:** the owner found the left column not tuned and wanted a better feeling of choosing when the mouse goes over the photo and the ticket.
+- **Changes:** names on lines with lengths, gold script for the open one, list and ticket on one line, `data-held`, `photoAside`. The five ornate looks and the Gui set `buehne` are gone.
+- **Outcome:** worked. Checked in the preview from 1000 to 3840px and in headless Chrome at 3840×2160 and 1366×620, with reduced motion, with mouse paths from the list to the ticket, and at 60 frames per second (Apple M5). `tsc --noEmit` passes. No production build, not deployed.
+- **Later that day:** winter look of the stage (see Winter and summer mode). Unsplash, Pixabay and Pexels pages answer scripts with 403; the image files of Pexels load.
+- **Follow-ups:** `prague-hero.jpg` (evening, no scaffolding) could replace the castle photo on the stage from March on; the owner hasn't decided.
+
 Started 2026-12-26. Older decisions, including what was tried and dropped, stand next to the thing they are about in §3 and §4.
 
 ### Worked
@@ -390,6 +401,18 @@ Started 2026-12-26. Older decisions, including what was tried and dropped, stand
 ### Did NOT work
 - **Asking for consent in a window** — removed the same day it went live.
   **Why:** it lay over the text and the main buttons of the first screen until answered, on large displays and phones alike.
+- **AVIF from SVT-AV1 without still-picture mode** — `npm run images` hung forever on two of the four winter photos.
+  **Why:** ffmpeg passes a single frame, but the encoder (4.1) waits as for a video and spins on some pictures at some sizes. `-svtav1-params avif=1` worked every time; one thread (`lp=1`) did not help. After a killed run delete the empty file in `sized/`, otherwise it counts as finished.
+  **Applies to:** `scripts/generate-responsive-images.cjs`.
+  **Date:** 2026-12-27.
+- **Five ornate looks of the evening stage** (lamp with a cone of light, astronomical clock, velvet curtain, Art Nouveau window, postcards) — shown and dropped on the same day, never committed.
+  **Why:** they decorated the section, while the owner's trouble was the untuned list and that nothing answered the mouse on the photo and the ticket.
+  **Applies to:** `Buehne.tsx`, `home-tours.css`.
+  **Date:** 2026-12-27.
+- **Opening a tour after 90 ms over its row, whichever way the mouse goes** — the picked tour changed to its neighbour on the way to the ticket.
+  **Why:** the straight way from a name to the ticket runs through the next row for longer than that. The hover of the Gui preview jumps straight to its target, so only a simulated mouse path in headless Chrome showed it.
+  **Applies to:** `aim` in `scrollStory.ts`.
+  **Date:** 2026-12-27.
   **Applies to:** the former `PrivacyControls.tsx`; now `Statistics.tsx`.
   **Date:** 2026-12-26.
 - **A photo across the whole evening stage on large displays** — the photo is back at 36vw.

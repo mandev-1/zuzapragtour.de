@@ -142,13 +142,22 @@ html[data-ab-tours='a'] .ab-tours-panel[data-ab-panel='b'] { display: none; }
 }
 @media (max-height: 699px) { .lep-note { display: none; } }
 
-/* ── Stage: a ticket glides down the list, the photo behind changes from below ── */
-.stage-pin { isolation: isolate; padding-block: calc(76px + clamp(0.5rem, 2vh, 2rem)) clamp(1rem, 4vh, 3rem); }
+/* ── Stage: the names on the left, the photo of the open tour on the right with its ticket ── */
+.stage-pin {
+  --left: clamp(1.5rem, 5vw, 5rem); /* the line of the logo */
+  --foot: clamp(1.5rem, 7vh, 4.5rem); /* the list and the ticket stand on one line */
+  --col: max(36vw - var(--left) - 1rem, 25rem); /* width of the list */
+  --mx: 68vw; --my: 40vh; --nx: 0; --ny: 0; /* the mouse over the photo, from scrollStory.ts */
+  isolation: isolate;
+  justify-content: flex-end;
+  padding-block: calc(76px + clamp(0.5rem, 2vh, 2rem)) var(--foot);
+}
+.stage-pin .shell { max-width: none; }
+.stage-pin .kicker { font-size: clamp(0.75rem, 0.73vw, 0.875rem); }
 .stage-photo { position: absolute; inset: 0 0 0 36vw; z-index: -1; overflow: hidden; opacity: calc(0.3 + 0.7 * var(--in)); }
 /* The photos fade into the ground where the list begins, at every width. */
 .stage-photo::after {
-  /* End of the list, measured from the left edge of the photo (36vw) */
-  --end: calc(max(0px, (100vw - 1240px) / 2) + clamp(1.5rem, 5vw, 5rem) + 582px - 36vw);
+  --end: max(7rem, var(--left) + 23rem - 36vw); /* end of the names, measured from the left edge of the photo */
   position: absolute;
   inset: 0;
   background: linear-gradient(to right, #1b1112, rgba(27, 17, 18, 0.92) calc(var(--end) * 0.5), rgba(27, 17, 18, 0.79) var(--end), rgba(27, 17, 18, 0.63) calc(var(--end) + 60px), rgba(27, 17, 18, 0.41) calc(var(--end) + 120px), rgba(27, 17, 18, 0.21) calc(var(--end) + 180px), rgba(27, 17, 18, 0.06) calc(var(--end) + 240px), rgba(27, 17, 18, 0) calc(var(--end) + 310px));
@@ -169,33 +178,116 @@ html[data-ab-tours='a'] .ab-tours-panel[data-ab-panel='b'] { display: none; }
   transform: translateY(calc(-83.9% * (1 - var(--r)) - 5.35% * (1 + var(--next))));
   will-change: transform;
 }
-
-.stage-list { --row: clamp(54px, 9.6vh, 90px); --stub: 196px; position: relative; width: min(100% + 1.25rem, 820px); margin: clamp(0.75rem, 2.8vh, 2rem) 0 0 -1.25rem; }
-.stage-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: center; height: var(--row); padding: 0 calc(var(--stub) + 1.5rem) 0 1.25rem; }
-/* Outside the ticket, which lies over the links */
-.stage-row:focus-visible { border-radius: 10px; outline: 3px solid #fdc34d; outline-offset: 3px; }
-.stage-card {
-  --perforation: calc(100% - var(--stub));
+/* The mouse carries a light over the photo: the rest of it goes dark. */
+.stage-light {
   position: absolute;
-  inset: 0 0 auto;
-  height: var(--row);
-  overflow: hidden;
-  border-radius: 8px;
-  background: #f8f2e6;
-  transform: translateY(calc(var(--pos) * var(--row)));
-  pointer-events: none;
-  will-change: transform;
-  -webkit-mask: radial-gradient(circle 8px at var(--perforation) 0, transparent 96%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at var(--perforation) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
-  mask: radial-gradient(circle 8px at var(--perforation) 0, transparent 96%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at var(--perforation) 100%, transparent 96%, #000) bottom / 100% 51% no-repeat;
+  top: -20vmax;
+  left: calc(-36vw - 20vmax);
+  width: 40vmax;
+  height: 40vmax;
+  background: radial-gradient(closest-side, rgba(27, 17, 18, 0) 8%, rgba(27, 17, 18, 0.62) 34%);
+  opacity: 0;
+  transform: translate(var(--mx), var(--my)) scale(7);
+  transition: opacity 0.6s;
 }
-.stage-ink { transform: translateY(calc(var(--pos) * -1 * var(--row))); will-change: transform; }
+.stage-pin[data-held] .stage-light { opacity: 1; }
+
+/* The names stand on lines. The open one turns to gold script, like the last word of the heading, and its line with it. */
+.stage-list { --row: clamp(44px, 6.3vh, 68px); width: var(--col); margin: clamp(1rem, 4.4vh, 3rem) 0 0; padding: 0; list-style: none; }
+.stage-list li { position: relative; }
+.stage-list li::before,
+.stage-list li::after { position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; transform-origin: 0 50%; content: ''; }
+.stage-list li::before { background: linear-gradient(to right, rgba(245, 239, 228, 0.24) 60%, rgba(245, 239, 228, 0.06)); transform: scaleX(clamp(0, var(--in) * 2.2 - var(--i) * 0.2, 1)); }
+.stage-list li::after { height: 2px; background: #fdc34d; transform: scaleX(var(--o)); }
+.stage-row { display: grid; grid-template-columns: 1fr max-content; align-items: center; height: var(--row); }
+.stage-name { display: grid; align-items: baseline; justify-self: start; font-size: clamp(1.6rem, min(2.05vw, 3.55vh), 2.375rem); line-height: 1.1; white-space: nowrap; }
+.stage-name > h3,
+.stage-name::after { grid-area: 1 / 1; }
+.stage-name { --edge-x: calc(114% * var(--o) - 10%); } /* here the script takes over, from left to right */
+.stage-name > h3 { opacity: 0.86; clip-path: inset(-0.3em -10% -0.3em var(--edge-x)); transition: opacity 0.4s; }
+.stage-name::after { color: #fdc34d; font-family: var(--font-italic), 'Cormorant Garamond', Georgia, serif; font-size: 1.16em; font-style: italic; line-height: 1; content: attr(data-name); content: attr(data-name) / ''; clip-path: inset(-0.3em calc(100% - var(--edge-x)) -0.3em -10%); }
+.stage-time,
+.stage-go { grid-area: 1 / 2; justify-self: end; }
+.stage-time { color: rgba(245, 239, 228, 0.75); font-size: 1rem; opacity: calc(1 - 2 * var(--o)); transition: color 0.4s; }
+.stage-go.material-symbols-outlined { color: #fdc34d; font-size: 1.6rem; opacity: calc(2 * var(--o) - 1); transform: translateX(calc(-1.25rem * (1 - var(--o)))); }
+.stage-row:hover h3 { opacity: 1; }
+.stage-pin[data-held] .stage-name > h3 { opacity: 0.5; }
+.stage-pin[data-held] .stage-time { color: rgba(245, 239, 228, 0.5); }
+.stage-row:focus-visible { border-radius: 6px; outline: 3px solid #fdc34d; outline-offset: 2px; }
+
+/* The photo as one link, with the ticket on it */
+.stage-view { position: absolute; inset: 0 0 0 max(36vw, var(--left) + var(--col) + 1.5rem); display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 var(--left) var(--foot) 0; text-decoration: none; }
+.stage-ticket { --stub: 9.5rem; position: relative; display: block; width: min(100%, 36rem); height: 11.5rem; opacity: var(--in); translate: 0 calc(3rem * (1 - var(--in))); }
+.stage-ticket::before { position: absolute; inset: 14px 14px 4px; border-radius: 8px; box-shadow: 0 14px 44px 6px rgba(0, 0, 0, 0.5); content: ''; }
+/* Card and stub meet in a perforation: half a hole on each side, a bigger notch at both ends. */
+.stage-card,
+.stage-stub { -webkit-mask-composite: source-in; mask-composite: intersect; }
+.stage-card {
+  position: absolute;
+  inset: 0 var(--stub) 0 0;
+  overflow: hidden;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(100deg, #fdf9f0, #f5ecda);
+  -webkit-mask-image: radial-gradient(circle 10px at 100% 0, transparent 96%, #000), radial-gradient(circle 10px at 100% 100%, transparent 96%, #000), radial-gradient(circle 2.5px at 100% 50%, transparent 88%, #000);
+  mask-image: radial-gradient(circle 10px at 100% 0, transparent 96%, #000), radial-gradient(circle 10px at 100% 100%, transparent 96%, #000), radial-gradient(circle 2.5px at 100% 50%, transparent 88%, #000);
+  -webkit-mask-size: 100% 100%, 100% 100%, 100% 9.2px;
+  mask-size: 100% 100%, 100% 100%, 100% 9.2px;
+}
+/* Winter: snow lies on the ticket */
+.stage-snowcap { position: absolute; top: -12px; left: -4px; width: calc(100% - var(--stub) - 2px); height: 26px; filter: drop-shadow(0 2px 2px rgba(60, 40, 30, 0.28)); }
+/* Printed frame */
+.stage-card::after { position: absolute; inset: 7px 14px 7px 7px; border: 1px solid rgba(107, 31, 42, 0.28); border-radius: 3px; content: ''; }
+/* The print of all tours, one below the other: it runs through the ticket with the scroll. */
+.stage-ink { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 2rem 0 1.6rem; font-size: 1rem; line-height: 1.4; transform: translateY(calc(100% * (var(--i) - var(--pos)))); will-change: transform; }
+.stage-title { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.01em; }
+.stage-places { margin-top: 0.25rem; }
+.stage-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1.75rem; margin-top: 0.75rem; }
+.stage-facts b { display: block; font-size: 0.875rem; font-weight: 600; color: #6b1f2a; }
 .stage-stub {
   position: absolute;
   inset: 0 0 0 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.7rem;
   width: var(--stub);
+  font-size: 1.0625rem;
+  background: linear-gradient(100deg, #7a2431, #5b1722);
+  transform-origin: 0 100%;
+  -webkit-mask-image: radial-gradient(circle 10px at 0 0, transparent 96%, #000), radial-gradient(circle 10px at 0 100%, transparent 96%, #000), radial-gradient(circle 2.5px at 0 50%, transparent 88%, #000), radial-gradient(circle 4px at 100% 50%, transparent 92%, #000);
+  mask-image: radial-gradient(circle 10px at 0 0, transparent 96%, #000), radial-gradient(circle 10px at 0 100%, transparent 96%, #000), radial-gradient(circle 2.5px at 0 50%, transparent 88%, #000), radial-gradient(circle 4px at 100% 50%, transparent 92%, #000);
+  -webkit-mask-size: 100% 100%, 100% 100%, 100% 9.2px, 100% 12px;
+  mask-size: 100% 100%, 100% 100%, 100% 9.2px, 100% 12px;
 }
-.stage-stub::before { position: absolute; inset: 12px auto 12px -1px; border-left: 2px dotted rgba(248, 242, 230, 0.7); content: ''; }
+.stage-stub .material-symbols-outlined { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(253, 195, 77, 0.7); border-radius: 50%; color: #fdc34d; transition: background-color 0.35s, color 0.35s; }
+.stage-pin[data-held] .stage-stub .material-symbols-outlined { background: #fdc34d; color: #5b1722; }
+@media (max-width: 1199px) {
+  .stage-ticket { --stub: 7.5rem; }
+  .stage-facts > :last-child { display: none; }
+  .stage-stub { font-size: 1rem; }
+}
+/* Beside a narrow photo only the names; the length is on the ticket. */
+@media (max-width: 1099px) {
+  .stage-pin { --col: 22rem; }
+  .stage-time { display: none; }
+}
+/* The mouse on the photo picks the tour up: the photo comes closer, the ticket rises towards the
+   mouse and starts to tear, the other names step back. On the ticket it tears further, most of all under a click. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage-light { transition: opacity 0.6s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+  .stage-shot img { transition: scale 1.4s cubic-bezier(0.16, 1, 0.3, 1), translate 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+  .stage-ticket,
+  .stage-stub { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .stage-list li::after { transition: scale 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .stage-go.material-symbols-outlined { transition: translate 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .stage-pin[data-held] .stage-shot img { scale: 1.045; translate: calc(var(--nx) * -0.9%) calc(var(--ny) * -0.9%); }
+  .stage-pin[data-held] .stage-ticket { transform: translate(calc(var(--nx) * 8px), calc(var(--ny) * 6px - 14px)); }
+  .stage-pin[data-held] .stage-stub { transform: translateX(8px) rotate(2.4deg); }
+  .stage-pin[data-held='ticket'] .stage-ticket { transform: translate(calc(var(--nx) * 8px), calc(var(--ny) * 6px - 14px)) scale(1.03); }
+  .stage-pin[data-held='ticket'] .stage-stub { transform: translate(14px, 3px) rotate(5.5deg); }
+  .stage-pin[data-held] .stage-list li::after { scale: 1.12 1; }
+  .stage-pin[data-held] .stage-go { translate: 1.5rem 0; }
+  .stage-pin .stage-view:active .stage-ticket { transform: scale(0.99); transition-duration: 0.12s; }
+  .stage-pin .stage-view:active .stage-stub { transform: translate(26px, 12px) rotate(11deg); transition-duration: 0.12s; }
+}

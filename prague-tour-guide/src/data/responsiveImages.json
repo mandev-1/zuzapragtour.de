@@ -201,6 +201,54 @@
     "w": 1800,
     "h": 2400
   },
+  "/images/prague-castle-st-vitus-snow-portrait-pexels-original-name__pexels-photo-30907355.jpg": {
+    "base": "/images/sized/prague-castle-st-vitus-snow-portrait-pexels-original-name__pexels-photo-30907355",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600,
+      2560
+    ],
+    "w": 2560,
+    "h": 3413
+  },
+  "/images/old-town-square-astronomical-clock-christmas-tree-snow-pexels-original-name__pexels-photo-19099383.jpg": {
+    "base": "/images/sized/old-town-square-astronomical-clock-christmas-tree-snow-pexels-original-name__pexels-photo-19099383",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600,
+      2560
+    ],
+    "w": 2560,
+    "h": 1709
+  },
+  "/images/charles-bridge-statue-castle-snow-pexels-original-name__pexels-photo-15020781.jpg": {
+    "base": "/images/sized/charles-bridge-statue-castle-snow-pexels-original-name__pexels-photo-15020781",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600,
+      2560
+    ],
+    "w": 2560,
+    "h": 1709
+  },
+  "/images/old-town-bridge-tower-snow-cropped-pexels-original-name__pexels-photo-18634907.jpg": {
+    "base": "/images/sized/old-town-bridge-tower-snow-cropped-pexels-original-name__pexels-photo-18634907",
+    "widths": [
+      480,
+      780,
+      1080,
+      1600,
+      2560
+    ],
+    "w": 2560,
+    "h": 2330
+  },
   "/images/charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg": {
     "base": "/images/sized/charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920",
     "widths": [

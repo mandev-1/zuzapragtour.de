@@ -48,7 +48,7 @@ export function TourName({ tour, className = '' }: { tour: HomeTourItem; classNa
 /** Its size follows the height of the window too: the pinned section has to fit into it. */
 export function Heading({ de, dark, oneLine }: { de: boolean; dark?: boolean; oneLine?: boolean }) {
   const em = `font-italic italic ${dark ? 'text-gold-lamp' : 'text-burgundy'}`;
-  const size = oneLine ? 'whitespace-nowrap text-[clamp(1.85rem,min(3.3vw,5.8vh),3.1rem)]' : 'text-[clamp(2.1rem,min(4.2vw,6.9vh),3.75rem)]';
+  const size = oneLine ? 'whitespace-nowrap text-[clamp(1.85rem,min(3.3vw,5.8vh),3.1rem)]' : 'text-[clamp(2.1rem,min(4vw,7.2vh),4.75rem)]';
   const br = oneLine ? ' ' : <br />;
   return (
     <div>

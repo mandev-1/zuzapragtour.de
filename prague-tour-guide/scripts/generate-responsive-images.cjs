@@ -27,7 +27,7 @@ const IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const OUT_DIR = path.join(IMAGES_DIR, 'sized');
 const MANIFEST = path.join(ROOT, 'src', 'data', 'responsiveImages.json');
 
-const AVIF_CRF = 32;
+const AVIF_CRF = 32; // with avif=1 (still picture): without it SVT-AV1 4.1 hung forever on some photos
 const WEBP_QUALITY = 75;
 const DEFAULT_WIDTHS = [320, 640, 960, 1280];
 // Photos that fill much of the screen on displays from 1600px up.
@@ -57,6 +57,11 @@ const IMAGES = [
   { file: 'photo-guests-mala-strana.jpeg', widths: [480, 780, 1080] },
   // Desktop tours section (src/components/home-tours)
   { file: 'national-museum-prague-night-portrait-wikimedia-original-name__2026-National-Museum-Prague.jpg', widths: [480, 780, 1080, 1600, 1800] },
+  // The same section in winter (Buehne.tsx)
+  { file: 'prague-castle-st-vitus-snow-portrait-pexels-original-name__pexels-photo-30907355.jpg', widths: [480, 780, 1080, 1600, 2560] },
+  { file: 'old-town-square-astronomical-clock-christmas-tree-snow-pexels-original-name__pexels-photo-19099383.jpg', widths: [480, 780, 1080, 1600, 2560] },
+  { file: 'charles-bridge-statue-castle-snow-pexels-original-name__pexels-photo-15020781.jpg', widths: [480, 780, 1080, 1600, 2560] },
+  { file: 'old-town-bridge-tower-snow-cropped-pexels-original-name__pexels-photo-18634907.jpg', widths: [480, 780, 1080, 1600, 2560] },
   // Full-bleed quote band (HomeManifesto)
   { file: 'charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg', widths: [640, 960, 1280, 1920] },
   // Full-bleed CTA / enquiry background (under a dark overlay)
@@ -129,7 +134,7 @@ for (const { file, widths = DEFAULT_WIDTHS } of IMAGES) {
     const base = path.join(OUT_DIR, `${name}-${width}`);
     if (force || !fs.existsSync(`${base}.avif`)) {
       execSync(
-        `ffmpeg -loglevel error -y -i "${src}" -vf "scale=${width - (width % 2)}:-2:flags=lanczos,format=yuv420p" -frames:v 1 -c:v libsvtav1 -crf ${AVIF_CRF} -preset 4 "${base}.avif"`,
+        `ffmpeg -loglevel error -y -i "${src}" -vf "scale=${width - (width % 2)}:-2:flags=lanczos,format=yuv420p" -frames:v 1 -c:v libsvtav1 -crf ${AVIF_CRF} -preset 4 -svtav1-params avif=1 "${base}.avif"`,
         { stdio: 'ignore' }
       );
       created++;

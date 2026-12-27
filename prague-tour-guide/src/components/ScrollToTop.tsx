@@ -4,6 +4,14 @@ import { useEffect, Suspense } from 'react';
 import Lenis from 'lenis';
 import { usePathname, useSearchParams } from 'next/navigation';
 
+let lenis: Lenis | null = null;
+
+/** To the top at once. Lenis has to know, or a scroll it is still finishing would carry on over the new page. */
+const toTop = () => {
+  lenis?.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+};
+
 const ScrollToTopInner: React.FC = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -11,11 +19,11 @@ const ScrollToTopInner: React.FC = () => {
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      toTop();
       return;
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    toTop();
 
     const id = hash.replace(/^#/, '');
     const tryScroll = () => {
@@ -43,14 +51,18 @@ const ScrollToTopInner: React.FC = () => {
 
 const ScrollToTop: React.FC = () => {
   useEffect(() => {
-    const lenis = new Lenis({
+    const smooth = new Lenis({
       autoRaf: true,
       autoToggle: true,
       allowNestedScroll: true,
       stopInertiaOnNavigate: true,
       respectReducedMotion: true,
     });
-    return () => lenis.destroy();
+    lenis = smooth;
+    return () => {
+      smooth.destroy();
+      lenis = null;
+    };
   }, []);
 
   return (

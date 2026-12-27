@@ -72,10 +72,11 @@
   .home-premium-root .stage-stub .material-symbols-outlined { font-size: 1.25rem; }
 
   /* ── Tours as evening stage ── */
-  .home-premium-root .stage-pin { --list: max(51rem, 40vw); padding-block: calc(var(--head) + 1rem) 1.5rem; }
-  .home-premium-root .stage-photo::after { --end: calc(var(--edge) - 1.25rem + var(--list) - 36vw); } /* end of the list, from the left edge of the photo */
-  .home-premium-root .stage-list { --row: min(calc(82 * var(--u)), 9.4vh); --stub: 12.5rem; width: var(--list); margin-top: 1.75rem; }
-  .home-premium-root .stage-row .font-display { font-size: min(calc(30 * var(--u)), 3.6vh); } /* the longest name stays on one line */
+  .home-premium-root .stage-pin { --left: var(--edge); --foot: calc(56 * var(--u)); padding-top: calc(var(--head) + 1rem); }
+  .home-premium-root .stage-pin h2 { font-size: min(calc(62 * var(--u)), 7.2vh); }
+  .home-premium-root .stage-photo::after { --end: 7rem; }
+  .home-premium-root .stage-list { --row: min(calc(58 * var(--u)), 6.9vh); }
+  .home-premium-root .stage-name { font-size: min(calc(32 * var(--u)), 3.8vh); }
 
   /* ── Season note ── */
   .home-premium-root .hw-season { padding-block: calc(24 * var(--u)) calc(112 * var(--u)); }

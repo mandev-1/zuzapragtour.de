@@ -17,7 +17,8 @@ Jen shrnutí. Platí vždy znění na odkazu ke dni stažení, proto zapisujeme 
 
 - **Pixabay**: [Pixabay Content License](https://pixabay.com/service/license-summary/). Zdarma i komerčně, kredit není nutný, úpravy jsou v pořádku. Nesmí se: prodávat neupravené kopie, nabízet fotky na jiných fotobankách, ukazovat rozpoznatelné lidi v negativním světle, používat značky a loga matoucím způsobem.
 - **Unsplash**: [Unsplash License](https://unsplash.com/license). Zdarma i komerčně, kredit není nutný. Nesmí se: prodávat neupravené kopie, skládat z fotek podobnou nebo konkurenční službu. Placené **Unsplash+** má vlastní licenci, zapsat zvlášť.
-- **Lidé na fotkách**: Pixabay ani Unsplash nemají jejich souhlas. Nevydávat je za naše hosty nebo reference.
+- **Pexels**: [Pexels License](https://www.pexels.com/license/). Zdarma i komerčně, kredit není nutný, úpravy jsou v pořádku. Nesmí se: prodávat neupravené kopie, ukazovat rozpoznatelné lidi v negativním světle.
+- **Lidé na fotkách**: Pixabay, Pexels ani Unsplash nemají jejich souhlas. Nevydávat je za naše hosty nebo reference.
 
 ## Legenda
 
@@ -92,6 +93,7 @@ Jen shrnutí. Platí vždy znění na odkazu ke dni stažení, proto zapisujeme 
 | `charles-bridge-night-empty-lesser-town-towers-pixabay-original-name__luboshouska-prague-1168302_1920.jpg` | 2026-10-09 | Pixabay | luboshouska | [pixabay 1168302](https://pixabay.com/photos/prague-1168302/) | Pixabay Content License | – | Prázdný most v noci, siluety soch, osvětlené Malostranské mostecké věže. |
 | `charles-bridge-prague-castle-portrait-solo.jpg` | ≤ 2026-07-01 | Unsplash | Zichao Zhang | [unsplash H0VE2QWRKl8](https://unsplash.com/photos/a-person-standing-on-a-bridge-over-water-with-buildings-in-the-background-H0VE2QWRKl8) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
 | `charles-bridge-pretty-picture.jpg` | ≤ 2026-04-16 | Unsplash | Martin Krchnacek | [unsplash OyoaCpMCR0U](https://unsplash.com/photos/gray-concrete-bridge-near-buildings-OyoaCpMCR0U) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
+| `charles-bridge-statue-castle-snow-pexels-original-name__pexels-photo-15020781.jpg` | 2026-12-27 | Pexels | Helena Jankovičová Kováčová | [pexels 15020781](https://www.pexels.com/photo/people-walking-on-the-charles-bridge-in-prague-czech-republic-in-winter-15020781/) | Pexels License | – | Zimní scéna s prohlídkami. |
 | `charles-bridge-statue.jpg` | ≤ 2026-07-01 | ? | ? | ? | ? | ? |  |
 | `charles-bridge-wedding-couple-tower-arch-pixabay-original-name__4262159-prague-4265381_1920.jpg` | 2026-10-09 | Pixabay | 4262159 | [pixabay 4265381](https://pixabay.com/photos/prague-4265381/) | Pixabay Content License | – | Svatební pár na zídce mostu pod obloukem mostecké věže, za ním Malá Strana a kupole sv. Mikuláše, slunečno. Rozpoznatelní lidé: nevydávat za naše hosty. |
 | `couple-watching-vltava-prague-castle-cloudy-pixabay-original-name__tomasha73-bench-7227972_1920.jpg` | 2026-10-04 | Pixabay | tomasha73 | [pixabay 7227972](https://pixabay.com/photos/bench-7227972/) | Pixabay Content License | – |  |
@@ -100,6 +102,9 @@ Jen shrnutí. Platí vždy znění na odkazu ke dni stažení, proto zapisujeme 
 | `guest-photo-food.jpeg` | ≤ 2026-04-25 | hosté | ? | ? | svolení hostů | – | Ověřit souhlas s použitím na webu (i od lidí na fotce). |
 | `guest-photo-night.jpeg` | ≤ 2026-04-25 | hosté | ? | ? | svolení hostů | – | Ověřit souhlas s použitím na webu (i od lidí na fotce). |
 | `guest-photo-tourguide.jpg` | ≤ 2026-04-25 | hosté | ? | ? | svolení hostů | – | Ověřit souhlas s použitím na webu (i od lidí na fotce). |
+| `old-town-bridge-tower-snow-cropped-pexels-original-name__pexels-photo-18634907.jpg` | 2026-12-27 | Pexels | Helena Jankovičová Kováčová (ověřit) | [pexels 18634907](https://www.pexels.com/photo/people-near-old-town-bridge-tower-in-prague-18634907/) | Pexels License | – | Zimní scéna s prohlídkami. Oříznuto: dole byli poznat lidé. |
+| `old-town-square-astronomical-clock-christmas-tree-snow-pexels-original-name__pexels-photo-19099383.jpg` | 2026-12-27 | Pexels | Helena Jankovičová Kováčová | [pexels 19099383](https://www.pexels.com/photo/christmas-tree-in-the-prague-old-town-czech-republic-19099383/) | Pexels License | – | Zimní scéna s prohlídkami, jen do Tří králů. |
+| `prague-castle-st-vitus-snow-portrait-pexels-original-name__pexels-photo-30907355.jpg` | 2026-12-27 | Pexels | Eduardo Ortiz | [pexels 30907355](https://www.pexels.com/photo/snowy-winter-scene-at-st-vitus-cathedral-prague-30907355/) | Pexels License | – | Zimní scéna s prohlídkami. |
 | `share-zuzana-prag.jpg` | 2026-12-26 | vlastní koláž | Emma Corti (most) + hosté (Zuzana) | složeno z `charles-bridge-hero-1600.jpg` a `guest-photo-tourguide.jpg` | Unsplash License + svolení hostů | – | Náhled odkazu (WhatsApp, Facebook). Předloha: `design/share-card/share-card.html`. |
 | `guest-tourguide.jpg` | ≤ 2026-04-25 | hosté | ? | ? | svolení hostů | – | Ověřit souhlas s použitím na webu (i od lidí na fotce). |
 | `havel-tour.jpg` | ≤ 2026-04-12 | ? | ? | ? | ? | ? |  |
