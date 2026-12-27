@@ -19,7 +19,7 @@ const BlogPromo: React.FC = () => {
   const isHidden =
     ['/', '/blog', '/privacy', '/terms', '/impressum'].includes(pathname) ||
     pathname === `/blog/${PROMO_SLUG}` ||
-    (pathname ?? '').startsWith('/bewerten') ||
+    (pathname ?? '').startsWith('/bewert') || // /bewerten and /bewertungen
     // Landing pages: their mobile contact bar sits where the promo would.
     (pathname ?? '').startsWith('/prag/') ||
     // Sales pages: the promo led readers away from tours and the form.

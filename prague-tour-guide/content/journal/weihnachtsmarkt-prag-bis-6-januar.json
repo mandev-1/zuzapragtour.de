@@ -1,0 +1,157 @@
+{
+  "slug": "weihnachtsmarkt-prag-bis-6-januar",
+  "languages": ["de"],
+  "status": "published",
+  "layout": "v2",
+  "date": "2026-12-27",
+  "dateDisplay": { "de": "27. Dezember 2026" },
+  "datePrefix": true,
+  "category": "Prag erleben",
+  "kicker": { "de": "Insider-Tipp · 2.–6. Januar" },
+  "readTime": { "de": "6 Min." },
+  "hero": "/images/prague-weihnachtsmarkt-januar-ai.jpg",
+  "heroLook": { "pos": "center 48%", "maxH": 590 },
+  "heroAlt": { "de": "Beleuchteter Weihnachtsbaum und Holzhütten auf dem ruhigen Altstädter Ring vor der Teynkirche Anfang Januar" },
+  "heroCap": { "de": "Altstädter Ring (Staroměstské náměstí) in der Blauen Stunde Anfang Januar — festliche Lichter ohne Silvester-Gedränge." },
+  "ogImage": "/images/prague-weihnachtsmarkt-januar-ai.jpg",
+  "title": { "de": "Prag zwischen den Jahren: Warum der Weihnachtsmarkt bis <em>6. Januar</em> leuchtet" },
+  "excerpt": { "de": "In Deutschland ist Weihnachten am 25. Dezember vorbei. In Prag leuchtet der Altstädter Ring bis zum 6. Januar — entspannt, günstig und ohne Massen." },
+  "dek": { "de": "Sobald die Silvester-Gäste abgereist sind, beginnt in Prag die schönste Winterwoche: großer Christbaum, geöffnete Holzhütten, niedrigere Hotelpreise und viel Ruhe für eine private Stadtführung auf Deutsch." },
+  "seoTitle": { "de": "Weihnachtsmarkt Prag bis 6. Januar: Insider-Tipps (2.–6. Jan.)" },
+  "seoDescription": { "de": "Der Prager Weihnachtsmarkt am Altstädter Ring bleibt bis 6. Januar geöffnet. Ruhige Insider-Tipps, Hotelpreise und private Stadtführung auf Deutsch ab 220–250 €." },
+  "tags": { "de": ["Weihnachtsmarkt Prag", "Prag im Januar", "Altstädter Ring", "Private Stadtführung Prag", "Insider-Tipp Prag"] },
+  "author": "Ing. Zuzana Manová",
+  "floatingCta": true,
+  "blocks": [
+    {
+      "t": "p",
+      "lead": true,
+      "html": { "de": "In Deutschland ist die Sache jedes Jahr eindeutig: Am 25. Dezember klingt der Advent aus, spätestens zwischen den Jahren werden die Märkte abgebaut, und vielerorts steht der Baum schon vor Silvester an der Straße. In Prag ticken die Uhren anders — der große Weihnachtsmarkt auf dem Altstädter Ring leuchtet traditionell bis zum <strong>6. Januar</strong>. Sobald die großen Silvester-Gruppen abgereist sind, erleben Sie die Stadt bei einer <a href=\"/tours/altstadt-juedisches-viertel\">privaten Stadtführung auf Deutsch</a> fast für sich allein." }
+    },
+    {
+      "t": "h2",
+      "id": "was-ist-offen",
+      "section": true,
+      "html": { "de": "Was zwischen dem 2. und 6. Januar wirklich geöffnet ist" }
+    },
+    {
+      "t": "p",
+      "html": { "de": "Keine Sorge vor geschlossenen Türen: Die erste Januarwoche fühlt sich in Prag wie eine ruhige, festliche Verlängerung der Feiertage an:" }
+    },
+    {
+      "t": "list",
+      "items": [
+        { "de": "<strong>Altstädter Ring (Staroměstské náměstí):</strong> Der große Weihnachtsbaum vor der Teynkirche und die Holzhütten sind bis einschließlich 6. Januar geöffnet (abends meist bis 22:00 Uhr)." },
+        { "de": "<strong>Jüdisches Viertel (Josefov) &amp; Prager Burg:</strong> Synagogen, Alter Jüdischer Friedhof und Burganlage sind regulär geöffnet (samstags im Jüdischen Viertel geschlossen)." },
+        { "de": "<strong>Kaffeehäuser &amp; böhmische Gasthäuser:</strong> Keine langen Warteschlangen — perfekt für eine warme Pause zwischen zwei Stadtteilen." },
+        { "de": "<strong>Hotelpreise:</strong> Oft spürbar günstiger als zwischen Weihnachten und Neujahr oder in den Sommermonaten." }
+      ]
+    },
+    {
+      "t": "callout",
+      "variant": "tip",
+      "label": { "de": "Leser-Vorteil „JOURNAL“" },
+      "html": { "de": "Schreiben Sie bei Ihrer WhatsApp- oder Formular-Anfrage kurz das Stichwort <strong>„JOURNAL“</strong> dazu: Ich plane Ihnen eine <strong>stille Kaffeehaus-Pause</strong> und den besten Foto-Stopp für die Blaue Stunde gegen 16:30 Uhr gratis mit in Ihre Route ein." }
+    },
+    {
+      "t": "h2",
+      "id": "vorteile",
+      "section": true,
+      "html": { "de": "Die 3 größten Vorteile einer Winter-Führung" }
+    },
+    {
+      "t": "list",
+      "ordered": true,
+      "items": [
+        { "de": "<strong>Sie sehen Details statt Hinterköpfe:</strong> Vor der Astronomischen Uhr und auf der Karlsbrücke können wir einfach stehen bleiben und in Ruhe über Geschichte sprechen — ganz ohne Megaphon." },
+        { "de": "<strong>Das schönste Winterlicht:</strong> Ab etwa 16:30 Uhr beginnt die Blaue Stunde, wenn die gotischen Türme gegen den tiefblauen Winterhimmel leuchten." },
+        { "de": "<strong>Direkte, ehrliche Konditionen:</strong> Kleine Privatgruppen statt anonymer 20-Personen-Touren mit Buchungsportal-Aufschlägen." }
+      ]
+    },
+    {
+      "t": "quote",
+      "html": { "de": "„Wer Prag einmal zwischen dem 2. und 6. Januar im warmen Licht des Weihnachtsmarkts erlebt hat, kommt selten im Hochsommer wieder.“" },
+      "by": "Ing. Zuzana Manová · Stadtführerin seit 1986"
+    },
+    {
+      "t": "h2",
+      "id": "preise",
+      "section": true,
+      "html": { "de": "Für wen ist welche Führung ideal?" }
+    },
+    {
+      "t": "facts",
+      "variant": "v2",
+      "title": { "de": "Überblick: Private Führungen Anfang Januar" },
+      "items": [
+        { "k": "2 Std. Privatgruppe", "v": { "de": "<strong>ab 220–250 €</strong> pro Gruppe · kompakt rund um den Altstädter Ring" } },
+        { "k": "VIP / Wunschroute", "v": { "de": "<strong>ab 250 € / Stunde</strong> · individuelle Schwerpunkte &amp; flexibles Tempo" } },
+        { "k": "Paare mit Zeit", "v": { "de": "Empfehlung: entspannte <strong>Tagestour</strong> inkl. Altstadt, Josefov, Karlsbrücke &amp; Café" } },
+        { "k": "Kurzentschlossene", "v": { "de": "Aktuell u. a. am <strong>3. Januar</strong> noch ein freier Termin" } }
+      ],
+      "note": { "de": "Ehrlicher Hinweis: Eine 3-Stunden-Schnellführung für 160 € biete ich bewusst nicht an. Vierzig Jahre Erfahrung, fließendes Deutsch und persönliche Vorbereitung haben ihren fairen Wert." }
+    },
+    {
+      "t": "h2",
+      "id": "planung",
+      "section": true,
+      "html": { "de": "Logistische Tipps für Ihren Kurztrip nach Prag" }
+    },
+    {
+      "t": "facts",
+      "variant": "v2",
+      "title": { "de": "Praktische Hinweise für die Anreise" },
+      "items": [
+        { "k": "Anreise", "v": { "de": "Dresden ~2 Std. · Berlin ~4,5 Std. · München ~4,5 Std. · Wien ~4 Std. (EuroCity oder Auto)" } },
+        { "k": "Ruhige Viertel", "v": { "de": "Malá Strana (romantisch), Vinohrady (gute Preise &amp; Cafés) oder Seitenstraßen in Josefov" } },
+        { "k": "Zahlung", "v": { "de": "Fast überall geht Karte — für kleine Marktstände etwas CZK mitnehmen (nicht am Flughafen wechseln)" } },
+        { "k": "Direkter Kontakt", "v": { "de": "WhatsApp <a href=\"https://wa.me/420721231933\">+420 721 231 933</a> · direkt ohne Plattform-Provision" } }
+      ]
+    },
+    {
+      "t": "h2",
+      "id": "faq",
+      "section": true,
+      "html": { "de": "Häufige Fragen zur ersten Januarwoche" }
+    },
+    {
+      "t": "faq",
+      "variant": "v2",
+      "items": [
+        {
+          "q": { "de": "Bis wann genau hat der Weihnachtsmarkt auf dem Altstädter Ring geöffnet?" },
+          "a": { "de": "Der Weihnachtsmarkt am Altstädter Ring ist traditionell bis einschließlich 6. Januar geöffnet, jeden Tag von vormittags bis in den Abend." }
+        },
+        {
+          "q": { "de": "Ist es vom 2. bis 6. Januar wirklich ruhiger in Prag?" },
+          "a": { "de": "Ja. Die meisten Silvester-Besucher reisen am 1. Januar ab. Zwischen dem 2. und 6. Januar erleben Sie die festlich beleuchtete Altstadt deutlich entspannter." }
+        },
+        {
+          "q": { "de": "Können wir kurzfristig eine private Führung auf Deutsch buchen?" },
+          "a": { "de": "Schreiben Sie mir am besten kurz per WhatsApp (+420 721 231 933) oder über das Anfrageformular. Sollte mein eigener Kalender voll sein, arbeite ich mit erfahrenen deutschsprachigen Kolleginnen zusammen." }
+        }
+      ]
+    },
+    {
+      "t": "cta",
+      "title": { "de": "Privatführung vom 2.–6. Januar sichern" },
+      "html": { "de": "Private Stadtführung auf Deutsch mit Ing. Zuzana Manová (zertifiziert seit 1986) — ab 220–250 € pro 2 Std. Gruppe. Nennen Sie das Stichwort „JOURNAL“ für meinen Café-Tipp." },
+      "button": { "de": "Wunschtermin anfragen" },
+      "href": "/book#contact-title"
+    },
+    {
+      "t": "links",
+      "title": { "de": "Weiterlesen im Journal" },
+      "items": [
+        { "href": "/blog/prager-kaffeehaeuser-geheimtipps", "text": { "de": "Kaffeehaus-Charme an der Moldau: Meine 5 liebsten Adressen" } },
+        { "href": "/blog/josefov-juedisches-viertel-winter", "text": { "de": "Josefov im Winter: Stille Geschichten hinter Mauern aus Sandstein" } },
+        { "href": "/blog/svarak-winterabend-altstaedter-ring", "text": { "de": "Winterabend auf dem Staromák: Wo man den besten Svařák trinkt" } }
+      ]
+    }
+  ],
+  "sourcesTitle": { "de": "Hinweise & weiterführende Informationen" },
+  "sources": [
+    { "de": "Persönliche Erfahrungswerte aus 40 Jahren Stadtführung in Prag (Ing. Zuzana Manová, seit 1986)." },
+    { "de": "Alle Touren direkt und ohne Vermittlungsprovision unter <a href=\"/tours\">zuzapragtour.de/tours</a>." }
+  ]
+}

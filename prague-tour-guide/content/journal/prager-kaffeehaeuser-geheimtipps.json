@@ -1,0 +1,90 @@
+{
+  "slug": "prager-kaffeehaeuser-geheimtipps",
+  "languages": ["de"],
+  "status": "published",
+  "layout": "v2",
+  "date": "2026-12-18",
+  "dateDisplay": { "de": "18. Dezember 2026" },
+  "datePrefix": true,
+  "category": "Prag erleben",
+  "kicker": { "de": "Kulinarik & Cafés" },
+  "readTime": { "de": "8 Min." },
+  "hero": "/images/prague-kaffeehaus-morgen-ai.jpg",
+  "heroLook": { "pos": "center 48%", "maxH": 590 },
+  "heroAlt": { "de": "Historisches Prager Kaffeehaus am Wintermorgen mit Porzellantasse und Notizbuch am Marmortisch" },
+  "heroCap": { "de": "Prager Kaffeehauskultur — ruhiges Morgenlicht, Marmortische und ein Moment Pause vor dem Stadttrubel." },
+  "ogImage": "/images/prague-kaffeehaus-morgen-ai.jpg",
+  "title": { "de": "Kaffeehaus-Charme an der Moldau: Meine <em>5 liebsten</em> Adressen" },
+  "excerpt": { "de": "Wo sich schon Kafka, Werfel und Masaryk trafen — und in welchem stillen Ecksalon man morgens um neun noch ungestört die Zeitung liest." },
+  "dek": { "de": "Wer Prag nur im Laufschritt zwischen Karlsbrücke und Burg besichtigt, verpasst eine der schönsten Traditionen der Stadt: die entspannte Pause in einem echten böhmischen Kaffeehaus." },
+  "seoTitle": { "de": "Prager Kaffeehäuser: 5 ehrliche Geheimtipps abseits der Schlangen" },
+  "seoDescription": { "de": "Café Imperial, Savoy, Slavia, Grand Café Orient & ein stiller Geheimtipp in Vinohrady — persönliche Empfehlungen einer zertifizierten Prager Stadtführerin." },
+  "tags": { "de": ["Kaffeehäuser Prag", "Prag Tipps", "Kulinarik Prag", "Winter in Prag", "Private Stadtführung"] },
+  "author": "Ing. Zuzana Manová",
+  "floatingCta": true,
+  "blocks": [
+    {
+      "t": "p",
+      "lead": true,
+      "html": { "de": "Gerade im Winter ist eine warme Kaffeehaus-Pause zwischen zwei Vierteln kein Zeitverlust — sondern der Moment, in dem wir Geschichten vertiefen und die Stadt wirklich spüren. Auf Wunsch baue ich genau so einen Stopp in jede <a href=\"/tours/individuelle-privattour\">individuelle private Stadtführung in Prag</a> ein." }
+    },
+    {
+      "t": "h2",
+      "id": "adressen",
+      "section": true,
+      "html": { "de": "Meine 5 ehrlichen Empfehlungen abseits der Warteschlangen" }
+    },
+    {
+      "t": "list",
+      "items": [
+        { "de": "<strong>Café Imperial (Art-Déco-Klassiker):</strong> Am besten früh gegen 8:30 Uhr — beeindruckende Keramik-Wände und ruhiges Frühstück." },
+        { "de": "<strong>Café Savoy (Malá Strana):</strong> Hohe Kassettendecke, feine böhmische Mehlspeisen, ideal nach dem Spaziergang durch die Kleinseite." },
+        { "de": "<strong>Kavárna Slavia (gegenüber Nationaltheater):</strong> Der legendäre Fensterblick auf die Prager Burg zur Dämmerung." },
+        { "de": "<strong>Grand Café Orient (Kubismus):</strong> Weltweit einzigartiges kubistisches Interieur im Haus zur Schwarzen Muttergottes." },
+        { "de": "<strong>Stiller Geheimtipp in Vinohrady:</strong> Verrate ich Ihnen persönlich auf unserer Tour oder mit dem Stichwort „JOURNAL“." }
+      ]
+    },
+    {
+      "t": "callout",
+      "variant": "tip",
+      "label": { "de": "Leser-Vorteil „JOURNAL“" },
+      "html": { "de": "Schreiben Sie bei Ihrer Buchung kurz <strong>„JOURNAL“</strong> dazu: Ich empfehle oder reserviere Ihnen auf Wunsch einen <strong>ruhigen Fenstertisch</strong> passend zu Ihrer Route." }
+    },
+    {
+      "t": "h2",
+      "id": "kombination",
+      "section": true,
+      "html": { "de": "Klassische Altstadt oder Café-Route?" }
+    },
+    {
+      "t": "p",
+      "html": { "de": "Für kleine Gruppen empfehle ich unsere <strong>2-Stunden-Route Altstadt &amp; Kaffeehaus (ab 220–250 €)</strong>; Paare kombinieren den Vormittag gern mit einer entspannten Tagestour durch Altstadt, Josefov und die Prager Burg." }
+    },
+    {
+      "t": "facts",
+      "variant": "v2",
+      "title": { "de": "Kaffeehaus-Tipps gegen Wartezeiten" },
+      "items": [
+        { "k": "Beste Uhrzeit", "v": { "de": "Wochentags zwischen 8:30 und 10:00 Uhr — nachmittags ab 15 Uhr sind die Klassiker oft voll." } },
+        { "k": "Trinkgeld", "v": { "de": "Bei gutem Service sind rund 10 % üblich (bar oder auf der Karte aufrunden)." } },
+        { "k": "Kombination", "v": { "de": "Wunderbar kombinierbar mit der <a href=\"/tours/prager-burg\">Burg-Führung</a> oder der <a href=\"/tours/verstecktes-prag\">Tour Verstecktes Prag</a>." } }
+      ]
+    },
+    {
+      "t": "cta",
+      "title": { "de": "Privatführung mit Kaffeehaus-Pause" },
+      "html": { "de": "Architektur, Literaturgeschichte und die schönsten historischen Salons Prags — persönlich geführt auf Deutsch, ab 220–250 € pro 2 Std. Gruppe." },
+      "button": { "de": "Café-Route anfragen" },
+      "href": "/book#contact-title"
+    },
+    {
+      "t": "links",
+      "title": { "de": "Weiterlesen im Journal" },
+      "items": [
+        { "href": "/blog/weihnachtsmarkt-prag-bis-6-januar", "text": { "de": "Prag zwischen den Jahren: Weihnachtsmarkt bis 6. Januar" } },
+        { "href": "/blog/josefov-juedisches-viertel-winter", "text": { "de": "Josefov im Winter: Stille Geschichten hinter Mauern aus Sandstein" } },
+        { "href": "/blog/svarak-winterabend-altstaedter-ring", "text": { "de": "Winterabend auf dem Staromák: Wo man den besten Svařák trinkt" } }
+      ]
+    }
+  ]
+}

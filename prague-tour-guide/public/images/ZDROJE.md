@@ -150,3 +150,7 @@ Jen shrnutí. Platí vždy znění na odkazu ke dni stažení, proto zapisujeme 
 | `vltava-bridges-hero.jpg` | ≤ 2026-07-01 | Unsplash | Mikhail | luxkstn | [unsplash Mn5dlzaMa3Q](https://unsplash.com/photos/a-bridge-over-a-river-with-a-city-in-the-background-Mn5dlzaMa3Q) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
 | `young-men-watching-prague-from-bench-viewpoint-view-prague-pixabay-original-name__viktorphotoczky-prague-7852835_1920.jpg` | 2026-10-04 | Pixabay | viktorphotoczky | [pixabay 7852835](https://pixabay.com/photos/prague-7852835/) | Pixabay Content License | – |  |
 | `zuzana-portrait.jpg` | ≤ 2026-04-12 | ? | ? | ? | ? | ? | Portrét Zuzany: kdo fotil? |
+| `prague-weihnachtsmarkt-januar-ai.jpg` | 2026-12-27 | AI (Antigravity / Nano Banana) | – | interně vygenerováno | vlastní (bez licence třetí strany) | – | Redakční ilustrace Staroměstského náměstí začátkem ledna (kampaň & Journal). |
+| `prague-kaffeehaus-morgen-ai.jpg` | 2026-12-27 | AI (Antigravity / Nano Banana) | – | interně vygenerováno | vlastní (bez licence třetí strany) | – | Redakční ilustrace historické pražské kavárny ráno. |
+| `prague-josefov-winter-ai.jpg` | 2026-12-27 | AI (Antigravity / Nano Banana) | – | interně vygenerováno | vlastní (bez licence třetí strany) | – | Redakční ilustrace klidného Josefova v zimním světle. |
+| `prague-svarak-winterabend-ai.jpg` | 2026-12-27 | AI (Antigravity / Nano Banana) | – | interně vygenerováno | vlastní (bez licence třetí strany) | – | Redakční ilustrace svařáku a zimního večera na Staroměstském náměstí. |

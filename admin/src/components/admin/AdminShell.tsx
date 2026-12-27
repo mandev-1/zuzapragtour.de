@@ -26,6 +26,8 @@ export interface AdminShellProps {
   hrefOf: (key: string, sub?: string) => string;
   mobileTabs: MobileTab[];
   crumb: string;
+  /** Who is signed in; defaults to the owner. */
+  user?: ShellUser;
   eyebrow?: string;
   /** Plain text, or trusted HTML from an article title (may contain <em>). */
   title?: string;
@@ -157,7 +159,7 @@ a.zcc-item,a.zcc-subi,a.zcc-tab,a.zcc-brand{text-decoration:none}
   .zcc-content{padding:29px 24px 110px}
   .zcc-content.is-bare{padding:0 0 96px}
   .zcc-head.is-sticky{margin:-29px -24px 0;padding:12px 24px 0}
-  .zcc-tabs{display:grid;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:65px;background:#0E2340;border-radius:18px;grid-template-columns:repeat(4,1fr);z-index:50;box-shadow:0 16px 45px #0A1A324F;overflow:hidden}
+  .zcc-tabs{display:grid;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:65px;background:#0E2340;border-radius:18px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);z-index:50;box-shadow:0 16px 45px #0A1A324F;overflow:hidden}
   .zcc-tab{background:none;border:0;color:#9BAAC2;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:4px;font-size:9px;font-weight:750;cursor:pointer}
   .zcc-tab .material-symbols-outlined{font-size:21px}
   .zcc-tab.is-on{color:#CFE2F9}
@@ -238,13 +240,16 @@ function NavGroups({ groups, active, activeSub, go, hrefOf }: { groups: NavGroup
   );
 }
 
-function Profile({ onLogout }: { onLogout: () => void }) {
+export interface ShellUser { initials: string; name: string; note: string }
+const OWNER: ShellUser = { initials: 'ZM', name: 'Zuzana Manová', note: 'Majitelka · administrátorka' };
+
+function Profile({ user, onLogout }: { user: ShellUser; onLogout: () => void }) {
   return (
     <div className="zcc-profile">
-      <div className="zcc-ava">ZM</div>
+      <div className="zcc-ava">{user.initials}</div>
       <div className="zcc-pcopy">
-        <strong>Zuzana Manová</strong>
-        <small>Majitelka · administrátorka</small>
+        <strong>{user.name}</strong>
+        <small>{user.note}</small>
       </div>
       <button type="button" className="zcc-out" onClick={onLogout} title="Odhlásit se" aria-label="Odhlásit se">
         <Icon n="logout" />
@@ -254,7 +259,7 @@ function Profile({ onLogout }: { onLogout: () => void }) {
 }
 
 export function AdminShell(props: AdminShellProps) {
-  const { groups, active, activeSub, onNavigate, hrefOf, mobileTabs, crumb, eyebrow, title, subtitle, actions, back, mode = 'page', onSearch, onLogout, children } = props;
+  const { groups, active, activeSub, onNavigate, hrefOf, mobileTabs, crumb, eyebrow, title, subtitle, actions, back, mode = 'page', user = OWNER, onSearch, onLogout, children } = props;
   const [drawer, setDrawer] = React.useState(false);
   const go = (k: string, s?: string) => { setDrawer(false); onNavigate(k, s); };
 
@@ -297,7 +302,7 @@ export function AdminShell(props: AdminShellProps) {
             <b>Jedno místo. Všechna data.</b>
             <p>Web, poptávky, obsah i hodnocení v jednom přehledu.</p>
           </div>
-          <Profile onLogout={onLogout} />
+          <Profile user={user} onLogout={onLogout} />
         </div>
       </aside>
 
@@ -309,7 +314,7 @@ export function AdminShell(props: AdminShellProps) {
             <button type="button" className="zcc-kbd" onClick={onSearch}><span><Icon n="search" />Rychlé hledání</span><kbd>⌘ K</kbd></button>
             <button type="button" className="zcc-iconbtn zcc-sbtn" onClick={onSearch} aria-label="Rychlé hledání"><Icon n="search" /></button>
             <span className="zcc-vdiv" />
-            <span className="zcc-mini" title="Zuzana Manová">ZM</span>
+            <span className="zcc-mini" title={user.name}>{user.initials}</span>
           </div>
         </header>
         <div className={`zcc-content ${mode === 'bare' ? 'is-bare' : ''}`}>
@@ -343,7 +348,7 @@ export function AdminShell(props: AdminShellProps) {
           <button type="button" className="zcc-dclose" onClick={() => setDrawer(false)} aria-label="Zavřít menu"><Icon n="close" /></button>
         </div>
         <NavGroups groups={groups} active={active} activeSub={activeSub} go={go} hrefOf={hrefOf} />
-        <Profile onLogout={onLogout} />
+        <Profile user={user} onLogout={onLogout} />
       </div>
     </div>
   );

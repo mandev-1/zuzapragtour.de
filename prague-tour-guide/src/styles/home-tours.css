@@ -215,9 +215,15 @@ html[data-ab-tours='a'] .ab-tours-panel[data-ab-panel='b'] { display: none; }
 .stage-pin[data-held] .stage-time { color: rgba(245, 239, 228, 0.5); }
 .stage-row:focus-visible { border-radius: 6px; outline: 3px solid #fdc34d; outline-offset: 2px; }
 
-/* The photo as one link, with the ticket on it */
-.stage-view { position: absolute; inset: 0 0 0 max(36vw, var(--left) + var(--col) + 1.5rem); display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 var(--left) var(--foot) 0; text-decoration: none; }
+/* The photo as one link, with the ticket on it, and above the ticket the way to the enquiry form */
+.stage-side { position: absolute; inset: 0 0 0 max(36vw, var(--left) + var(--col) + 1.5rem); }
+.stage-view { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 var(--left) var(--foot) 0; text-decoration: none; }
 .stage-ticket { --stub: 9.5rem; position: relative; display: block; width: min(100%, 36rem); height: 11.5rem; opacity: var(--in); translate: 0 calc(3rem * (1 - var(--in))); }
+.stage-ask { position: absolute; right: var(--left); bottom: calc(var(--foot) + 13.4rem); display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.25rem; padding: 0 1.4rem; border-radius: 6px; background: #fdc34d; color: #3a0f17; font-size: 1.0625rem; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35); opacity: var(--in); transition: background-color 0.25s; }
+.stage-ask:hover { background: #ffd377; color: #3a0f17; }
+.stage-ask:focus-visible { outline: 3px solid #f5efe4; outline-offset: 3px; }
+.stage-ask .material-symbols-outlined { font-size: 1.3rem; transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.stage-ask:hover .material-symbols-outlined { translate: 4px 0; }
 .stage-ticket::before { position: absolute; inset: 14px 14px 4px; border-radius: 8px; box-shadow: 0 14px 44px 6px rgba(0, 0, 0, 0.5); content: ''; }
 /* Card and stub meet in a perforation: half a hole on each side, a bigger notch at both ends. */
 .stage-card,

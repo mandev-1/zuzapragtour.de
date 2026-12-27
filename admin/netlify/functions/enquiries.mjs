@@ -1,17 +1,20 @@
-// GET /.netlify/functions/enquiries — auth-gated. The latest submissions of the
+// GET /.netlify/functions/enquiries — admin and lead_agent. The latest submissions of the
 // public site's `contact` and `booking` forms (Netlify Forms), for the inbox in
 // "Klienti". IP address, user agent and referrer are dropped here.
 //
 // Needs FORMS_API_TOKEN (Netlify → User settings → Applications → Personal
 // access token) on the admin site; optional PUBLIC_SITE_ID (defaults to the
 // public domain, which the Netlify API accepts as a site id).
-import { verify } from '../lib/auth.mjs';
+import { getSession } from '../lib/accounts.mjs';
+import { blobStore } from '../lib/blobs.mjs';
 
 const FORMS = new Set(['contact', 'booking']);
 const json = (obj, status = 200) => Response.json(obj, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export default async (req) => {
-  if (!verify(req.headers.get('cookie'), process.env.SESSION_SECRET)) return json({ error: 'Nepřihlášeno.' }, 401);
+  const store = { get: (key) => blobStore('accounts').get(key) };
+  const session = await getSession(req.headers.get('cookie'), process.env.SESSION_SECRET, store).catch(() => null);
+  if (!session) return json({ error: 'Nepřihlášeno.' }, 401);
   const token = process.env.FORMS_API_TOKEN;
   if (!token) return json({ configured: false, enquiries: [] });
 

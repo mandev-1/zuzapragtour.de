@@ -1,0 +1,33 @@
+/* /bewertungen. The page scale from 2000px up comes from legal-wide.css (rem, --u, --edge). */
+
+.rp-shell { max-width: 1240px; margin-inline: auto; padding-inline: clamp(1.5rem, 5vw, 5rem); }
+
+.rp-item { display: grid; gap: 1.5rem; margin: 0; padding-block: clamp(2.5rem, 5vw, 4.5rem); border-bottom: 1px solid var(--rule); }
+.rp-item blockquote { margin: 0; padding: 0; border: 0; font-size: clamp(1.6rem, 2.9vw, 2.6rem); font-style: normal; line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty; }
+.rp-item figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; font-size: 1.0625rem; }
+.rp-who { color: var(--ink); font-weight: 600; }
+
+.rp-link { padding-block: 0.25rem; color: var(--burgundy); text-decoration: underline; text-decoration-color: rgba(107, 31, 42, 0.4); text-underline-offset: 4px; }
+.rp-link:hover, .rp-sources li a:hover .rp-link { color: var(--burgundy); text-decoration-color: currentColor; }
+.reviews-page a:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 4px; }
+
+.rp-sources { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.rp-sources h2 { margin: 0 0 2rem; font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; }
+.rp-sources ul { margin: 0; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
+.rp-sources li { border-bottom: 1px solid var(--rule); }
+.rp-sources li a { display: grid; gap: 0.35rem; padding-block: 1.4rem; color: var(--ink-soft); font-size: 1.0625rem; text-decoration: none; }
+.rp-site { color: var(--ink); font-size: 1.6rem; line-height: 1.2; }
+.rp-link { justify-self: start; }
+.rp-sources p { max-width: 44rem; margin: 2rem 0 2.5rem; font-size: 1.0625rem; line-height: 1.65; }
+
+@media (min-width: 900px) {
+  .rp-item { grid-template-columns: minmax(0, 1fr) 15rem; gap: 5rem; }
+  .rp-item figcaption { padding-top: 0.6rem; }
+  .rp-sources li a { grid-template-columns: 15rem minmax(0, 1fr) max-content; align-items: baseline; }
+}
+
+@media (min-width: 2000px) {
+  .rp-shell { max-width: none; padding-inline: var(--edge); }
+  .rp-item blockquote { font-size: calc(48 * var(--u)); }
+  .rp-sources h2 { font-size: calc(52 * var(--u)); }
+}

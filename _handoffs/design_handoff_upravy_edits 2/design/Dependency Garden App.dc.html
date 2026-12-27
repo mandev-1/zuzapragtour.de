@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><meta name="design_doc_mode" content="canvas"></helmet>
+<div style="position:relative;width:1200px;height:800px;box-sizing:border-box;background:#f7f7f0;color:#1d1f1a;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;font-size:13px;line-height:1.35;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;border:1px solid #d3d6cc">
+  <div style="flex:1;min-height:0;display:flex">
+
+    <aside style="width:185px;flex-shrink:0;background:#e8efe3;border-right:1px solid rgba(0,0,0,.1);padding:15px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;min-height:0">
+      <div style="display:flex;align-items:center;gap:9px;color:#365940;padding:15px 0 10px">
+        <span aria-hidden="true" style="display:inline-block;flex-shrink:0;width:18px;height:18px;background:url({{ logoIcon }}) center/contain no-repeat"></span>
+        <span style="line-height:1"><span style="display:block;font-size:13px">dependency</span><span style="display:block;font-family:Georgia,serif;font-style:italic;font-size:22px;margin-top:-2px">garden</span></span>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:3px">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="4">
+          <button onClick="{{ item.go }}" style="display:flex;align-items:center;gap:9px;padding:8px 9px;margin:0;border:0;border-radius:7px;background:{{ item.bg }};color:{{ item.col }};font:inherit;font-size:12px;font-weight:{{ item.weight }};text-align:left;cursor:pointer">
+            <span aria-hidden="true" style="display:inline-block;flex-shrink:0;width:16px;height:16px;background:url({{ item.glyph }}) center/contain no-repeat"></span>
+            <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ item.label }}</span>
+            <span style="font-size:11px;color:#ac4437;font-weight:600">{{ item.badge }}</span>
+          </button>
+        </sc-for>
+      </nav>
+      <div style="font-size:11px;letter-spacing:1.5px;color:#5b6357;font-weight:500;padding:0 9px">PROJEKTY</div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <button onClick="{{ allProjects }}" style="display:flex;align-items:center;gap:9px;padding:8px 9px;margin:0;border:0;border-radius:7px;background:{{ allBg }};color:{{ allCol }};font:inherit;font-size:12px;font-weight:{{ allWeight }};text-align:left;cursor:pointer">
+            <span aria-hidden="true" style="display:inline-block;flex-shrink:0;width:16px;height:16px;background:url({{ allIcon }}) center/contain no-repeat"></span>
+            <span>Všechny</span>
+          </button>
+          <sc-for list="{{ sideRows }}" as="p" hint-placeholder-count="3">
+          <button onClick="{{ p.go }}" title="{{ p.path }}" style="display:flex;align-items:center;gap:9px;padding:8px 9px;margin:0;border:0;border-radius:7px;background:{{ p.bg }};color:{{ p.col }};font:inherit;font-size:12px;font-weight:{{ p.weight }};text-align:left;cursor:pointer">
+            <span aria-hidden="true" style="display:inline-block;flex-shrink:0;width:16px;height:16px;background:url({{ folderIcon }}) center/contain no-repeat"></span>
+            <span style="flex:1;min-width:0;line-height:1.25;overflow-wrap:anywhere">{{ p.name }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <button style="border:1px solid rgba(0,0,0,.15);background:#fff;border-radius:6px;padding:6px;font:inherit;font-size:12px;cursor:pointer;color:#1d1f1a">+ Přidat projekt</button>
+      <div style="margin-top:auto;padding:12px 0;font-family:Georgia,serif;font-size:17px;line-height:1.25;color:#365940">Trocha péče.<br>Klidnější projekty.</div>
+    </aside>
+
+    <section style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <header style="height:46px;flex-shrink:0;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:0 22px;box-sizing:border-box;font-size:11px;border-bottom:1px solid rgba(0,0,0,.08)">
+        <span style="color:#5b6357">Workspace</span><span style="color:#5b6357;font-size:11px">›</span><span>{{ projTitle }}</span>
+        <sc-if value="{{ hasProj }}" hint-placeholder-val="{{ false }}">
+          <span style="margin-left:auto;display:flex;gap:14px;color:#5b6357;font-size:13px"><span aria-hidden="true" style="display:inline-block;width:15px;height:15px;background:url({{ folderIcon }}) center/contain no-repeat"></span><span aria-hidden="true" style="display:inline-block;width:15px;height:15px;background:url({{ ellipsisIcon }}) center/contain no-repeat"></span></span>
+        </sc-if>
+      </header>
+
+      <div style="flex:1;min-height:0;overflow:auto;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+
+        <sc-if value="{{ scanned }}" hint-placeholder-val="{{ false }}">
+          <div style="background:rgba(54,89,64,.055);border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:12px">
+              <span aria-hidden="true" style="display:inline-block;width:14px;height:14px;background:url({{ scanIconUrl }}) center/contain no-repeat"></span>
+              <span style="font-weight:600">{{ scanTitle }}</span>
+              <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#5b6357">{{ scanStats }}</span>
+              <span style="margin-left:auto"></span>
+              <sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ stop }}" style="border:1px solid rgba(0,0,0,.15);background:#fff;border-radius:5px;padding:3px 9px;font:inherit;font-size:11px;cursor:pointer">Zastavit</button>
+              </sc-if>
+            </div>
+            <div style="height:4px;background:rgba(0,0,0,.08);border-radius:2px;overflow:hidden"><div style="height:100%;width:{{ pct }}%;background:#365940"></div></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:16px">
+              <h1 style="margin:0;font-family:Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-.5px;color:#365940">Projekty</h1>
+              <span style="margin-left:auto"></span>
+              <div style="position:relative;display:flex;align-items:stretch;background:#365940;color:#fff;border-radius:7px;font-size:12px">
+                <button onClick="{{ scan }}" style="display:flex;align-items:center;gap:6px;padding:8px 10px 8px 11px;border:0;background:transparent;color:#fff;font:inherit;font-size:12px;cursor:pointer"><span aria-hidden="true" style="display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;background:url({{ refreshIcon }}) center/contain no-repeat"></span>{{ scanLabel }}</button>
+                <span style="width:1px;background:rgba(255,255,255,.25);margin:6px 0"></span>
+                <button onClick="{{ toggleMenu }}" aria-label="Možnosti kontroly" style="width:26px;border:0;background:transparent;color:#fff;cursor:pointer;padding:0"><span aria-hidden="true" style="display:block;width:12px;height:12px;background:url({{ chevronIcon }}) center/contain no-repeat"></span></button>
+              </div>
+            </div>
+            <div style="display:flex;gap:22px;font-size:11px;color:#5b6357">
+              <span>{{ projCountText }}</span><span>{{ updCountText }}</span><span>{{ findCountText }}</span>
+            </div>
+            <div style="background:#1b1c1a;color:#ebe8e0;border-radius:14px;overflow:hidden">
+              <sc-for list="{{ projRows }}" as="p" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-top:1px solid rgba(255,255,255,.08);font-size:11px">
+                  <span aria-hidden="true" style="display:inline-block;flex-shrink:0;width:16px;height:16px;background:url({{ folderIcon }}) center/contain no-repeat"></span>
+                  <button onClick="{{ p.go }}" style="flex:1;min-width:0;text-align:left;border:0;background:transparent;font:inherit;color:#ebe8e0;cursor:pointer;padding:0">
+                    <span style="display:block;font-size:13px;font-weight:500">{{ p.name }}</span>
+                    <span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#999890">{{ p.path }}</span>
+                  </button>
+                  <span style="width:65px;color:#999890">{{ p.depsText }}</span>
+                  <span style="width:40px;color:#e6a55c">{{ p.updText }}</span>
+                  <span style="width:145px;font-size:11px;color:{{ p.secColor }}">{{ p.secText }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:#1b1c1a;color:#ebe8e0;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px">
+              <div style="display:flex;align-items:baseline;gap:18px">
+                <span style="font-size:14px;font-weight:500">Stav celého workspace</span>
+                <span style="margin-left:auto;font-size:11px;color:#999890">1 políčko = 1 závislost v projektu</span>
+              </div>
+              <sc-for list="{{ mapRows }}" as="row" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;align-items:center;gap:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px">
+                    <span>{{ row.name }}</span><span style="color:#999890">{{ row.countText }}</span><span style="flex:1;height:1px;background:rgba(255,255,255,.08)"></span>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:3px">
+                    <sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="8">
+                      <button onClick="{{ c.pick }}" title="{{ c.title }}" aria-label="{{ c.title }}" style="width:14px;height:14px;padding:0;border:0;border-radius:2px;background:{{ c.cell }};box-shadow:{{ c.ring }};cursor:pointer"></button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="display:flex;gap:22px;font-size:12px;color:#999890;flex-wrap:wrap">
+                <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4">
+                  <span style="display:flex;align-items:center;gap:7px"><i style="width:10px;height:10px;border-radius:2px;background:{{ l.cell }}"></i>{{ l.label }} <b style="font-family:ui-monospace,Menlo,monospace;font-weight:500;color:#ebe8e0">{{ l.count }}</b></span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:22px">
+            <div style="display:flex;align-items:flex-end">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <h1 style="margin:0;font-family:Georgia,serif;font-weight:400;font-size:34px;color:#365940;letter-spacing:-.5px">Mapa závislostí</h1>
+                <span style="font-size:12px;color:#5b6357">Každá závislost má své políčko.</span>
+              </div>
+              <span style="margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:1.5px;color:rgba(54,89,64,.75)">MAPA + MATICE</span>
+            </div>
+            <div style="background:#1b1c1a;color:#ebe8e0;border-radius:14px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:14px;padding:14px 22px">
+                <span style="width:7px;height:7px;border-radius:50%;background:#5e9961"></span>
+                <span style="font-family:ui-monospace,Menlo,monospace;font-size:14px">{{ projTitle }}</span>
+                <span style="margin-left:auto"></span>
+                <span style="display:flex;align-items:center;gap:6px;font-size:11px;color:#999890"><span style="width:26px;height:15px;border-radius:8px;background:#e6a55c;position:relative;display:inline-block"><span style="position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff"></span></span>Tranzitivní</span>
+                <div style="display:flex;align-items:center;gap:8px;width:240px;box-sizing:border-box;padding:8px 11px;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-size:12px;color:#999890">
+                  <span>⌕</span>
+                  <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Hledat balíček…" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#ebe8e0;font:inherit;font-size:12px" />
+                </div>
+              </div>
+              <div style="height:1px;background:rgba(255,255,255,.08)"></div>
+              <div style="padding:22px;display:flex;flex-direction:column;gap:18px">
+                <div style="display:flex;align-items:baseline;gap:18px">
+                  <span style="font-size:14px;font-weight:500">Stav celého workspace</span>
+                  <span style="margin-left:auto;font-size:11px;color:#999890">1 políčko = 1 závislost v projektu</span>
+                </div>
+                <sc-for list="{{ mapRows }}" as="row" hint-placeholder-count="3">
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <div style="display:flex;align-items:center;gap:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px">
+                      <span>{{ row.name }}</span><span style="color:#999890">{{ row.countText }}</span><span style="flex:1;height:1px;background:rgba(255,255,255,.08)"></span>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:3px">
+                      <sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="8">
+                        <button onClick="{{ c.pick }}" title="{{ c.title }}" aria-label="{{ c.title }}" style="width:14px;height:14px;padding:0;border:0;border-radius:2px;background:{{ c.cell }};box-shadow:{{ c.ring }};cursor:pointer"></button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+                <div style="display:flex;gap:22px;font-size:12px;color:#999890;flex-wrap:wrap">
+                  <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4">
+                    <span style="display:flex;align-items:center;gap:7px"><i style="width:10px;height:10px;border-radius:2px;background:{{ l.cell }}"></i>{{ l.label }} <b style="font-family:ui-monospace,Menlo,monospace;font-weight:500;color:#ebe8e0">{{ l.count }}</b></span>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="height:1px;background:rgba(255,255,255,.08)"></div>
+              <div style="display:flex;align-items:stretch">
+                <div style="flex:1;min-width:0;padding:22px;display:flex;flex-direction:column;gap:14px">
+                  <div style="display:flex;align-items:baseline;padding-right:22px">
+                    <span style="font-size:14px;font-weight:500">Matice balíčků</span>
+                    <span style="margin-left:auto;font-size:11px;color:#999890">{{ matrixCount }}</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:150px repeat(3,minmax(96px,1fr));gap:8px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#999890;padding:0 12px 10px;border-bottom:1px solid rgba(255,255,255,.08)">
+                    <span>Balíček</span><span>atlas-web</span><span>design-studio</span><span>garden-api</span>
+                  </div>
+                  <sc-for list="{{ matrix }}" as="mr" hint-placeholder-count="6">
+                    <div style="display:grid;grid-template-columns:150px repeat(3,minmax(96px,1fr));gap:8px;align-items:center;padding:4px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-family:ui-monospace,Menlo,monospace;font-size:13px">
+                      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ mr.name }}</span>
+                      <button onClick="{{ mr.c0.pick }}" style="display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:4px;background:{{ mr.c0.fill }};color:{{ mr.c0.text }};box-shadow:{{ mr.c0.ring }};font:inherit;font-size:12px;font-family:ui-monospace,Menlo,monospace;cursor:pointer;text-align:left;min-width:0;overflow:hidden;white-space:nowrap"><span>{{ mr.c0.sym }}</span><span>{{ mr.c0.verText }}</span></button>
+                      <button onClick="{{ mr.c1.pick }}" style="display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:4px;background:{{ mr.c1.fill }};color:{{ mr.c1.text }};box-shadow:{{ mr.c1.ring }};font:inherit;font-size:12px;font-family:ui-monospace,Menlo,monospace;cursor:pointer;text-align:left;min-width:0;overflow:hidden;white-space:nowrap"><span>{{ mr.c1.sym }}</span><span>{{ mr.c1.verText }}</span></button>
+                      <button onClick="{{ mr.c2.pick }}" style="display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:4px;background:{{ mr.c2.fill }};color:{{ mr.c2.text }};box-shadow:{{ mr.c2.ring }};font:inherit;font-size:12px;font-family:ui-monospace,Menlo,monospace;cursor:pointer;text-align:left;min-width:0;overflow:hidden;white-space:nowrap"><span>{{ mr.c2.sym }}</span><span>{{ mr.c2.verText }}</span></button>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ showMore }}" style="align-self:flex-start;border:0;background:transparent;color:#e6a55c;font:inherit;font-size:12px;cursor:pointer;padding:0">{{ moreText }}</button>
+                  </sc-if>
+                </div>
+                <div style="width:1px;background:rgba(255,255,255,.08)"></div>
+                <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+                  <div style="width:290px;flex-shrink:0;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+                    <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:1.5px;color:#999890">VYBRANÝ BALÍČEK</span>
+                    <div style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:{{ sel.text }}"><span aria-hidden="true" style="display:inline-block;width:18px;height:18px;background:url({{ sel.iconUrl }}) center/contain no-repeat"></span></div>
+                    <div style="display:flex;flex-direction:column;gap:5px">
+                      <span style="font-family:ui-monospace,Menlo,monospace;font-size:22px;overflow-wrap:anywhere">{{ sel.name }}</span>
+                      <span style="font-size:12px;color:#999890">{{ sel.project }}</span>
+                    </div>
+                    <span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;color:{{ sel.text }}">{{ sel.sym }} {{ sel.title }}</span>
+                    <span style="font-size:12px;line-height:1.5;color:#ebe8e0">{{ sel.detail }}</span>
+                    <div style="height:1px;background:rgba(255,255,255,.08)"></div>
+                    <div style="display:flex;align-items:flex-end;gap:18px;font-family:ui-monospace,Menlo,monospace">
+                      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:inherit;font-size:11px;color:#999890">V projektu</span><span style="font-size:15px">{{ sel.ver }}</span></div>
+                      <span style="color:#999890;padding-bottom:2px">→</span>
+                      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:inherit;font-size:11px;color:#999890">Dostupná</span><span style="font-size:15px;color:#e6a55c">{{ sel.latest }}</span></div>
+                    </div>
+                    <div style="height:1px;background:rgba(255,255,255,.08)"></div>
+                    <div style="display:flex;flex-direction:column;gap:9px;font-size:12px">
+                      <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#999890">Závislost</span><span>{{ sel.kind }}</span></div>
+                      <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#999890">Deklarace</span><span>{{ sel.req }}</span></div>
+                      <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#999890">Audit</span><span>{{ sel.audit }}</span></div>
+                      <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:#999890">Umístění</span><span>1 cesta</span></div>
+                    </div>
+                    <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#f0a094">{{ sel.findText }}</span>
+                    <div style="display:flex;gap:14px;font-size:12px;color:#e6a55c">
+                      <button onClick="{{ sel.hist }}" style="border:0;background:transparent;padding:0;font:inherit;color:#e6a55c;cursor:pointer">Historie vydání</button>
+                      <span style="color:#e6a55c">Detail</span>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isEditsPick }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h1 style="margin:0;font-family:Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-.5px;color:#365940">Úpravy</h1>
+              <span style="font-size:12px;color:#5b6357">Úpravy mění package.json jednoho projektu. Vyber projekt:</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+              <sc-for list="{{ pickCards }}" as="p" hint-placeholder-count="5">
+                <button onClick="{{ p.pick }}" disabled="{{ p.disabled }}" style="display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid #e2e6dc;border-radius:10px;background:#ffffff;font:inherit;color:#1d1f1a;text-align:left;cursor:{{ p.cursor }};opacity:{{ p.opacity }}">
+                  <span aria-hidden="true" style="display:inline-block;flex-shrink:0;width:16px;height:16px;margin-top:2px;background:url({{ folderIcon }}) center/contain no-repeat"></span>
+                  <span style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                    <span style="font-size:14px;font-weight:600">{{ p.name }}</span>
+                    <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#5b6357;overflow-wrap:anywhere">{{ p.path }}</span>
+                    <span style="font-size:11px;color:#5b6357">{{ p.note }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isEdits }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;align-items:flex-end;gap:12px">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <h1 style="margin:0;font-family:Georgia,serif;font-weight:400;font-size:38px;line-height:1;letter-spacing:-.5px;color:#365940">FAWE</h1>
+                <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#5b6357">
+                  <span aria-hidden="true" style="display:inline-block;width:14px;height:14px;background:url({{ folderIcon }}) center/contain no-repeat"></span>
+                  <span style="font-family:ui-monospace,Menlo,monospace;white-space:nowrap">~/Documents/GitHub/FAWE</span>
+                  <span style="font-family:ui-monospace,Menlo,monospace;white-space:nowrap;flex-shrink:0;color:#1d1f1a;background:rgba(0,0,0,.05);border-radius:6px;padding:3px 8px">↗ package.json</span>
+                </div>
+              </div>
+              <span style="margin-left:auto"></span>
+              <div style="display:flex;align-items:center;gap:8px;width:300px;height:34px;box-sizing:border-box;padding:0 12px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#ffffff;font-size:13px;color:#5b6357">
+                <span>⌕</span>
+                <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Hledat balíček…" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#1d1f1a;font:inherit;font-size:12px" />
+                <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px">⌘K</span>
+              </div>
+              <button style="height:38px;padding:0 14px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#ffffff;font:inherit;font-size:13px;color:#1d1f1a;cursor:pointer;white-space:nowrap">Otevřít ve VS Code</button>
+              <button aria-label="Další možnosti" style="width:38px;height:38px;padding:0;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#ffffff;font-size:16px;line-height:1;color:#1d1f1a;cursor:pointer">⋮</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span style="font-size:16px;font-weight:600">Úpravy závislostí</span>
+              <span style="font-size:13px;color:#5b6357">Vyberte balíčky, které chcete aktualizovat v package.json.</span>
+            </div>
+            <sc-if value="{{ eApplied }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:rgba(54,89,64,.1);color:#365940;font-size:12px;font-weight:500">
+                <span style="flex:1">Zapsáno do package.json. Záloha je uložená. package-lock.json a node_modules jsou beze změny; spusť npm install.</span>
+                <button onClick="{{ undoEdits }}" style="border:1px solid #365940;background:#ffffff;color:#365940;border-radius:7px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer">Vrátit</button>
+              </div>
+            </sc-if>
+            <div style="display:flex;align-items:center;gap:8px">
+              <sc-for list="{{ eGroups }}" as="g" hint-placeholder-count="4">
+                <button onClick="{{ g.go }}" style="display:flex;align-items:center;gap:8px;height:36px;box-sizing:border-box;padding:0 16px;border-radius:999px;white-space:nowrap;flex-shrink:0;border:1px solid {{ g.border }};background:{{ g.bg }};color:{{ g.col }};font:inherit;font-size:13px;font-weight:{{ g.weight }};cursor:pointer">{{ g.label }} <span style="font-size:11px;opacity:.85">{{ g.count }}</span></button>
+              </sc-for>
+              <span style="margin-left:auto"></span>
+              <button style="height:36px;padding:0 14px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#ffffff;font:inherit;font-size:13px;color:#1d1f1a;cursor:pointer;white-space:nowrap;flex-shrink:0">Typ ▾</button>
+              <button style="height:36px;padding:0 14px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#ffffff;font:inherit;font-size:13px;color:#1d1f1a;cursor:pointer;white-space:nowrap;flex-shrink:0">Stav ▾</button>
+              <button onClick="{{ resetEdits }}" style="height:36px;padding:0 14px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#ffffff;font:inherit;font-size:13px;color:#1d1f1a;cursor:pointer;white-space:nowrap;flex-shrink:0">Reset</button>
+            </div>
+            <div style="display:flex;gap:16px;align-items:stretch">
+              <div style="flex:1;min-width:0;background:#ffffff;border:1px solid #e2e6dc;border-radius:10px;overflow:hidden">
+                <div style="display:grid;grid-template-columns:24px minmax(160px,1.6fr) minmax(64px,1fr) minmax(64px,1fr) minmax(64px,1fr) minmax(112px,1.1fr) 20px;gap:10px;align-items:center;padding:0 16px;height:40px;box-sizing:border-box;font-size:12px;color:rgba(28,31,26,.85)">
+                  <input type="checkbox" checked="{{ eAllOn }}" disabled="{{ eAllDisabled }}" onChange="{{ toggleAll }}" aria-label="Vybrat všechny" style="width:16px;height:16px;margin:0;accent-color:#365940" /><span>Balíček</span><span>Aktuální</span><span>Navrženo</span><span>Nejnovější</span><span>Stav</span><span></span>
+                </div>
+                <div style="height:272px;overflow:auto">
+                  <sc-for list="{{ eRows }}" as="r" hint-placeholder-count="5">
+                    <div style="display:grid;grid-template-columns:24px minmax(160px,1.6fr) minmax(64px,1fr) minmax(64px,1fr) minmax(64px,1fr) minmax(112px,1.1fr) 20px;gap:10px;align-items:center;padding:0 16px;height:40px;box-sizing:border-box;border-top:1px solid #eef1ea;background:{{ r.rowBg }}">
+                      <input type="checkbox" checked="{{ r.checked }}" disabled="{{ r.disabled }}" onChange="{{ r.toggle }}" aria-label="Vybrat {{ r.name }}" style="width:16px;height:16px;margin:0;accent-color:#365940" />
+                      <button onClick="{{ r.open }}" style="justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;padding:0;font:inherit;font-size:14px;font-weight:600;color:#1d1f1a;cursor:pointer">{{ r.name }}</button>
+                      <span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">{{ r.cur }}</span>
+                      <span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">{{ r.next }}</span>
+                      <span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#5b6357">{{ r.latest }}</span>
+                      <span style="justify-self:start;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;height:22px;box-sizing:border-box;padding:0 8px;border-radius:999px;background:{{ r.badgeBg }};color:{{ r.badgeCol }};white-space:nowrap"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;background:url({{ r.badgeIcon }}) center/contain no-repeat"></span>{{ r.badgeText }}</span><span aria-hidden="true" style="font-size:16px;line-height:1;color:#5b6357;opacity:{{ r.chevOpacity }}">›</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="width:320px;flex-shrink:0;height:314px;box-sizing:border-box;overflow:auto;background:#ffffff;border:1px solid #e2e6dc;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:18px">
+                <div style="display:flex;align-items:flex-start;gap:10px">
+                  <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                    <span style="font-size:20px;font-weight:600;overflow-wrap:anywhere">{{ dName }}</span>
+                    <span style="font-size:13px;color:#5b6357">{{ dType }}</span>
+                  </div>
+                  <span style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:{{ dBadgeBg }};color:{{ dBadgeCol }};white-space:nowrap"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;background:url({{ dBadgeIcon }}) center/contain no-repeat"></span>{{ dBadgeText }}</span>
+                </div>
+                <div style="display:flex;align-items:stretch;gap:14px;font-family:ui-monospace,Menlo,monospace">
+                  <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;font-size:13px;color:#5b6357">Aktuální</span><span style="font-size:17px">{{ dCur }}</span></div>
+                  <span style="color:#5b6357;align-self:flex-end;padding-bottom:2px">→</span>
+                  <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;font-size:13px;color:#5b6357">Navrženo</span><span style="font-size:17px">{{ dNext }}</span></div>
+                  <div style="width:1px;background:#e2e6dc"></div>
+                  <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;font-size:13px;color:#5b6357">Nejnovější</span><span style="font-size:17px">{{ dLatest }}</span></div>
+                </div>
+                <div style="display:flex;gap:14px;border-bottom:1px solid #e2e6dc">
+                  <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+                    <button onClick="{{ t.go }}" style="border:0;border-bottom:2px solid {{ t.border }};background:transparent;padding:9px 0;font:inherit;font-size:13px;font-weight:600;color:{{ t.col }};cursor:pointer;margin-bottom:-1px">{{ t.label }}</button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ tabChanges }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;flex-direction:column;gap:12px">
+                    <sc-if value="{{ dNoEdit }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:10px;background:#f3f4ef;font-size:12px">
+                        <span style="font-size:13px;font-weight:600">Tento balíček se v package.json nemění</span>
+                        <span style="line-height:1.5;color:#5b6357">{{ dNote }}</span>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ dHasLines }}" hint-placeholder-val="{{ false }}">
+                      <div style="font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.7;border:1px solid #e2e6dc;border-radius:10px;overflow:hidden">
+                        <sc-for list="{{ dLines }}" as="ln" hint-placeholder-count="6">
+                          <div style="display:flex;gap:12px;padding:0 10px;background:{{ ln.bg }};color:{{ ln.col }};white-space:pre"><span style="width:14px;color:#5b6357">{{ ln.n }}</span><span>{{ ln.t }}</span></div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.5;color:#5b6357">Kde je nainstalovaná:<br>node_modules/{{ dName }}</span>
+                    <sc-if value="{{ dMajor }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;background:#fbf1e4;font-size:12px;color:#5a3a12">
+                        <span style="font-weight:600">Major verze</span>
+                        <span>Může obsahovat zpětně nekompatibilní změny. Doporučujeme projít changelog.</span>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ dVuln }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:10px;background:#f8e5e1;font-size:12px;color:#a63b2e">
+                        <span style="font-weight:600">Bezpečnostní nález</span>
+                        <span>{{ dSec }}</span>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ tabChangelog }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5b6357">{{ dChangelog }}</span></sc-if>
+                <sc-if value="{{ tabSecurity }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px">{{ dSec }}</span></sc-if>
+                <sc-if value="{{ tabDetails }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+                    <div style="display:flex;justify-content:space-between"><span style="color:#5b6357">Deklarace</span><span style="font-family:ui-monospace,Menlo,monospace">{{ dCur }}</span></div>
+                    <div style="display:flex;justify-content:space-between"><span style="color:#5b6357">Nainstalováno</span><span style="font-family:ui-monospace,Menlo,monospace">{{ dInst }}</span></div>
+                    <div style="display:flex;justify-content:space-between"><span style="color:#5b6357">Umístění</span><span style="font-family:ui-monospace,Menlo,monospace">node_modules/{{ dName }}</span></div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+            
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:flex-end"><h1 style="margin:0;font-family:Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-.5px;color:#365940">Historie vydání</h1></div>
+          <div style="background:#1b1c1a;color:#ebe8e0;border-radius:14px;padding:22px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;font-size:12px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center">
+              
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:8px;background:rgba(255,255,255,.05);border-radius:5px;font-size:11px">
+              <span style="border:1px solid rgba(255,255,255,.15);border-radius:5px;padding:4px 9px;min-width:150px">{{ projTitle }} ▾</span>
+              <span style="display:flex;align-items:center;gap:6px;color:#999890"><span style="width:24px;height:13px;border-radius:7px;background:#ffad59;position:relative;display:inline-block"><span style="position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff"></span></span>Včetně tranzitivních</span>
+              <span style="margin-left:auto;color:#999890">Text 11</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="display:flex;align-items:center;gap:8px;width:280px;box-sizing:border-box;padding:6px 10px;border:1px solid rgba(255,255,255,.14);border-radius:6px;color:#999890">
+                <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Hledat balíček nebo projekt" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#efeeea;font:inherit;font-size:11px" />
+              </div>
+              <span style="margin-left:auto;color:#999890">{{ entriesText }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;min-height:24px">
+              <sc-if value="{{ hasRel }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ clearRel }}" style="display:flex;align-items:center;gap:6px;padding:4px 9px;border:0;border-radius:999px;background:rgba(255,173,89,.18);color:#ffad59;font:inherit;font-size:11px;cursor:pointer">Jen: {{ rel }} ✕</button>
+              </sc-if>
+              <sc-if value="{{ noRel }}" hint-placeholder-val="{{ true }}">
+                <span style="color:#999890">Klikni na název balíčku pro filtr</span>
+              </sc-if>
+              <button onClick="{{ togglePre }}" style="margin-left:auto;display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#efeeea;font:inherit;font-size:11px;cursor:pointer;padding:0"><span style="width:12px;height:12px;border:1px solid rgba(255,255,255,.4);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#ffad59">{{ preMark }}</span>Prerelease</button>
+            </div>
+            
+            <span style="color:#ffad59;font-size:11px">Ukázková data, nejsou načtená z npm.</span>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ feed }}" as="r" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:84px 160px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);font-size:11px">
+                  <span style="color:#999890;font-size:10px">{{ r.date }}</span>
+                  <button onClick="{{ r.filter }}" style="justify-self:start;border:0;background:transparent;padding:0;font:inherit;color:#ffad59;font-weight:500;cursor:pointer">{{ r.name }}</button>
+                  <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span style="font-family:ui-monospace,Menlo,monospace">{{ r.version }}</span> <span style="color:#999890">· {{ r.usage }}</span></span>
+                  <span style="color:#999890;font-size:10px">{{ r.preText }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isSecurity }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:16px">
+              <h1 style="margin:0;font-family:Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-.5px;color:#365940">Bezpečnost</h1>
+              <span style="margin-left:auto"></span>
+              <div style="display:flex;align-items:stretch;background:#365940;color:#fff;border-radius:7px;font-size:12px">
+                <button onClick="{{ scan }}" style="display:flex;align-items:center;gap:6px;padding:8px 10px 8px 11px;border:0;background:transparent;color:#fff;font:inherit;font-size:12px;cursor:pointer"><span aria-hidden="true" style="display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;background:url({{ refreshIcon }}) center/contain no-repeat"></span>{{ scanLabel }}</button>
+                <span style="width:1px;background:rgba(255,255,255,.25);margin:6px 0"></span>
+                <button onClick="{{ toggleMenu }}" aria-label="Možnosti kontroly" style="width:26px;border:0;background:transparent;color:#fff;cursor:pointer;padding:0"><span aria-hidden="true" style="display:block;width:12px;height:12px;background:url({{ chevronIcon }}) center/contain no-repeat"></span></button>
+              </div>
+            </div>
+            <sc-for list="{{ secCards }}" as="card" hint-placeholder-count="3">
+              <div style="background:#1b1c1a;color:#ebe8e0;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px">
+                <span style="font-family:Georgia,serif;font-size:18px">{{ card.name }}</span>
+                <span style="font-size:12px;font-weight:500">{{ card.summary }}</span>
+                <span style="font-size:11px;color:#999890">{{ card.auditNote }}</span>
+                <sc-for list="{{ card.findings }}" as="f" hint-placeholder-count="0">
+                  <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px;display:flex;flex-direction:column;gap:8px">
+                    <button onClick="{{ f.toggle }}" style="display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:0;font:inherit;font-size:12px;font-weight:500;color:#f0a094;text-align:left;cursor:pointer"><span aria-hidden="true" style="display:inline-block;width:11px;height:11px;background:url({{ f.chevUrl }}) center/contain no-repeat"></span>{{ f.label }}</button>
+                    <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:6px;padding:4px 0 4px 18px;font-size:12px">
+                        <span>{{ f.title }}</span>
+                        <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#999890;overflow-wrap:anywhere">{{ f.location }}</span>
+                        <span>{{ f.fixText }}</span>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ isEdits }}" hint-placeholder-val="{{ false }}">
+        <div style="height:80px;box-sizing:border-box;flex-shrink:0;display:flex;align-items:center;gap:14px;background:#ffffff;border-top:1px solid #e2e6dc;padding:0 26px">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:13px;font-weight:600">{{ chosenText }}</span>
+                <span style="font-size:11px;color:#5b6357">{{ changesText }}</span>
+              </div>
+              <span style="margin-left:auto"></span>
+              <button onClick="{{ openConfirm }}" disabled="{{ applyDisabled }}" style="display:flex;align-items:center;gap:8px;height:44px;box-sizing:border-box;padding:0 16px;border:1.5px solid #1d1f1a;border-radius:8px;background:#ffffff;color:#1d1f1a;font:inherit;font-size:13px;font-weight:500;cursor:{{ applyCursor }}"><span aria-hidden="true" style="display:inline-block;width:14px;height:14px;background:url({{ pencilIcon }}) center/contain no-repeat"></span>Zapsat změny do package.json</button>
+              <span style="font-size:12px;color:#a9b8ab">Reinstalovat závislosti</span>
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#a9b8ab">
+                <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" disabled style="margin:0" />Smazat node_modules</label>
+                <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" disabled style="margin:0" />Smazat package-lock.json</label>
+              </div>
+              <button onClick="{{ openConfirm }}" disabled="{{ applyDisabled }}" style="height:44px;box-sizing:border-box;padding:0 18px;border:0;border-radius:8px;background:{{ applyBg }};color:#ffffff;font:inherit;font-size:14px;font-weight:600;cursor:{{ applyCursor }}">▷ Provést vybrané akce</button>
+            </div>
+      </sc-if>
+      <sc-if value="{{ notEdits }}" hint-placeholder-val="{{ true }}"><footer style="height:30px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 22px;box-sizing:border-box;border-top:1px solid rgba(0,0,0,.08);font-size:11px;color:#5b6357">
+        <span style="width:5px;height:5px;border-radius:50%;background:#365940"></span>
+        <span style="white-space:nowrap">{{ footerLeft }}</span>
+        <span style="margin-left:auto;white-space:nowrap">Dependency Garden · 0.0.9 (10)</span>
+      </footer></sc-if>
+    </section>
+  </div>
+
+  <sc-if value="{{ eConfirm }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(20,22,18,.35);display:flex;align-items:center;justify-content:center;z-index:9">
+      <div style="width:420px;background:#ffffff;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.2)">
+        <span style="font-size:16px;font-weight:600">Zápis do projektu</span>
+        <span style="font-size:13px;line-height:1.5;color:#2b3229">{{ confirmText }}</span>
+        <div style="display:flex;justify-content:flex-end;gap:10px">
+          <button onClick="{{ cancelConfirm }}" style="padding:9px 14px;border:1px solid #c5ccc0;border-radius:8px;background:#ffffff;font:inherit;font-size:13px;cursor:pointer">Zrušit</button>
+          <button onClick="{{ writeEdits }}" style="padding:9px 14px;border:0;border-radius:8px;background:#365940;color:#ffffff;font:inherit;font-size:13px;font-weight:600;cursor:pointer">Zapsat do package.json</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;right:22px;top:52px;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:5px;z-index:5">
+      <button onClick="{{ forceScan }}" style="display:block;border:0;background:transparent;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap">Vynutit čerstvou kontrolu (bez cache)</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;1200px&quot;,&quot;height&quot;:&quot;800px&quot;}}">
+class Component extends DCLogic {
+  state = { page: 'edits', sel: 'FAWE|lodash', proj: 'FAWE', q: '', mx: 24, rel: '', pre: false, menu: false, open: {}, scanned: false, busy: false, done: 0, eg: 'all', eSel: {}, eTab: 'changes', eDetail: 'nitro', eApplied: false, eConfirm: false };
+  componentWillUnmount() { clearInterval(this._t); }
+  startScan() {
+    if (this.state.busy) return;
+    clearInterval(this._t);
+    this.setState({ busy: true, done: 0, scanned: true });
+    this._t = setInterval(() => {
+      this.setState(s => {
+        const done = Math.min(88, s.done + 4);
+        if (done >= 88) { clearInterval(this._t); return { done, busy: false }; }
+        return { done };
+      });
+    }, 110);
+  }
+  renderVals() {
+    const s = this.state;
+    const P = {
+      layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
+      'layout-grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+      history: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+      shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+      'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+      'shield-alert': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+      folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+      ellipsis: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+      'refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+      'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+      'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+      sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+      'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      'circle-arrow-up': '<circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/>',
+      'circle-help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+      pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>'
+    };
+    const IC = (k, c) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[k]}</svg>`);
+    const PROJ = [['FAWE', '~/Documents/GitHub/FAWE', 12], ['shelf-bookmarks', '~/Documents/GitHub/shelf-bookmarks', 6], ['spolek-obroda', '~/Documents/GitHub/spolek-obroda', 9], ['zuzapragtour-admin', '~/Documents/GitHub/zuzapragtour-admin', 14], ['zuzapragtour-de', '~/Documents/GitHub/zuzapragtour-de', 8]];
+    const NAMES = ['react','lodash','axios','next','zod','postcss','typescript','vite','tailwindcss','esbuild','eslint','prettier','jest','express','fastify','dotenv','uuid','clsx','immer','zustand','swr','rxjs','ws','jsonwebtoken','pg','redis','winston','pino','commander','chalk','semver','glob','rimraf','debug','ms','qs','js-yaml','marked','dayjs','nanoid','ajv','cheerio','sharp','undici','tar','node-fetch','ora','execa','globby','picomatch','minimatch','braces','yaml','date-fns','vitest','bcrypt'];
+    const TONE = {
+      current: { cell: '#5e9961', fill: '#232b22', text: '#a6d1a1', sym: '✓', label: 'Aktuální', title: 'Ověřeno', detail: 'Verze je aktuální a audit dokončený bez známých nálezů.' },
+      update: { cell: '#e6a55c', fill: '#3a2d1f', text: '#f0b56e', sym: '↑', label: 'Dostupná aktualizace', title: 'Dostupná aktualizace', detail: 'Na npm je novější verze. Ověř kompatibilitu před upgradem.' },
+      vulnerable: { cell: '#db7a6b', fill: '#3b2523', text: '#f0a094', sym: '!', label: 'Bezpečnostní nález', title: 'Bezpečnostní nález', detail: 'Pro tuto verzi je známý nález v OSV.' },
+      unknown: { cell: '#5c5c58', fill: '#2c2c2a', text: '#999890', sym: '?', label: 'Neověřeno', title: 'Neověřeno', detail: 'Verzi nebo audit nelze potvrdit. Neznámý stav není čistý výsledek.' }
+    };
+    const FIND = {
+      lodash: { sev: 'HIGH', ver: '4.17.20', fix: '4.17.21', title: 'Command injection v lodash', kind: 'Přímá · dependencies' },
+      postcss: { sev: 'MODERATE', ver: '8.4.30', fix: '8.4.31', title: 'Chyba při parsování CSS', kind: 'Tranzitivní' }
+    };
+    const ICON = { current: IC('shield-check', '#5e9961'), update: IC('circle-arrow-up', '#e6a55c'), vulnerable: IC('shield-alert', '#db7a6b'), unknown: IC('circle-help', '#999890') };
+    const plural = n => n === 1 ? '1 závislost' : (n >= 2 && n <= 4) ? `${n} závislosti` : `${n} závislostí`;
+    const cells = [], byProj = {};
+    PROJ.forEach(([pn, path, n], pi) => {
+      byProj[pn] = NAMES.slice(0, n).map((nm, i) => {
+        const f = pn === 'FAWE' ? FIND[nm] : undefined;
+        const k = (i * 5 + pi * 3) % 11;
+        const st = f ? 'vulnerable' : (k === 2 || k === 9) ? 'update' : k === 6 ? 'unknown' : 'current';
+        const major = (i % 4) + 1;
+        let ver = `${major}.${(i * 3) % 10}.${i % 7}`;
+        let latest = st === 'update' ? `${major}.${(i * 3) % 10 + 1}.0` : ver;
+        if (f) { ver = f.ver; latest = f.fix; }
+        const c = { id: pn + '|' + nm, name: nm, project: pn, path, ver, latest, req: '^' + ver, st, kind: f ? f.kind : 'Přímá · dependencies', ...TONE[st] };
+        cells.push(c);
+        return c;
+      });
+    });
+    const q = s.q.trim().toLowerCase();
+    const hit = c => !q || c.name.toLowerCase().includes(q) || c.project.includes(q);
+    const ringOf = c => c.id === s.sel ? '0 0 0 2px #1b1c1a,0 0 0 3.5px #e6a55c' : 'none';
+    const mk = c => ({ ...c, pick: () => this.setState({ sel: c.id }), ring: ringOf(c), title: `${c.name} ${c.ver} · ${c.label}`, verText: c.ver });
+    const sel = cells.find(c => c.id === s.sel) || null;
+    const rank = { vulnerable: 0, update: 1, unknown: 2, current: 3 };
+    const worst = nm => Math.min(...cells.filter(c => c.name === nm).map(c => rank[c.st]));
+    const names = [...new Set(cells.map(c => c.name))].sort((a, b) => worst(a) - worst(b));
+    const scoped = PROJ.filter(p => !s.proj || p[0] === s.proj);
+    const mapRows = scoped.map(([pn, , n]) => ({ name: pn, countText: plural(n), cells: byProj[pn].filter(hit).map(mk) }));
+    const empty = { fill: 'transparent', text: '#999890', sym: '', verText: '—', ring: 'none', pick: () => {} };
+    const more = names.length - s.mx;
+    const matrix = names.slice(0, s.mx).map(nm => {
+      const at = PROJ.map(([pn]) => { const c = byProj[pn].find(x => x.name === nm); return c ? mk(c) : empty; });
+      return { name: nm, c0: at[0], c1: at[1], c2: at[2] };
+    });
+    const cnt = st => cells.filter(c => c.st === st).length;
+    const legend = ['current', 'update', 'vulnerable', 'unknown'].map(k => ({ cell: TONE[k].cell, label: TONE[k].label, count: cnt(k) }));
+    const issuesOf = pn => byProj[pn].filter(c => c.st === 'vulnerable');
+    const sideRows = PROJ.map(([pn, path]) => ({ name: pn, path, go: () => this.setState(x => ({ proj: x.proj === pn ? null : pn })), bg: s.proj === pn ? 'rgba(54,89,64,0.12)' : 'transparent', col: s.proj === pn ? '#365940' : '#1f2a22', weight: s.proj === pn ? 600 : 400 }));
+    const projRows = PROJ.map(([pn, path, n]) => {
+      const iss = issuesOf(pn).length;
+      return {
+        name: pn, path, depsText: `${n} deps`, updText: `↑ ${byProj[pn].filter(c => c.st === 'update').length}`,
+        secText: iss ? `${iss} ${iss === 1 ? 'nález' : 'nálezy'}` : 'Bez známých nálezů',
+        secColor: iss ? '#f0a094' : '#a6d1a1',
+        go: () => this.setState({ page: 'map', sel: (issuesOf(pn)[0] || byProj[pn][0]).id })
+      };
+    });
+    
+    const NAV = [['projects', 'Projekty', 'layers'], ['map', 'Mapa závislostí', 'layout-grid'], ['history', 'Historie vydání', 'history'], ['security', 'Bezpečnost', 'shield'], ['edits', 'Úpravy', 'pencil']];
+    const EDITS = [
+      { id: 'nitro', name: '@nuxt/nitro-server', kind: 'Tranzitivní', cur: '—', inst: '4.6.2', next: '4.6.2', latest: '4.6.2', badge: 'vuln', cat: 'security', transitive: true },
+      { id: 'forge', name: 'node-forge', kind: 'Tranzitivní', cur: '—', inst: '1.4.0', next: '1.4.0', latest: '1.4.0', badge: 'vuln', cat: 'security', transitive: true },
+      { id: 'nuxt', name: 'nuxt', kind: 'Produkční', cur: '^4.4.2', inst: '4.4.2', next: '4.6.2', latest: '4.6.2', badge: 'vuln', cat: 'security' },
+      { id: 'uuid', name: 'uuid', kind: 'Tranzitivní', cur: '—', inst: '8.3.2', next: '8.3.2', latest: '14.0.3', badge: 'vuln', cat: 'security', transitive: true },
+      { id: 'pdfjs', name: 'pdfjs-dist', kind: 'Produkční', cur: '^4.10.38', inst: '4.10.38', next: '6.4.299', latest: '6.4.299', badge: 'major', cat: 'update' },
+      { id: 'ts', name: 'typescript', kind: 'Vývojový', cur: '^5.9.3', inst: '5.9.3', next: '7.0.2', latest: '7.0.2', badge: 'major', cat: 'update' },
+      { id: 'exceljs', name: 'exceljs', kind: 'Produkční', cur: '^4.4.0', inst: '4.4.0', next: '4.4.0', latest: '4.4.0', badge: 'current', cat: 'current' },
+      { id: 'dayjs', name: 'dayjs', kind: 'Produkční', cur: '^1.11.13', inst: '1.11.13', next: '1.11.13', latest: '1.11.13', badge: 'current', cat: 'current' },
+      { id: 'clsx', name: 'clsx', kind: 'Produkční', cur: '^2.1.1', inst: '2.1.1', next: '2.1.1', latest: '2.1.1', badge: 'current', cat: 'current' },
+      { id: 'nanoid', name: 'nanoid', kind: 'Vývojový', cur: '^5.0.9', inst: '5.0.9', next: '5.0.9', latest: '5.0.9', badge: 'current', cat: 'current' },
+      { id: 'zustand', name: 'zustand', kind: 'Produkční', cur: '^5.0.2', inst: '5.0.2', next: '5.0.2', latest: '5.0.2', badge: 'current', cat: 'current' },
+      { id: 'datefns', name: 'date-fns', kind: 'Produkční', cur: '^4.1.0', inst: '4.1.0', next: '4.1.0', latest: '4.1.0', badge: 'current', cat: 'current' }
+    ];
+        const findTotal = EDITS.filter(r => r.badge === 'vuln').length;
+    const navItems = NAV.map(([id, label, glyph]) => ({
+      label, glyph: IC(glyph, s.page === id ? '#365940' : '#1f2a22'), go: () => this.setState({ page: id }),
+      bg: s.page === id ? 'rgba(54,89,64,0.12)' : 'transparent',
+      col: s.page === id ? '#365940' : '#1f2a22',
+      weight: s.page === id ? 600 : 400,
+      badge: id === 'security' && findTotal ? String(findTotal) : ''
+    }));
+    const selView = sel ? {
+      ...sel,
+      audit: sel.st === 'unknown' ? 'Neúplný' : 'Dokončen',
+      title: TONE[sel.st].title,
+      detail: sel.st === 'update' ? `Na npm je novější verze ${sel.latest}. Ověř kompatibilitu před upgradem.` : TONE[sel.st].detail,
+      findText: FIND[sel.name] && sel.st === 'vulnerable' ? `${FIND[sel.name].sev} · ${sel.name} ${sel.ver}` : '',
+      iconUrl: ICON[sel.st], hist: () => this.setState({ page: 'history', rel: sel.name })
+    } : null;
+    const secCards = PROJ.map(([pn, , n]) => {
+      const iss = issuesOf(pn);
+      return {
+        name: pn,
+        summary: iss.length ? `${iss.length} ${iss.length === 1 ? 'nález' : 'nálezy'}` : 'Bez známých nálezů',
+        auditNote: `Audit přesných verzí · ${n} balíčků`,
+        findings: iss.map(c => {
+          const f = FIND[c.name];
+          const isOpen = !!s.open[c.id];
+          return {
+            label: `${f.sev} · ${c.name} ${c.ver}`, title: f.title,
+            location: `${pn} / node_modules / ${c.name}`,
+            fixText: `Opravené verze: ${f.fix}. Ověř vhodnou větev a kompatibilitu.`,
+            chevUrl: IC(isOpen ? 'chevron-down' : 'chevron-right', '#a63b2e'), open: isOpen,
+            toggle: () => this.setState(x => ({ open: { ...x.open, [c.id]: !x.open[c.id] } }))
+          };
+        })
+      };
+    });
+    const FEED = [
+      { date: '12. 10. 2026', name: 'react', version: '19.1.0', usage: 'atlas-web · používáš 18.2.0', pre: false },
+      { date: '03. 10. 2026', name: 'vite', version: '6.0.0', usage: 'garden-api · používáš 5.4.0', pre: false },
+      { date: '28. 09. 2026', name: 'zod', version: '4.0.0-beta.1', usage: 'design-studio · používáš 3.23.8', pre: true },
+      { date: '21. 09. 2026', name: 'lodash', version: '4.17.21', usage: 'atlas-web · používáš 4.17.20', pre: false }
+    ];
+    const feed = FEED.filter(r => (s.pre || !r.pre) && (!s.rel || r.name === s.rel)).map(r => ({
+      ...r, preText: r.pre ? 'prerelease' : '', filter: () => this.setState({ rel: r.name })
+    }));
+    const entriesCount = cells.filter(c => hit(c)).length;
+const TYPE_LABEL = { 'Tranzitivní': 'Tranzitivní závislost', 'Produkční': 'Produkční závislost', 'Vývojový': 'Vývojová závislost' };
+    const canEdit = r => !r.transitive && r.cat !== 'current';
+    const eN = EDITS.filter(r => canEdit(r) && s.eSel[r.id]).length;
+    const det = EDITS.find(r => r.id === s.eDetail) || EDITS[0];
+    const BADGE = { major: ['Major', '#fdebd4', '#a8611a'], vuln: ['Zranitelný', '#fae1db', '#b33a2b'], current: ['V pořádku', 'rgba(0,0,0,.055)', '#5b6357'] };
+    const BADGE_ICON = { major: IC('circle-arrow-up', '#a8611a'), vuln: IC('shield-alert', '#b33a2b'), current: IC('circle-check', '#5b6357') };
+    const eq = s.q.trim().toLowerCase();
+    const eGroups = [['all', 'Vše'], ['update', 'Aktualizace'], ['security', 'Bezpečnost'], ['current', 'V pořádku']].map(([k, label]) => {
+      const on = s.eg === k;
+      return { label, count: k === 'all' ? EDITS.length : EDITS.filter(r => r.cat === k).length, bg: on ? '#365940' : '#ffffff', col: on ? '#ffffff' : '#1d1f1a', border: on ? '#365940' : '#d3d6cc', weight: on ? 600 : 500, go: () => this.setState({ eg: k }) };
+    });
+    const eRows = EDITS.filter(r => (s.eg === 'all' || r.cat === s.eg) && (!eq || r.name.toLowerCase().includes(eq))).map(r => ({
+      name: r.name, cur: r.cur, next: r.next, latest: r.latest,
+      badgeText: BADGE[r.badge][0], badgeBg: BADGE[r.badge][1], badgeCol: BADGE[r.badge][2], badgeIcon: BADGE_ICON[r.badge],
+      checked: !!(canEdit(r) && s.eSel[r.id]), disabled: !canEdit(r),
+      toggle: () => this.setState(x => ({ eSel: { ...x.eSel, [r.id]: !x.eSel[r.id] }, eApplied: false })),
+      open: () => this.setState({ eDetail: r.id, eTab: 'changes' }),
+      rowBg: s.eSel[r.id] && canEdit(r) ? 'rgba(54,89,64,.07)' : det.id === r.id ? 'rgba(0,0,0,.03)' : 'transparent', chevOpacity: det.id === r.id ? 1 : 0
+    }));
+    const dLines = canEdit(det) ? [
+      { n: 1, t: '{', bg: 'transparent', col: '#1d1f1a' },
+      { n: 2, t: '  "dependencies": {', bg: 'transparent', col: '#1d1f1a' },
+      { n: 3, t: `- "${det.name}": "${det.cur}",`, bg: '#f8e5e3', col: '#b33329' },
+      { n: 4, t: `+ "${det.name}": "^${det.next}",`, bg: '#e4efe6', col: '#2e7338' },
+      { n: 5, t: '  }', bg: 'transparent', col: '#1d1f1a' },
+      { n: 6, t: '}', bg: 'transparent', col: '#1d1f1a' }
+    ] : [];
+    const tabsDef = [['changes', 'Změny'], ['changelog', 'Changelog'], ['security', 'Bezpečnost'], ['details', 'Detaily']];
+    const eVisible = EDITS.filter(r => (s.eg === 'all' || r.cat === s.eg) && (!eq || r.name.toLowerCase().includes(eq)));
+    const eCand = eVisible.filter(canEdit);
+    const eAllOn = eCand.length > 0 && eCand.every(r => s.eSel[r.id]);
+    const toggleAll = () => this.setState(x => { const on = eCand.length > 0 && eCand.every(r => x.eSel[r.id]); const eSel = { ...x.eSel }; eCand.forEach(r => { eSel[r.id] = !on; }); return { eSel, eApplied: false }; });
+    const pickCards = PROJ.map(([pn, path, n]) => ({ name: pn, path, note: pn === 'FAWE' ? `${n} závislostí` : 'Bez ukázkových dat', disabled: pn !== 'FAWE', cursor: pn === 'FAWE' ? 'pointer' : 'default', opacity: pn === 'FAWE' ? 1 : 0.55, pick: () => this.setState({ proj: pn }) }));
+    const eKeys = {
+      isEdits: s.page === 'edits' && !!s.proj, isEditsPick: s.page === 'edits' && !s.proj, pickCards, eGroups, eRows, eAllOn, eAllDisabled: eCand.length === 0, toggleAll, notEdits: s.page !== 'edits',
+      dName: det.name, dType: TYPE_LABEL[det.kind], dBadgeText: BADGE[det.badge][0], dBadgeBg: BADGE[det.badge][1], dBadgeCol: BADGE[det.badge][2], dBadgeIcon: BADGE_ICON[det.badge],
+      dCur: det.cur, dNext: det.next, dLatest: det.latest, dInst: det.inst,
+      dHasLines: dLines.length > 0, dLines, dMajor: det.badge === 'major', dVuln: det.badge === 'vuln', dNoEdit: !canEdit(det),
+      dNote: canEdit(det) ? '' : (det.transitive ? 'Tranzitivní závislost: v package.json není. Aktualizuj balíček, který ji přináší.' : 'Verze je aktuální. Není co měnit.'),
+      dChangelog: `Vydání mezi ${det.cur} a ${det.next} se načtou z npm při kontrole.`,
+      dSec: det.badge === 'vuln' ? `Pro ${det.inst} je známo 1 nález. Opravené verze: ${det.next}.` : 'Bez známých nálezů pro tuto verzi.',
+      tabs: tabsDef.map(([k, label]) => ({ label, col: s.eTab === k ? '#365940' : '#5b6357', border: s.eTab === k ? '#365940' : 'transparent', go: () => this.setState({ eTab: k }) })),
+      tabChanges: s.eTab === 'changes', tabChangelog: s.eTab === 'changelog', tabSecurity: s.eTab === 'security', tabDetails: s.eTab === 'details',
+      chosenText: `${eN} ${eN === 1 ? 'balíček vybrán' : (eN >= 2 && eN <= 4) ? 'balíčky vybrány' : 'balíčků vybráno'}`,
+      changesText: `Upraveno v package.json: ${eN === 1 ? '1 změna' : eN >= 2 && eN <= 4 ? eN + ' změny' : eN + ' změn'}`,
+      eApplied: s.eApplied, eConfirm: s.eConfirm,
+      confirmText: `Zápis do package.json změní ${eN} ${eN === 1 ? 'deklaraci' : 'deklarací'}. Záloha se uloží a půjde vrátit. package-lock.json a node_modules zůstanou beze změny; spusť npm install.`,
+      applyDisabled: eN === 0, applyBg: eN === 0 ? '#a9b8ab' : '#365940', applyCursor: eN === 0 ? 'default' : 'pointer',
+      openConfirm: () => this.setState({ eConfirm: true }),
+      cancelConfirm: () => this.setState({ eConfirm: false }),
+      writeEdits: () => this.setState({ eConfirm: false, eApplied: true }),
+      undoEdits: () => this.setState({ eApplied: false }),
+      resetEdits: () => this.setState({ eg: 'all', eSel: {}, eApplied: false }),
+      pencilIcon: IC('pencil', '#1d1f1a')
+    };
+    const busy = s.busy;
+    return {
+      navItems, sideRows, projRows, mapRows, legend, matrix,
+      allProjects: () => this.setState({ proj: null }), allBg: s.proj ? 'transparent' : 'rgba(54,89,64,0.12)', allCol: s.proj ? '#1f2a22' : '#365940', allWeight: s.proj ? 400 : 600, matrixCount: `${Math.min(s.mx, names.length)} z ${names.length} balíčků · problémy první`,
+      moreText: more > 0 ? `Zobrazit dalších ${Math.min(50, more)}` : '', hasMore: more > 0, showMore: () => this.setState(x => ({ mx: x.mx + 50 })),
+      hasSel: !!selView, sel: selView, secCards, feed,
+      projTitle: s.page === 'edits' ? 'Úpravy › ' + (s.proj || 'Všechny projekty') : (s.proj || 'Všechny projekty'), hasProj: !!s.proj,
+      isProjects: s.page === 'projects', isMap: s.page === 'map', isHistory: s.page === 'history', isSecurity: s.page === 'security',
+      projCountText: `${PROJ.length} projektů`, updCountText: `${cells.filter(c => c.st === 'update').length} aktualizací`, findCountText: `${findTotal} bezpečnostních nálezů`,
+      q: s.q, setQ: e => this.setState({ q: e.target.value }),
+      entriesText: `${entriesCount} výskytů · ${new Set(cells.filter(hit).map(c => c.name)).size} balíčků`,
+      hasRel: !!s.rel, noRel: !s.rel, rel: s.rel, clearRel: () => this.setState({ rel: '' }),
+      pre: s.pre, preMark: s.pre ? '✓' : '', togglePre: () => this.setState(x => ({ pre: !x.pre })),
+      ...eKeys, scanned: s.scanned, busy, idle: !busy, pct: Math.round(s.done / 88 * 100),
+      scanIconUrl: IC(busy ? 'refresh-cw' : 'circle-check', '#365940'), logoIcon: IC('sprout', '#365940'), folderIcon: IC('folder', '#365940'), ellipsisIcon: IC('ellipsis', '#737a6f'), refreshIcon: IC('refresh-cw', '#ffffff'), chevronIcon: IC('chevron-down', '#ffffff'), allIcon: IC('layers', s.proj ? '#1f2a22' : '#365940'), scanTitle: busy ? 'Kontroluji závislosti' : 'Kontrola dokončena',
+      scanStats: `${s.done}/88 dotazů · 12 souběžných`,
+      scanLabel: busy ? 'Kontroluji…' : 'Zkontrolovat vše',
+      footerLeft: busy ? `Kontroluji závislosti · ${s.done}/88` : 'Sleduji 3 projekty',
+      scan: () => this.startScan(),
+      forceScan: () => { this.setState({ menu: false }); this.startScan(); },
+      stop: () => { clearInterval(this._t); this.setState({ busy: false }); },
+      menu: s.menu, toggleMenu: () => this.setState(x => ({ menu: !x.menu }))
+    };
+  }
+}
+</script>
+</body>
+</html>

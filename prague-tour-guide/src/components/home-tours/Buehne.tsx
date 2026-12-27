@@ -101,24 +101,34 @@ export function Buehne(props: React.HTMLAttributes<HTMLElement>) {
           </ul>
         </div>
         {/* The whole photo opens the tour it shows. For keyboard and screen readers the list has the same links. */}
-        <Link href={tours[now].href} {...photo} aria-hidden tabIndex={-1} className="stage-view">
-          <span className="stage-ticket">
-            <span className="stage-card">
-              {tours.map((tour, i) => (
-                <span key={tour.id} className="stage-ink font-sans text-ink-soft" style={{ '--i': i } as React.CSSProperties}>
-                  <span className="stage-title font-display text-burgundy">{tour.name}</span>
-                  <span className="stage-places">{unbroken(tour.places)}</span>
-                  <span className="stage-facts">
-                    <span><b>{de ? 'Dauer' : 'Length'}</b>{tour.duration}</span>
-                    <span><b>{de ? 'Treffpunkt' : 'Meeting point'}</b>{MEET[tour.id]?.[de ? 'de' : 'en']}</span>
+        <div {...photo} className="stage-side">
+          <Link href={tours[now].href} aria-hidden tabIndex={-1} className="stage-view">
+            <span className="stage-ticket">
+              <span className="stage-card">
+                {tours.map((tour, i) => (
+                  <span key={tour.id} className="stage-ink font-sans text-ink-soft" style={{ '--i': i } as React.CSSProperties}>
+                    <span className="stage-title font-display text-burgundy">{tour.name}</span>
+                    <span className="stage-places">{unbroken(tour.places)}</span>
+                    <span className="stage-facts">
+                      <span><b>{de ? 'Dauer' : 'Length'}</b>{tour.duration}</span>
+                      <span><b>{de ? 'Treffpunkt' : 'Meeting point'}</b>{MEET[tour.id]?.[de ? 'de' : 'en']}</span>
+                    </span>
                   </span>
-                </span>
-              ))}
+                ))}
+              </span>
+              {winter && <SnowCap />}
+              <span className="stage-stub font-sans font-semibold text-ivory"><Arrow />{cta}</span>
             </span>
-            {winter && <SnowCap />}
-            <span className="stage-stub font-sans font-semibold text-ivory"><Arrow />{cta}</span>
-          </span>
-        </Link>
+          </Link>
+          {/* Straight to the enquiry form with this tour picked */}
+          <Link
+            href={`/book?tour=${encodeURIComponent(tours[now].title)}#contact-title`}
+            aria-label={`${de ? 'Diese Tour anfragen' : 'Enquire about this tour'}: ${tours[now].name}`}
+            className="stage-ask font-sans font-semibold no-underline"
+          >
+            {de ? 'Diese Tour anfragen' : 'Enquire about this tour'}<Arrow />
+          </Link>
+        </div>
       </div>
     </section>
   );

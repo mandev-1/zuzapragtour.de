@@ -11,8 +11,9 @@ import { ArticleGenerator } from './ArticleGenerator';
 import { DuplicateDialog } from './DuplicateDialog';
 import { Overview, type OverviewHandle, type Range } from './Overview';
 import { BookingsPanel, type BookingsHandle } from './BookingsPanel';
-import { ClientsPanel, type ClientsHandle } from './ClientsPanel';
-import { PlannedModule } from './PlannedModule';
+import { LeadsPanel, type LeadsHandle } from './LeadsPanel';
+import { AccountPanel } from './AccountPanel';
+import type { Session } from '../../lib/api';
 import type { JournalArticle, Lang } from '../../types/journal';
 import { SEED } from '../../data/seed';
 import { blankArticle, clone, titlePlain, setL } from '../../lib/journal';
@@ -50,7 +51,7 @@ const GROUPS: NavGroup[] = [
     { key: 'ext-google', label: 'Search Console', icon: 'travel_explore', href: 'https://search.google.com/search-console?resource_id=sc-domain%3Azuzapragtour.de' },
     { key: 'ext-bing', label: 'Bing Webmaster', icon: 'manage_search', href: 'https://www.bing.com/webmasters?tid=8418aeb9-d5a2-4e97-9624-fa821e35e04b' },
   ] },
-  { title: 'Systém', items: [{ key: 'settings', label: 'Nastavení', icon: 'settings', tag: 'PLÁN' }] },
+  { title: 'Systém', items: [{ key: 'settings', label: 'Nastavení', icon: 'settings' }] },
 ];
 const MOBILE_TABS: MobileTab[] = [
   { key: 'overview', label: 'Přehled', icon: 'grid_view' },
@@ -65,11 +66,16 @@ const SUBTITLE: Partial<Record<View, string>> = {
   tours: 'Prohlídky, jak jsou na webu (jen ke čtení).',
   reviews: 'Žádosti o hodnocení, Google a další platformy.',
   bookings: 'Kalendář a stav rezervací.',
-  clients: 'Lidé z poptávek, e-mailů a WhatsAppu na jednom místě.',
-  settings: 'Připojené služby, přístup a datové zdroje.',
+  clients: 'Poptávky, skupiny a komu se kdy ozvat.',
+  settings: 'Přístup pro Karlu.',
 };
 
+const AGENT_GROUPS: NavGroup[] = [{ title: 'Pracovní prostor', items: [{ key: 'clients', label: 'Klienti', icon: 'group' }] }];
+const AGENT_TABS: MobileTab[] = [{ key: 'clients', label: 'Klienti', icon: 'group' }, { key: 'more', label: 'Více', icon: 'menu' }];
+
 export interface AdminSuiteProps {
+  /** lead_agent gets Klienti only; the server refuses everything else anyway. */
+  session: Session;
   onLogout: () => void;
   /** Phase 3: load articles from the repo. Falls back to local SEED. */
   load?: () => Promise<JournalArticle[]>;
@@ -84,11 +90,14 @@ export interface AdminSuiteProps {
  * planned modules) inside the AdminShell chrome. `load`/`save`/`remove` wire
  * real persistence (GitHub commits); without them it runs on local seed state.
  */
-export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
+export function AdminSuite({ session, onLogout, load, save, remove }: AdminSuiteProps) {
   // The URL is the source of truth on load and on back/forward (see lib/route.ts).
   const initial = React.useMemo(() => parseRoute(), []);
   const [articles, setArticles] = React.useState<JournalArticle[]>(() => clone(SEED));
-  const [view, setView] = React.useState<View>(initial.view === 'editor' ? 'journal' : initial.view);
+  const isAgent = session.role !== 'admin';
+  const [anyView, setView] = React.useState<View>(initial.view === 'editor' ? 'journal' : initial.view);
+  const view: View = isAgent ? 'clients' : anyView;
+  const [leadId, setLeadId] = React.useState(initial.leadId || '');
   const [statsSub, setStatsSub] = React.useState<StatsSub>(initial.statsSub);
   const [statsTab, setStatsTab] = React.useState<StatsTab>(initial.statsTab);
   const [range, setRange] = React.useState<number>(initial.range || 30);
@@ -97,7 +106,7 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   const [activeLang, setActiveLang] = React.useState<Lang>('de');
   const [filter, setFilter] = React.useState<ArticleFilter>(initial.filter);
   const [query, setQuery] = React.useState(initial.query);
-  const [routeReady, setRouteReady] = React.useState(initial.view !== 'editor');
+  const [routeReady, setRouteReady] = React.useState(isAgent || initial.view !== 'editor');
   const [busy, setBusy] = React.useState(false);
   const [gen, setGen] = React.useState(false);
   const [dup, setDup] = React.useState<JournalArticle | null>(null);
@@ -107,7 +116,7 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   const toastTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const overviewRef = React.useRef<OverviewHandle>(null);
   const bookingsRef = React.useRef<BookingsHandle>(null);
-  const clientsRef = React.useRef<ClientsHandle>(null);
+  const clientsRef = React.useRef<LeadsHandle>(null);
   const snapshot = React.useRef('');       // editor content as last opened/saved
   const replaceNext = React.useRef(false); // next URL change replaces instead of pushing
   const lastUrl = React.useRef(window.location.pathname + window.location.search);
@@ -140,10 +149,13 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   const userOpen = (slug: string) => { if (view === 'editor' && !confirmLeave()) return; openEditor(slug); };
   const userNew = () => { if (view === 'editor' && !confirmLeave()) return; newArticle(); };
 
+  const leaveLead = () => view !== 'clients' || !clientsRef.current?.dirty() || window.confirm('Poptávka má neuložené změny. Opravdu odejít bez uložení?');
+
   /** Applies a parsed route (initial deep link or back/forward). */
   const applyRoute = (r: Route, list: JournalArticle[]) => {
     setStatsSub(r.statsSub); setStatsTab(r.statsTab); setFilter(r.filter); setQuery(r.query);
     if (r.range) setRange(r.range);
+    setLeadId(r.leadId || '');
     if (r.view === 'editor') {
       if (r.isNew) { newArticle(); return; }
       if (r.slug && editing && editingOrig === r.slug && view === 'editor') { setActiveLang(r.lang || 'de'); return; }
@@ -158,6 +170,7 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
 
   // Load real articles when a loader is provided, then resolve a deep link into the editor.
   React.useEffect(() => {
+    if (isAgent) return;
     let alive = true;
     const done = (list: JournalArticle[]) => {
       if (!alive) return;
@@ -175,7 +188,7 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   /* ── state → URL ── */
   const url = buildUrl(view === 'editor'
     ? { view, slug: editingOrig, isNew: !editingOrig, lang: activeLang }
-    : { view, statsSub, statsTab, range, filter, query });
+    : { view, statsSub, statsTab, range, filter, query, leadId });
   React.useEffect(() => {
     if (!routeReady) return;
     const cur = window.location.pathname + window.location.search;
@@ -193,13 +206,14 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
     const next = parseRoute();
     const leavingEditor = view === 'editor' && !(next.view === 'editor' && next.slug && next.slug === editingOrig);
     if (leavingEditor && !confirmLeave()) { window.history.pushState(null, '', lastUrl.current); return; }
+    if (!(next.view === 'clients' && (next.leadId || '') === leadId) && !leaveLead()) { window.history.pushState(null, '', lastUrl.current); return; }
     setSearch(false);
     replaceNext.current = true;
     applyRoute(next, articles);
   };
   React.useEffect(() => {
     const onPop = () => popRef.current();
-    const onUnload = (e: BeforeUnloadEvent) => { if (dirtyRef.current) { e.preventDefault(); e.returnValue = ''; } };
+    const onUnload = (e: BeforeUnloadEvent) => { if (dirtyRef.current || clientsRef.current?.dirty()) { e.preventDefault(); e.returnValue = ''; } };
     window.addEventListener('popstate', onPop);
     window.addEventListener('beforeunload', onUnload);
     return () => { window.removeEventListener('popstate', onPop); window.removeEventListener('beforeunload', onUnload); };
@@ -218,6 +232,8 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
 
   const navigate = (key: string, sub?: string, opts?: { tab?: string; filter?: string }) => {
     if (view === 'editor' && key !== 'editor' && !confirmLeave()) return;
+    if (!leaveLead()) return;
+    setLeadId('');
     if (key === 'analytics') {
       setStatsSub((sub as StatsSub) || 'all');
       setStatsTab((opts?.tab as StatsTab) || 'overview');
@@ -373,8 +389,8 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
     subtitle = SUBTITLE.clients;
     actions = (
       <>
-        <button type="button" className="zcc-btn ghost" onClick={() => clientsRef.current?.exportCsv()}><span className="material-symbols-outlined">download</span>Export CSV</button>
-        <button type="button" className="zcc-btn primary" onClick={() => clientsRef.current?.openNew()}><span className="material-symbols-outlined">person_add</span>Přidat kontakt</button>
+        {!isAgent && <button type="button" className="zcc-btn ghost" onClick={() => clientsRef.current?.exportCsv()}><span className="material-symbols-outlined">download</span>Export CSV</button>}
+        <button type="button" className="zcc-btn primary" onClick={() => clientsRef.current?.openNew()}><span className="material-symbols-outlined">person_add</span>Přidat poptávku</button>
       </>
     );
   } else if (!isStats) {
@@ -391,7 +407,10 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   }, [isEditor, editing?.title, view, crumb]);
 
   /* ── quick search ── */
-  const searchItems: SearchItem[] = [
+  const searchItems: SearchItem[] = isAgent ? [
+    { id: 'nav-clients', label: 'Klienti', hint: 'Sekce', icon: 'group', run: () => navigate('clients') },
+    { id: 'act-lead', label: 'Přidat poptávku', hint: 'Akce', icon: 'person_add', run: () => clientsRef.current?.openNew() },
+  ] : [
     { id: 'act-new', label: 'Nový článek', hint: 'Akce', icon: 'add', run: userNew },
     { id: 'act-gen', label: 'Článek z klíčových slov', hint: 'Akce · AI koncept', icon: 'auto_awesome', run: () => { setView('journal'); setGen(true); } },
     ...GROUPS.flatMap((g) => g.items.flatMap((it) => [
@@ -433,8 +452,8 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
   else if (view === 'tours') content = <ToursList />;
   else if (view === 'reviews') content = <ReviewsPanel />;
   else if (view === 'bookings') content = <BookingsPanel ref={bookingsRef} onNotify={flash} />;
-  else if (view === 'clients') content = <ClientsPanel ref={clientsRef} onNotify={flash} />;
-  else if (view === 'settings') content = <PlannedModule id={view} onBack={() => navigate('overview')} />;
+  else if (view === 'clients') content = <LeadsPanel ref={clientsRef} role={session.role} openId={leadId} onOpen={(id) => { if (leaveLead()) setLeadId(id); }} onNotify={flash} />;
+  else if (view === 'settings') content = <AccountPanel onNotify={flash} />;
   else {
     content = (
       <ArticleTable
@@ -455,12 +474,13 @@ export function AdminSuite({ onLogout, load, save, remove }: AdminSuiteProps) {
     <>
       <style>{CSS}</style>
       <AdminShell
-        groups={GROUPS}
+        groups={isAgent ? AGENT_GROUPS : GROUPS}
+        user={isAgent ? { initials: 'KA', name: 'Karla', note: 'Evidence poptávek' } : undefined}
         active={navKey}
         activeSub={view === 'analytics' ? statsSub : undefined}
         onNavigate={(k, s) => navigate(k, s)}
         hrefOf={hrefOf}
-        mobileTabs={MOBILE_TABS}
+        mobileTabs={isAgent ? AGENT_TABS : MOBILE_TABS}
         crumb={crumb}
         title={title}
         subtitle={subtitle}

@@ -26,7 +26,7 @@ const InstagramIcon: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 const Footer: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const currentYear = new Date().getFullYear();
   // The home page renders its own full-bleed CTA section, so skip this
   // duplicate dark CTA band there (keep it on every other page).
@@ -89,6 +89,7 @@ const Footer: React.FC = () => {
                 { href: '/tours',                  label: t('nav.tours') },
                 { href: '/zuzana-manova',          label: t('nav.zuzana') },
                 { href: '/blog',                   label: t('nav.blog') },
+                { href: '/bewertungen',            label: language === 'de' ? 'Bewertungen' : 'Reviews' },
                 { href: '/contact#contact-title',  label: t('nav.contact') },
                 { href: '/book#contact-title',     label: t('contact.booking.header.title') },
               ].map(({ href, label }) => (

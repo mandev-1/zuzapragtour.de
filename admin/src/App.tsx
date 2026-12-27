@@ -1,19 +1,19 @@
 import React from 'react';
 import { AdminSuite } from './components/admin/AdminSuite';
 import { LoginGate } from './components/LoginGate';
-import { checkSession, logout, listArticles, saveArticle, deleteArticle } from './lib/api';
+import { checkSession, logout, listArticles, saveArticle, deleteArticle, type Session } from './lib/api';
 
 /**
  * App — auth flow + the journal admin.
  *  null  → checking session (splash)
  *  false → show LoginGate
- *  true  → show AdminSuite (Zuza Control Center)
+ *  session → show AdminSuite (Zuza Control Center); lead_agent sees only Klienti
  */
 export default function App() {
-  const [authed, setAuthed] = React.useState<boolean | null>(null);
+  const [authed, setAuthed] = React.useState<Session | false | null>(null);
 
   React.useEffect(() => {
-    checkSession().then(setAuthed);
+    checkSession().then((s) => setAuthed(s || false));
   }, []);
 
   const handleLogout = async () => {
@@ -29,7 +29,9 @@ export default function App() {
     );
   }
 
-  if (!authed) return <LoginGate onSuccess={() => setAuthed(true)} />;
+  if (!authed) return <LoginGate onSuccess={setAuthed} />;
 
-  return <AdminSuite onLogout={handleLogout} load={listArticles} save={saveArticle} remove={deleteArticle} />;
+  if (authed.role !== 'admin') return <AdminSuite session={authed} onLogout={handleLogout} />;
+
+  return <AdminSuite session={authed} onLogout={handleLogout} load={listArticles} save={saveArticle} remove={deleteArticle} />;
 }

@@ -107,7 +107,7 @@
   .home-premium-root .reviews-card { padding: 2.75rem 2.5rem; }
   .home-premium-root .reviews-quote { font-size: 1.55rem; line-height: 1.4; }
   .home-premium-root .reviews-quote + div { font-size: 0.875rem; }
-  .home-premium-root .reviews-quote + div + div { font-size: 0.75rem; }
+  .home-premium-root .reviews-quote + div + div { font-size: 1rem; }
   .home-premium-root .hw-proof { grid-template-columns: repeat(2, minmax(0, 27rem)); justify-content: center; }
 
   /* ── Closing call: a whole screen, the headline over a burgundy evening ── */
@@ -132,5 +132,9 @@
   .home-premium-root .reviews-card:nth-child(2) { --shown: clamp(0, (0.32 - var(--rv-p)) * 14, 1); }
   .home-premium-root .reviews-card:nth-child(3) { --shown: min(clamp(0, (var(--rv-p) - 0.32) * 14, 1), clamp(0, (0.66 - var(--rv-p)) * 14, 1)); }
   .home-premium-root .reviews-card:nth-child(4) { --shown: clamp(0, (var(--rv-p) - 0.66) * 14, 1); }
+  /* The cards share one place: only the visible one may take the click, and a focused link shows its card. */
+  .home-premium-root .reviews-card { z-index: calc(10 * var(--shown)); }
+  .home-premium-root .reviews-grid:has(.reviews-link:focus-visible) .reviews-card { opacity: 0; }
+  .home-premium-root .reviews-grid .reviews-card:has(.reviews-link:focus-visible) { z-index: 11; opacity: 1; }
   .home-premium-root .reviews-quote { flex: none; max-width: 20em; font-size: calc(52 * var(--u)); line-height: 1.22; opacity: 1; text-wrap: balance; }
 }

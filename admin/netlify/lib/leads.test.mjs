@@ -1,0 +1,107 @@
+// Acceptance tests for the lead records and Karla's role: `npm test`.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { fileStore } from '../../scripts/dev-store.mjs';
+import { AGENT, getSession, handleAccounts, signIn } from './accounts.mjs';
+import { verify } from './auth.mjs';
+import { handleLeads } from './leads.mjs';
+
+const admin = { user: 'admin', role: 'admin' };
+const karla = { user: AGENT, role: 'lead_agent' };
+const tmp = () => fileStore(path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'zpt-')), 's.json'));
+const api = (store) => (session, method, body, query) => handleLeads({ session, method, body, query }, store);
+const create = async (call, lead = {}, who = karla) => (await call(who, 'POST', { lead: { contactName: 'Test Host', ...lead } })).body.lead;
+
+test('the same submission creates one lead, also in parallel and after a failed save', async () => {
+  const store = tmp(); const call = api(store);
+  const lead = { source: 'web', externalId: 'sub-1', contactName: 'Test' };
+  const rs = await Promise.all([1, 2, 3].map(() => call(admin, 'POST', { lead })));
+  assert.equal(new Set(rs.map((r) => r.body.lead.id)).size, 1);
+  assert.equal(rs.filter((r) => r.body.created).length, 1);
+  await store.del('lead/' + rs[0].body.lead.id);
+  assert.equal((await call(admin, 'POST', { lead })).body.lead.id, rs[0].body.lead.id);
+  assert.equal((await call(admin, 'GET')).body.leads.length, 1);
+});
+
+test('unknown values stay null and invalid ones are refused', async () => {
+  const call = api(tmp());
+  const l = await create(call, { message: 'Wir kommen Mitte Mai' });
+  for (const k of ['groupTotal', 'groupAdults', 'preferredDateFrom', 'confirmedDateTime', 'quoteAmount']) assert.equal(l[k], null);
+  for (const changes of [{ preferredDateFrom: '2027-02-30' }, { groupTotal: 2.5 }, { status: 'x' }, { message: 'x' }, { events: [] }, { id: 'x' }, { preferredDateTo: '2027-01-01' }]) {
+    assert.equal((await call(admin, 'PATCH', { version: 1, changes }, { id: l.id })).status, 400, JSON.stringify(changes));
+  }
+});
+
+test('the agent works with leads but cannot confirm, price, delete or export', async () => {
+  const store = tmp(); const call = api(store);
+  const l = await create(call); const q = { id: l.id };
+  assert.equal((await call(karla, 'PATCH', { version: 1, changes: { status: 'contacted' } }, q)).status, 400);
+  const ok = await call(karla, 'PATCH', { version: 1, changes: { status: 'contacted' }, reason: 'Telefonát Zuzany' }, q);
+  assert.equal(ok.body.lead.status, 'contacted');
+  const noted = await call(karla, 'POST', { note: 'Poznámka' }, q);
+  assert.deepEqual(noted.body.lead.events.map((e) => [e.type, e.author]), [['created', AGENT], ['change', AGENT], ['note', AGENT]]);
+  const v = noted.body.lead.version;
+  for (const changes of [{ status: 'confirmed' }, { status: 'completed' }, { quoteAmount: 1, currency: 'EUR' }, { confirmedDateTime: '2027-05-01T10:00' }]) {
+    assert.equal((await call(karla, 'PATCH', { version: v, changes, reason: 'x' }, q)).status, 403);
+  }
+  assert.equal((await call(karla, 'DELETE', null, q)).status, 403);
+  assert.equal((await call(karla, 'GET', null, { export: 'csv' })).status, 403);
+  assert.equal((await call(karla, 'POST', { dismiss: 'a' })).status, 403);
+  assert.equal((await call(karla, 'POST', { lead: { contactName: 'x', status: 'confirmed' } })).status, 403);
+  assert.equal((await call(null, 'GET')).status, 401);
+  assert.equal((await call(admin, 'PATCH', { version: v, changes: { status: 'confirmed' } }, q)).status, 400);
+  const done = await call(admin, 'PATCH', { version: v, changes: { status: 'confirmed', confirmedDateTime: '2027-05-01T10:00' } }, q);
+  assert.equal(done.status, 200);
+  assert.equal((await call(karla, 'PATCH', { version: v + 1, changes: { status: 'cancelled' }, reason: 'x' }, q)).status, 403);
+});
+
+test('a parallel edit is refused with the current version', async () => {
+  const call = api(tmp()); const l = await create(call); const q = { id: l.id };
+  const rs = await Promise.all(['A', 'B'].map((nextAction) => call(admin, 'PATCH', { version: 1, changes: { nextAction } }, q)));
+  assert.deepEqual(rs.map((r) => r.status).sort(), [200, 409]);
+  const lost = rs.find((r) => r.status === 409);
+  assert.equal(lost.body.lead.version, 2);
+  await Promise.all([call(admin, 'POST', { note: '1' }, q), call(karla, 'POST', { note: '2' }, q)]);
+  assert.equal((await call(admin, 'GET', null, q)).body.lead.events.filter((e) => e.type === 'note').length, 2);
+});
+
+test('delete removes the data, blocks re-import and leaves an audit entry without values', async () => {
+  const store = tmp(); const call = api(store);
+  const lead = { source: 'web', externalId: 's/1', contactName: 'Tajný Host' };
+  const l = await create(call, lead, admin);
+  await call(admin, 'DELETE', null, { id: l.id });
+  assert.equal((await call(admin, 'POST', { lead })).status, 410);
+  assert.deepEqual((await call(admin, 'GET')).body.handled, ['s/1']);
+  const log = await Promise.all((await store.list('audit/')).map(async (k) => (await store.get(k)).data));
+  assert.deepEqual(log.map((x) => [x.action, x.author, x.leadId]), [['lead.create', 'admin', l.id], ['lead.delete', 'admin', l.id]]);
+  assert.ok(!JSON.stringify(log).includes('Tajný'));
+});
+
+test('account: long password, own role, immediate switch-off', async () => {
+  const store = tmp(); const secret = 's'; const adminPassword = 'admin-password';
+  const manage = (session, body) => handleAccounts({ method: 'POST', body, session }, store);
+  const password = 'x'.repeat(24);
+  assert.equal((await manage(admin, { password: 'x'.repeat(23) })).status, 400);
+  assert.equal((await manage(karla, { password })).status, 403);
+  const made = await manage(admin, { password });
+  assert.deepEqual(Object.keys(made.body.account).sort(), ['active', 'createdAt', 'role', 'updatedAt', 'username']);
+  const opts = { secret, adminPassword, store };
+  assert.equal(await signIn({ username: AGENT, password: adminPassword }, opts), null);
+  assert.equal(await signIn({ username: '', password }, opts), null);
+  const s = await signIn({ username: AGENT, password }, opts);
+  const cookie = 'zpt_admin=' + s.token;
+  assert.deepEqual(await getSession(cookie, secret, store), karla);
+  assert.equal(verify(cookie, secret), false, 'admin endpoints refuse the agent');
+  assert.equal(await getSession(cookie.replace(AGENT, 'admin'), secret, store), null);
+  await manage(admin, { active: false });
+  assert.equal(await getSession(cookie, secret, store), null);
+  assert.equal(await signIn({ username: AGENT, password }, opts), null);
+  await manage(admin, { active: true });
+  assert.equal(await getSession(cookie, secret, store), null, 'old session stays closed');
+  const a = await signIn({ username: 'admin', password: adminPassword }, opts);
+  assert.deepEqual(await getSession('zpt_admin=' + a.token, secret, store), admin);
+  assert.ok(!JSON.stringify(await store.get('account/' + AGENT)).includes(password));
+});

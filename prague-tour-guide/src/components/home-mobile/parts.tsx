@@ -18,7 +18,7 @@ import { ResponsivePicture } from '../site/ResponsivePicture';
 import { DUO_QUERY } from '../../config/duo';
 import { TOUR_PHOTOS } from '../../data/tourPhotos';
 import { currentSeason, isChristmas } from '../../config/season';
-import { REVIEWS } from '../Home';
+import { REVIEWS } from '../../data/reviews';
 
 export const SERIF = 'font-news font-light tracking-[-0.032em]';
 export const TEXT = 'font-hanken text-[1.125rem] leading-[1.55]';
@@ -192,6 +192,7 @@ export function HomeFooter() {
     { href: '/tours', label: tx('nav.tours') },
     { href: '/zuzana-manova', label: tx('nav.zuzana') },
     { href: '/blog', label: 'Journal' },
+    { href: '/bewertungen', label: de ? 'Bewertungen' : 'Reviews' },
     { href: '/bewerten', label: tx('footer.review') },
   ];
   const contact = [

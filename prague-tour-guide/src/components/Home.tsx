@@ -16,9 +16,9 @@ import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
 import { tours } from '../data/tours';
+import { REVIEWS } from '../data/reviews';
 import TripAdvisorWidget from './TripAdvisorWidget';
 import TourHqWidget from './TourHqWidget';
-import { BRAND } from '../brand';
 import HomeHeroPicture from './HomeHeroPicture';
 import HomeManifesto from './HomeManifesto';
 import HomeReviews from './HomeReviews';
@@ -28,21 +28,6 @@ import { ResponsivePicture } from './site/ResponsivePicture';
 import { SeasonNote } from './season/SeasonNote';
 import { HomeTours } from './home-tours/HomeTours';
 import '../styles/home-wide.css';
-
-/* ─── Static testimonial data ────────────────────────────────── */
-/* Real guest reviews, quoted word for word from the public profiles (seen by the
-   owner on 2026-12-26). The English texts are translations and say so. */
-export const REVIEWS = [
-  { site: 'TripAdvisor', href: BRAND.tripadvisor,
-    de: { quote: 'Dank der persönlichen und authentischen Art unseres Guides konnten wir Prag aus einer ganz besonderen Perspektive kennenlernen.', who: 'Christian E', src: 'TripAdvisor, Juli 2026' },
-    en: { quote: 'Thanks to our guide’s personal and authentic manner, we got to know Prague from a very special perspective.', who: 'Christian E', src: 'TripAdvisor, July 2026, translated' } },
-  { site: 'TripAdvisor', href: BRAND.tripadvisor,
-    de: { quote: 'Zuza hat uns Prag ganz individuell erleben lassen mit wunderbaren, auch sehr persönlichen Erlebnissen und Geschichten.', who: 'Ado', src: 'TripAdvisor, Juni 2026' },
-    en: { quote: 'Zuza let us experience Prague in a very individual way, with wonderful and also very personal experiences and stories.', who: 'Ado', src: 'TripAdvisor, June 2026, translated' } },
-  { site: 'TourHQ', href: BRAND.tourhq,
-    de: { quote: 'Recht herzlichen Dank für die tolle und sehr schöne Stadtführung, liebe Zuzana, das hast du sehr gut gemacht. Es war eine super individuelle Führung.', who: 'Christian', src: 'TourHQ' },
-    en: { quote: 'Many thanks for the great and very lovely city tour, dear Zuzana, you did it very well. It was a wonderfully individual tour.', who: 'Christian', src: 'TourHQ, translated' } },
-];
 
 /* `sizes` = painted width of the 4:3 photos in their object-cover tiles. */
 export const GALLERY = [
@@ -55,7 +40,7 @@ export const GALLERY = [
 const Home: React.FC = () => {
   const { t, language } = useLanguage();
   const de = language !== 'en';
-  const reviews = REVIEWS.map((r) => (de ? r.de : r.en));
+  const reviews = REVIEWS.map((r) => ({ ...(de ? r.de : r.en), href: r.href }));
   const [activeTour, setActiveTour] = React.useState(0);
   // The sticky preview stacks all six tour photos; only the active one is
   // fetched until the visitor reaches for the list.

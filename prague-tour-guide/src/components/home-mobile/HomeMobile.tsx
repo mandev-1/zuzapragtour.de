@@ -9,7 +9,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { BRAND } from '../../brand';
 import { Reveal } from '../site/SiteUI';
 import { Portrait } from '../site/Portrait';
 import { ResponsivePicture } from '../site/ResponsivePicture';
@@ -200,7 +199,7 @@ export default function HomeMobile() {
             </figure>
           ))}
         </div>
-        <Action href={BRAND.tripadvisor} tone="quiet" className="mt-4 w-full min-[600px]:w-auto">{de ? 'Alle Bewertungen auf TripAdvisor' : 'All reviews on TripAdvisor'}</Action>
+        <Action href="/bewertungen" tone="quiet" className="mt-4 w-full min-[600px]:w-auto">{de ? 'Bewertungen und Quellen' : 'Reviews and sources'}</Action>
       </section>
 
       {/* ── Closing: same scene and words as on the desktop homepage ── */}

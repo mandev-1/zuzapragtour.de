@@ -1,0 +1,84 @@
+{
+  "slug": "svarak-winterabend-altstaedter-ring",
+  "languages": ["de"],
+  "status": "published",
+  "layout": "v2",
+  "date": "2026-12-12",
+  "dateDisplay": { "de": "12. Dezember 2026" },
+  "datePrefix": true,
+  "category": "Reiseplanung",
+  "kicker": { "de": "Insider-Tipps · Winterabend" },
+  "readTime": { "de": "5 Min." },
+  "hero": "/images/prague-svarak-winterabend-ai.jpg",
+  "heroLook": { "pos": "center 56%", "maxH": 590 },
+  "heroAlt": { "de": "Dampfender Becher Svařák auf einem Holztisch vor den beleuchteten Buden des Prager Weihnachtsmarkts" },
+  "heroCap": { "de": "Abendstimmung am Altstädter Ring — warmer Svařák mit Blick auf die Teynkirche." },
+  "ogImage": "/images/prague-svarak-winterabend-ai.jpg",
+  "title": { "de": "Winterabend auf dem Staromák: Wo man den besten <em>Svařák</em> trinkt" },
+  "excerpt": { "de": "Kleine Holzhütten, echte Gewürznelke, Blick auf die Teynkirche — meine erprobten Stopps zwischen Altstädter Rathaus und Karlsbrücke." },
+  "dek": { "de": "Glühwein ist nicht gleich Glühwein: Woran man in Prag einen wirklich guten Svařák erkennt — und wo man ihn auch Anfang Januar ohne Gedränge genießt." },
+  "seoTitle": { "de": "Bester Svařák (Glühwein) in Prag: Insider-Tipps am Altstädter Ring" },
+  "seoDescription": { "de": "Wo man auf und rund um den Altstädter Ring echten mährischen Svařák trinkt — inklusive ruhiger Abendroute zur Karlsbrücke." },
+  "tags": { "de": ["Svařák Prag", "Glühwein Prag", "Altstädter Ring", "Winterabend Prag", "Weihnachtsmarkt Prag"] },
+  "author": "Ing. Zuzana Manová",
+  "floatingCta": true,
+  "blocks": [
+    {
+      "t": "p",
+      "lead": true,
+      "html": { "de": "In Prag erkennt man guten <strong>Svařák</strong> sofort am Duft nach Orange, Zimt und mährischem Rotwein statt süßem Sirup. Wer die stilleren Gassen rund um den Altstädter Ring kennt, trinkt ihn noch bis zum <strong>6. Januar</strong> ohne Gedränge — am schönsten am Ende einer <a href=\"/tours/verstecktes-prag\">privaten Abendführung durch Prag</a>." }
+    },
+    {
+      "t": "h2",
+      "id": "stopps",
+      "section": true,
+      "html": { "de": "Meine 3 liebsten Abend-Stopps im Winter" }
+    },
+    {
+      "t": "list",
+      "items": [
+        { "de": "<strong>Holzhütten nahe der Teynkirche:</strong> Besonders stimmungsvoll ab 16:45 Uhr, wenn der Baum über dem Platz strahlt." },
+        { "de": "<strong>Weinbar in der Týnská-Gasse:</strong> Zwei Minuten abseits des Trubels — echter mährischer Winzer-Svařák im Keramikbecher." },
+        { "de": "<strong>Abschluss Richtung Karlsbrücke:</strong> Warmer Punsch to-go für den ruhigen Abendspaziergang über die beleuchtete Brücke." }
+      ]
+    },
+    {
+      "t": "callout",
+      "variant": "tip",
+      "label": { "de": "Leser-Vorteil „JOURNAL“" },
+      "html": { "de": "Nennen Sie bei Ihrer Buchung kurz das Stichwort <strong>„JOURNAL“</strong>: Ich verrate Ihnen meinen persönlichen <strong>Svařák-Geheimtipp</strong> für Ihren Abend — abseits aller touristischen Stände." }
+    },
+    {
+      "t": "h2",
+      "id": "tipps",
+      "section": true,
+      "html": { "de": "Praktische Tipps für den Winterabend" }
+    },
+    {
+      "t": "facts",
+      "variant": "v2",
+      "title": { "de": "Gut vorbereitet durch den Prager Abend" },
+      "items": [
+        { "k": "Warme Kleidung", "v": { "de": "Auf dem alten Pflaster wird es abends schnell kühl — feste Schuhe und Schal sind Gold wert." } },
+        { "k": "Bargeld", "v": { "de": "Kleinere Stände akzeptieren teils nur tschechische Kronen (ca. 80–100 CZK pro Becher)." } },
+        { "k": "Abendführung", "v": { "de": "2 Std. Privatgruppe <strong>ab 220–250 €</strong> · auch am <strong>3. Januar</strong> noch frei." } }
+      ]
+    },
+    {
+      "t": "cta",
+      "title": { "de": "Abendführung in der Blauen Stunde anfragen" },
+      "html": { "de": "Entspanntes Prag bei Kerzenschein und Weihnachtsbeleuchtung — inklusive der besten Insider-Stopps zum Aufwärmen." },
+      "button": { "de": "Abendtour anfragen" },
+      "href": "/book#contact-title"
+    },
+    {
+      "t": "links",
+      "title": { "de": "Weiterlesen im Journal" },
+      "items": [
+        { "href": "/blog/weihnachtsmarkt-prag-bis-6-januar", "text": { "de": "Prag zwischen den Jahren: Weihnachtsmarkt bis 6. Januar" } },
+        { "href": "/blog/prager-kaffeehaeuser-geheimtipps", "text": { "de": "Kaffeehaus-Charme an der Moldau: Meine 5 liebsten Adressen" } },
+        { "href": "/blog/josefov-juedisches-viertel-winter", "text": { "de": "Josefov im Winter: Stille Geschichten hinter Mauern aus Sandstein" } }
+      ]
+    }
+  ]
+}

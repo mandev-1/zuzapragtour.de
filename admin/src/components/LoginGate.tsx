@@ -1,5 +1,5 @@
 import React from 'react';
-import { login } from '../lib/api';
+import { login, type Session } from '../lib/api';
 
 const CSS = `
 .zlg{position:fixed;inset:0;display:grid;place-items:center;padding:1.5rem;font-family:var(--font-sans);color:var(--ink);overflow:auto}
@@ -49,11 +49,12 @@ const CSS = `
 `;
 
 /**
- * LoginGate — single-password admin login. The password is verified server-side
- * by the Netlify `login` function (env ADMIN_PASSWORD); on success an HTTP-only
+ * LoginGate — name + password. Verified server-side by the Netlify `login`
+ * function: the admin (empty name) against ADMIN_PASSWORD, others by account; on success an HTTP-only
  * session cookie is set and `onSuccess` reveals the AdminSuite.
  */
-export function LoginGate({ onSuccess }: { onSuccess: () => void }) {
+export function LoginGate({ onSuccess }: { onSuccess: (session: Session) => void }) {
+  const [username, setUsername] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [showPass, setShowPass] = React.useState(false);
   const [remember, setRemember] = React.useState(true);
@@ -65,9 +66,9 @@ export function LoginGate({ onSuccess }: { onSuccess: () => void }) {
     e.preventDefault();
     setBusy(true);
     setError('');
-    const r = await login(password, remember);
+    const r = await login(username, password, remember);
     setBusy(false);
-    if (r.ok) onSuccess();
+    if (r.session) onSuccess(r.session);
     else setError(r.error || 'Přihlášení se nepovedlo.');
   };
 
@@ -95,6 +96,13 @@ export function LoginGate({ onSuccess }: { onSuccess: () => void }) {
             <span>{error}</span>
           </p>
         )}
+
+        <div className="zlg__field">
+          <label htmlFor="zlg-user">Uživatelské jméno (správce nechá prázdné)</label>
+          <div className="zlg__inputwrap">
+            <input id="zlg-user" type="text" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} value={username} onChange={(e) => setUsername(e.target.value)} />
+          </div>
+        </div>
 
         <div className="zlg__field">
           <label htmlFor="zlg-pass">Přístupové heslo</label>
@@ -143,7 +151,7 @@ export function LoginGate({ onSuccess }: { onSuccess: () => void }) {
           <div id="zlg-help" className="zlg__help" role="note">
             <span className="material-symbols-outlined" aria-hidden="true">info</span>
             <span>
-              Heslo je uloženo v nastavení webu na Netlify jako proměnná <code>ADMIN_PASSWORD</code>. Pro obnovu se obrať na správce webu.
+              Heslo správce je uloženo v nastavení webu na Netlify jako proměnná <code>ADMIN_PASSWORD</code>. Heslo pro Karlu mění správce v Nastavení.
             </span>
           </div>
         )}

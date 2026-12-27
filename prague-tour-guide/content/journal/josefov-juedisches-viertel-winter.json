@@ -1,0 +1,90 @@
+{
+  "slug": "josefov-juedisches-viertel-winter",
+  "languages": ["de"],
+  "status": "published",
+  "layout": "v2",
+  "date": "2026-12-04",
+  "dateDisplay": { "de": "4. Dezember 2026" },
+  "datePrefix": true,
+  "category": "Geschichte",
+  "kicker": { "de": "Jüdisches Prag" },
+  "readTime": { "de": "7 Min." },
+  "hero": "/images/prague-josefov-winter-ai.jpg",
+  "heroLook": { "pos": "center 48%", "maxH": 590 },
+  "heroAlt": { "de": "Ruhige gepflasterte Gasse und historischer Innenhof im Prager Jüdischen Viertel Josefov im Winterlicht" },
+  "heroCap": { "de": "Josefov im weichen Winternachmittagslicht — tausend Jahre Geschichte abseits großer Gruppen." },
+  "ogImage": "/images/prague-josefov-winter-ai.jpg",
+  "title": { "de": "Josefov im Winter: Stille Geschichten hinter <em>Mauern aus Sandstein</em>" },
+  "excerpt": { "de": "Als offiziell akkreditierte Spezialistin des Jüdischen Museums zeige ich Ihnen, worauf man vor den Synagogen und auf dem Alten Friedhof wirklich achten sollte." },
+  "dek": { "de": "Zwischen Jugendstil-Fassaden und mittelalterlichem Stein liegen tausend Jahre Erinnerung — im Winter erleben Sie das Jüdische Viertel besonders ruhig und eindrucksvoll." },
+  "seoTitle": { "de": "Jüdisches Viertel Prag (Josefov): Insider-Guide & Privatführung" },
+  "seoDescription": { "de": "Alter Jüdischer Friedhof, Altneu-Synagoge & Spanische Synagoge: Hinweise zu Öffnungszeiten, Tickets und akkreditierter Privatführung auf Deutsch." },
+  "tags": { "de": ["Jüdisches Viertel Prag", "Josefov", "Alter Jüdischer Friedhof", "Stadtführung Prag Deutsch", "Franz Kafka"] },
+  "author": "Ing. Zuzana Manová",
+  "floatingCta": true,
+  "blocks": [
+    {
+      "t": "p",
+      "lead": true,
+      "html": { "de": "Das Jüdische Viertel Josefov ist eines der eindrucksvollsten und zugleich empfindsamsten Kapitel der Prager Geschichte. Nirgendwo wird der Unterschied zwischen einem schnellen Audio-Guide und einer <a href=\"/tours/altstadt-juedisches-viertel\">offiziell akkreditierten Privatführung durch Altstadt &amp; Josefov</a> deutlicher spürbar als hier." }
+    },
+    {
+      "t": "h2",
+      "id": "highlights",
+      "section": true,
+      "html": { "de": "Was Sie in Josefov nicht verpassen sollten" }
+    },
+    {
+      "t": "list",
+      "items": [
+        { "de": "<strong>Alter Jüdischer Friedhof:</strong> Zwölf Schichten Geschichte unter schief stehenden Grabsteinen — im Winter meist wunderbar ruhig." },
+        { "de": "<strong>Altneu-Synagoge &amp; Pinkas-Synagoge:</strong> Architektur, die Legende vom Golem und die stillen Namen an den Wänden." },
+        { "de": "<strong>Spanische Synagoge:</strong> Goldene maurische Ornamente, die im weichen Winterlicht besonders warm leuchten." },
+        { "de": "<strong>Wichtiger Hinweis:</strong> Samstags (Sabbat) und an jüdischen Feiertagen sind die Synagogen und der Friedhof geschlossen." }
+      ]
+    },
+    {
+      "t": "callout",
+      "variant": "tip",
+      "label": { "de": "Leser-Vorteil „JOURNAL“" },
+      "html": { "de": "Erwähnen Sie bei Ihrer Anfrage das Stichwort <strong>„JOURNAL“</strong>: Ich helfe Ihnen vorab bei der <strong>richtigen Ticket-Auswahl</strong> für das Jüdische Museum, damit Sie nichts unnötig doppelt zahlen." }
+    },
+    {
+      "t": "h2",
+      "id": "spezialfuehrung",
+      "section": true,
+      "html": { "de": "Warum eine spezialisierte Führung den Unterschied macht" }
+    },
+    {
+      "t": "p",
+      "html": { "de": "Für die wichtigsten Synagogen und den Alten Friedhof empfehle ich <strong>mindestens 2 bis 3 Stunden in kleiner Runde</strong>. So bleibt Zeit für Rückfragen, Bezüge zu Franz Kafka und respektvolle Stille an den Gedenkorten." }
+    },
+    {
+      "t": "facts",
+      "variant": "v2",
+      "title": { "de": "Planungshilfe: Besuch des Jüdischen Viertels" },
+      "items": [
+        { "k": "Öffnungszeiten", "v": { "de": "So.–Fr. ab 9:00 Uhr (Winter bis 16:30 Uhr); samstags und an jüdischen Feiertagen geschlossen." } },
+        { "k": "Kleidung &amp; Respekt", "v": { "de": "Herren erhalten am Eingang eine Kippa; ruhiges Auftreten in allen Synagogen und am Friedhof." } },
+        { "k": "Spezial-Lizenz", "v": { "de": "Ing. Zuzana Manová ist offiziell akkreditierte Stadtführerin des Jüdischen Museums in Prag." } },
+        { "k": "Richtwert", "v": { "de": "Privatgruppe 2 Std. <strong>ab 220–250 €</strong> · Intensivroute / VIP <strong>ab 250 € / Std.</strong>" } }
+      ]
+    },
+    {
+      "t": "cta",
+      "title": { "de": "Spezialführung Jüdisches Viertel anfragen" },
+      "html": { "de": "Tiefgründig, respektvoll und exklusiv auf Deutsch — direkt gebucht bei Ihrer akkreditierten Spezialistin des Jüdischen Museums." },
+      "button": { "de": "Josefov-Termin anfragen" },
+      "href": "/book#contact-title"
+    },
+    {
+      "t": "links",
+      "title": { "de": "Weiterlesen im Journal" },
+      "items": [
+        { "href": "/blog/weihnachtsmarkt-prag-bis-6-januar", "text": { "de": "Prag zwischen den Jahren: Weihnachtsmarkt bis 6. Januar" } },
+        { "href": "/blog/prager-kaffeehaeuser-geheimtipps", "text": { "de": "Kaffeehaus-Charme an der Moldau: Meine 5 liebsten Adressen" } },
+        { "href": "/blog/svarak-winterabend-altstaedter-ring", "text": { "de": "Winterabend auf dem Staromák: Wo man den besten Svařák trinkt" } }
+      ]
+    }
+  ]
+}

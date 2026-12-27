@@ -53,16 +53,16 @@
     },
     {
       "id": "journal-clanek-detail-1440-2180",
-      "name": "Journal — Článek Detail (1440×2180)",
-      "x": 1520,
-      "y": 3560,
+      "name": "Journal — Článek: Weihnachtsmarkt (Master)",
+      "x": 0,
+      "y": 7020,
       "width": 1440,
-      "height": 2620
+      "height": 2820
     },
     {
       "id": "vizualni-identita-brand-system-1440-1760",
       "name": "Vizuální identita — Brand System (1440×1760)",
-      "x": 3040,
+      "x": 1520,
       "y": 3560,
       "width": 1440,
       "height": 1760
@@ -70,7 +70,7 @@
     {
       "id": "journal-mobile-390-844",
       "name": "Journal — Mobile (390×844)",
-      "x": 4560,
+      "x": 3040,
       "y": 3560,
       "width": 390,
       "height": 844
@@ -78,10 +78,34 @@
     {
       "id": "journal-konverzni-clanek-prodej-zuzky",
       "name": "Journal — Konverzní článek (Prodej Zuzky)",
-      "x": 5030,
+      "x": 3510,
       "y": 3560,
       "width": 1440,
       "height": 3260
+    },
+    {
+      "id": "journal-clanek-kaffeehauser",
+      "name": "Journal — Článek: Kaffeehäuser",
+      "x": 1520,
+      "y": 7020,
+      "width": 1440,
+      "height": 2500
+    },
+    {
+      "id": "journal-clanek-josefov",
+      "name": "Journal — Článek: Josefov",
+      "x": 3040,
+      "y": 7020,
+      "width": 1440,
+      "height": 2420
+    },
+    {
+      "id": "journal-clanek-svarak-winterabend",
+      "name": "Journal — Článek: Svařák & Winterabend",
+      "x": 4560,
+      "y": 7020,
+      "width": 1440,
+      "height": 2420
     }
   ],
   "sections": [
@@ -107,10 +131,19 @@
       "name": "Journal / Blog & Vizuální identita",
       "frames": [
         "journal-landing-page-1440-2720",
-        "journal-clanek-detail-1440-2180",
         "vizualni-identita-brand-system-1440-1760",
         "journal-mobile-390-844",
         "journal-konverzni-clanek-prodej-zuzky"
+      ]
+    },
+    {
+      "id": "journal-vsechny-clanky-konverzni-sablona",
+      "name": "Journal — Všechny články (Konverzní šablona)",
+      "frames": [
+        "journal-clanek-detail-1440-2180",
+        "journal-clanek-kaffeehauser",
+        "journal-clanek-josefov",
+        "journal-clanek-svarak-winterabend"
       ]
     }
   ]

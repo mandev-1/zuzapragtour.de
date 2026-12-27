@@ -9,6 +9,7 @@
 //   /clanky                           article list               ?stav=publikovane|koncepty|naplanovane&hledat=…
 //   /clanky/novy                      new article
 //   /clanky/<slug>                    editor                     ?jazyk=en
+//   /klienti/<id>                     detail of one enquiry
 //   /media /prohlidky /hodnoceni /rezervace /klienti /nastaveni
 //
 // Path prefixes must stay in sync with the rewrites in admin/netlify.toml.
@@ -26,6 +27,7 @@ export interface Route {
   filter: ArticleFilter;
   query: string;
   slug?: string;   // editor: existing article
+  leadId?: string; // clients: open enquiry
   isNew?: boolean; // editor: /clanky/novy
   lang?: 'de' | 'en';
 }
@@ -61,6 +63,7 @@ export function parseRoute(loc: { pathname: string; search: string } = window.lo
     if (SEG_SUB[second]) route.statsSub = SEG_SUB[second];
     else if (SEG_TAB[second]) route.statsTab = SEG_TAB[second];
   }
+  if (view === 'clients' && second) route.leadId = second;
   if (view === 'journal' && second) {
     route.view = 'editor';
     if (second === NEW_SLUG) route.isNew = true;
@@ -83,6 +86,7 @@ export function buildUrl(r: Partial<Route> & { view: View }): string {
       if (r.statsSub && r.statsSub !== 'all') path += '/' + SUB_SEG[r.statsSub];
       else if (r.statsTab && r.statsTab !== 'overview') path += '/' + TAB_SEG[r.statsTab];
     }
+    if (r.view === 'clients' && r.leadId) path += '/' + encodeURIComponent(r.leadId);
     if (r.view === 'journal') {
       if (r.filter && r.filter !== 'all') q.set('stav', FILTER_SEG[r.filter]);
       if (r.query && r.query.trim()) q.set('hledat', r.query.trim());

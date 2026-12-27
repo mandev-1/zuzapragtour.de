@@ -51,7 +51,7 @@
   }
   .reviews-pin {
     position: sticky;
-    top: max(76px, calc(50svh - 270px));
+    top: max(76px, calc(50svh - 300px));
     padding-block: clamp(2.75rem, 5.5vh, 4.25rem) clamp(2.25rem, 4.5vh, 3.25rem);
   }
 }
@@ -141,6 +141,19 @@
   opacity: calc(0.76 + 0.24 * max(var(--rv-c, 0), var(--rv-settled, 0)));
   will-change: opacity;
 }
+
+/* Links to the review platforms and to /bewertungen */
+.reviews-link {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-decoration-color: rgba(107, 31, 42, 0.4);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.reviews-link:hover { color: var(--burgundy); text-decoration-color: currentColor; }
+.reviews-link:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; }
 
 /* Motion safety */
 @media (prefers-reduced-motion: reduce) {

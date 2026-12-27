@@ -4,21 +4,13 @@ import path from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { MOCK_CATALOG, mockVisitsRange, MOCK_AB_RESULTS, MOCK_REVIEW_INFO, MOCK_TOURS, MOCK_BOOKINGS, MOCK_ENQUIRIES } from './vite.mocks.mjs';
-import { handleCrm } from './netlify/lib/crm.mjs';
+import { handleLeads } from './netlify/lib/leads.mjs';
+import { getSession, handleAccounts, signIn } from './netlify/lib/accounts.mjs';
+import { fileStore } from './scripts/dev-store.mjs';
 
-// Contacts under plain `npm run dev`: one JSON file in the gitignored .netlify/.
-const CRM_FILE = path.resolve(process.cwd(), '.netlify/crm-dev.json');
-const readCrm = (): Record<string, unknown> => (fs.existsSync(CRM_FILE) ? JSON.parse(fs.readFileSync(CRM_FILE, 'utf8')) : {});
-const writeCrm = (data: Record<string, unknown>) => {
-  fs.mkdirSync(path.dirname(CRM_FILE), { recursive: true });
-  fs.writeFileSync(CRM_FILE, JSON.stringify(data, null, 2));
-};
-const crmFileStore = {
-  keys: async (prefix: string) => Object.keys(readCrm()).filter((k) => k.startsWith(prefix)),
-  get: async (key: string) => readCrm()[key],
-  set: async (key: string, value: unknown) => writeCrm({ ...readCrm(), [key]: value }),
-  del: async (key: string) => { const { [key]: _gone, ...rest } = readCrm(); writeCrm(rest); },
-};
+// Leads and accounts under plain `npm run dev`: files in the gitignored .netlify/.
+const leadStore = fileStore(path.resolve(process.cwd(), '.netlify/leads-dev.json'));
+const accountStore = fileStore(path.resolve(process.cwd(), '.netlify/accounts-dev.json'));
 
 // Dev-only middleware for the auth (and optional mock analytics) Netlify
 // Functions so login and UI charts work on plain `npm run dev` (without
@@ -36,34 +28,29 @@ function localAuthPlugin(mode: string): Plugin {
     name: 'local-admin-auth',
     apply: 'serve',
     configureServer(server) {
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use(async (req, res, next) => {
         const parsed = new URL(req.url || '/', 'http://localhost');
         const url = parsed.pathname;
         if (!url.startsWith('/.netlify/functions/')) return next();
 
         const secret = env.SESSION_SECRET || fallbackSecret;
         const expected = env.ADMIN_PASSWORD || '';
-        const sign = (exp: number) =>
-          crypto.createHmac('sha256', secret).update(String(exp)).digest('hex');
         const sendJson = (status: number, body: unknown, cookie?: string) => {
           res.statusCode = status;
           res.setHeader('Content-Type', 'application/json');
           if (cookie) res.setHeader('Set-Cookie', cookie);
           res.end(JSON.stringify(body));
         };
-        const isAuthed = () => {
-          const match = String(req.headers.cookie || '').match(new RegExp(`${cookieName}=([^;]+)`));
-          if (!match) return false;
-          const [expStr, mac] = match[1].split('.');
-          const exp = Number(expStr);
-          if (!exp || !mac || exp < Date.now()) return false;
-          const a = Buffer.from(mac);
-          const b = Buffer.from(sign(exp));
-          return a.length === b.length && crypto.timingSafeEqual(a, b);
+        const readJson = async (): Promise<any> => {
+          let raw = '';
+          req.setEncoding('utf8');
+          for await (const chunk of req) raw += chunk;
+          try { return JSON.parse(raw || '{}'); } catch { return null; }
         };
+        const session = await getSession(req.headers.cookie, secret, accountStore);
 
         if (url === '/.netlify/functions/session') {
-          return sendJson(200, { authed: isAuthed() });
+          return sendJson(200, session ? { authed: true, ...session } : { authed: false });
         }
 
         if (url === '/.netlify/functions/logout') {
@@ -76,33 +63,27 @@ function localAuthPlugin(mode: string): Plugin {
             return sendJson(500, { error: 'Lokální heslo není nastaveno (ADMIN_PASSWORD v .env.local).' });
           }
 
-          let raw = '';
-          req.on('data', (chunk) => { raw += chunk; });
-          req.on('end', () => {
-            let password = '';
-            let remember = true;
-            try {
-              const body = JSON.parse(raw || '{}');
-              password = String(body.password || '');
-              if (typeof body.remember === 'boolean') remember = body.remember;
-            } catch {
-              /* ignore */
-            }
-            const a = Buffer.from(password);
-            const b = Buffer.from(expected);
-            if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
-              return sendJson(401, { error: 'Nesprávné heslo.' });
-            }
-            const exp = Date.now() + maxAge * 1000;
-            const token = `${exp}.${sign(exp)}`;
-            const age = remember ? `; Max-Age=${maxAge}` : '';
-            return sendJson(200, { ok: true }, `${cookieName}=${token}; HttpOnly; SameSite=Strict; Path=/${age}`);
-          });
-          return;
+          const body = (await readJson()) || {};
+          const ok = await signIn(body, { secret, adminPassword: expected, store: accountStore });
+          if (!ok) return sendJson(401, { error: 'Nesprávné jméno nebo heslo.' });
+          const age = body.remember === false ? '' : `; Max-Age=${maxAge}`;
+          return sendJson(200, { ok: true, user: ok.user, role: ok.role }, `${cookieName}=${ok.token}; HttpOnly; SameSite=Strict; Path=/${age}`);
         }
 
         if (!useMocks) return next();
-        if (!isAuthed()) return sendJson(401, { error: 'Nepřihlášeno.' });
+        if (!session) return sendJson(401, { error: 'Nepřihlášeno.' });
+        const body = req.method === 'POST' || req.method === 'PATCH' ? await readJson() : null;
+
+        if (url === '/.netlify/functions/leads') {
+          const out = await handleLeads({ method: req.method, query: Object.fromEntries(parsed.searchParams), body, session }, leadStore);
+          return sendJson(out.status, { ...out.body, local: true });
+        }
+        if (url === '/.netlify/functions/accounts') {
+          const out = await handleAccounts({ method: req.method, body, session }, accountStore);
+          return sendJson(out.status, out.body);
+        }
+        if (url === '/.netlify/functions/enquiries') return sendJson(200, { configured: true, sample: true, enquiries: MOCK_ENQUIRIES });
+        if (session.role !== 'admin') return sendJson(401, { error: 'Nepřihlášeno.' });
 
         if (url === '/.netlify/functions/visits') {
           if (parsed.searchParams.get('catalog')) return sendJson(200, MOCK_CATALOG);
@@ -114,24 +95,6 @@ function localAuthPlugin(mode: string): Plugin {
         if (url === '/.netlify/functions/ab-results') return sendJson(200, MOCK_AB_RESULTS);
         if (url === '/.netlify/functions/review-info') return sendJson(200, MOCK_REVIEW_INFO);
         if (url === '/.netlify/functions/bookings') return sendJson(200, { bookings: MOCK_BOOKINGS });
-        if (url === '/.netlify/functions/enquiries') return sendJson(200, { configured: true, sample: true, enquiries: MOCK_ENQUIRIES });
-        if (url === '/.netlify/functions/crm') {
-          let raw = '';
-          req.setEncoding('utf8');
-          req.on('data', (chunk) => { raw += chunk; });
-          req.on('end', async () => {
-            try {
-              const out = await handleCrm(
-                { method: req.method, query: Object.fromEntries(parsed.searchParams), body: raw ? JSON.parse(raw) : null },
-                crmFileStore,
-              );
-              sendJson(out.status, { ...out.body, local: true });
-            } catch {
-              sendJson(500, { error: 'Lokální úložiště kontaktů selhalo.' });
-            }
-          });
-          return;
-        }
         if (url === '/.netlify/functions/list-tours') return sendJson(200, { tours: MOCK_TOURS });
         if (url === '/.netlify/functions/list-images') {
           const imgDir = path.resolve(process.cwd(), 'public/assets/images');

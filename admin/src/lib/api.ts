@@ -19,29 +19,31 @@ export const mediaUrl = (src: string): string => {
   return `https://zuzapragtour.de/images/${name}`;
 };
 
-export async function checkSession(): Promise<boolean> {
+export interface Session { user: string; role: 'admin' | 'lead_agent' }
+
+export async function checkSession(): Promise<Session | null> {
   try {
     const r = await fetch(fn('session'), { credentials: 'same-origin' });
     const d = await r.json();
-    return !!d.authed;
+    return d.authed ? { user: d.user, role: d.role } : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-export async function login(password: string, remember = true): Promise<{ ok: boolean; error?: string }> {
+export async function login(username: string, password: string, remember = true): Promise<{ session?: Session; error?: string }> {
   try {
     const r = await fetch(fn('login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
-      body: JSON.stringify({ password, remember }),
+      body: JSON.stringify({ username, password, remember }),
     });
-    if (r.ok) return { ok: true };
     const d = await r.json().catch(() => ({}));
-    return { ok: false, error: d.error || 'Přihlášení se nepodařilo.' };
+    if (r.ok) return { session: { user: d.user, role: d.role } };
+    return { error: d.error || 'Přihlášení se nepodařilo.' };
   } catch {
-    return { ok: false, error: 'Chyba sítě. Zkus to prosím znovu.' };
+    return { error: 'Chyba sítě. Zkus to prosím znovu.' };
   }
 }
 

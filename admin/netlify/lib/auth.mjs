@@ -1,4 +1,5 @@
-// Stateless HMAC-signed session for the single-user admin gate.
+// Stateless HMAC-signed session for the admin (ADMIN_PASSWORD). verify() lets in
+// the admin only; endpoints open to other roles use getSession (lib/accounts.mjs).
 // Not in netlify/functions/, so Netlify does NOT treat it as an endpoint;
 // esbuild bundles it into the functions that import it.
 import crypto from 'node:crypto';
@@ -18,7 +19,8 @@ export function verify(cookieHeader, secret) {
   const m = String(cookieHeader).match(new RegExp(`${COOKIE}=([^;]+)`));
   if (!m) return false;
   const [exp, mac] = m[1].split('.');
-  if (!exp || !mac || Number(exp) < Date.now()) return false;
+  // Digits only: account tokens (lib/accounts.mjs) must never pass as the admin.
+  if (!/^\d+$/.test(exp || '') || !mac || Number(exp) < Date.now()) return false;
   const expected = sign(Number(exp), secret);
   try {
     return crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(expected));

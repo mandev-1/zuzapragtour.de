@@ -5,11 +5,12 @@
  * checkpoint. The heading + three hairline quotes pause softly in the center
  * of the viewport while a whisper of afternoon light drifts across them, a
  * hairline brass rule traces the top edge, and the stars catch a gentle glint.
- * Verified TripAdvisor / TourHQ cards rise smoothly right underneath as the
+ * TripAdvisor / TourHQ cards rise smoothly right underneath as the
  * checkpoint releases.
  */
 
 import React from 'react';
+import Link from 'next/link';
 import { Kicker, SHELL } from './site/SiteUI';
 import '../styles/home-reviews.css';
 
@@ -17,6 +18,7 @@ export interface HomeReviewItem {
   quote: string;
   who: string;
   src: string;
+  href: string;
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -182,15 +184,20 @@ export default function HomeReviews({
                     „{review.quote}“
                   </p>
                   <div className="font-sans text-xs font-semibold tracking-[0.04em] text-ink">{review.who}</div>
-                  <div className="mt-[0.35rem] font-sans text-[10px] uppercase tracking-[0.2em] text-brass-deep">{review.src}</div>
+                  <div className="mt-1 font-sans text-base">
+                    <a href={review.href} target="_blank" rel="noopener noreferrer" className="reviews-link">{review.src}</a>
+                  </div>
                 </div>
               ))}
+            </div>
+            <div className="mt-7 text-center font-sans text-base">
+              <Link href="/bewertungen" className="reviews-link">{de ? 'Bewertungen und Quellen' : 'Reviews and sources'}</Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Verified widgets sit calmly beneath the checkpoint, rising as the pause releases */}
+      {/* Platform cards sit calmly beneath the checkpoint, rising as the pause releases */}
       <div className="relative z-[2] border-t border-rule bg-paper pb-[clamp(4rem,9vh,7rem)] pt-[clamp(2.5rem,5vh,4rem)]">
         <div className={SHELL}>
           <div className="hw-proof grid grid-cols-1 gap-8 lg:grid-cols-2">

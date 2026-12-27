@@ -4,6 +4,71 @@ import type { BlogPost } from './blogData';
 
 export const journalPosts: BlogPost[] = [
   {
+    "id": "j-weihnachtsmarkt-prag-bis-6-januar",
+    "slug": "weihnachtsmarkt-prag-bis-6-januar",
+    "titleKey": "journal.weihnachtsmarkt-prag-bis-6-januar.title",
+    "excerptKey": "journal.weihnachtsmarkt-prag-bis-6-januar.excerpt",
+    "dateKey": "journal.weihnachtsmarkt-prag-bis-6-januar.date",
+    "date": "2026-12-27",
+    "image": "/images/prague-weihnachtsmarkt-januar-ai.jpg",
+    "ogImage": "/images/prague-weihnachtsmarkt-januar-ai.jpg",
+    "contentKey": "journal.weihnachtsmarkt-prag-bis-6-januar.content",
+    "titleHtmlDe": "Prag zwischen den Jahren: Warum der Weihnachtsmarkt bis <em>6. Januar</em> leuchtet",
+    "author": "Ing. Zuzana Manová",
+    "tags": [],
+    "tagsDe": [
+      "Weihnachtsmarkt Prag",
+      "Prag im Januar",
+      "Altstädter Ring",
+      "Private Stadtführung Prag",
+      "Insider-Tipp Prag"
+    ],
+    "language": "de",
+    "isJournal": true,
+    "category": "Prag erleben",
+    "kickerKey": "journal.weihnachtsmarkt-prag-bis-6-januar.kicker",
+    "heroCapKey": "journal.weihnachtsmarkt-prag-bis-6-januar.heroCap",
+    "sourcesKey": "journal.weihnachtsmarkt-prag-bis-6-januar.sources",
+    "dekKey": "journal.weihnachtsmarkt-prag-bis-6-januar.dek",
+    "seo": {
+      "de": {
+        "title": "Weihnachtsmarkt Prag bis 6. Januar: Insider-Tipps (2.–6. Jan.)",
+        "description": "Der Prager Weihnachtsmarkt am Altstädter Ring bleibt bis 6. Januar geöffnet. Ruhige Insider-Tipps, Hotelpreise und private Stadtführung auf Deutsch ab 220–250 €."
+      }
+    },
+    "faq": {
+      "de": [
+        {
+          "q": "Bis wann genau hat der Weihnachtsmarkt auf dem Altstädter Ring geöffnet?",
+          "a": "Der Weihnachtsmarkt am Altstädter Ring ist traditionell bis einschließlich 6. Januar geöffnet, jeden Tag von vormittags bis in den Abend."
+        },
+        {
+          "q": "Ist es vom 2. bis 6. Januar wirklich ruhiger in Prag?",
+          "a": "Ja. Die meisten Silvester-Besucher reisen am 1. Januar ab. Zwischen dem 2. und 6. Januar erleben Sie die festlich beleuchtete Altstadt deutlich entspannter."
+        },
+        {
+          "q": "Können wir kurzfristig eine private Führung auf Deutsch buchen?",
+          "a": "Schreiben Sie mir am besten kurz per WhatsApp (+420 721 231 933) oder über das Anfrageformular. Sollte mein eigener Kalender voll sein, arbeite ich mit erfahrenen deutschsprachigen Kolleginnen zusammen."
+        }
+      ]
+    },
+    "layout": "v2",
+    "datePrefix": true,
+    "readMinutes": 6,
+    "heroAlt": {
+      "de": "Beleuchteter Weihnachtsbaum und Holzhütten auf dem ruhigen Altstädter Ring vor der Teynkirche Anfang Januar"
+    },
+    "heroLook": {
+      "pos": "center 48%",
+      "maxH": 590
+    },
+    "floatingCta": true,
+    "sourcesTitle": {
+      "de": "Hinweise & weiterführende Informationen"
+    },
+    "hasCtaBlock": true
+  },
+  {
     "id": "j-prag-kostenlos-fahren-ab-65",
     "slug": "prag-kostenlos-fahren-ab-65",
     "titleKey": "journal.prag-kostenlos-fahren-ab-65.title",
@@ -72,6 +137,141 @@ export const journalPosts: BlogPost[] = [
     "sourcesTitle": {
       "de": "Fahrpreise und Wege zum Nachlesen"
     },
+    "hasCtaBlock": true
+  },
+  {
+    "id": "j-prager-kaffeehaeuser-geheimtipps",
+    "slug": "prager-kaffeehaeuser-geheimtipps",
+    "titleKey": "journal.prager-kaffeehaeuser-geheimtipps.title",
+    "excerptKey": "journal.prager-kaffeehaeuser-geheimtipps.excerpt",
+    "dateKey": "journal.prager-kaffeehaeuser-geheimtipps.date",
+    "date": "2026-12-18",
+    "image": "/images/prague-kaffeehaus-morgen-ai.jpg",
+    "ogImage": "/images/prague-kaffeehaus-morgen-ai.jpg",
+    "contentKey": "journal.prager-kaffeehaeuser-geheimtipps.content",
+    "titleHtmlDe": "Kaffeehaus-Charme an der Moldau: Meine <em>5 liebsten</em> Adressen",
+    "author": "Ing. Zuzana Manová",
+    "tags": [],
+    "tagsDe": [
+      "Kaffeehäuser Prag",
+      "Prag Tipps",
+      "Kulinarik Prag",
+      "Winter in Prag",
+      "Private Stadtführung"
+    ],
+    "language": "de",
+    "isJournal": true,
+    "category": "Prag erleben",
+    "kickerKey": "journal.prager-kaffeehaeuser-geheimtipps.kicker",
+    "heroCapKey": "journal.prager-kaffeehaeuser-geheimtipps.heroCap",
+    "dekKey": "journal.prager-kaffeehaeuser-geheimtipps.dek",
+    "seo": {
+      "de": {
+        "title": "Prager Kaffeehäuser: 5 ehrliche Geheimtipps abseits der Schlangen",
+        "description": "Café Imperial, Savoy, Slavia, Grand Café Orient & ein stiller Geheimtipp in Vinohrady — persönliche Empfehlungen einer zertifizierten Prager Stadtführerin."
+      }
+    },
+    "layout": "v2",
+    "datePrefix": true,
+    "readMinutes": 8,
+    "heroAlt": {
+      "de": "Historisches Prager Kaffeehaus am Wintermorgen mit Porzellantasse und Notizbuch am Marmortisch"
+    },
+    "heroLook": {
+      "pos": "center 48%",
+      "maxH": 590
+    },
+    "floatingCta": true,
+    "hasCtaBlock": true
+  },
+  {
+    "id": "j-svarak-winterabend-altstaedter-ring",
+    "slug": "svarak-winterabend-altstaedter-ring",
+    "titleKey": "journal.svarak-winterabend-altstaedter-ring.title",
+    "excerptKey": "journal.svarak-winterabend-altstaedter-ring.excerpt",
+    "dateKey": "journal.svarak-winterabend-altstaedter-ring.date",
+    "date": "2026-12-12",
+    "image": "/images/prague-svarak-winterabend-ai.jpg",
+    "ogImage": "/images/prague-svarak-winterabend-ai.jpg",
+    "contentKey": "journal.svarak-winterabend-altstaedter-ring.content",
+    "titleHtmlDe": "Winterabend auf dem Staromák: Wo man den besten <em>Svařák</em> trinkt",
+    "author": "Ing. Zuzana Manová",
+    "tags": [],
+    "tagsDe": [
+      "Svařák Prag",
+      "Glühwein Prag",
+      "Altstädter Ring",
+      "Winterabend Prag",
+      "Weihnachtsmarkt Prag"
+    ],
+    "language": "de",
+    "isJournal": true,
+    "category": "Reiseplanung",
+    "kickerKey": "journal.svarak-winterabend-altstaedter-ring.kicker",
+    "heroCapKey": "journal.svarak-winterabend-altstaedter-ring.heroCap",
+    "dekKey": "journal.svarak-winterabend-altstaedter-ring.dek",
+    "seo": {
+      "de": {
+        "title": "Bester Svařák (Glühwein) in Prag: Insider-Tipps am Altstädter Ring",
+        "description": "Wo man auf und rund um den Altstädter Ring echten mährischen Svařák trinkt — inklusive ruhiger Abendroute zur Karlsbrücke."
+      }
+    },
+    "layout": "v2",
+    "datePrefix": true,
+    "readMinutes": 5,
+    "heroAlt": {
+      "de": "Dampfender Becher Svařák auf einem Holztisch vor den beleuchteten Buden des Prager Weihnachtsmarkts"
+    },
+    "heroLook": {
+      "pos": "center 56%",
+      "maxH": 590
+    },
+    "floatingCta": true,
+    "hasCtaBlock": true
+  },
+  {
+    "id": "j-josefov-juedisches-viertel-winter",
+    "slug": "josefov-juedisches-viertel-winter",
+    "titleKey": "journal.josefov-juedisches-viertel-winter.title",
+    "excerptKey": "journal.josefov-juedisches-viertel-winter.excerpt",
+    "dateKey": "journal.josefov-juedisches-viertel-winter.date",
+    "date": "2026-12-04",
+    "image": "/images/prague-josefov-winter-ai.jpg",
+    "ogImage": "/images/prague-josefov-winter-ai.jpg",
+    "contentKey": "journal.josefov-juedisches-viertel-winter.content",
+    "titleHtmlDe": "Josefov im Winter: Stille Geschichten hinter <em>Mauern aus Sandstein</em>",
+    "author": "Ing. Zuzana Manová",
+    "tags": [],
+    "tagsDe": [
+      "Jüdisches Viertel Prag",
+      "Josefov",
+      "Alter Jüdischer Friedhof",
+      "Stadtführung Prag Deutsch",
+      "Franz Kafka"
+    ],
+    "language": "de",
+    "isJournal": true,
+    "category": "Geschichte",
+    "kickerKey": "journal.josefov-juedisches-viertel-winter.kicker",
+    "heroCapKey": "journal.josefov-juedisches-viertel-winter.heroCap",
+    "dekKey": "journal.josefov-juedisches-viertel-winter.dek",
+    "seo": {
+      "de": {
+        "title": "Jüdisches Viertel Prag (Josefov): Insider-Guide & Privatführung",
+        "description": "Alter Jüdischer Friedhof, Altneu-Synagoge & Spanische Synagoge: Hinweise zu Öffnungszeiten, Tickets und akkreditierter Privatführung auf Deutsch."
+      }
+    },
+    "layout": "v2",
+    "datePrefix": true,
+    "readMinutes": 7,
+    "heroAlt": {
+      "de": "Ruhige gepflasterte Gasse und historischer Innenhof im Prager Jüdischen Viertel Josefov im Winterlicht"
+    },
+    "heroLook": {
+      "pos": "center 48%",
+      "maxH": 590
+    },
+    "floatingCta": true,
     "hasCtaBlock": true
   },
   {
@@ -742,6 +942,31 @@ export const journalPages: BlogPost[] = [
 ];
 
 export const journalContent: Record<string, { de?: string; en?: string }> = {
+  "journal.weihnachtsmarkt-prag-bis-6-januar.title": {
+    "de": "Prag zwischen den Jahren: Warum der Weihnachtsmarkt bis <em>6. Januar</em> leuchtet"
+  },
+  "journal.weihnachtsmarkt-prag-bis-6-januar.excerpt": {
+    "de": "In Deutschland ist Weihnachten am 25. Dezember vorbei. In Prag leuchtet der Altstädter Ring bis zum 6. Januar — entspannt, günstig und ohne Massen."
+  },
+  "journal.weihnachtsmarkt-prag-bis-6-januar.date": {
+    "de": "27. Dezember 2026",
+    "en": "27. Dezember 2026"
+  },
+  "journal.weihnachtsmarkt-prag-bis-6-januar.content": {
+    "de": "<p class=\"lead\">In Deutschland ist die Sache jedes Jahr eindeutig: Am 25. Dezember klingt der Advent aus, spätestens zwischen den Jahren werden die Märkte abgebaut, und vielerorts steht der Baum schon vor Silvester an der Straße. In Prag ticken die Uhren anders — der große Weihnachtsmarkt auf dem Altstädter Ring leuchtet traditionell bis zum <strong>6. Januar</strong>. Sobald die großen Silvester-Gruppen abgereist sind, erleben Sie die Stadt bei einer <a href=\"/tours/altstadt-juedisches-viertel\">privaten Stadtführung auf Deutsch</a> fast für sich allein.</p>\n<h2 class=\"j-section\" id=\"was-ist-offen\">Was zwischen dem 2. und 6. Januar wirklich geöffnet ist</h2>\n<p>Keine Sorge vor geschlossenen Türen: Die erste Januarwoche fühlt sich in Prag wie eine ruhige, festliche Verlängerung der Feiertage an:</p>\n<ul><li><strong>Altstädter Ring (Staroměstské náměstí):</strong> Der große Weihnachtsbaum vor der Teynkirche und die Holzhütten sind bis einschließlich 6. Januar geöffnet (abends meist bis 22:00 Uhr).</li><li><strong>Jüdisches Viertel (Josefov) &amp; Prager Burg:</strong> Synagogen, Alter Jüdischer Friedhof und Burganlage sind regulär geöffnet (samstags im Jüdischen Viertel geschlossen).</li><li><strong>Kaffeehäuser &amp; böhmische Gasthäuser:</strong> Keine langen Warteschlangen — perfekt für eine warme Pause zwischen zwei Stadtteilen.</li><li><strong>Hotelpreise:</strong> Oft spürbar günstiger als zwischen Weihnachten und Neujahr oder in den Sommermonaten.</li></ul>\n<div class=\"callout-box callout-box--tip\"><p class=\"callout-box__label\">Leser-Vorteil „JOURNAL“</p><div class=\"callout-box__text\">Schreiben Sie bei Ihrer WhatsApp- oder Formular-Anfrage kurz das Stichwort <strong>„JOURNAL“</strong> dazu: Ich plane Ihnen eine <strong>stille Kaffeehaus-Pause</strong> und den besten Foto-Stopp für die Blaue Stunde gegen 16:30 Uhr gratis mit in Ihre Route ein.</div></div>\n<h2 class=\"j-section\" id=\"vorteile\">Die 3 größten Vorteile einer Winter-Führung</h2>\n<ol><li><strong>Sie sehen Details statt Hinterköpfe:</strong> Vor der Astronomischen Uhr und auf der Karlsbrücke können wir einfach stehen bleiben und in Ruhe über Geschichte sprechen — ganz ohne Megaphon.</li><li><strong>Das schönste Winterlicht:</strong> Ab etwa 16:30 Uhr beginnt die Blaue Stunde, wenn die gotischen Türme gegen den tiefblauen Winterhimmel leuchten.</li><li><strong>Direkte, ehrliche Konditionen:</strong> Kleine Privatgruppen statt anonymer 20-Personen-Touren mit Buchungsportal-Aufschlägen.</li></ol>\n<blockquote><p>„Wer Prag einmal zwischen dem 2. und 6. Januar im warmen Licht des Weihnachtsmarkts erlebt hat, kommt selten im Hochsommer wieder.“</p><cite>Ing. Zuzana Manová · Stadtführerin seit 1986</cite></blockquote>\n<aside class=\"j-inline-cta\" data-track-section=\"mobile-inline\"><div class=\"j-inline-cta__who\"><img src=\"/images/hero/zuzana-avatar-192.jpg\" alt=\"\"><div><div class=\"j-inline-cta__t\">Diese Orte mit Zuzana sehen</div><div class=\"j-inline-cta__s\">Privat, auf Deutsch, in Ihrem Tempo</div></div></div><a class=\"j-inline-cta__main\" href=\"/book#contact-title\">Unverbindlich anfragen</a><div class=\"j-inline-cta__row\"><a href=\"https://wa.me/420721231933\">WhatsApp</a><a href=\"mailto:zuzanamanova@email.cz\">E-Mail</a></div></aside>\n<h2 class=\"j-section\" id=\"preise\">Für wen ist welche Führung ideal?</h2>\n<div class=\"facts-table facts-table--v2\"><p class=\"facts-table__header\">Überblick: Private Führungen Anfang Januar</p><div class=\"facts-table__row\"><div class=\"facts-table__k\">2 Std. Privatgruppe</div><div class=\"facts-table__v\"><strong>ab 220–250 €</strong> pro Gruppe · kompakt rund um den Altstädter Ring</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">VIP / Wunschroute</div><div class=\"facts-table__v\"><strong>ab 250 € / Stunde</strong> · individuelle Schwerpunkte &amp; flexibles Tempo</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Paare mit Zeit</div><div class=\"facts-table__v\">Empfehlung: entspannte <strong>Tagestour</strong> inkl. Altstadt, Josefov, Karlsbrücke &amp; Café</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Kurzentschlossene</div><div class=\"facts-table__v\">Aktuell u. a. am <strong>3. Januar</strong> noch ein freier Termin</div></div><p class=\"facts-table__note\">Ehrlicher Hinweis: Eine 3-Stunden-Schnellführung für 160 € biete ich bewusst nicht an. Vierzig Jahre Erfahrung, fließendes Deutsch und persönliche Vorbereitung haben ihren fairen Wert.</p></div>\n<h2 class=\"j-section\" id=\"planung\">Logistische Tipps für Ihren Kurztrip nach Prag</h2>\n<div class=\"facts-table facts-table--v2\"><p class=\"facts-table__header\">Praktische Hinweise für die Anreise</p><div class=\"facts-table__row\"><div class=\"facts-table__k\">Anreise</div><div class=\"facts-table__v\">Dresden ~2 Std. · Berlin ~4,5 Std. · München ~4,5 Std. · Wien ~4 Std. (EuroCity oder Auto)</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Ruhige Viertel</div><div class=\"facts-table__v\">Malá Strana (romantisch), Vinohrady (gute Preise &amp; Cafés) oder Seitenstraßen in Josefov</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Zahlung</div><div class=\"facts-table__v\">Fast überall geht Karte — für kleine Marktstände etwas CZK mitnehmen (nicht am Flughafen wechseln)</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Direkter Kontakt</div><div class=\"facts-table__v\">WhatsApp <a href=\"https://wa.me/420721231933\">+420 721 231 933</a> · direkt ohne Plattform-Provision</div></div></div>\n<h2 class=\"j-section\" id=\"faq\">Häufige Fragen zur ersten Januarwoche</h2>\n<div class=\"j-faq j-faq--v2\"><div class=\"j-faq__item\"><h3 class=\"j-faq__q\">Bis wann genau hat der Weihnachtsmarkt auf dem Altstädter Ring geöffnet?</h3><p class=\"j-faq__a\">Der Weihnachtsmarkt am Altstädter Ring ist traditionell bis einschließlich 6. Januar geöffnet, jeden Tag von vormittags bis in den Abend.</p></div><div class=\"j-faq__item\"><h3 class=\"j-faq__q\">Ist es vom 2. bis 6. Januar wirklich ruhiger in Prag?</h3><p class=\"j-faq__a\">Ja. Die meisten Silvester-Besucher reisen am 1. Januar ab. Zwischen dem 2. und 6. Januar erleben Sie die festlich beleuchtete Altstadt deutlich entspannter.</p></div><div class=\"j-faq__item\"><h3 class=\"j-faq__q\">Können wir kurzfristig eine private Führung auf Deutsch buchen?</h3><p class=\"j-faq__a\">Schreiben Sie mir am besten kurz per WhatsApp (+420 721 231 933) oder über das Anfrageformular. Sollte mein eigener Kalender voll sein, arbeite ich mit erfahrenen deutschsprachigen Kolleginnen zusammen.</p></div></div>\n<aside class=\"j-cta\" data-track-section=\"article-cta\"><div class=\"j-cta__body\"><div class=\"j-cta__title\">Privatführung vom 2.–6. Januar sichern</div><p class=\"j-cta__text\">Private Stadtführung auf Deutsch mit Ing. Zuzana Manová (zertifiziert seit 1986) — ab 220–250 € pro 2 Std. Gruppe. Nennen Sie das Stichwort „JOURNAL“ für meinen Café-Tipp.</p></div><a class=\"j-cta__btn\" href=\"/book#contact-title\">Wunschtermin anfragen</a></aside>\n<section class=\"j-links\" data-track-section=\"related\"><h2 class=\"j-links__title\">Weiterlesen im Journal</h2><div class=\"j-links__list\"><a href=\"/blog/prager-kaffeehaeuser-geheimtipps\">Kaffeehaus-Charme an der Moldau: Meine 5 liebsten Adressen</a><a href=\"/blog/josefov-juedisches-viertel-winter\">Josefov im Winter: Stille Geschichten hinter Mauern aus Sandstein</a><a href=\"/blog/svarak-winterabend-altstaedter-ring\">Winterabend auf dem Staromák: Wo man den besten Svařák trinkt</a></div></section>"
+  },
+  "journal.weihnachtsmarkt-prag-bis-6-januar.kicker": {
+    "de": "Insider-Tipp · 2.–6. Januar"
+  },
+  "journal.weihnachtsmarkt-prag-bis-6-januar.dek": {
+    "de": "Sobald die Silvester-Gäste abgereist sind, beginnt in Prag die schönste Winterwoche: großer Christbaum, geöffnete Holzhütten, niedrigere Hotelpreise und viel Ruhe für eine private Stadtführung auf Deutsch."
+  },
+  "journal.weihnachtsmarkt-prag-bis-6-januar.heroCap": {
+    "de": "Altstädter Ring (Staroměstské náměstí) in der Blauen Stunde Anfang Januar — festliche Lichter ohne Silvester-Gedränge."
+  },
+  "journal.weihnachtsmarkt-prag-bis-6-januar.sources": {
+    "de": "<li>Persönliche Erfahrungswerte aus 40 Jahren Stadtführung in Prag (Ing. Zuzana Manová, seit 1986).</li><li>Alle Touren direkt und ohne Vermittlungsprovision unter <a href=\"/tours\">zuzapragtour.de/tours</a>.</li>"
+  },
   "journal.prag-kostenlos-fahren-ab-65.title": {
     "de": "Ab 65 kostenlos durch Prag – <em>reicht der Personalausweis?</em>"
   },
@@ -766,6 +991,72 @@ export const journalContent: Record<string, { de?: string; en?: string }> = {
   },
   "journal.prag-kostenlos-fahren-ab-65.sources": {
     "de": "<li>Prager Verkehrsverbund (PID) · <a href=\"https://pid.cz/en/discounts/\">Altersnachweise und Ermäßigungen</a> · <a href=\"https://pid.cz/jizdne-a-tarif/\">Preise für Papier- und App-Tickets</a></li><li>PID · <a href=\"https://pid.cz/en/travel-information/airport-and-stations/\">Flughafenverbindungen und Entwertung</a> · <a href=\"https://pid.cz/en/luggage-and-dogs/\">Gepäckbestimmungen</a></li><li>Prager Verkehrsbetriebe (DPP) · <a href=\"https://www.dpp.cz/en/entertainment-and-experience/dpp-history/nostalgic-line-no-23\">Linie 23</a> · <a href=\"https://www.dpp.cz/en/entertainment-and-experience/dpp-history/historic-tram-lines-nos-42-and-43\">Linie 42</a> · PID · <a href=\"https://pid.cz/en/trams/\">Niederflurbahnen</a></li><li>Prager Burg · <a href=\"https://www.hrad.cz/de/prager-burg-fur-besucher/wie-gelangt-man-zur-burg\">Wege von den Haltestellen zu den Burghöfen</a></li>"
+  },
+  "journal.prager-kaffeehaeuser-geheimtipps.title": {
+    "de": "Kaffeehaus-Charme an der Moldau: Meine <em>5 liebsten</em> Adressen"
+  },
+  "journal.prager-kaffeehaeuser-geheimtipps.excerpt": {
+    "de": "Wo sich schon Kafka, Werfel und Masaryk trafen — und in welchem stillen Ecksalon man morgens um neun noch ungestört die Zeitung liest."
+  },
+  "journal.prager-kaffeehaeuser-geheimtipps.date": {
+    "de": "18. Dezember 2026",
+    "en": "18. Dezember 2026"
+  },
+  "journal.prager-kaffeehaeuser-geheimtipps.content": {
+    "de": "<p class=\"lead\">Gerade im Winter ist eine warme Kaffeehaus-Pause zwischen zwei Vierteln kein Zeitverlust — sondern der Moment, in dem wir Geschichten vertiefen und die Stadt wirklich spüren. Auf Wunsch baue ich genau so einen Stopp in jede <a href=\"/tours/individuelle-privattour\">individuelle private Stadtführung in Prag</a> ein.</p>\n<h2 class=\"j-section\" id=\"adressen\">Meine 5 ehrlichen Empfehlungen abseits der Warteschlangen</h2>\n<ul><li><strong>Café Imperial (Art-Déco-Klassiker):</strong> Am besten früh gegen 8:30 Uhr — beeindruckende Keramik-Wände und ruhiges Frühstück.</li><li><strong>Café Savoy (Malá Strana):</strong> Hohe Kassettendecke, feine böhmische Mehlspeisen, ideal nach dem Spaziergang durch die Kleinseite.</li><li><strong>Kavárna Slavia (gegenüber Nationaltheater):</strong> Der legendäre Fensterblick auf die Prager Burg zur Dämmerung.</li><li><strong>Grand Café Orient (Kubismus):</strong> Weltweit einzigartiges kubistisches Interieur im Haus zur Schwarzen Muttergottes.</li><li><strong>Stiller Geheimtipp in Vinohrady:</strong> Verrate ich Ihnen persönlich auf unserer Tour oder mit dem Stichwort „JOURNAL“.</li></ul>\n<div class=\"callout-box callout-box--tip\"><p class=\"callout-box__label\">Leser-Vorteil „JOURNAL“</p><div class=\"callout-box__text\">Schreiben Sie bei Ihrer Buchung kurz <strong>„JOURNAL“</strong> dazu: Ich empfehle oder reserviere Ihnen auf Wunsch einen <strong>ruhigen Fenstertisch</strong> passend zu Ihrer Route.</div></div>\n<h2 class=\"j-section\" id=\"kombination\">Klassische Altstadt oder Café-Route?</h2>\n<p>Für kleine Gruppen empfehle ich unsere <strong>2-Stunden-Route Altstadt &amp; Kaffeehaus (ab 220–250 €)</strong>; Paare kombinieren den Vormittag gern mit einer entspannten Tagestour durch Altstadt, Josefov und die Prager Burg.</p>\n<div class=\"facts-table facts-table--v2\"><p class=\"facts-table__header\">Kaffeehaus-Tipps gegen Wartezeiten</p><div class=\"facts-table__row\"><div class=\"facts-table__k\">Beste Uhrzeit</div><div class=\"facts-table__v\">Wochentags zwischen 8:30 und 10:00 Uhr — nachmittags ab 15 Uhr sind die Klassiker oft voll.</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Trinkgeld</div><div class=\"facts-table__v\">Bei gutem Service sind rund 10 % üblich (bar oder auf der Karte aufrunden).</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Kombination</div><div class=\"facts-table__v\">Wunderbar kombinierbar mit der <a href=\"/tours/prager-burg\">Burg-Führung</a> oder der <a href=\"/tours/verstecktes-prag\">Tour Verstecktes Prag</a>.</div></div></div>\n<aside class=\"j-cta\" data-track-section=\"article-cta\"><div class=\"j-cta__body\"><div class=\"j-cta__title\">Privatführung mit Kaffeehaus-Pause</div><p class=\"j-cta__text\">Architektur, Literaturgeschichte und die schönsten historischen Salons Prags — persönlich geführt auf Deutsch, ab 220–250 € pro 2 Std. Gruppe.</p></div><a class=\"j-cta__btn\" href=\"/book#contact-title\">Café-Route anfragen</a></aside>\n<section class=\"j-links\" data-track-section=\"related\"><h2 class=\"j-links__title\">Weiterlesen im Journal</h2><div class=\"j-links__list\"><a href=\"/blog/weihnachtsmarkt-prag-bis-6-januar\">Prag zwischen den Jahren: Weihnachtsmarkt bis 6. Januar</a><a href=\"/blog/josefov-juedisches-viertel-winter\">Josefov im Winter: Stille Geschichten hinter Mauern aus Sandstein</a><a href=\"/blog/svarak-winterabend-altstaedter-ring\">Winterabend auf dem Staromák: Wo man den besten Svařák trinkt</a></div></section>"
+  },
+  "journal.prager-kaffeehaeuser-geheimtipps.kicker": {
+    "de": "Kulinarik & Cafés"
+  },
+  "journal.prager-kaffeehaeuser-geheimtipps.dek": {
+    "de": "Wer Prag nur im Laufschritt zwischen Karlsbrücke und Burg besichtigt, verpasst eine der schönsten Traditionen der Stadt: die entspannte Pause in einem echten böhmischen Kaffeehaus."
+  },
+  "journal.prager-kaffeehaeuser-geheimtipps.heroCap": {
+    "de": "Prager Kaffeehauskultur — ruhiges Morgenlicht, Marmortische und ein Moment Pause vor dem Stadttrubel."
+  },
+  "journal.svarak-winterabend-altstaedter-ring.title": {
+    "de": "Winterabend auf dem Staromák: Wo man den besten <em>Svařák</em> trinkt"
+  },
+  "journal.svarak-winterabend-altstaedter-ring.excerpt": {
+    "de": "Kleine Holzhütten, echte Gewürznelke, Blick auf die Teynkirche — meine erprobten Stopps zwischen Altstädter Rathaus und Karlsbrücke."
+  },
+  "journal.svarak-winterabend-altstaedter-ring.date": {
+    "de": "12. Dezember 2026",
+    "en": "12. Dezember 2026"
+  },
+  "journal.svarak-winterabend-altstaedter-ring.content": {
+    "de": "<p class=\"lead\">In Prag erkennt man guten <strong>Svařák</strong> sofort am Duft nach Orange, Zimt und mährischem Rotwein statt süßem Sirup. Wer die stilleren Gassen rund um den Altstädter Ring kennt, trinkt ihn noch bis zum <strong>6. Januar</strong> ohne Gedränge — am schönsten am Ende einer <a href=\"/tours/verstecktes-prag\">privaten Abendführung durch Prag</a>.</p>\n<h2 class=\"j-section\" id=\"stopps\">Meine 3 liebsten Abend-Stopps im Winter</h2>\n<ul><li><strong>Holzhütten nahe der Teynkirche:</strong> Besonders stimmungsvoll ab 16:45 Uhr, wenn der Baum über dem Platz strahlt.</li><li><strong>Weinbar in der Týnská-Gasse:</strong> Zwei Minuten abseits des Trubels — echter mährischer Winzer-Svařák im Keramikbecher.</li><li><strong>Abschluss Richtung Karlsbrücke:</strong> Warmer Punsch to-go für den ruhigen Abendspaziergang über die beleuchtete Brücke.</li></ul>\n<div class=\"callout-box callout-box--tip\"><p class=\"callout-box__label\">Leser-Vorteil „JOURNAL“</p><div class=\"callout-box__text\">Nennen Sie bei Ihrer Buchung kurz das Stichwort <strong>„JOURNAL“</strong>: Ich verrate Ihnen meinen persönlichen <strong>Svařák-Geheimtipp</strong> für Ihren Abend — abseits aller touristischen Stände.</div></div>\n<h2 class=\"j-section\" id=\"tipps\">Praktische Tipps für den Winterabend</h2>\n<div class=\"facts-table facts-table--v2\"><p class=\"facts-table__header\">Gut vorbereitet durch den Prager Abend</p><div class=\"facts-table__row\"><div class=\"facts-table__k\">Warme Kleidung</div><div class=\"facts-table__v\">Auf dem alten Pflaster wird es abends schnell kühl — feste Schuhe und Schal sind Gold wert.</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Bargeld</div><div class=\"facts-table__v\">Kleinere Stände akzeptieren teils nur tschechische Kronen (ca. 80–100 CZK pro Becher).</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Abendführung</div><div class=\"facts-table__v\">2 Std. Privatgruppe <strong>ab 220–250 €</strong> · auch am <strong>3. Januar</strong> noch frei.</div></div></div>\n<aside class=\"j-cta\" data-track-section=\"article-cta\"><div class=\"j-cta__body\"><div class=\"j-cta__title\">Abendführung in der Blauen Stunde anfragen</div><p class=\"j-cta__text\">Entspanntes Prag bei Kerzenschein und Weihnachtsbeleuchtung — inklusive der besten Insider-Stopps zum Aufwärmen.</p></div><a class=\"j-cta__btn\" href=\"/book#contact-title\">Abendtour anfragen</a></aside>\n<section class=\"j-links\" data-track-section=\"related\"><h2 class=\"j-links__title\">Weiterlesen im Journal</h2><div class=\"j-links__list\"><a href=\"/blog/weihnachtsmarkt-prag-bis-6-januar\">Prag zwischen den Jahren: Weihnachtsmarkt bis 6. Januar</a><a href=\"/blog/prager-kaffeehaeuser-geheimtipps\">Kaffeehaus-Charme an der Moldau: Meine 5 liebsten Adressen</a><a href=\"/blog/josefov-juedisches-viertel-winter\">Josefov im Winter: Stille Geschichten hinter Mauern aus Sandstein</a></div></section>"
+  },
+  "journal.svarak-winterabend-altstaedter-ring.kicker": {
+    "de": "Insider-Tipps · Winterabend"
+  },
+  "journal.svarak-winterabend-altstaedter-ring.dek": {
+    "de": "Glühwein ist nicht gleich Glühwein: Woran man in Prag einen wirklich guten Svařák erkennt — und wo man ihn auch Anfang Januar ohne Gedränge genießt."
+  },
+  "journal.svarak-winterabend-altstaedter-ring.heroCap": {
+    "de": "Abendstimmung am Altstädter Ring — warmer Svařák mit Blick auf die Teynkirche."
+  },
+  "journal.josefov-juedisches-viertel-winter.title": {
+    "de": "Josefov im Winter: Stille Geschichten hinter <em>Mauern aus Sandstein</em>"
+  },
+  "journal.josefov-juedisches-viertel-winter.excerpt": {
+    "de": "Als offiziell akkreditierte Spezialistin des Jüdischen Museums zeige ich Ihnen, worauf man vor den Synagogen und auf dem Alten Friedhof wirklich achten sollte."
+  },
+  "journal.josefov-juedisches-viertel-winter.date": {
+    "de": "4. Dezember 2026",
+    "en": "4. Dezember 2026"
+  },
+  "journal.josefov-juedisches-viertel-winter.content": {
+    "de": "<p class=\"lead\">Das Jüdische Viertel Josefov ist eines der eindrucksvollsten und zugleich empfindsamsten Kapitel der Prager Geschichte. Nirgendwo wird der Unterschied zwischen einem schnellen Audio-Guide und einer <a href=\"/tours/altstadt-juedisches-viertel\">offiziell akkreditierten Privatführung durch Altstadt &amp; Josefov</a> deutlicher spürbar als hier.</p>\n<h2 class=\"j-section\" id=\"highlights\">Was Sie in Josefov nicht verpassen sollten</h2>\n<ul><li><strong>Alter Jüdischer Friedhof:</strong> Zwölf Schichten Geschichte unter schief stehenden Grabsteinen — im Winter meist wunderbar ruhig.</li><li><strong>Altneu-Synagoge &amp; Pinkas-Synagoge:</strong> Architektur, die Legende vom Golem und die stillen Namen an den Wänden.</li><li><strong>Spanische Synagoge:</strong> Goldene maurische Ornamente, die im weichen Winterlicht besonders warm leuchten.</li><li><strong>Wichtiger Hinweis:</strong> Samstags (Sabbat) und an jüdischen Feiertagen sind die Synagogen und der Friedhof geschlossen.</li></ul>\n<div class=\"callout-box callout-box--tip\"><p class=\"callout-box__label\">Leser-Vorteil „JOURNAL“</p><div class=\"callout-box__text\">Erwähnen Sie bei Ihrer Anfrage das Stichwort <strong>„JOURNAL“</strong>: Ich helfe Ihnen vorab bei der <strong>richtigen Ticket-Auswahl</strong> für das Jüdische Museum, damit Sie nichts unnötig doppelt zahlen.</div></div>\n<h2 class=\"j-section\" id=\"spezialfuehrung\">Warum eine spezialisierte Führung den Unterschied macht</h2>\n<p>Für die wichtigsten Synagogen und den Alten Friedhof empfehle ich <strong>mindestens 2 bis 3 Stunden in kleiner Runde</strong>. So bleibt Zeit für Rückfragen, Bezüge zu Franz Kafka und respektvolle Stille an den Gedenkorten.</p>\n<div class=\"facts-table facts-table--v2\"><p class=\"facts-table__header\">Planungshilfe: Besuch des Jüdischen Viertels</p><div class=\"facts-table__row\"><div class=\"facts-table__k\">Öffnungszeiten</div><div class=\"facts-table__v\">So.–Fr. ab 9:00 Uhr (Winter bis 16:30 Uhr); samstags und an jüdischen Feiertagen geschlossen.</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Kleidung &amp;amp; Respekt</div><div class=\"facts-table__v\">Herren erhalten am Eingang eine Kippa; ruhiges Auftreten in allen Synagogen und am Friedhof.</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Spezial-Lizenz</div><div class=\"facts-table__v\">Ing. Zuzana Manová ist offiziell akkreditierte Stadtführerin des Jüdischen Museums in Prag.</div></div><div class=\"facts-table__row\"><div class=\"facts-table__k\">Richtwert</div><div class=\"facts-table__v\">Privatgruppe 2 Std. <strong>ab 220–250 €</strong> · Intensivroute / VIP <strong>ab 250 € / Std.</strong></div></div></div>\n<aside class=\"j-cta\" data-track-section=\"article-cta\"><div class=\"j-cta__body\"><div class=\"j-cta__title\">Spezialführung Jüdisches Viertel anfragen</div><p class=\"j-cta__text\">Tiefgründig, respektvoll und exklusiv auf Deutsch — direkt gebucht bei Ihrer akkreditierten Spezialistin des Jüdischen Museums.</p></div><a class=\"j-cta__btn\" href=\"/book#contact-title\">Josefov-Termin anfragen</a></aside>\n<section class=\"j-links\" data-track-section=\"related\"><h2 class=\"j-links__title\">Weiterlesen im Journal</h2><div class=\"j-links__list\"><a href=\"/blog/weihnachtsmarkt-prag-bis-6-januar\">Prag zwischen den Jahren: Weihnachtsmarkt bis 6. Januar</a><a href=\"/blog/prager-kaffeehaeuser-geheimtipps\">Kaffeehaus-Charme an der Moldau: Meine 5 liebsten Adressen</a><a href=\"/blog/svarak-winterabend-altstaedter-ring\">Winterabend auf dem Staromák: Wo man den besten Svařák trinkt</a></div></section>"
+  },
+  "journal.josefov-juedisches-viertel-winter.kicker": {
+    "de": "Jüdisches Prag"
+  },
+  "journal.josefov-juedisches-viertel-winter.dek": {
+    "de": "Zwischen Jugendstil-Fassaden und mittelalterlichem Stein liegen tausend Jahre Erinnerung — im Winter erleben Sie das Jüdische Viertel besonders ruhig und eindrucksvoll."
+  },
+  "journal.josefov-juedisches-viertel-winter.heroCap": {
+    "de": "Josefov im weichen Winternachmittagslicht — tausend Jahre Geschichte abseits großer Gruppen."
   },
   "journal.prag-besichtigen-stadtfuehrer.title": {
     "de": "Prag besichtigen: Stadtführer, Reiseführer oder Besichtigungsfahrt?"
