@@ -10,6 +10,7 @@ import { VisitsPanel } from './VisitsPanel';
 import { AgentExportModal } from './AgentExportModal';
 import { WaPlaceThumb, WaPlaceModal } from './WaPlacePreview';
 import { ToursView } from './ToursView';
+import { dayKey, loadExcludedDays } from '../../../lib/excludedDays';
 
 const h = React.createElement;
 const fmt = (n) => Math.round(n || 0).toLocaleString('cs-CZ');
@@ -167,9 +168,14 @@ export class StatsDashboard extends React.Component<any, any> {
   cmpOn() { const st = this.state; return st.range < 365 && (st.cmp != null ? st.cmp : this.props.compareDefault !== false); }
   srcFilt() { const s = this.state.src; return s === 'all' ? null : (v) => this.S.srcGroup(v.ref) === s; }
   // `excluded` is only filled by the design preview in VisitsPanel (dev server, not saved).
-  filt() { const f = this.srcFilt(), x = this.state.excluded; return x && x.size ? (v) => !x.has(v.fullId) && (!f || f(v)) : f; }
+  // `excludedDays` comes from localStorage (set from the Overview traffic chart).
+  filt() {
+    const f = this.srcFilt(), x = this.state.excluded, xd = loadExcludedDays(), dates = this.S.dataset().dates;
+    if ((!x || !x.size) && !xd.size) return f;
+    return (v) => (!x || !x.has(v.fullId)) && (!xd.size || !xd.has(dayKey(dates[v.day]))) && (!f || f(v));
+  }
   agg() {
-    const st = this.state, k = st.range + '|' + st.dev + '|' + st.src + '|' + Stats.version;
+    const st = this.state, xdKey = Array.from(loadExcludedDays()).sort().join(','), k = st.range + '|' + st.dev + '|' + st.src + '|' + Stats.version + '|' + xdKey;
     if (this._ak !== k || this._ax !== st.excluded) {
       this._ax = st.excluded;
       const S = this.S, ds = S.dataset(), f = this.filt();

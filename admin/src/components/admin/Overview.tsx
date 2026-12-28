@@ -3,6 +3,7 @@ import StatsApi from './stats/statsData';
 import { SRC } from './stats/StatsDashboard';
 import type { JournalArticle } from '../../types/journal';
 import { titlePlain } from '../../lib/journal';
+import { dayKey, loadExcludedDays, saveExcludedDays } from '../../lib/excludedDays';
 
 /* ============================================================
    Overview — the Control Center home ("Přehled").
@@ -83,16 +84,35 @@ const CSS = `
 .zov-chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 .zov-chip{border:1px solid #E8E9ED;background:#fff;border-radius:8px;padding:6px 9px;font-size:10.5px;font-weight:750;color:#989AA4;cursor:pointer;font-family:inherit}
 .zov-chip.is-on{background:#1F4A7F;border-color:#1F4A7F;color:#fff}
-.zov-legend{display:flex;align-items:center;gap:14px;color:#8A8D96;font-size:10px;font-weight:650;margin-top:11px}
+.zov-legend{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;color:#8A8D96;font-size:10px;font-weight:650;margin-top:11px}
 .zov-ldot{height:7px;width:7px;display:inline-block;border-radius:50%;background:#23518A;margin-right:5px}
 .zov-ldot.gray{background:#C6C6CE}
+.zov-ex-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #F3D9DD;background:#FFF0F0;color:#B5525D;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
+.zov-ex-chip:hover{background:#FCE2E5;border-color:#E7BCC2}
+.zov-ex-chip .material-symbols-outlined{font-size:12px}
+.zov-ex-reset{border:0;background:none;color:#8A8D96;font-size:10px;font-weight:700;cursor:pointer;padding:2px 4px;font-family:inherit;text-decoration:underline}
+.zov-ex-reset:hover{color:#2D3038}
 .zov-chart{position:relative;width:100%;height:229px;min-height:180px}
+.zov-chart.is-ready{cursor:pointer}
 .zov-chart svg{width:100%;height:100%;overflow:visible;display:block}
 .zov-marker{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#214F88;border:3px solid #fff;box-shadow:0 2px 6px #214F8840;pointer-events:none}
+.zov-marker.is-ex{background:#fff;border-color:#C65E68;box-shadow:0 1px 4px #C65E6830}
+.zov-ex-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;border:2px solid #D99BA2;pointer-events:none}
 .zov-empty{position:absolute;inset:0;display:grid;place-items:center;color:#A2A6B0;font-size:12px}
-.zov-tip{position:absolute;top:20px;pointer-events:none;background:#1E2027;color:#fff;border-radius:10px;padding:10px 12px;font-size:11px;box-shadow:0 12px 30px #0002;z-index:2;line-height:1.5;white-space:nowrap}
-.zov-tip strong{font-size:13px}
+.zov-tip{position:absolute;top:16px;pointer-events:none;display:flex;flex-direction:column;gap:2px;background:#1E2027;color:#fff;border-radius:10px;padding:10px 12px;font-size:11px;box-shadow:0 12px 30px #0002;z-index:2;line-height:1.45;white-space:nowrap;max-width:calc(100% - 4px)}
+.zov-tip.is-pinned{pointer-events:auto;min-width:176px;z-index:5;cursor:default}
+.zov-tip strong{font-size:13px;display:block}
 .zov-tip span{color:#B9BFC6}
+.zov-tip-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.zov-tip-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:rgba(198,94,104,.22);color:#FFBFC6;font-size:9.5px;font-weight:700;vertical-align:1px}
+.zov-tip-x{border:0;background:transparent;color:#9BA2AC;width:20px;height:20px;margin:-4px -6px -4px 0;border-radius:6px;display:grid;place-items:center;cursor:pointer;padding:0;font-family:inherit;flex-shrink:0}
+.zov-tip-x:hover{background:rgba(255,255,255,.12);color:#fff}
+.zov-tip-x .material-symbols-outlined{font-size:14px}
+.zov-tip-hint{display:block;margin-top:2px;font-size:9.5px;color:#8E96A2}
+.zov-tip-btn{margin-top:6px;width:100%;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;border-radius:7px;padding:6px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,color .15s}
+.zov-tip-btn .material-symbols-outlined{font-size:14px}
+.zov-tip-btn.is-excl:hover{background:rgba(198,94,104,.24);border-color:rgba(255,191,198,.4);color:#FFD9DD}
+.zov-tip-btn.is-rest:hover{background:rgba(22,134,106,.26);border-color:rgba(155,227,198,.4);color:#D5F7E9}
 .zov-xl{display:flex;justify-content:space-between;margin-top:2px;font-size:10px;color:#AAADB4;padding-left:4px}
 .zov-cfoot{border-top:1px solid #F0F0F2;margin-top:17px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#9A9BA2;font-size:10.5px;flex-wrap:wrap}
 .zov-cfoot>span{display:flex;align-items:center;gap:5px}
@@ -211,7 +231,31 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
   const [chart, setChart] = React.useState<ChartKey>('visits');
   const [st, setSt] = React.useState<{ ready: boolean; loading: boolean; error: string; stamp: Date | null; ver: number }>({ ready: false, loading: true, error: '', stamp: null, ver: 0 });
   const [hover, setHover] = React.useState(-1);
+  const [pinned, setPinned] = React.useState(-1);
+  const [excludedDays, setExcludedDays] = React.useState<Set<string>>(() => loadExcludedDays());
   const svgRef = React.useRef<SVGSVGElement>(null);
+  const chartBoxRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (pinned < 0) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (chartBoxRef.current && !chartBoxRef.current.contains(e.target as Node)) setPinned(-1);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setPinned(-1); };
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDocClick); document.removeEventListener('keydown', onKey); };
+  }, [pinned]);
+
+  const updateExcluded = React.useCallback((mutate: (next: Set<string>) => void, msg?: string) => {
+    setExcludedDays((prev) => {
+      const next = new Set(prev);
+      mutate(next);
+      saveExcludedDays(next);
+      return next;
+    });
+    if (msg) onNotify(msg);
+  }, [onNotify]);
 
   const load = React.useCallback((refresh: boolean) => {
     setSt((s) => ({ ...s, loading: true }));
@@ -229,8 +273,13 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
   const agg = React.useMemo(() => {
     if (!st.ready) return null;
     const ds = S.dataset();
-    return { a: S.aggregate(ds, range, 'all'), p: S.aggregate(ds, range, 'all', { offset: range }), ds };
-  }, [st.ready, st.ver, range]);
+    const rawA = S.aggregate(ds, range, 'all');
+    if (excludedDays.size === 0) {
+      return { a: rawA, p: S.aggregate(ds, range, 'all', { offset: range }), rawA, ds };
+    }
+    const f = (v: any) => !excludedDays.has(dayKey(ds.dates[v.day]));
+    return { a: S.aggregate(ds, range, 'all', { filter: f }), p: S.aggregate(ds, range, 'all', { offset: range, filter: f }), rawA, ds };
+  }, [st.ready, st.ver, range, excludedDays]);
 
   /* metric cards */
   const cards = agg ? (() => {
@@ -250,18 +299,37 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
   const W = 660, H = 225, L = 4, R = 645, T = 12, B = 208;
   const chartData = agg ? (() => {
     const f = metricOf[chart];
-    const vals: number[] = agg.a.series.map(f), prev: number[] = agg.p.series.map(f);
-    const max = Math.max(1, ...vals, ...(compare ? prev : [])) * 1.15;
+    const keys: string[] = agg.a.series.map((s: any) => dayKey(s.date));
+    const prevKeys: string[] = agg.p.series.map((s: any) => dayKey(s.date));
+    const isEx: boolean[] = keys.map((k) => excludedDays.has(k));
+    const isPrevEx: boolean[] = prevKeys.map((k) => excludedDays.has(k));
+    const vals: number[] = agg.a.series.map(f), rawVals: number[] = agg.rawA.series.map(f), prev: number[] = agg.p.series.map(f);
+    const activeVals = vals.filter((_, i) => !isEx[i]);
+    const activePrev = prev.filter((_, i) => !isPrevEx[i]);
+    const max = Math.max(1, ...activeVals, ...(compare ? activePrev : [])) * 1.15;
     const x = (i: number) => L + ((R - L) * i) / Math.max(1, vals.length - 1);
     const y = (v: number) => B - (v / max) * (B - T);
-    return { vals, prev, x, y, pts: vals.map((v, i) => [x(i), y(v)]), ppts: prev.map((v, i) => [x(i), y(v)]) };
+    const pts = vals.map((v, i) => [x(i), y(v)]).filter((_, i) => !isEx[i]);
+    const ppts = prev.map((v, i) => [x(i), y(v)]).filter((_, i) => !isPrevEx[i]);
+    return { keys, isEx, vals, rawVals, prev, x, y, pts, ppts };
   })() : null;
-  const onMove = (e: React.MouseEvent) => {
-    if (!chartData || !svgRef.current) return;
+  const idxFromEvent = (e: React.MouseEvent) => {
+    if (!chartData || !svgRef.current) return -1;
     const r = svgRef.current.getBoundingClientRect(), px = ((e.clientX - r.left) / r.width) * W;
     const n = chartData.vals.length;
-    setHover(Math.max(0, Math.min(n - 1, Math.round(((px - L) / (R - L)) * (n - 1)))));
+    return Math.max(0, Math.min(n - 1, Math.round(((px - L) / (R - L)) * (n - 1))));
   };
+  const onMove = (e: React.MouseEvent) => {
+    const idx = idxFromEvent(e);
+    if (idx >= 0) setHover(idx);
+  };
+  const onChartClick = (e: React.MouseEvent) => {
+    const idx = idxFromEvent(e);
+    if (idx < 0) return;
+    setPinned((cur) => (cur === idx ? -1 : idx));
+  };
+  const activeIdx = pinned >= 0 ? pinned : hover;
+  const excludedInRange = agg ? agg.a.series.map((s: any, idx: number) => ({ key: dayKey(s.date), date: s.date as Date, idx })).filter((x: any) => excludedDays.has(x.key)) : [];
   const xLabels = agg ? (() => {
     const s = agg.a.series, n = s.length, idx = [0, Math.round((n - 1) / 3), Math.round((2 * (n - 1)) / 3), n - 1];
     return idx.map((i, k) => (k === 3 ? 'Dnes' : dl(s[i].date)));
@@ -283,7 +351,7 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
   const activity = agg ? (() => {
     const out: any[] = [];
     for (const v of agg.ds.visits) {
-      if (v.day > 7) continue;
+      if (v.day > 7 || excludedDays.has(dayKey(agg.ds.dates[v.day]))) continue;
       const dev = v.dev === 'm' ? 'mobil' : 'počítač';
       v.ev.forEach((e: any, i: number) => {
         const at = v.start + (e.at || 0);
@@ -354,7 +422,7 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
           <span className="zov-flabel">Období</span>
           <div className="zov-fgroup" role="group" aria-label="Období">
             {([7, 30, 90] as Range[]).map((d) => (
-              <button type="button" key={d} className={`zov-f ${range === d ? 'is-on' : ''}`} aria-pressed={range === d} onClick={() => { setRange(d); setHover(-1); }}>{d} dní</button>
+              <button type="button" key={d} className={`zov-f ${range === d ? 'is-on' : ''}`} aria-pressed={range === d} onClick={() => { setRange(d); setHover(-1); setPinned(-1); }}>{d} dní</button>
             ))}
           </div>
           <button type="button" className={`zov-live ${liveCls}`} onClick={() => load(true)} title="Obnovit data">{liveTxt}</button>
@@ -400,15 +468,36 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
               <div className="zov-legend">
                 <span><i className="zov-ldot" />{CHART_L[chart][0]}</span>
                 {compare && <span><i className="zov-ldot gray" />Předchozích {range} dní</span>}
+                {excludedInRange.map((ex: any) => (
+                  <button
+                    type="button"
+                    key={ex.key}
+                    className="zov-ex-chip"
+                    title={`Vrátit den ${WD[ex.date.getDay()]} ${dl(ex.date)} do statistik`}
+                    onClick={() => updateExcluded((s) => s.delete(ex.key), `Den ${WD[ex.date.getDay()]} ${dl(ex.date)} je zpět ve statistikách.`)}
+                  >
+                    Vyřazeno: {WD[ex.date.getDay()]} {dl(ex.date)}
+                    <Icon n="close" />
+                  </button>
+                ))}
+                {excludedInRange.length > 1 && (
+                  <button
+                    type="button"
+                    className="zov-ex-reset"
+                    onClick={() => updateExcluded((s) => excludedInRange.forEach((ex: any) => s.delete(ex.key)), 'Všechny vyřazené dny jsou zpět ve statistikách.')}
+                  >
+                    Vrátit vše
+                  </button>
+                )}
               </div>
             </div>
             <div className="zov-chips">
               {(Object.keys(CHART_L) as ChartKey[]).map((k) => (
-                <button type="button" key={k} className={`zov-chip ${chart === k ? 'is-on' : ''}`} onClick={() => { setChart(k); setHover(-1); }}>{CHART_L[k][0]}</button>
+                <button type="button" key={k} className={`zov-chip ${chart === k ? 'is-on' : ''}`} onClick={() => { setChart(k); setHover(-1); setPinned(-1); }}>{CHART_L[k][0]}</button>
               ))}
             </div>
           </div>
-          <div className="zov-chart" onMouseMove={onMove} onMouseLeave={() => setHover(-1)}>
+          <div ref={chartBoxRef} className={`zov-chart ${chartData ? 'is-ready' : ''}`} onMouseMove={onMove} onMouseLeave={() => setHover(-1)} onClick={onChartClick}>
             <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`${CHART_L[chart][2]} za ${range} dní`}>
               <defs>
                 <linearGradient id="zovFill" x1="0" y1="0" x2="0" y2="1">
@@ -419,26 +508,81 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
               {[0, 1, 2, 3].map((i) => { const yy = T + ((B - T) * i) / 3; return <line key={i} x1={L} x2={R} y1={yy} y2={yy} stroke="#F0F0F3" strokeWidth="1" vectorEffect="non-scaling-stroke" />; })}
               {chartData && (
                 <>
-                  <path d={`${smooth(chartData.pts)} L ${chartData.pts[chartData.pts.length - 1][0]} ${B} L ${chartData.pts[0][0]} ${B} Z`} fill="url(#zovFill)" />
-                  {compare && <path d={smooth(chartData.ppts)} fill="none" stroke="#C6C6CE" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
-                  <path d={smooth(chartData.pts)} fill="none" stroke="#214F88" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-                  {hover >= 0 && (
-                    <>
-                      <line x1={chartData.x(hover)} x2={chartData.x(hover)} y1={0} y2={H} stroke="#BCC7D5" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
-                    </>
+                  {chartData.pts.length >= 2 && (
+                    <path d={`${smooth(chartData.pts)} L ${chartData.pts[chartData.pts.length - 1][0]} ${B} L ${chartData.pts[0][0]} ${B} Z`} fill="url(#zovFill)" />
+                  )}
+                  {compare && chartData.ppts.length >= 2 && <path d={smooth(chartData.ppts)} fill="none" stroke="#C6C6CE" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+                  {chartData.pts.length >= 2 && (
+                    <path d={smooth(chartData.pts)} fill="none" stroke="#214F88" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                  )}
+                  {chartData.isEx.map((ex, i) => ex ? (
+                    <line key={`ex-${i}`} x1={chartData.x(i)} x2={chartData.x(i)} y1={T} y2={B} stroke="#E8D3D6" strokeWidth="1" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
+                  ) : null)}
+                  {activeIdx >= 0 && (
+                    <line x1={chartData.x(activeIdx)} x2={chartData.x(activeIdx)} y1={0} y2={H} stroke={chartData.isEx[activeIdx] ? '#D9A7AD' : '#BCC7D5'} strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
                   )}
                 </>
               )}
             </svg>
-            {chartData && hover >= 0 && <span className="zov-marker" style={{ left: `${(chartData.x(hover) / W) * 100}%`, top: `${(chartData.y(chartData.vals[hover]) / H) * 100}%` }} />}
-            {!chartData && <div className="zov-empty">{st.error ? 'Data nejsou k dispozici' : 'Načítá se statistika…'}</div>}
-            {chartData && hover >= 0 && agg && (
-              <div className="zov-tip" style={{ left: `clamp(2px, calc(${(chartData.x(hover) / W) * 100}% - 60px), calc(100% - 150px))` }}>
-                <span>{WD[agg.a.series[hover].date.getDay()]} {dl(agg.a.series[hover].date)}</span><br />
-                <strong>{fmt(chartData.vals[hover])} {CHART_L[chart][1]}</strong>
-                {compare && <><br /><span>předtím {fmt(chartData.prev[hover] || 0)}</span></>}
-              </div>
+            {chartData && chartData.isEx.map((ex, i) => ex && i !== activeIdx ? (
+              <span key={`exd-${i}`} className="zov-ex-dot" style={{ left: `${(chartData.x(i) / W) * 100}%`, top: `${(B / H) * 100}%` }} />
+            ) : null)}
+            {chartData && activeIdx >= 0 && (
+              <span
+                className={`zov-marker ${chartData.isEx[activeIdx] ? 'is-ex' : ''}`}
+                style={{ left: `${(chartData.x(activeIdx) / W) * 100}%`, top: `${((chartData.isEx[activeIdx] ? B : chartData.y(chartData.vals[activeIdx])) / H) * 100}%` }}
+              />
             )}
+            {!chartData && <div className="zov-empty">{st.error ? 'Data nejsou k dispozici' : 'Načítá se statistika…'}</div>}
+            {chartData && activeIdx >= 0 && agg && (() => {
+              const d = agg.a.series[activeIdx].date as Date;
+              const ex = chartData.isEx[activeIdx];
+              const key = chartData.keys[activeIdx];
+              const label = `${WD[d.getDay()]} ${dl(d)}`;
+              const isPinned = pinned >= 0;
+              const val = ex ? chartData.rawVals[activeIdx] : chartData.vals[activeIdx];
+              const leftPct = (chartData.x(activeIdx) / W) * 100;
+              return (
+                <div
+                  className={`zov-tip ${isPinned ? 'is-pinned' : ''}`}
+                  role={isPinned ? 'dialog' : undefined}
+                  aria-label={isPinned ? `Akce pro den ${label}` : undefined}
+                  style={{ left: isPinned ? `clamp(2px, calc(${leftPct}% - 88px), calc(100% - 190px))` : `clamp(2px, calc(${leftPct}% - 60px), calc(100% - 160px))` }}
+                  onClick={(e) => e.stopPropagation()}
+                  onMouseMove={(e) => e.stopPropagation()}
+                >
+                  <div className="zov-tip-head">
+                    <span>{label}{ex && <em className="zov-tip-badge" style={{ fontStyle: 'normal' }}>Vyřazeno</em>}</span>
+                    {isPinned && (
+                      <button type="button" className="zov-tip-x" aria-label="Zavřít" onClick={() => setPinned(-1)}>
+                        <Icon n="close" />
+                      </button>
+                    )}
+                  </div>
+                  <strong>{ex ? `původně ${fmt(val)}` : fmt(val)} {CHART_L[chart][1]}</strong>
+                  {compare && !ex && <span>předtím {fmt(chartData.prev[activeIdx] || 0)}</span>}
+                  {isPinned ? (
+                    <button
+                      type="button"
+                      className={`zov-tip-btn ${ex ? 'is-rest' : 'is-excl'}`}
+                      onClick={() => {
+                        if (ex) {
+                          updateExcluded((s) => s.delete(key), `Den ${label} je zpět ve statistikách.`);
+                        } else {
+                          updateExcluded((s) => s.add(key), `Den ${label} byl vyřazen ze statistik.`);
+                        }
+                        setPinned(-1);
+                      }}
+                    >
+                      <Icon n={ex ? 'undo' : 'visibility_off'} />
+                      {ex ? 'Vrátit den' : 'Vyřadit tento den'}
+                    </button>
+                  ) : (
+                    <span className="zov-tip-hint">{ex ? 'Klikni pro vrácení dne' : 'Klikni pro vyřazení dne'}</span>
+                  )}
+                </div>
+              );
+            })()}
           </div>
           <div className="zov-xl">{xLabels.map((x, i) => <span key={i}>{x}</span>)}</div>
           <div className="zov-cfoot">

@@ -14,9 +14,30 @@ import { Portrait } from '../site/Portrait';
 import { ResponsivePicture } from '../site/ResponsivePicture';
 import { SeasonNote } from '../season/SeasonNote';
 import { Action, EnquiryBar, FOG, HeroPhoto, HomeFooter, LANTERN, SantaHat, SERIF, SQUARE, TEXT, useHome, WhatsAppButton } from './parts';
+import { WinterHero } from './WinterHero';
 import MobileClosing from './MobileClosing';
 import { TourPicker } from './TourPicker';
+import {
+  DEFAULT_AB_HERO_VARIANT,
+  parseAbHeroParam,
+  readAbHeroRenderVariant,
+  syncAbHeroAttribute,
+  type AbHeroVariant,
+} from '../../config/abHero';
 import '../../styles/home-mobile.css';
+
+const HERO_SET = 'hero';
+const readHeroOverride = (): string | null => {
+  try {
+    return localStorage.getItem(`gui:variation:${HERO_SET}`);
+  } catch {
+    return null;
+  }
+};
+const subscribeHero = (onChange: () => void) => {
+  window.addEventListener('gui:variation', onChange);
+  return () => window.removeEventListener('gui:variation', onChange);
+};
 
 const FOG_FADE = 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 28%, #000 62%)';
 /* Near-black with the brand's burgundy in it. */
@@ -32,36 +53,78 @@ const MOMENTS = [
 export default function HomeMobile() {
   const { de, tx, reviews, facts } = useHome();
   const closing = React.useRef<HTMLElement>(null);
+  const guiHero = React.useSyncExternalStore(subscribeHero, readHeroOverride, () => null);
+  const [heroMounted, setHeroMounted] = React.useState(false);
+  const [abHero, setAbHero] = React.useState<AbHeroVariant>(DEFAULT_AB_HERO_VARIANT);
+  const [forcedHero, setForcedHero] = React.useState<AbHeroVariant | null>(null);
+
+  React.useEffect(() => {
+    syncAbHeroAttribute();
+    setAbHero(readAbHeroRenderVariant());
+    setForcedHero(parseAbHeroParam(new URLSearchParams(window.location.search).get('abHero')));
+    setHeroMounted(true);
+  }, []);
+
+  const activeHero: AbHeroVariant = forcedHero
+    ? forcedHero
+    : guiHero === 'winter'
+      ? 'b'
+      : guiHero === 'standard'
+        ? 'a'
+        : abHero;
+
+  React.useEffect(() => {
+    if (!heroMounted) return;
+    document.documentElement.dataset.heroView = activeHero;
+    return () => {
+      delete document.documentElement.dataset.heroView;
+    };
+  }, [heroMounted, activeHero]);
+
+  const standardHero = (
+    <section data-track-section="hero" data-gui-variation={HERO_SET} data-gui-variant="standard" className="relative flex min-h-[100svh] items-end overflow-hidden pt-20 text-ivory" style={{ background: NIGHT }}>
+      <HeroPhoto
+        alt={de ? 'Prag im letzten Abendlicht' : 'Prague in the last evening light'}
+        portrait={LANTERN}
+        landscape={SQUARE}
+        sizes="125vw"
+        className="absolute inset-x-0 top-0 h-[calc(100%-2px)] w-full object-cover object-[52%_0%] duo:object-[50%_40%]"
+      />
+      <div className="absolute inset-x-0 top-0 h-[clamp(8rem,22svh,14rem)] bg-gradient-to-b from-[#1B1112]/65 to-transparent" />
+      {/* Match the portrait crop exactly. Duo uses a different photograph. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-2px)] bg-[url(/lantern-glow.svg)] bg-cover bg-[52%_0%] duo:hidden" />
+      <div className="home-hero-copy relative isolate w-full px-6 pb-8 duo:grid duo:grid-cols-2 duo:items-end duo:gap-12 duo:pb-10">
+        <h1 className={`${SERIF} text-[clamp(2.5rem,min(15vw,8.5svh),4rem)] leading-[0.98] min-[600px]:text-[clamp(2.5rem,8.5svh,4.6rem)] duo:!text-[4.2rem]`}>
+          {tx('home.m.h1')} <span className="block">{tx('home.m.h1Em')}</span>
+        </h1>
+        <div>
+          <p className={`${TEXT} mt-5 max-w-[30rem] text-ivory/85 duo:mt-0`}>{tx('home.m.sub')}</p>
+          {/* Phones: one big WhatsApp button. iPhone Duo: form + tours. */}
+          <WhatsAppButton className="relative mt-7 w-full min-h-[64px] !text-[1.1875rem] min-[600px]:hidden"><SantaHat /></WhatsAppButton>
+          <div className="mt-7 hidden gap-2 min-[600px]:flex">
+            <Action href="/book#contact-title" tone="ivory">{tx('hero.sendEnquiry')}</Action>
+            <Action href="#touren" tone="glass" className="relative">{de ? 'Touren' : 'Tours'}<SantaHat place="-right-[11px] -top-[15px] w-[27px]" /></Action>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <div data-home-mobile className="bg-paper text-ink antialiased">
-      {/* ── Hero: Prague at dusk, edge to edge ── */}
-      <section data-track-section="hero" className="relative flex min-h-[100svh] items-end overflow-hidden pt-20 text-ivory" style={{ background: NIGHT }}>
-        <HeroPhoto
-          alt={de ? 'Prag im letzten Abendlicht' : 'Prague in the last evening light'}
-          portrait={LANTERN}
-          landscape={SQUARE}
-          sizes="125vw"
-          className="absolute inset-x-0 top-0 h-[calc(100%-2px)] w-full object-cover object-[52%_0%] duo:object-[50%_40%]"
-        />
-        <div className="absolute inset-x-0 top-0 h-[clamp(8rem,22svh,14rem)] bg-gradient-to-b from-[#1B1112]/65 to-transparent" />
-        {/* Match the portrait crop exactly. Duo uses a different photograph. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-2px)] bg-[url(/lantern-glow.svg)] bg-cover bg-[52%_0%] duo:hidden" />
-        <div className="home-hero-copy relative isolate w-full px-6 pb-8 duo:grid duo:grid-cols-2 duo:items-end duo:gap-12 duo:pb-10">
-          <h1 className={`${SERIF} text-[clamp(2.5rem,min(15vw,8.5svh),4rem)] leading-[0.98] min-[600px]:text-[clamp(2.5rem,8.5svh,4.6rem)] duo:!text-[4.2rem]`}>
-            {tx('home.m.h1')} <span className="block">{tx('home.m.h1Em')}</span>
-          </h1>
-          <div>
-            <p className={`${TEXT} mt-5 max-w-[30rem] text-ivory/85 duo:mt-0`}>{tx('home.m.sub')}</p>
-            {/* Phones: one big WhatsApp button. iPhone Duo: form + tours. */}
-            <WhatsAppButton className="relative mt-7 w-full min-h-[64px] !text-[1.1875rem] min-[600px]:hidden"><SantaHat /></WhatsAppButton>
-            <div className="mt-7 hidden gap-2 min-[600px]:flex">
-              <Action href="/book#contact-title" tone="ivory">{tx('hero.sendEnquiry')}</Action>
-              <Action href="#touren" tone="glass" className="relative">{de ? 'Touren' : 'Tours'}<SantaHat place="-right-[11px] -top-[15px] w-[27px]" /></Action>
-            </div>
+      {/* ── Hero A/B test (src/config/abHero.ts): a = standard, b = winter ── */}
+      {!heroMounted ? (
+        <>
+          <div className="ab-hero-panel" data-ab-hero-panel="a">{standardHero}</div>
+          <div className="ab-hero-panel" data-ab-hero-panel="b">
+            <WinterHero de={de} data-gui-variation={HERO_SET} data-gui-variant="winter" />
           </div>
-        </div>
-      </section>
+        </>
+      ) : activeHero === 'b' ? (
+        <WinterHero de={de} data-gui-variation={HERO_SET} data-gui-variant="winter" />
+      ) : (
+        standardHero
+      )}
 
       {/* ── Statement ── */}
       <section className="mx-auto max-w-[46rem] px-6 py-[clamp(6rem,17vh,9rem)] text-center">
@@ -79,11 +142,31 @@ export default function HomeMobile() {
         <TourPicker />
       </section>
 
-      <SeasonNote
-        className="px-6 pt-[clamp(6rem,16vh,8rem)]"
-        lineClass={`${SERIF} mt-8 max-w-[34rem] text-[1.95rem] leading-[1.16] min-[600px]:text-[2.75rem]`}
-        link={(href, label) => <Action href={href} tone="quiet" className="mt-7">{label}</Action>}
-      />
+      {/* ── Reviews ── */}
+      <section data-track-section="reviews" className="px-4 pt-[clamp(5rem,14vh,7rem)]">
+        <h2 className={`${SERIF} text-[2.6rem] leading-[1.02] min-[600px]:text-[3.2rem]`}>{de ? 'Worte meiner Gäste' : 'Words from my guests'}</h2>
+        <div className="mt-7 grid gap-2 min-[600px]:grid-cols-2">
+          {reviews.map((r, i) => (
+            <figure key={r.who} className={`relative m-0 flex flex-col justify-between ${PANEL} p-6 transition-colors has-[a:hover]:bg-ivory-deep ${i === 0 ? 'min-[600px]:row-span-2' : ''}`}>
+              <blockquote className={`m-0 border-0 p-0 not-italic ${SERIF} text-[1.65rem] leading-[1.2] tracking-[-0.02em] ${i === 0 ? 'min-[600px]:text-[2.35rem] min-[600px]:leading-[1.12]' : ''}`}>{r.quote}</blockquote>
+              <figcaption className="mt-7 font-hanken text-base text-ink">
+                {r.who}<span className="block text-ink-soft">{r.src}</span>
+                {/* The link covers the whole card. */}
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 font-medium text-burgundy underline decoration-burgundy/40 underline-offset-4 after:absolute after:inset-0 after:rounded-lg after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-burgundy"
+                >
+                  {de ? 'Bewertungen auf' : 'Reviews on'} {r.site}
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11L11 3M4.5 3H11v6.5" /></svg>
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <Action href="/bewertungen" tone="quiet" className="mt-4 w-full min-[600px]:w-auto">{de ? 'Bewertungen und Quellen' : 'Reviews and sources'}</Action>
+      </section>
 
       {/* ── Quote above the foggy bridge ── */}
       <section data-track-section="quote" className="relative mt-[clamp(6rem,16vh,8rem)] overflow-hidden text-center">
@@ -149,31 +232,11 @@ export default function HomeMobile() {
         </div>
       </section>
 
-      {/* ── Reviews ── */}
-      <section data-track-section="reviews" className="px-4 pt-[clamp(5rem,14vh,7rem)]">
-        <h2 className={`${SERIF} text-[2.6rem] leading-[1.02] min-[600px]:text-[3.2rem]`}>{de ? 'Worte meiner Gäste' : 'Words from my guests'}</h2>
-        <div className="mt-7 grid gap-2 min-[600px]:grid-cols-2">
-          {reviews.map((r, i) => (
-            <figure key={r.who} className={`relative m-0 flex flex-col justify-between ${PANEL} p-6 transition-colors has-[a:hover]:bg-ivory-deep ${i === 0 ? 'min-[600px]:row-span-2' : ''}`}>
-              <blockquote className={`m-0 border-0 p-0 not-italic ${SERIF} text-[1.65rem] leading-[1.2] tracking-[-0.02em] ${i === 0 ? 'min-[600px]:text-[2.35rem] min-[600px]:leading-[1.12]' : ''}`}>{r.quote}</blockquote>
-              <figcaption className="mt-7 font-hanken text-base text-ink">
-                {r.who}<span className="block text-ink-soft">{r.src}</span>
-                {/* The link covers the whole card. */}
-                <a
-                  href={r.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 font-medium text-burgundy underline decoration-burgundy/40 underline-offset-4 after:absolute after:inset-0 after:rounded-lg after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-burgundy"
-                >
-                  {de ? 'Bewertungen auf' : 'Reviews on'} {r.site}
-                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11L11 3M4.5 3H11v6.5" /></svg>
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <Action href="/bewertungen" tone="quiet" className="mt-4 w-full min-[600px]:w-auto">{de ? 'Bewertungen und Quellen' : 'Reviews and sources'}</Action>
-      </section>
+      <SeasonNote
+        className="px-6 pt-[clamp(6rem,16vh,8rem)]"
+        lineClass={`${SERIF} mt-8 max-w-[34rem] text-[1.95rem] leading-[1.16] min-[600px]:text-[2.75rem]`}
+        link={(href, label) => <Action href={href} tone="quiet" className="mt-7">{label}</Action>}
+      />
 
       {/* ── Closing: same scene and words as on the desktop homepage ── */}
       <MobileClosing ref={closing} de={de} ctaLabel={tx('hero.sendEnquiry')} />

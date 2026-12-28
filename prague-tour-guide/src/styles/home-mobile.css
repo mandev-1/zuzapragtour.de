@@ -1,5 +1,12 @@
 /* Homepage below 900px (src/components/home-mobile/HomeMobile.tsx): its own
    header look and footer. Other pages keep the shared ones. */
+
+/* ── Hero A/B visibility before hydration (src/config/abHero.ts) ──
+   a = standard (shown by default before draw / no-JS), b = winter. */
+.ab-hero-panel[data-ab-hero-panel='b'] { display: none; }
+html[data-ab-hero='b'] .ab-hero-panel[data-ab-hero-panel='b'] { display: block; }
+html[data-ab-hero='b'] .ab-hero-panel[data-ab-hero-panel='a'] { display: none; }
+
 @media (max-width: 899px) {
   :root body:has([data-home-mobile]) > footer { display: none; }
 

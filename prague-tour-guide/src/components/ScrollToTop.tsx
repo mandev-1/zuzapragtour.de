@@ -50,7 +50,11 @@ const ScrollToTopInner: React.FC = () => {
 };
 
 const ScrollToTop: React.FC = () => {
+  const pathname = usePathname();
+  const disableLenis = pathname === '/bewerten' || Boolean(pathname?.startsWith('/bewerten/'));
+
   useEffect(() => {
+    if (disableLenis) return;
     const smooth = new Lenis({
       autoRaf: true,
       autoToggle: true,
@@ -63,7 +67,7 @@ const ScrollToTop: React.FC = () => {
       smooth.destroy();
       lenis = null;
     };
-  }, []);
+  }, [disableLenis]);
 
   return (
     <Suspense fallback={null}>

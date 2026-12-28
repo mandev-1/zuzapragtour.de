@@ -3,6 +3,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { optedOut, prepareStatistics, setOptOut } from '../utils/statistics';
+import AbHeroTracker from './AbHeroTracker';
 import AbToursTracker from './AbToursTracker';
 import AnalyticsTracker from './AnalyticsTracker';
 
@@ -13,7 +14,7 @@ export default function Statistics() {
     prepareStatistics();
     setReady(true);
   }, []);
-  return ready ? <><AbToursTracker /><AnalyticsTracker /></> : null;
+  return ready ? <><AbHeroTracker /><AbToursTracker /><AnalyticsTracker /></> : null;
 }
 
 /** Privacy page: switch the statistics off (or on again) in this browser. */

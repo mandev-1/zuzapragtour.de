@@ -45,9 +45,9 @@
   header nav a { display: flex; align-items: center; min-height: 48px; }
   .menu { width: 48px; height: 42px; border-radius: 6px; background: var(--burgundy); color: #fff; display: grid; place-items: center; }
 
-  .letter { position: relative; display: flex; flex-direction: column; padding: 82px 28px 26px 34px; }
-  .page { flex: 1; display: flex; flex-direction: column; justify-content: space-between; max-width: 40rem; }
-  .page.in { animation: in 0.6s var(--ease); }
+  .letter { position: relative; display: flex; flex-direction: column; padding: 78px 28px 22px 34px; }
+  .page { flex: 1; display: flex; flex-direction: column; justify-content: space-between; max-width: 40rem; min-height: 0; }
+  .page.in { animation: in 0.45s var(--ease); }
 
   /* The sentence with gaps */
   .text { font-family: var(--news); font-weight: 300; font-size: clamp(27px, 2.85vw, 46px); line-height: 2.15; letter-spacing: -0.018em; }
@@ -61,24 +61,27 @@
   .gap button:hover { background: rgba(168, 134, 84, 0.22); }
   .gap output { min-width: 1.35em; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
 
-  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; border-radius: 8px; background: var(--burgundy); color: #fff; font-size: 18px; font-weight: 600; transition: background-color 0.3s; }
+  .price-note { margin-bottom: 10px; font-size: 16px; font-weight: 500; line-height: 1.35; text-align: center; color: var(--ink); }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; border-radius: 8px; background: var(--burgundy); color: #fff; font-size: 18px; font-weight: 600; transition: background-color 0.3s; }
   .btn:hover { background: var(--burgundy-deep); }
   .btn svg { transition: transform 0.3s var(--ease); }
   .btn:hover svg { transform: translateX(4px); }
-  .note { margin-top: 12px; font-size: 16px; line-height: 1.4; text-align: center; color: var(--soft); }
+  .note { margin-top: 10px; font-size: 16px; line-height: 1.38; text-align: center; color: var(--soft); }
 
   /* Second page of the letter: what was written, then the signature */
-  .recap { font-family: var(--news); font-weight: 300; font-size: 21px; line-height: 1.38; letter-spacing: -0.012em; color: var(--soft); }
-  .recap button { margin-left: 4px; font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--burgundy); text-decoration: underline; text-underline-offset: 4px; min-height: 32px; }
-  .sign { display: grid; gap: 12px; }
-  .sign > p { font-family: var(--news); font-weight: 300; font-size: 27px; letter-spacing: -0.018em; }
-  .sign label { display: block; font-size: 16px; font-weight: 600; }
-  .sign input { display: block; width: 100%; height: 52px; margin-top: 4px; padding: 0 12px; border: 0; border-bottom: 2px solid var(--brass); border-radius: 6px 6px 0 0; background: rgba(237, 228, 211, 0.55); font-size: 18px; font-weight: 400; }
+  .recap { font-family: var(--news); font-weight: 300; font-size: 19px; line-height: 1.32; letter-spacing: -0.012em; color: var(--soft); }
+  .recap button { margin-left: 4px; font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--burgundy); text-decoration: underline; text-underline-offset: 4px; min-height: 28px; }
+  .sign { display: grid; gap: 9px; }
+  .sign > p { font-family: var(--news); font-weight: 300; font-size: 24px; line-height: 1.15; letter-spacing: -0.018em; }
+  .sign label { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .sign .opt { font-weight: 400; color: var(--soft); }
+  .sign input { display: block; width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; border: 0; border-bottom: 2px solid var(--brass); border-radius: 6px 6px 0 0; background: rgba(237, 228, 211, 0.55); font-size: 16px; font-weight: 400; }
+  .sign input:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 1px; }
   .sign input::placeholder { color: #75695C; }
   .sign input[aria-invalid="true"] { border-color: #BA1A1A; background: #FBEDEA; }
 
   .note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .err { margin-bottom: 10px; font-size: 16px; font-weight: 600; line-height: 1.35; color: #BA1A1A; }
+  .err { margin-bottom: 8px; font-size: 16px; font-weight: 600; line-height: 1.3; color: #BA1A1A; }
 
   .thanks { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 420px; }
   .thanks h2 { font-family: var(--news); font-weight: 300; font-size: 46px; line-height: 1; letter-spacing: -0.034em; text-wrap: balance; }
@@ -95,7 +98,7 @@
   <header>
     <a class="logo" href="#">ZuzaPragTour</a>
     <nav>
-      <a href="#">Tour buchen</a>
+      <a href="#write" id="navInquire">Anfragen</a>
       <button class="menu" type="button" aria-label="Menü">
         <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 1.500h16M2 7h16M2 12.500h16"/></svg>
       </button>
@@ -141,10 +144,11 @@
         <span class="date">Unser Termin ist <span class="gap"><select id="when" aria-label="Wann?"></select></span>.</span>
       </p>
       <div>
+        <p class="price-note">Ein Preis für die ganze Gruppe, bis 50 Personen.</p>
         <button class="btn" type="button" id="next">Weiter
           <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h15M10.500 1.500 16 7l-5.500 5.500"/></svg>
         </button>
-        <p class="note">Danach nur noch Name und E-Mail.</p>
+        <p class="note">Unverbindlich. Danach nur noch Name und E-Mail.</p>
       </div>
     </div>
 
@@ -155,18 +159,19 @@
         <p>Mit freundlichen Grüßen</p>
         <label><span id="nameLabel">Ihr Name</span><input id="name" name="name" autocomplete="name" required></label>
         <label>Ihre E-Mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label>Kurze Notiz <span class="opt">(optional)</span><input id="note" name="note" placeholder="Wunschthema, Hotel oder Hinweise"></label>
       </div>
       <div>
         <p class="err" id="err" role="alert" hidden></p>
         <button class="btn" type="submit">Vorschlag mit Preis anfordern</button>
-        <p class="note">Kostenlos und unverbindlich. Ich antworte in der Regel innerhalb von 24 Stunden. <a href="#">Datenschutz</a></p>
+        <p class="note">Kostenlos und unverbindlich. Ich antworte Ihnen persönlich, meist noch am selben Tag. <a href="#">Datenschutz</a></p>
       </div>
     </div>
 
     <!-- 3: thank you -->
     <div class="thanks" id="done" hidden>
       <h2>Vielen Dank für Ihren Brief.</h2>
-      <p>Ich antworte Ihnen persönlich, in der Regel innerhalb von 24 Stunden, mit einem Programm und dem Preis für die ganze Gruppe.</p>
+      <p>Ich antworte Ihnen persönlich, meist noch am selben Tag, mit einem Programm und dem Preis für die ganze Gruppe.</p>
       <p>Sie haben es eilig? <a href="tel:+420721231933">+420 721 231 933</a></p>
       <p><a class="see" id="see" href="flow-2-program-pro-skupinu-1440-1500.html">So könnte Ihr Programm aussehen</a></p>
     </div>
@@ -176,14 +181,15 @@
 <script>
   const $ = (id) => document.getElementById(id);
 
-  // The next twelve months, so the letter never offers one that has passed
+  // Open/flexible dates first so organizers without a fixed date spot them immediately, then the next twelve months
+  $('when').add(new Option('noch offen', 'noch offen'));
+  $('when').add(new Option('flexibel', 'flexibel'));
   const now = new Date();
   for (let i = 1; i <= 12; i++) {
     const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
     const month = d.toLocaleDateString('de-DE', { month: 'long' });
     $('when').add(new Option('im ' + month + (i > 6 ? ' ' + d.getFullYear() : ''), 'im ' + month + ' ' + d.getFullYear(), i === 3, i === 3));
   }
-  $('when').add(new Option('noch offen', 'noch offen'));
 
   document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
     $('count').value = Math.min(50, Math.max(2, Number($('count').value) + Number(b.dataset.step)));
@@ -193,6 +199,18 @@
     $(p).hidden = p !== id;
     if (p === id) { $(p).classList.remove('in'); void $(p).offsetWidth; $(p).classList.add('in'); }
   });
+
+  $('navInquire').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!$('signature').hidden) { $('name').focus({ preventScroll: true }); return; }
+    show('write');
+    $('who').focus({ preventScroll: true });
+  });
+
+  ['name', 'email'].forEach((id) => $(id).addEventListener('input', () => {
+    $(id).removeAttribute('aria-invalid');
+    $('err').hidden = true;
+  }));
 
   $('next').addEventListener('click', () => {
     $('recap').textContent = `Guten Tag Frau Manová, wir sind ${$('who').value} von ${$('count').value} Personen und möchten ${$('days').value} mit Ihnen in Prag verbringen. Unser Termin ist ${$('when').value}.`;
