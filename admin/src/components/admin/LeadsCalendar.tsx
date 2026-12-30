@@ -8,23 +8,23 @@ const DAYS = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'];
 const two = (n: number) => String(n).padStart(2, '0');
 
 const CSS = `
-.zcal-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #ECEEF2}
+.zcal-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--divider)}
 .zcal-h h2{margin:0 auto 0 0;font-size:18px;font-weight:760}
 .zcal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.zcal-g>.d{padding:8px;font-size:14px;font-weight:650;color:#5B606A;border-bottom:1px solid #ECEEF2}
-.zcal-c{min-height:104px;padding:6px;border-bottom:1px solid #F0F2F5;border-right:1px solid #F0F2F5;display:flex;flex-direction:column;gap:4px;min-width:0}
+.zcal-g>.d{padding:8px;font-size:14px;font-weight:650;color:var(--secondary);border-bottom:1px solid var(--divider)}
+.zcal-c{min-height:104px;padding:6px;border-bottom:1px solid var(--row-divider);border-right:1px solid var(--row-divider);display:flex;flex-direction:column;gap:4px;min-width:0}
 .zcal-c:nth-child(7n){border-right:0}
-.zcal-c.out{background:#FAFBFC}
-.zcal-c time{font-size:14px;color:#5B606A;font-variant-numeric:tabular-nums}
-.zcal-c.now time{align-self:flex-start;background:#14427B;color:#fff;border-radius:6px;padding:0 6px;font-weight:700}
-.zcal-e{border:0;border-radius:8px;background:#E5F5EF;color:#0B4F3D;padding:6px 8px;text-align:left;font:500 13px/1.35 var(--font-sans);cursor:pointer;overflow-wrap:anywhere;width:100%}
-.zcal-e:hover{background:#D5EEE5}
+.zcal-c.out{background:light-dark(#FAFBFC,var(--paper-warm))}
+.zcal-c time{font-size:14px;color:var(--secondary);font-variant-numeric:tabular-nums}
+.zcal-c.now time{align-self:flex-start;background:var(--primary);color:#fff;border-radius:6px;padding:0 6px;font-weight:700}
+.zcal-e{border:0;border-radius:8px;background:var(--success-soft);color:light-dark(#0B4F3D,var(--success-text));padding:6px 8px;text-align:left;font:500 13px/1.35 var(--font-sans);cursor:pointer;overflow-wrap:anywhere;width:100%}
+.zcal-e:hover{background:light-dark(#D5EEE5,#20544A)}
 .zcal-e b{display:block;font-weight:750}
-.zcal-e.sure{background:#FBE6E8;color:#8C1D2C}.zcal-e.maybe{background:#FCF0DC;color:#6E4710}
+.zcal-e.sure{background:light-dark(#FBE6E8,var(--danger-soft));color:light-dark(#8C1D2C,var(--danger))}.zcal-e.maybe{background:light-dark(#FCF0DC,var(--warn-soft));color:light-dark(#6E4710,var(--warn))}
 .zcal-e .k{display:block;font-weight:750}
 .zcal-l{padding:8px 18px 16px;display:none;flex-direction:column;gap:8px}
 .zcal-l .zcal-e{font-size:16px;padding:12px}
-.zcal-n{margin:0;padding:16px 18px;font-size:16px;color:#5B606A}
+.zcal-n{margin:0;padding:16px 18px;font-size:16px;color:var(--secondary)}
 @media(max-width:820px){.zcal-g{display:none}.zcal-l{display:flex}}
 `;
 

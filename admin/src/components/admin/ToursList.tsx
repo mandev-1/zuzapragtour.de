@@ -11,7 +11,7 @@ const CSS = `
 .ztl-note{display:flex;align-items:center;gap:.6rem;background:rgba(144,170,201,.08);border:1px solid var(--rule-soft);border-left:3px solid var(--brass);border-radius:var(--radius-md);padding:.7rem 1rem;font-size:12.5px;color:var(--ink-soft);margin:0 0 1.3rem}
 .ztl-note .material-symbols-outlined{font-size:18px;color:var(--brass-deep)}
 .ztl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem}
-.ztl-card{border:1px solid var(--rule);border-radius:var(--radius-lg);overflow:hidden;background:#fff;box-shadow:var(--shadow-xs);display:flex;flex-direction:column}
+.ztl-card{border:1px solid var(--rule);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-xs);display:flex;flex-direction:column}
 .ztl-thumb{width:100%;aspect-ratio:16/9;background:var(--stone-200) center/cover}
 .ztl-b{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
 .ztl-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
@@ -27,7 +27,7 @@ const CSS = `
 .ztl-link{display:inline-flex;align-items:center;gap:.3rem;font-size:11px;font-weight:600;color:var(--burgundy);text-decoration:none}
 .ztl-link:hover{text-decoration:underline}
 .ztl-link .material-symbols-outlined{font-size:14px}
-.ztl-state{padding:3rem;text-align:center;color:var(--ink-mute);font-size:13px;border:1px dashed var(--rule);border-radius:var(--radius-lg);background:#fff}
+.ztl-state{padding:3rem;text-align:center;color:var(--ink-mute);font-size:13px;border:1px dashed var(--rule);border-radius:var(--radius-lg);background:var(--surface)}
 `;
 
 /** ToursList — read-only overview of the tour pages (defined in code). */

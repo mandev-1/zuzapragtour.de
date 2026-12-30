@@ -76,6 +76,9 @@ export function TourPicker() {
               onClick={(e) => {
                 const el = row.current;
                 if (i === active || !el || el.scrollWidth <= el.clientWidth) return;
+                // Hovering already highlights the card on pointer devices, and tapping
+                // the CTA button explicitly asks to open the tour rather than scroll it.
+                if (window.matchMedia('(hover: hover)').matches || (e.target instanceof Element && e.target.closest('.m-tour-cta'))) return;
                 e.preventDefault();
                 pick(i);
               }}

@@ -21,22 +21,22 @@ const ALIAS = { blog: {}, tours: {} };
 
 const GOALS = ['enquiry', 'email', 'whatsapp', 'phone'];
 const GOAL_META = {
-  enquiry: { label: 'Formular gesendet', short: 'Formular', icon: 'edit_note', color: '#14427B', bg: '#E8EEF6' },
-  email: { label: 'E-Mail geöffnet', short: 'E-Mail', icon: 'mail', color: '#4A3D7A', bg: '#EAE6F3' },
-  whatsapp: { label: 'WhatsApp geöffnet', short: 'WhatsApp', icon: 'chat', color: '#168568', bg: '#E5F5EF' },
-  phone: { label: 'Telefonnummer getippt', short: 'Telefon', icon: 'call', color: '#A87833', bg: '#FCF5EA' },
+  enquiry: { label: 'Formular gesendet', short: 'Formular', icon: 'edit_note', color: 'var(--link)', bg: 'var(--wine-tint)' },
+  email: { label: 'E-Mail geöffnet', short: 'E-Mail', icon: 'mail', color: 'var(--violet)', bg: 'var(--violet-soft)' },
+  whatsapp: { label: 'WhatsApp geöffnet', short: 'WhatsApp', icon: 'chat', color: 'var(--success)', bg: 'var(--success-soft)' },
+  phone: { label: 'Telefonnummer getippt', short: 'Telefon', icon: 'call', color: 'var(--warn)', bg: 'var(--pending)' },
 };
 const CATS = {
-  whatsapp: { label: 'WhatsApp', bg: '#E5F5EF', fg: '#168568' },
-  email: { label: 'E-Mail', bg: '#EAE6F3', fg: '#4A3D7A' },
-  phone: { label: 'Telefon', bg: '#FCF5EA', fg: '#A87833' },
-  form: { label: 'Zur Anfrage', bg: '#E8EEF6', fg: '#14427B' },
-  enquiry: { label: 'Formular gesendet', bg: '#14427B', fg: '#FFFFFF' },
-  tour: { label: 'Tour', bg: '#EEF0F4', fg: '#5B5F6B' },
-  nav: { label: 'Navigation', bg: '#F1F2F5', fg: '#454954' },
-  anchor: { label: 'Sprung', bg: '#F1F2F5', fg: '#454954' },
-  external: { label: 'Extern', bg: '#F1F2F5', fg: '#645849' },
-  button: { label: 'Schaltfläche', bg: '#F1F2F5', fg: '#645849' },
+  whatsapp: { label: 'WhatsApp', bg: 'var(--success-soft)', fg: 'var(--success)' },
+  email: { label: 'E-Mail', bg: 'var(--violet-soft)', fg: 'var(--violet)' },
+  phone: { label: 'Telefon', bg: 'var(--pending)', fg: 'var(--warn)' },
+  form: { label: 'Zur Anfrage', bg: 'var(--wine-tint)', fg: 'var(--link)' },
+  enquiry: { label: 'Formular gesendet', bg: 'var(--primary)', fg: '#FFFFFF' },
+  tour: { label: 'Tour', bg: 'var(--ivory-deep)', fg: 'var(--ink-warm)' },
+  nav: { label: 'Navigation', bg: 'var(--canvas-alt)', fg: 'var(--ink-soft)' },
+  anchor: { label: 'Sprung', bg: 'var(--canvas-alt)', fg: 'var(--ink-soft)' },
+  external: { label: 'Extern', bg: 'var(--canvas-alt)', fg: 'light-dark(#645849,var(--ink-soft))' },
+  button: { label: 'Schaltfläche', bg: 'var(--canvas-alt)', fg: 'light-dark(#645849,var(--ink-soft))' },
 };
 // Page areas = data-track-section names, or the id of the nearest section on the site.
 const AREAS = {

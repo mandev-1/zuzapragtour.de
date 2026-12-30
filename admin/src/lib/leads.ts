@@ -88,15 +88,15 @@ export interface Enquiry {
 }
 
 export const STATUS_META: Record<Status, { label: string; bg: string; fg: string }> = {
-  new: { label: 'Nová', bg: '#FCF5EA', fg: '#8A5F22' },
-  in_review: { label: 'Řešíme', bg: '#FCF5EA', fg: '#8A5F22' },
-  contacted: { label: 'Kontaktováno', bg: '#E8EEF6', fg: '#14427B' },
-  awaiting_client: { label: 'Čeká na klienta', bg: '#E8EEF6', fg: '#14427B' },
-  quote_sent: { label: 'Nabídka odeslaná', bg: '#E8EEF6', fg: '#14427B' },
-  confirmed: { label: 'Potvrzená', bg: '#E5F5EF', fg: '#0F6B53' },
-  completed: { label: 'Dokončená', bg: '#F3F4F6', fg: '#5B606A' },
-  declined: { label: 'Odmítnutá', bg: '#F3F4F6', fg: '#5B606A' },
-  cancelled: { label: 'Zrušená', bg: '#F3F4F6', fg: '#5B606A' },
+  new: { label: 'Nová', bg: 'var(--pending)', fg: 'light-dark(#8A5F22,var(--warn))' },
+  in_review: { label: 'Řešíme', bg: 'var(--pending)', fg: 'light-dark(#8A5F22,var(--warn))' },
+  contacted: { label: 'Kontaktováno', bg: 'var(--wine-tint)', fg: 'var(--link)' },
+  awaiting_client: { label: 'Čeká na klienta', bg: 'var(--wine-tint)', fg: 'var(--link)' },
+  quote_sent: { label: 'Nabídka odeslaná', bg: 'var(--wine-tint)', fg: 'var(--link)' },
+  confirmed: { label: 'Potvrzená', bg: 'var(--success-soft)', fg: 'var(--success-text)' },
+  completed: { label: 'Dokončená', bg: 'var(--neutral)', fg: 'var(--secondary)' },
+  declined: { label: 'Odmítnutá', bg: 'var(--neutral)', fg: 'var(--secondary)' },
+  cancelled: { label: 'Zrušená', bg: 'var(--neutral)', fg: 'var(--secondary)' },
 };
 export const STATUSES = Object.keys(STATUS_META) as Status[];
 /** Statuses the agent may neither set nor leave. */

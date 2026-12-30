@@ -97,26 +97,9 @@ const Header: React.FC = () => {
   }, [isArticle]);
   const hide = hidden && !isMenuOpen;
 
-  // On the homepage winter hero variant (A/B test `ab-hero`), soften the
-  // header CTA from "Tour buchen" to "Programm planen" to avoid binding-order friction.
-  const [winterHero, setWinterHero] = React.useState(false);
-  React.useEffect(() => {
-    if (!isHome) {
-      setWinterHero(false);
-      return;
-    }
-    const sync = () => {
-      const root = document.documentElement.dataset;
-      setWinterHero((root.heroView ?? root.abHero) === 'b');
-    };
-    sync();
-    const mo = new MutationObserver(sync);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-hero-view', 'data-ab-hero'] });
-    return () => mo.disconnect();
-  }, [isHome]);
-  const bookLabel = winterHero ? (de ? 'Programm planen' : 'Plan programme') : t('contact.booking.header.title');
+  const bookLabel = de ? 'Programm planen' : 'Plan programme';
 
-  // "Tour buchen" leads to the enquiry form, so it is left out where the form is.
+  // "Programm planen" leads to the enquiry form, so it is left out where the form is.
   const onEnquiry = ['/book', '/contact'].includes(path(pathname ?? ''));
   // Tour pages below 1024px have their own button in view, with the tour filled in.
   const onTour = (pathname ?? '').startsWith('/tours/');
@@ -165,13 +148,13 @@ const Header: React.FC = () => {
             light ? 'border-ivory/55 text-ivory hover:bg-ivory hover:text-ink' : 'border-ink text-ink hover:bg-ink hover:text-paper'
           }`}
         >
-          {t('contact.booking.header.title')}
+          {bookLabel}
         </Link>
       )}
     </nav>
   );
 
-  // Mobile: "Tour buchen" stays one tap away next to a 44px menu button. The open
+  // Mobile: "Programm planen" stays one tap away next to a 44px menu button. The open
   // menu has its own, so there the button says "Schließen" in words instead.
   const mobileActions = (
     <div className="flex shrink-0 items-center gap-1 lg:hidden">
@@ -180,7 +163,9 @@ const Header: React.FC = () => {
           href="/book#contact-title"
           className="flex min-h-[40px] items-center whitespace-nowrap rounded-[4px] bg-journal-burgundy px-[clamp(10px,3.6vw,14px)] font-sans text-[clamp(13px,3.8vw,14px)] font-semibold text-white no-underline transition-colors hover:bg-journal-burgundy-hover hover:text-white"
         >
-          {bookLabel}
+          {/* Below 390px the full label would cut off the brand name. */}
+          <span className="max-[389px]:hidden">{bookLabel}</span>
+          <span className="min-[390px]:hidden">{t('contact.booking.header.title')}</span>
         </Link>
       )}
       <button

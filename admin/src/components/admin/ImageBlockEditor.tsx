@@ -23,7 +23,7 @@ const CSS = `
 .zib{display:flex;flex-direction:column;gap:.6rem}
 .zib-empty{aspect-ratio:3/2;border-radius:var(--radius-lg);background:var(--stone-100);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;border:1px dashed var(--stone-300);color:var(--ink-mute)}
 .zib-empty .material-symbols-outlined{font-size:30px;color:var(--stone-400)}
-.zib-empty button{border:1px solid var(--rule);background:#fff;border-radius:var(--radius-md);padding:.4rem .8rem;font-family:var(--font-sans);font-size:12px;color:var(--ink-soft);cursor:pointer}
+.zib-empty button{border:1px solid var(--rule);background:var(--surface);border-radius:var(--radius-md);padding:.4rem .8rem;font-family:var(--font-sans);font-size:12px;color:var(--ink-soft);cursor:pointer}
 .zib-stage{position:relative;width:100%;border-radius:var(--radius-lg);overflow:hidden;background:var(--stone-100)}
 .zib-stage.is-crop{cursor:crosshair}
 .zib-stage img{display:block;width:100%}
@@ -33,14 +33,14 @@ const CSS = `
 .zib-tools{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
 .zib-ars{display:inline-flex;background:var(--stone-100);border-radius:var(--radius-md);padding:3px;gap:2px}
 .zib-ars button{border:0;background:transparent;border-radius:calc(var(--radius-md) - 2px);padding:.35rem .6rem;font-family:var(--font-sans);font-size:11px;font-weight:600;color:var(--ink-mute);cursor:pointer}
-.zib-ars button.is-on{background:#fff;color:var(--burgundy);box-shadow:var(--shadow-xs)}
+.zib-ars button.is-on{background:var(--surface);color:var(--burgundy);box-shadow:var(--shadow-xs)}
 .zib-acts{display:inline-flex;align-items:center;gap:.6rem}
-.zib-acts button{border:1px solid var(--rule);background:#fff;border-radius:var(--radius-md);padding:.4rem .75rem;font-family:var(--font-sans);font-size:12px;color:var(--ink-soft);cursor:pointer}
+.zib-acts button{border:1px solid var(--rule);background:var(--surface);border-radius:var(--radius-md);padding:.4rem .75rem;font-family:var(--font-sans);font-size:12px;color:var(--ink-soft);cursor:pointer}
 .zib-acts button:hover{border-color:var(--ink);color:var(--ink)}
 .zib-hint{font-size:11px;color:var(--ink-mute)}
 .zib-field{display:flex;flex-direction:column;gap:.2rem}
 .zib-field label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute)}
-.zib-field input{border:1px solid var(--rule);border-radius:var(--radius-md);background:#fff;padding:.5rem .6rem;font-family:var(--font-sans);font-size:13px;color:var(--ink);outline:0}
+.zib-field input{border:1px solid var(--rule);border-radius:var(--radius-md);background:var(--surface);padding:.5rem .6rem;font-family:var(--font-sans);font-size:13px;color:var(--ink);outline:0}
 .zib-field input:focus{border-color:var(--ink)}
 .zib-cap input{font-family:var(--font-body);font-style:italic;color:var(--ink-soft)}
 `;

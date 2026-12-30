@@ -174,8 +174,8 @@ function WireframeSvg({
         height: '100%',
         display: 'block',
         borderRadius: device === 'm' ? (detailed ? 16 : 6) : detailed ? 10 : 5,
-        background: '#F8F9FB',
-        border: `${detailed ? 1.5 : 1}px solid #D5DAE3`,
+        background: 'light-dark(#F8F9FB,var(--paper-warm))',
+        border: `${detailed ? 1.5 : 1}px solid light-dark(#D5DAE3,var(--border-control))`,
       }}
       aria-hidden="true"
     >
@@ -190,8 +190,8 @@ function WireframeSvg({
               width={z.w}
               height={z.h}
               rx={detailed ? 5 : 2.5}
-              fill={isHit ? (detailed ? '#D9F3E9' : '#B7E9D6') : '#ECEFF4'}
-              stroke={isHit ? '#168568' : '#DCE1E9'}
+              fill={isHit ? (detailed ? 'light-dark(#D9F3E9,var(--success-soft))' : 'light-dark(#B7E9D6,#226253)') : 'light-dark(#ECEFF4,var(--canvas-alt))'}
+              stroke={isHit ? 'var(--success)' : 'light-dark(#DCE1E9,var(--border-control))'}
               strokeWidth={isHit ? (detailed ? 2 : 1.8) : 0.7}
             />
             {isHit && (() => {
@@ -207,7 +207,7 @@ function WireframeSvg({
                     width={pillW}
                     height={pillH}
                     rx={pillH / 2}
-                    fill="#168568"
+                    fill="var(--success)"
                   />
                   {detailed && (
                     <text
@@ -216,7 +216,7 @@ function WireframeSvg({
                       textAnchor="middle"
                       fontSize="7.2"
                       fontWeight="700"
-                      fill="#FFFFFF"
+                      fill="light-dark(#FFFFFF,var(--surface-dark))"
                       fontFamily="Inter, sans-serif"
                     >
                       WhatsApp
@@ -231,7 +231,7 @@ function WireframeSvg({
                 y={z.y + z.h / 2 + 2.5}
                 fontSize="6.5"
                 fontWeight="600"
-                fill="#7D8492"
+                fill="light-dark(#7D8492,var(--ink-mute))"
                 fontFamily="Inter, sans-serif"
               >
                 {z.label}
@@ -244,7 +244,7 @@ function WireframeSvg({
                 textAnchor="end"
                 fontSize="6.3"
                 fontWeight="700"
-                fill="#0F6B53"
+                fill="var(--success-text)"
                 fontFamily="Inter, sans-serif"
               >
                 {z.label}
@@ -255,7 +255,7 @@ function WireframeSvg({
       })}
       {/* Tiny phone speaker notch on mobile detailed */}
       {device === 'm' && detailed && (
-        <rect x={W / 2 - 14} y={3} width={28} height={3.2} rx={1.6} fill="#C6CBD4" />
+        <rect x={W / 2 - 14} y={3} width={28} height={3.2} rx={1.6} fill="light-dark(#C6CBD4,var(--stone-300))" />
       )}
     </svg>
   );
@@ -290,9 +290,9 @@ export function WaPlaceThumb({
         width: 66,
         height: 52,
         padding: 2,
-        border: '1px solid #E6E8EE',
+        border: '1px solid var(--border-card)',
         borderRadius: 10,
-        background: '#FFFFFF',
+        background: 'var(--surface)',
         display: 'grid',
         placeItems: 'center',
         cursor: 'pointer',
@@ -310,37 +310,37 @@ export function WaPlaceThumb({
 
 const MODAL_CSS = `
 .zwp-bg{position:fixed;inset:0;z-index:135;background:rgba(16,18,26,.46);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:var(--font-sans);color:var(--ink)}
-.zwp-card{width:min(680px,100%);max-height:92vh;overflow-y:auto;background:#fff;border:1px solid #E6E8EE;border-radius:20px;box-shadow:0 28px 72px rgba(16,18,26,.28);display:flex;flex-direction:column}
-.zwp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 24px 15px;border-bottom:1px solid #ECEEF2}
+.zwp-card{width:min(680px,100%);max-height:92vh;overflow-y:auto;background:var(--surface);border:1px solid var(--border-card);border-radius:20px;box-shadow:0 28px 72px rgba(16,18,26,.28);display:flex;flex-direction:column}
+.zwp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 24px 15px;border-bottom:1px solid var(--divider)}
 .zwp-head h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:8px}
-.zwp-head h3 .dot{width:10px;height:10px;border-radius:50%;background:#168568;box-shadow:0 0 0 4px #E5F5EF}
-.zwp-head p{margin:4px 0 0;font-size:12.5px;color:#6F747E}
-.zwp-close{width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:#6F747E;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
-.zwp-close:hover{background:#F1F2F5;color:#17191F}
+.zwp-head h3 .dot{width:10px;height:10px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px var(--success-soft)}
+.zwp-head p{margin:4px 0 0;font-size:12.5px;color:var(--caption)}
+.zwp-close{width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--caption);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.zwp-close:hover{background:var(--canvas-alt);color:var(--ink)}
 .zwp-body{padding:18px 24px 20px;display:grid;grid-template-columns:minmax(220px,1.15fr) minmax(200px,1fr);gap:20px;align-items:start}
-.zwp-stage{background:#F4F6F9;border:1px solid #E6E8EE;border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.zwp-toggle{display:inline-flex;background:#E8EBF0;border-radius:9px;padding:3px;gap:2px}
-.zwp-toggle button{border:0;background:transparent;border-radius:7px;padding:5px 11px;font-family:inherit;font-size:11.5px;font-weight:700;color:#6F747E;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.zwp-toggle button.is-on{background:#fff;color:#17191F;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.zwp-stage{background:light-dark(#F4F6F9,var(--canvas-mute));border:1px solid var(--border-card);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.zwp-toggle{display:inline-flex;background:light-dark(#E8EBF0,var(--canvas-mute));border-radius:9px;padding:3px;gap:2px}
+.zwp-toggle button{border:0;background:transparent;border-radius:7px;padding:5px 11px;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--caption);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.zwp-toggle button.is-on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .zwp-toggle .material-symbols-outlined{font-size:15px}
 .zwp-frame-m{width:176px;height:298px}
 .zwp-frame-d{width:100%;aspect-ratio:220 / 148;max-width:340px}
 .zwp-shot{width:100%;max-height:298px;object-fit:contain;border-radius:10px;border:1px solid #DCE1E9;background:#fff}
 .zwp-info{display:flex;flex-direction:column;gap:14px}
-.zwp-badge{display:inline-flex;align-items:center;gap:6px;background:#E5F5EF;color:#0F6B53;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:750;width:fit-content}
+.zwp-badge{display:inline-flex;align-items:center;gap:6px;background:var(--success-soft);color:var(--success-text);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:750;width:fit-content}
 .zwp-badge .material-symbols-outlined{font-size:15px}
 .zwp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.zwp-stat{border:1px solid #ECEEF2;background:#FAFBFD;border-radius:11px;padding:9px 11px}
-.zwp-stat b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:#17191F}
-.zwp-stat span{display:block;font-size:11px;color:#6F747E;margin-top:2px}
-.zwp-meta{font-size:12px;color:#555B67;line-height:1.5;border-top:1px solid #ECEEF2;padding-top:12px}
-.zwp-meta code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#F1F2F5;padding:1px 5px;border-radius:4px;color:#17191F;word-break:break-all}
-.zwp-tip{font-size:11.3px;color:#6F747E;line-height:1.45;background:#F7F8FA;border:1px dashed #D5DAE3;border-radius:10px;padding:9px 11px}
-.zwp-foot{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:13px 24px 18px;border-top:1px solid #ECEEF2;flex-wrap:wrap}
+.zwp-stat{border:1px solid var(--divider);background:var(--surface-hover);border-radius:11px;padding:9px 11px}
+.zwp-stat b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.zwp-stat span{display:block;font-size:11px;color:var(--caption);margin-top:2px}
+.zwp-meta{font-size:12px;color:light-dark(#555B67,var(--ink-soft));line-height:1.5;border-top:1px solid var(--divider);padding-top:12px}
+.zwp-meta code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:var(--canvas-alt);padding:1px 5px;border-radius:4px;color:var(--ink);word-break:break-all}
+.zwp-tip{font-size:11.3px;color:var(--caption);line-height:1.45;background:light-dark(#F7F8FA,var(--paper-warm));border:1px dashed light-dark(#D5DAE3,var(--border-control));border-radius:10px;padding:9px 11px}
+.zwp-foot{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:13px 24px 18px;border-top:1px solid var(--divider);flex-wrap:wrap}
 .zwp-btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:9px 15px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none}
 .zwp-btn .material-symbols-outlined{font-size:16px}
-.zwp-btn.ghost{border:1px solid #E6E8EE;background:#fff;color:#454954}
-.zwp-btn.ghost:hover{border-color:#14427B;color:#14427B}
+.zwp-btn.ghost{border:1px solid var(--border-card);background:var(--surface);color:var(--ink-soft)}
+.zwp-btn.ghost:hover{border-color:var(--link);color:var(--link)}
 .zwp-btn.primary{border:0;background:#168568;color:#fff}
 .zwp-btn.primary:hover{background:#116B53}
 @media(max-width:600px){

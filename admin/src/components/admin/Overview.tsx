@@ -36,69 +36,69 @@ const CSS = `
 .zov .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 350,'GRAD' 0,'opsz' 20}
 .zov-filters{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px;flex-wrap:wrap}
 .zov-fl,.zov-fr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.zov-flabel{color:#9B9DA5;font-size:11px;font-weight:700}
-.zov-fgroup{display:flex;align-items:center;gap:2px;background:#ECEDF2;border:1px solid #E9EAF0;border-radius:12px;padding:4px}
-.zov-f{background:transparent;border:0;border-radius:8px;padding:7px 12px;color:#8B8E97;font-weight:750;font-size:11px;cursor:pointer;font-family:inherit}
-.zov-f:hover{background:#F7F8F9}
-.zov-f.is-on{color:#2D3038;background:#fff;box-shadow:0 2px 5px #2222220D}
-.zov-live{background:#E5F5EF;color:#16866A;border-radius:100px;padding:8px 11px;font-size:10.5px;font-weight:800;display:flex;align-items:center;gap:6px;border:0;cursor:pointer;font-family:inherit}
-.zov-live::before{content:'';height:6px;width:6px;border-radius:50%;background:#16866A}
-.zov-live.is-err{background:#FFF0F0;color:#C65E68}
-.zov-live.is-err::before{background:#C65E68}
-.zov-live.is-wait{background:#F1F2F5;color:#7B808B}
-.zov-live.is-wait::before{background:#A2A6B0}
-.zov-switch{border:0;background:none;display:flex;align-items:center;gap:8px;color:#6F747E;font-size:11px;font-weight:650;padding:5px 0;cursor:pointer;font-family:inherit}
-.zov-track{height:19px;width:32px;background:#DBDDE4;border-radius:15px;padding:3px;transition:background .2s}
+.zov-flabel{color:light-dark(#9B9DA5,var(--ink-mute));font-size:11px;font-weight:700}
+.zov-fgroup{display:flex;align-items:center;gap:2px;background:var(--canvas-mute);border:1px solid light-dark(#E9EAF0,var(--rule));border-radius:12px;padding:4px}
+.zov-f{background:transparent;border:0;border-radius:8px;padding:7px 12px;color:light-dark(#8B8E97,var(--ink-mute));font-weight:750;font-size:11px;cursor:pointer;font-family:inherit}
+.zov-f:hover{background:light-dark(#F7F8F9,var(--surface-hover))}
+.zov-f.is-on{color:light-dark(#2D3038,var(--ink));background:var(--surface);box-shadow:0 2px 5px #2222220D}
+.zov-live{background:var(--success-soft);color:light-dark(#16866A,var(--success));border-radius:100px;padding:8px 11px;font-size:10.5px;font-weight:800;display:flex;align-items:center;gap:6px;border:0;cursor:pointer;font-family:inherit}
+.zov-live::before{content:'';height:6px;width:6px;border-radius:50%;background:light-dark(#16866A,var(--success))}
+.zov-live.is-err{background:light-dark(#FFF0F0,var(--danger-soft));color:var(--negative)}
+.zov-live.is-err::before{background:var(--negative)}
+.zov-live.is-wait{background:var(--canvas-alt);color:var(--ink-mute)}
+.zov-live.is-wait::before{background:var(--stone-400)}
+.zov-switch{border:0;background:none;display:flex;align-items:center;gap:8px;color:var(--caption);font-size:11px;font-weight:650;padding:5px 0;cursor:pointer;font-family:inherit}
+.zov-track{height:19px;width:32px;background:light-dark(#DBDDE4,var(--border-control));border-radius:15px;padding:3px;transition:background .2s}
 .zov-knob{display:block;width:13px;height:13px;background:#fff;border-radius:50%;box-shadow:0 2px 4px #0002;transition:transform .2s}
-.zov-switch.is-on .zov-track{background:#1C4A82}
+.zov-switch.is-on .zov-track{background:light-dark(#1C4A82,var(--primary))}
 .zov-switch.is-on .zov-knob{transform:translateX(13px)}
-.zov-err{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F3D9DD;border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:12px;color:#8A4A55}
-.zov-err .material-symbols-outlined{color:#C65E68}
+.zov-err{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid light-dark(#F3D9DD,var(--danger-border));border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:12px;color:light-dark(#8A4A55,var(--danger))}
+.zov-err .material-symbols-outlined{color:var(--negative)}
 .zov-err button{margin-left:auto}
 
 .zov-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
-.zov-metric{min-height:154px;position:relative;background:#fff;border:1px solid #ECEEF2;border-radius:19px;padding:20px 20px 17px;overflow:hidden;box-shadow:var(--shadow-card);transition:transform .2s,box-shadow .2s;text-align:left;font-family:inherit;color:inherit;cursor:pointer;width:100%}
+.zov-metric{min-height:154px;position:relative;background:var(--surface);border:1px solid var(--divider);border-radius:19px;padding:20px 20px 17px;overflow:hidden;box-shadow:var(--shadow-card);transition:transform .2s,box-shadow .2s;text-align:left;font-family:inherit;color:inherit;cursor:pointer;width:100%}
 .zov-metric:hover{transform:translateY(-3px);box-shadow:0 14px 35px #14182712}
-.zov-mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#7B808B;font-weight:700}
-.zov-micon{width:30px;height:30px;border-radius:10px;background:#F4F5F8;display:grid;place-items:center;color:#79818D;flex-shrink:0}
+.zov-mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-mute);font-weight:700}
+.zov-micon{width:30px;height:30px;border-radius:10px;background:light-dark(#F4F5F8,var(--canvas-alt));display:grid;place-items:center;color:light-dark(#79818D,var(--ink-mute));flex-shrink:0}
 .zov-micon .material-symbols-outlined{font-size:18px}
-.zov-metric.is-primary .zov-micon{background:#E8EEF6;color:#335E92}
+.zov-metric.is-primary .zov-micon{background:var(--wine-tint);color:light-dark(#335E92,var(--link))}
 .zov-mnum{font-size:clamp(25px,2.3vw,35px);font-weight:780;letter-spacing:-1.5px;margin:14px 0 3px;font-variant-numeric:tabular-nums}
-.zov-msub{display:flex;align-items:center;gap:8px;font-size:10px;color:#9A9DA5;position:relative;z-index:1}
+.zov-msub{display:flex;align-items:center;gap:8px;font-size:10px;color:light-dark(#9A9DA5,var(--ink-mute));position:relative;z-index:1}
 .zov-delta{display:inline-flex;align-items:center;gap:3px;border-radius:6px;padding:4px 6px;font-size:10px;font-weight:800;white-space:nowrap}
 .zov-delta .material-symbols-outlined{font-size:13px}
-.zov-delta.up{color:#18866A;background:#E5F5EF}
-.zov-delta.down{color:#C65E68;background:#FFF0F0}
-.zov-delta.flat{color:#7B808B;background:#F1F2F5}
+.zov-delta.up{color:light-dark(#18866A,var(--success));background:var(--success-soft)}
+.zov-delta.down{color:var(--negative);background:light-dark(#FFF0F0,var(--danger-soft))}
+.zov-delta.flat{color:var(--ink-mute);background:var(--canvas-alt)}
 .zov-spark{position:absolute;width:96px;height:38px;right:18px;bottom:46px;opacity:.9}
 
 .zov-grid{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(300px,1fr);gap:16px;margin-bottom:16px}
 .zov-grid.b{grid-template-columns:minmax(0,1.33fr) minmax(320px,1fr)}
-.zov-card{background:#fff;border:1px solid #ECEEF2;border-radius:21px;box-shadow:var(--shadow-card);min-width:0;padding:23px 23px 21px}
+.zov-card{background:var(--surface);border:1px solid var(--divider);border-radius:21px;box-shadow:var(--shadow-card);min-width:0;padding:23px 23px 21px}
 .zov-chead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:18px}
 .zov-chead h2{font-size:15px;font-weight:800;letter-spacing:-.36px;margin:0 0 5px}
-.zov-chead p{font-size:11px;color:#989BA5;margin:0;line-height:1.45}
-.zov-caction{display:flex;align-items:center;gap:5px;color:#396499;font-size:11px;font-weight:800;background:none;border:0;padding:2px 0;white-space:nowrap;cursor:pointer;font-family:inherit}
+.zov-chead p{font-size:11px;color:light-dark(#989BA5,var(--ink-mute));margin:0;line-height:1.45}
+.zov-caction{display:flex;align-items:center;gap:5px;color:light-dark(#396499,var(--link));font-size:11px;font-weight:800;background:none;border:0;padding:2px 0;white-space:nowrap;cursor:pointer;font-family:inherit}
 .zov-caction .material-symbols-outlined{font-size:15px}
 .zov-caction:hover{text-decoration:underline}
 .zov-chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.zov-chip{border:1px solid #E8E9ED;background:#fff;border-radius:8px;padding:6px 9px;font-size:10.5px;font-weight:750;color:#989AA4;cursor:pointer;font-family:inherit}
-.zov-chip.is-on{background:#1F4A7F;border-color:#1F4A7F;color:#fff}
-.zov-legend{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;color:#8A8D96;font-size:10px;font-weight:650;margin-top:11px}
-.zov-ldot{height:7px;width:7px;display:inline-block;border-radius:50%;background:#23518A;margin-right:5px}
-.zov-ldot.gray{background:#C6C6CE}
-.zov-ex-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #F3D9DD;background:#FFF0F0;color:#B5525D;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
-.zov-ex-chip:hover{background:#FCE2E5;border-color:#E7BCC2}
+.zov-chip{border:1px solid light-dark(#E8E9ED,var(--rule));background:var(--surface);border-radius:8px;padding:6px 9px;font-size:10.5px;font-weight:750;color:light-dark(#989AA4,var(--ink-mute));cursor:pointer;font-family:inherit}
+.zov-chip.is-on{background:light-dark(#1F4A7F,var(--primary));border-color:transparent;color:#fff}
+.zov-legend{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;color:light-dark(#8A8D96,var(--ink-mute));font-size:10px;font-weight:650;margin-top:11px}
+.zov-ldot{height:7px;width:7px;display:inline-block;border-radius:50%;background:light-dark(#23518A,var(--link));margin-right:5px}
+.zov-ldot.gray{background:light-dark(#C6C6CE,#8494A9)}
+.zov-ex-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid light-dark(#F3D9DD,var(--danger-border));background:light-dark(#FFF0F0,var(--danger-soft));color:light-dark(#B5525D,var(--danger));border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.4;transition:background .15s,border-color .15s}
+.zov-ex-chip:hover{background:light-dark(#FCE2E5,var(--red-soft));border-color:light-dark(#E7BCC2,var(--danger-border))}
 .zov-ex-chip .material-symbols-outlined{font-size:12px}
-.zov-ex-reset{border:0;background:none;color:#8A8D96;font-size:10px;font-weight:700;cursor:pointer;padding:2px 4px;font-family:inherit;text-decoration:underline}
-.zov-ex-reset:hover{color:#2D3038}
+.zov-ex-reset{border:0;background:none;color:light-dark(#8A8D96,var(--ink-mute));font-size:10px;font-weight:700;cursor:pointer;padding:2px 4px;font-family:inherit;text-decoration:underline}
+.zov-ex-reset:hover{color:light-dark(#2D3038,var(--ink))}
 .zov-chart{position:relative;width:100%;height:229px;min-height:180px}
 .zov-chart.is-ready{cursor:pointer}
 .zov-chart svg{width:100%;height:100%;overflow:visible;display:block}
-.zov-marker{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#214F88;border:3px solid #fff;box-shadow:0 2px 6px #214F8840;pointer-events:none}
-.zov-marker.is-ex{background:#fff;border-color:#C65E68;box-shadow:0 1px 4px #C65E6830}
-.zov-ex-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;border:2px solid #D99BA2;pointer-events:none}
-.zov-empty{position:absolute;inset:0;display:grid;place-items:center;color:#A2A6B0;font-size:12px}
+.zov-marker{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:light-dark(#214F88,var(--link));border:3px solid #fff;box-shadow:0 2px 6px #214F8840;pointer-events:none}
+.zov-marker.is-ex{background:var(--surface);border-color:var(--negative);box-shadow:0 1px 4px #C65E6830}
+.zov-ex-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--surface);border:2px solid #D99BA2;pointer-events:none}
+.zov-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--stone-400);font-size:12px}
 .zov-tip{position:absolute;top:16px;pointer-events:none;display:flex;flex-direction:column;gap:2px;background:#1E2027;color:#fff;border-radius:10px;padding:10px 12px;font-size:11px;box-shadow:0 12px 30px #0002;z-index:2;line-height:1.45;white-space:nowrap;max-width:calc(100% - 4px)}
 .zov-tip.is-pinned{pointer-events:auto;min-width:176px;z-index:5;cursor:default}
 .zov-tip strong{font-size:13px;display:block}
@@ -113,40 +113,40 @@ const CSS = `
 .zov-tip-btn .material-symbols-outlined{font-size:14px}
 .zov-tip-btn.is-excl:hover{background:rgba(198,94,104,.24);border-color:rgba(255,191,198,.4);color:#FFD9DD}
 .zov-tip-btn.is-rest:hover{background:rgba(22,134,106,.26);border-color:rgba(155,227,198,.4);color:#D5F7E9}
-.zov-xl{display:flex;justify-content:space-between;margin-top:2px;font-size:10px;color:#AAADB4;padding-left:4px}
-.zov-cfoot{border-top:1px solid #F0F0F2;margin-top:17px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#9A9BA2;font-size:10.5px;flex-wrap:wrap}
+.zov-xl{display:flex;justify-content:space-between;margin-top:2px;font-size:10px;color:light-dark(#AAADB4,var(--caption));padding-left:4px}
+.zov-cfoot{border-top:1px solid light-dark(#F0F0F2,var(--rule-soft));margin-top:17px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:light-dark(#9A9BA2,var(--ink-mute));font-size:10.5px;flex-wrap:wrap}
 .zov-cfoot>span{display:flex;align-items:center;gap:5px}
 .zov-cfoot .material-symbols-outlined{font-size:15px}
-.zov-insight{color:#497E6E;font-weight:700}
-.zov-insight.down{color:#B5525D}
+.zov-insight{color:light-dark(#497E6E,var(--success));font-weight:700}
+.zov-insight.down{color:light-dark(#B5525D,var(--danger))}
 
 .zov-donutbox{display:flex;align-items:center;gap:25px;margin:9px 0 19px}
 .zov-donutwrap{width:156px;height:156px;position:relative;flex-shrink:0;display:grid;place-items:center}
 .zov-donut{width:156px;height:156px;transform:rotate(-90deg)}
 .zov-dmid{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .zov-dmid strong{font-size:26px;letter-spacing:-1px;line-height:1.3;font-variant-numeric:tabular-nums}
-.zov-dmid span{font-size:10px;color:#A1A3AA}
+.zov-dmid span{font-size:10px;color:light-dark(#A1A3AA,var(--caption))}
 .zov-srcs{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
-.zov-src{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#4D505A;font-size:11px;font-weight:650}
+.zov-src{display:flex;align-items:center;justify-content:space-between;gap:10px;color:light-dark(#4D505A,var(--ink-soft));font-size:11px;font-weight:650}
 .zov-src span{display:flex;align-items:center;gap:7px;min-width:0}
-.zov-src b{font-size:11px;color:#292C34;white-space:nowrap}
+.zov-src b{font-size:11px;color:light-dark(#292C34,var(--ink));white-space:nowrap}
 .zov-sdot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
-.zov-sfoot{display:flex;gap:8px;align-items:center;border-top:1px solid #F0F0F2;padding-top:15px;color:#969BA5;font-size:10.5px;line-height:1.6}
-.zov-sfoot .material-symbols-outlined{font-size:15px;color:#557AA7}
+.zov-sfoot{display:flex;gap:8px;align-items:center;border-top:1px solid light-dark(#F0F0F2,var(--rule-soft));padding-top:15px;color:light-dark(#969BA5,var(--ink-mute));font-size:10.5px;line-height:1.6}
+.zov-sfoot .material-symbols-outlined{font-size:15px;color:light-dark(#557AA7,var(--link))}
 
 .zov-acts{display:flex;flex-direction:column}
-.zov-act{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F1F1F3}
+.zov-act{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid light-dark(#F1F1F3,var(--rule-soft))}
 .zov-act:last-child{border-bottom:0;padding-bottom:0}
-.zov-aicon{height:37px;width:37px;display:grid;place-items:center;border-radius:12px;background:#EFF6F2;color:#218B66;flex-shrink:0}
+.zov-aicon{height:37px;width:37px;display:grid;place-items:center;border-radius:12px;background:light-dark(#EFF6F2,var(--success-soft));color:light-dark(#218B66,var(--success));flex-shrink:0}
 .zov-aicon .material-symbols-outlined{font-size:18px}
-.zov-aicon.wine{background:#ECF1F7;color:#356196}
-.zov-aicon.gold{background:#FCF5EA;color:#B68645}
-.zov-aicon.gray{background:#F1F2F5;color:#6F747E}
+.zov-aicon.wine{background:var(--accent-soft);color:light-dark(#356196,var(--link))}
+.zov-aicon.gold{background:var(--pending);color:var(--gold)}
+.zov-aicon.gray{background:var(--canvas-alt);color:var(--caption)}
 .zov-ainfo{flex:1;min-width:0}
 .zov-ainfo strong{display:block;font-size:11.5px;font-weight:750;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zov-ainfo span{color:#A3A5AE;font-size:10.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zov-atime{font-size:10px;color:#A8ABB2;flex-shrink:0;text-align:right}
-.zov-none{color:#A2A6B0;font-size:12px;padding:14px 0}
+.zov-ainfo span{color:light-dark(#A3A5AE,var(--caption));font-size:10.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zov-atime{font-size:10px;color:light-dark(#A8ABB2,var(--caption));flex-shrink:0;text-align:right}
+.zov-none{color:var(--stone-400);font-size:12px;padding:14px 0}
 
 .zov-attn{background:linear-gradient(160deg,#173A66,#0E2340 80%);color:#fff;border:0;position:relative;overflow:hidden}
 .zov-attn::before{content:'';position:absolute;height:240px;width:240px;border-radius:50%;background:#D7141A;filter:blur(70px);opacity:.28;right:-100px;top:-140px;pointer-events:none}
@@ -285,8 +285,8 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
   const cards = agg ? (() => {
     const { a, p } = agg;
     return [
-      { key: 'visits', label: 'Návštěvy webu', icon: 'visibility', value: fmt(a.visits), delta: relDelta(a.visits, p.visits), spark: buckets(a.series, 12, (s) => s.visits), color: '#7187A1', run: () => go('analytics') },
-      { key: 'enquiry', label: 'Odeslané poptávky', icon: 'edit_note', value: fmt(a.goals.enquiry), delta: relDelta(a.goals.enquiry, p.goals.enquiry), spark: buckets(a.series, 12, (s) => s.goals.enquiry), color: '#144E95', primary: true, run: () => go('enquiries') },
+      { key: 'visits', label: 'Návštěvy webu', icon: 'visibility', value: fmt(a.visits), delta: relDelta(a.visits, p.visits), spark: buckets(a.series, 12, (s) => s.visits), color: 'light-dark(#7187A1,var(--ink-mute))', run: () => go('analytics') },
+      { key: 'enquiry', label: 'Odeslané poptávky', icon: 'edit_note', value: fmt(a.goals.enquiry), delta: relDelta(a.goals.enquiry, p.goals.enquiry), spark: buckets(a.series, 12, (s) => s.goals.enquiry), color: 'light-dark(#144E95,var(--link))', primary: true, run: () => go('enquiries') },
       { key: 'contacts', label: 'Klepnutí na kontakt', icon: 'call', value: fmt(contacts(a.goals)), delta: relDelta(contacts(a.goals), contacts(p.goals)), spark: buckets(a.series, 12, (s) => contacts(s.goals)), color: '#60A48B', run: () => go('analytics', 'all', { tab: 'buttons' }) },
       { key: 'rate', label: 'Míra kontaktu', icon: 'percent', value: dec(rate(a)) + ' %', delta: ppDelta(rate(a), rate(p)), spark: buckets(a.series, 12, (s) => s.conv).map((c, i) => { const v = buckets(a.series, 12, (s) => s.visits)[i]; return v ? c / v : 0; }), color: '#A4A6B4', run: () => go('analytics', 'all', { tab: 'visits' }) },
     ];
@@ -501,22 +501,22 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
             <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`${CHART_L[chart][2]} za ${range} dní`}>
               <defs>
                 <linearGradient id="zovFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#4075B5" stopOpacity=".24" />
-                  <stop offset="100%" stopColor="#4075B5" stopOpacity=".008" />
+                  <stop offset="0%" stopColor="light-dark(#4075B5,var(--link))" stopOpacity=".24" />
+                  <stop offset="100%" stopColor="light-dark(#4075B5,var(--link))" stopOpacity=".008" />
                 </linearGradient>
               </defs>
-              {[0, 1, 2, 3].map((i) => { const yy = T + ((B - T) * i) / 3; return <line key={i} x1={L} x2={R} y1={yy} y2={yy} stroke="#F0F0F3" strokeWidth="1" vectorEffect="non-scaling-stroke" />; })}
+              {[0, 1, 2, 3].map((i) => { const yy = T + ((B - T) * i) / 3; return <line key={i} x1={L} x2={R} y1={yy} y2={yy} stroke="light-dark(#F0F0F3,var(--rule-soft))" strokeWidth="1" vectorEffect="non-scaling-stroke" />; })}
               {chartData && (
                 <>
                   {chartData.pts.length >= 2 && (
                     <path d={`${smooth(chartData.pts)} L ${chartData.pts[chartData.pts.length - 1][0]} ${B} L ${chartData.pts[0][0]} ${B} Z`} fill="url(#zovFill)" />
                   )}
-                  {compare && chartData.ppts.length >= 2 && <path d={smooth(chartData.ppts)} fill="none" stroke="#C6C6CE" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+                  {compare && chartData.ppts.length >= 2 && <path d={smooth(chartData.ppts)} fill="none" stroke="light-dark(#C6C6CE,#8494A9)" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
                   {chartData.pts.length >= 2 && (
-                    <path d={smooth(chartData.pts)} fill="none" stroke="#214F88" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                    <path d={smooth(chartData.pts)} fill="none" stroke="light-dark(#214F88,var(--link))" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                   )}
                   {chartData.isEx.map((ex, i) => ex ? (
-                    <line key={`ex-${i}`} x1={chartData.x(i)} x2={chartData.x(i)} y1={T} y2={B} stroke="#E8D3D6" strokeWidth="1" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
+                    <line key={`ex-${i}`} x1={chartData.x(i)} x2={chartData.x(i)} y1={T} y2={B} stroke="light-dark(#E8D3D6,var(--danger-border))" strokeWidth="1" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
                   ) : null)}
                   {activeIdx >= 0 && (
                     <line x1={chartData.x(activeIdx)} x2={chartData.x(activeIdx)} y1={0} y2={H} stroke={chartData.isEx[activeIdx] ? '#D9A7AD' : '#BCC7D5'} strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
@@ -604,7 +604,7 @@ export const Overview = React.forwardRef<OverviewHandle, OverviewProps>(function
           <div className="zov-donutbox">
             <div className="zov-donutwrap">
               <svg className="zov-donut" viewBox="0 0 120 120" aria-label="Podíl návštěv podle zdroje">
-                <circle cx="60" cy="60" r="47" fill="none" stroke="#F0F1F5" strokeWidth="13" />
+                <circle cx="60" cy="60" r="47" fill="none" stroke="light-dark(#F0F1F5,var(--rule-soft))" strokeWidth="13" />
                 {sources.map((s) => {
                   const el = <circle key={s.k} cx="60" cy="60" r="47" fill="none" stroke={s.color} strokeWidth="13" strokeDasharray={`${((C * s.pct) / 100).toFixed(2)} ${C}`} strokeDashoffset={((-C * off) / 100).toFixed(2)} />;
                   off += s.pct;

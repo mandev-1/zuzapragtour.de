@@ -70,3 +70,22 @@ export function draftEmail(l: LeadFields): Draft {
   ].join('\n');
   return { subject: `${confirmed ? 'Bestätigung' : 'Angebot'}: ${tour} in Prag`, body, lacks };
 }
+
+export const reviewUrl = 'https://zuzapragtour.de/bewerten';
+export const website = 'https://zuzapragtour.de';
+
+export function thankYouEmail(l: LeadFields): Draft {
+  return {
+    subject: 'Danke für die gemeinsame Zeit in Prag!',
+    lacks: [],
+    body: [
+      l.contactName ? `Guten Tag ${l.contactName},` : 'Guten Tag,',
+      'vielen Dank, dass ich Ihnen Prag zeigen durfte! Ich hoffe, Sie haben viele schöne Erinnerungen mit nach Hause genommen.',
+      'Welcher Moment unserer Führung ist Ihnen besonders in Erinnerung geblieben? Über ein paar Zeilen auf Google oder Tripadvisor würde ich mich sehr freuen.',
+      reviewUrl,
+      'Wenn Freunde, Bekannte oder Kolleginnen und Kollegen eine Reise nach Prag planen, empfehlen Sie mich gerne weiter. Hier finden Sie meine Führungen:',
+      website,
+      'Herzliche Grüße aus Prag\nZuzana Manová',
+    ].join('\n\n'),
+  };
+}

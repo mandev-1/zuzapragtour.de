@@ -74,6 +74,13 @@ html[data-ab-hero='b'] .ab-hero-panel[data-ab-hero-panel='a'] { display: none; }
   .m-tour[data-picked='true'], .m-tour:focus-visible { opacity: 1; transform: none; }
   .m-tour[data-picked='true'] .m-tour-cta { background: #6B1F2A; color: #fff; }
   .m-tour[data-picked='false'] .m-tour-cta { background: none; color: #6B1F2A; } /* no fill left over from a tap */
+  @media (hover: hover) {
+    .m-tours:has(.m-tour[data-picked='false']:hover) .m-tour[data-picked='true'] { opacity: 0.45; transform: scale(0.93); }
+    .m-tours:has(.m-tour[data-picked='false']:hover) .m-tour[data-picked='true'] .m-tour-cta { background: none; color: #6B1F2A; }
+    .m-tour[data-picked='false']:hover { opacity: 1; transform: none; }
+    .m-tour[data-picked='false']:hover .m-tour-cta { background: #6B1F2A; color: #fff; }
+    .m-tour[data-picked='true']:hover .m-tour-cta { background: #4F1620; border-color: #4F1620; }
+  }
   .m-tour .m-tour-photo { aspect-ratio: 16 / 9; }
 }
 

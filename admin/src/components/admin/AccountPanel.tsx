@@ -4,26 +4,26 @@ import { fetchAccount, fetchEnquiries, saveAccount, type Account } from '../../l
 const MIN = 24; // same as MIN_PASSWORD in netlify/lib/accounts.mjs
 
 const CSS = `
-.zac{max-width:640px;background:#fff;border:1px solid #E6E8EE;border-radius:14px;box-shadow:0 1px 2px rgba(21,25,38,.03);padding:22px 24px;font-family:var(--font-sans);color:#17191F}
+.zac{max-width:640px;background:var(--surface);border:1px solid var(--border-card);border-radius:14px;box-shadow:0 1px 2px rgba(21,25,38,.03);padding:22px 24px;font-family:var(--font-sans);color:var(--ink)}
 .zac *{box-sizing:border-box}
 .zac h2{margin:0;font-size:17px;font-weight:780;letter-spacing:-.02em}
-.zac p{margin:6px 0 0;font-size:13px;line-height:1.6;color:#5B606A;max-width:62ch}
+.zac p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--secondary);max-width:62ch}
 .zac-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.zac-state{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:#F3F4F6;color:#5B606A}
-.zac-state.on{background:#E5F5EF;color:#0F6B53}
-.zac form{margin-top:18px;padding-top:18px;border-top:1px solid #ECEEF2;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.zac label{font-size:12px;font-weight:650;color:#5B606A}
-.zac input{width:100%;border:1px solid #DDE2EA;border-radius:9px;padding:9px 11px;font:500 14px/1.4 var(--font-sans);color:#17191F;outline:none}
-.zac input:focus{border-color:#14427B;box-shadow:0 0 0 3px rgba(20,66,123,.1)}
+.zac-state{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--neutral);color:var(--secondary)}
+.zac-state.on{background:var(--success-soft);color:var(--success-text)}
+.zac form{margin-top:18px;padding-top:18px;border-top:1px solid var(--divider);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.zac label{font-size:12px;font-weight:650;color:var(--secondary)}
+.zac input{width:100%;border:1px solid var(--border-control);border-radius:9px;padding:9px 11px;font:500 14px/1.4 var(--font-sans);color:var(--ink);outline:none}
+.zac input:focus{border-color:var(--link);box-shadow:0 0 0 3px rgba(20,66,123,.1)}
 .zac form .zcc-btn{margin-top:8px}
 .zac .zcc-btn:disabled{opacity:.5;cursor:default}
-.zac .err{color:#B42336}
+.zac .err{color:var(--danger)}
 .zac+.zac{margin-top:16px}
 .zac h3{margin:0;font-size:15px;font-weight:720}
-.zac-api{margin-top:18px;padding-top:18px;border-top:1px solid #ECEEF2}
+.zac-api{margin-top:18px;padding-top:18px;border-top:1px solid var(--divider)}
 .zac-api .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.zac-token{margin-top:12px;padding:12px;border-radius:10px;background:#FCF5EA;color:#6E4710;font-size:13px;line-height:1.55}
-.zac-token code{display:block;margin:8px 0;font-size:13px;color:#17191F;overflow-wrap:anywhere;user-select:all}
+.zac-token{margin-top:12px;padding:12px;border-radius:10px;background:var(--pending);color:light-dark(#6E4710,var(--warn));font-size:13px;line-height:1.55}
+.zac-token code{display:block;margin:8px 0;font-size:13px;color:var(--ink);overflow-wrap:anywhere;user-select:all}
 @media(max-width:740px){.zac{padding:18px}.zac input{font-size:16px}}
 `;
 

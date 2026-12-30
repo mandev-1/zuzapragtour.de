@@ -5,7 +5,7 @@ import {
   addNote, attentionText, collisions, deleteLead, doubts, fetchLead, findSame, isClosed, leadName, patchLead, termConflicts, turn,
   type Lead, type LeadEvent, type LeadFields, type LeadSummary, type Role, type Status,
 } from '../../lib/leads';
-import { calculate, draftEmail, money } from '../../lib/quote';
+import { calculate, draftEmail, money, reviewUrl, thankYouEmail, website } from '../../lib/quote';
 import { Icon, Tag, day, dayTime, errText, lengthCz, show, type Notify } from './leadsShared';
 
 interface DetailProps {
@@ -340,6 +340,10 @@ export function LeadDetail({ id, role, leads, dirty, onOpen, onNotify, onChange,
             )}
           </details>
 
+          <button type="button" className="zcl-btn" disabled={Object.keys(edits).length > 0} onClick={() => setMail(thankYouEmail(lead))}>
+            <Icon name="favorite" />Poděkování po prohlídce · HTML
+          </button>
+
           <details>
             <summary><Icon name="mail" />{lead.source === 'web' ? 'Zpráva z formuláře' : 'Původní zpráva'}<span className="v">{day(lead.receivedAt)}</span></summary>
             <p className="zcl-meta">{SOURCE_LABEL[lead.source]}, přijato {dayTime(lead.receivedAt)}{lead.sourceReference && !link && <><br />Zdroj: {lead.sourceReference}</>}</p>
@@ -381,6 +385,22 @@ function MailDialog({ mail, to, lang, isAdmin, busy, onSave, onClose, onNotify }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
+  const preview = React.useRef<HTMLDivElement>(null);
+  const copyHtml = async (openMail = false) => {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([preview.current!.outerHTML], { type: 'text/html' }),
+        'text/plain': new Blob([body], { type: 'text/plain' }),
+      })]);
+      if (openMail && to) {
+        window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}`;
+        return;
+      }
+      onNotify('Vlož návrh do těla e-mailu. Předmět zkopíruj zvlášť.');
+    } catch {
+      onNotify('Kopírování se nepovedlo. Označ a zkopíruj obsah náhledu.', true);
+    }
+  };
   const copy = () => navigator.clipboard.writeText(`${subject}\n\n${body}`).then(() => onNotify('Návrh je zkopírovaný.'), () => onNotify('Kopírování se nepovedlo. Označ text ručně.', true));
   return (
     <div className="zcl-bg">
@@ -391,12 +411,26 @@ function MailDialog({ mail, to, lang, isAdmin, busy, onSave, onClose, onNotify }
           {lang && lang !== 'de' && <div className="zcl-warn">Host píše jazykem: {LANG_LABEL[lang].toLowerCase()}. Návrh je německy.</div>}
           <label className="zcl-f">Předmět<input autoFocus value={subject} onChange={(e) => setSubject(e.target.value)} /></label>
           <label className="zcl-f">Text<textarea style={{ minHeight: 340 }} value={body} onChange={(e) => setBody(e.target.value)} /></label>
-          <p className="zcl-meta">Nic se neodesílá samo.{!isAdmin && ' Než se e-mail odešle, musí ho schválit Martin nebo Zuzana.'}</p>
+          <details>
+            <summary><Icon name="preview" />Náhled HTML</summary>
+            <div ref={preview} lang="de" style={{ font: '16px/1.6 Georgia, serif', color: '#30272a', padding: 20, background: '#fffaf5', borderTop: '3px solid #792f40', overflowWrap: 'anywhere' }}>
+              {body.split(/\n{2,}/).map((paragraph, i) => (
+                <p key={i} style={{ margin: '0 0 16px' }}>
+                  {paragraph === reviewUrl ? <a href={reviewUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '10px 18px', background: '#792f40', color: '#fff', borderRadius: 6, textDecoration: 'none' }}>Führung bewerten</a>
+                    : paragraph === website ? <a href={website} target="_blank" rel="noopener noreferrer" style={{ color: '#792f40' }}>zuzapragtour.de</a>
+                    : paragraph.split('\n').map((line, j) => <React.Fragment key={j}>{j > 0 && <br />}{line}</React.Fragment>)}
+                </p>
+              ))}
+            </div>
+          </details>
+          <p className="zcl-meta">{to ? 'Nastav Spark jako výchozí poštu, pokud ho chceš používat. Klikni na „Otevřít v poště“ a do těla zprávy vlož HTML přes ⌘V nebo Ctrl+V.' : 'HTML vlož do těla e-mailu. Předmět zkopíruj zvlášť.'} Nic se neodesílá samo.{!isAdmin && ' Než se e-mail odešle, musí ho schválit Martin nebo Zuzana.'}</p>
         </div>
         <div className="zcl-mf">
           <button type="button" className="zcl-btn" disabled={busy} onClick={() => onSave(`Návrh e-mailu, neodesláno\n\n${subject}\n\n${body}`)}>Uložit do historie</button>
           <button type="button" className={`zcl-btn ${to ? '' : 'primary'}`} onClick={copy}><Icon name="content_copy" />Kopírovat</button>
-          {to && <a className="zcl-btn primary" href={`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`}><Icon name="mail" />Otevřít v e-mailu</a>}
+          <button type="button" className="zcl-btn" onClick={() => copyHtml()}>Kopírovat HTML</button>
+          {to && <a className="zcl-btn" href={`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`}><Icon name="mail" />Otevřít jako text</a>}
+          {to && <button type="button" className="zcl-btn primary" onClick={() => copyHtml(true)}><Icon name="outgoing_mail" />Otevřít v poště</button>}
         </div>
       </div>
     </div>

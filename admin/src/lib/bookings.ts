@@ -30,18 +30,18 @@ export interface Booking {
 }
 
 export const STATUS_META: Record<BookingStatus, { label: string; bg: string; fg: string; dot: string }> = {
-  poptano: { label: 'Poptáno', bg: '#FCF5EA', fg: '#A87833', dot: '#C99242' },
-  potvrzeno: { label: 'Potvrzeno', bg: '#E8EEF6', fg: '#14427B', dot: '#14427B' },
-  probehlo: { label: 'Proběhlo', bg: '#E5F5EF', fg: '#0F6B53', dot: '#168568' },
-  recenze_vyzadana: { label: 'Recenze vyžádána', bg: '#EEF0F7', fg: '#4A3D7A', dot: '#66579C' },
-  zruseno: { label: 'Zrušeno', bg: '#F3F4F6', fg: '#6F747E', dot: '#9CA3AF' },
+  poptano: { label: 'Poptáno', bg: 'var(--pending)', fg: 'var(--warn)', dot: '#C99242' },
+  potvrzeno: { label: 'Potvrzeno', bg: 'var(--wine-tint)', fg: 'var(--link)', dot: 'var(--link)' },
+  probehlo: { label: 'Proběhlo', bg: 'var(--success-soft)', fg: 'var(--success-text)', dot: 'var(--success)' },
+  recenze_vyzadana: { label: 'Recenze vyžádána', bg: 'light-dark(#EEF0F7,var(--violet-soft))', fg: 'var(--violet)', dot: 'light-dark(#66579C,var(--violet))' },
+  zruseno: { label: 'Zrušeno', bg: 'var(--neutral)', fg: 'var(--caption)', dot: '#9CA3AF' },
 };
 
 export const SOURCE_META: Record<BookingSource, { label: string; icon: string; color: string }> = {
-  formular: { label: 'Formulář', icon: 'edit_note', color: '#14427B' },
-  whatsapp: { label: 'WhatsApp', icon: 'chat', color: '#168568' },
-  email: { label: 'E-mail', icon: 'mail', color: '#4A3D7A' },
-  telefon: { label: 'Telefon', icon: 'call', color: '#A87833' },
+  formular: { label: 'Formulář', icon: 'edit_note', color: 'var(--link)' },
+  whatsapp: { label: 'WhatsApp', icon: 'chat', color: 'var(--success)' },
+  email: { label: 'E-mail', icon: 'mail', color: 'var(--violet)' },
+  telefon: { label: 'Telefon', icon: 'call', color: 'var(--warn)' },
 };
 
 export const REVIEW_TARGETS = [

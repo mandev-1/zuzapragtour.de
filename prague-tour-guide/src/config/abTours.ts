@@ -13,10 +13,13 @@
  *   netlify/functions/ab-tours-event.mjs (read via /api/ab-tours-results).
  * - Existing own analytics (src/utils/analytics.ts) also tags visits with `v`.
  *
+ * - Paused until 6 January 2027: everyone gets `b`, uncounted (`winterOnly` in season.ts).
+ *
  * To stop the test, set ENABLED = false: everyone gets the default (Bühne).
  */
 
 import { mayMeasure } from '../utils/statistics';
+import { winterOnly } from './season';
 
 const ENABLED = true;
 export const AB_TOURS_MIN_WIDTH = 900;
@@ -55,6 +58,11 @@ export function syncAbToursAttribute(): void {
   if (forced) {
     root.dataset.abTours = forced;
     root.dataset.abToursQa = '1';
+    return;
+  }
+  if (winterOnly()) {
+    root.dataset.abTours = 'b';
+    root.dataset.abToursQa = '1'; // not a draw, so not counted
     return;
   }
   if (root.dataset.abTours || !ENABLED || !mayMeasure()) return;

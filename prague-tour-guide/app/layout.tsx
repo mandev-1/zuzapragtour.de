@@ -10,6 +10,7 @@ import Statistics from '../src/components/Statistics';
 import InternalLinks from '../src/components/InternalLinks';
 import { SeasonLayer } from '../src/components/season/SeasonLayer';
 import { BRAND } from '../src/brand';
+import { WINTER_ONLY_SCRIPT } from '../src/config/season';
 import { ADSENSE_CLIENT } from '../src/config/adsense';
 import 'lenis/dist/lenis.css';
 import '../src/index.css';
@@ -127,6 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${italiana.variable} ${libreCaslon.variable} ${cormorant.variable} ${interTight.variable} ${hanken.variable} ${ebGaramond.variable} ${newsreader.variable} ${notoSerif.variable} ${plusJakarta.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: WINTER_ONLY_SCRIPT }} />
         {/* Icon font subset (~4 KB, font-display: block): fetch it with the page,
             not after the CSS, so icons appear without delay. */}
         <link rel="preload" href="/fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

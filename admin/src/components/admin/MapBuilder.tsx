@@ -45,7 +45,7 @@ const CSS = `
 .zmb-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--ink-mute);font-size:12px;z-index:1;pointer-events:none}
 .zmb-cap{margin:.7rem 0 0;font-family:var(--font-body);font-style:italic;font-size:12.5px;color:var(--ink-mute);line-height:1.5;padding-left:.9rem;border-left:1px solid var(--brass)}
 .zpt-map-builder .leaflet-container{font-family:var(--font-sans);background:var(--ivory-deep)}
-.zpt-map-builder .jmark{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--burgundy);color:var(--ivory);font-family:var(--font-display);font-size:14px;box-shadow:0 2px 8px rgba(107,36,61,.5);border:2px solid var(--paper)}
+.zpt-map-builder .jmark{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--button-blue);color:var(--ivory);font-family:var(--font-display);font-size:14px;box-shadow:0 2px 8px rgba(107,36,61,.5);border:2px solid var(--paper)}
 .zpt-map-builder .leaflet-popup-content-wrapper{background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:var(--shadow-lg)}
 .zpt-map-builder .leaflet-popup-content{margin:.7rem .9rem}
 .zpt-map-builder .pop-t{font-family:var(--font-display);font-size:1.05rem;color:var(--ink);display:block}
@@ -60,15 +60,15 @@ const CSS = `
 .zmb-ctrl{display:flex;flex-direction:column;gap:.85rem;min-width:0}
 .zmb-seg{display:inline-flex;background:var(--stone-100);border-radius:var(--radius-md);padding:3px;align-self:flex-start}
 .zmb-seg button{border:0;background:transparent;border-radius:calc(var(--radius-md) - 2px);padding:.4rem .8rem;font-family:var(--font-sans);font-size:12px;font-weight:500;color:var(--ink-mute);cursor:pointer}
-.zmb-seg button.is-on{background:#fff;color:var(--ink);box-shadow:var(--shadow-xs)}
+.zmb-seg button.is-on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-xs)}
 .zmb-toggles{display:flex;gap:1.2rem}
 .zmb-tog{display:inline-flex;align-items:center;gap:.5rem;font-size:12px;color:var(--ink-soft);cursor:pointer}
 .zmb-tog input{accent-color:var(--burgundy);width:15px;height:15px}
 .zmb-lbl{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute)}
 .zmb-stops{display:flex;flex-direction:column;gap:.55rem;max-height:240px;overflow:auto;padding-right:2px}
-.zmb-stop{display:flex;gap:.6rem;align-items:flex-start;background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);padding:.6rem}
+.zmb-stop{display:flex;gap:.6rem;align-items:flex-start;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-md);padding:.6rem}
 .zmb-stop.is-on{border-color:var(--burgundy);box-shadow:0 0 0 2px rgba(107,36,61,.12)}
-.zmb-num{width:22px;height:22px;border-radius:999px;background:var(--burgundy);color:var(--ivory);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.zmb-num{width:22px;height:22px;border-radius:999px;background:var(--button-blue);color:var(--ivory);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
 .zmb-fields{flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem}
 .zmb-fields input,.zmb-fields textarea{width:100%;border:0;border-bottom:1px solid transparent;font-family:var(--font-sans);font-size:13px;color:var(--ink);background:transparent;padding:1px 0;outline:0;resize:none}
 .zmb-fields input{font-weight:600}
@@ -82,7 +82,7 @@ const CSS = `
 .zmb-add:hover{background:rgba(198,147,167,.14)}
 .zmb-add .material-symbols-outlined{font-size:17px}
 .zmb-hint{font-size:11px;color:var(--ink-mute);line-height:1.5}
-.zmb-capin{width:100%;border:1px solid var(--rule);border-radius:var(--radius-md);background:#fff;font-family:var(--font-body);font-style:italic;font-size:12.5px;color:var(--ink-soft);padding:.5rem .65rem;outline:0;resize:vertical}
+.zmb-capin{width:100%;border:1px solid var(--rule);border-radius:var(--radius-md);background:var(--surface);font-family:var(--font-body);font-style:italic;font-size:12.5px;color:var(--ink-soft);padding:.5rem .65rem;outline:0;resize:vertical}
 .zmb-capin:focus{border-color:var(--ink)}
 .zmb-list{margin-top:.9rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem}
 .zmb-li{display:flex;gap:.6rem;align-items:baseline;font-size:12px;color:var(--ink-mute)}

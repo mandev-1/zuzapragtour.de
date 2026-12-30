@@ -1,19 +1,26 @@
 /* ============================================================
    Zuza Control Center — admin theme
    Direction: zuza-control-center-v2.html (Concept 02, 2026-10).
-   White ground, near-black ink, Czech-flag blue primary (#11457E),
+   System light/dark palette, Czech-flag blue primary (#11457E),
    red accents (#D7141A), navy sidebar,
    Inter for all UI. Loaded after the site tokens and overrides them
    for the admin only.
    The article editor canvas keeps --font-display / --font-body /
    --font-italic (the site's serif voices), because it previews the
    public page. UI headings use --font-title instead.
-   Keep the hex values in sync with THEME in
-   admin/scripts/convert-dc-template.py (stats dashboard).
+   The generated stats dashboard uses these same variables.
    ============================================================ */
 
 :root {
+  color-scheme: light dark;
   /* Ground */
+  --surface: #FFFFFF;
+  --surface-card: var(--surface);
+  --surface-hover: #FAFBFD;
+  --surface-dark: #17191F;
+  --active-control: #17191F;
+  --topbar: rgba(255,255,255,.83);
+  --selected: #EAF0F7;
   --ivory: #F4F5F6;          /* text on dark / on wine */
   --ivory-deep: #EEF0F4;
   --paper: #FAFAFC;
@@ -28,10 +35,19 @@
   --ink-soft: #454954;
   --ink-mute: #7B808B;
   --ink-warm: #5B5F6B;
+  --secondary: #5B606A;
+  --caption: #6F747E;
+  --hint: #8B909C;
+  --label: #4E5461;
 
   /* Blue (primary; token names kept from the site) */
   --burgundy: #11457E;
   --burgundy-deep: #0B3260;
+  --primary: #14427B;
+  --primary-hover: #0E315C;
+  --link: #14427B;
+  --button-blue: #11457E;
+  --button-blue-hover: #0B3260;
   --accent: #315F97;
   --accent-hover: #14427B;
   --accent-soft: #ECF1F7;
@@ -46,6 +62,10 @@
   /* Rules */
   --rule: #E9EBF0;
   --rule-soft: #F0F1F4;
+  --border-card: #E6E8EE;
+  --border-control: #DDE2EA;
+  --divider: #ECEEF2;
+  --row-divider: #F0F2F5;
 
   /* Cool stone scale */
   --stone-50:  #FAFAFB;
@@ -69,10 +89,19 @@
 
   /* States */
   --error: #C2414F;
+  --danger-soft: #FDF2F3;
+  --danger: #B42336;
+  --negative: #C65E68;
+  --danger-border: #F3D4D8;
   --success: #168568;
+  --success-text: #0F6B53;
   --success-soft: #E5F5EF;
   --warn: #A87833;
   --warn-soft: #FFF4E6;
+  --pending: #FCF5EA;
+  --neutral: #F3F4F6;
+  --violet: #4A3D7A;
+  --violet-soft: #EAE6F3;
 
   /* Type */
   --font-sans: 'Inter', 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -96,7 +125,86 @@
   --shadow-cta: 0 7px 18px rgba(20,66,122, 0.13);
 }
 
-html { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #101722;
+    --surface: #192332;
+    --surface-hover: #223045;
+    --surface-dark: #080F1A;
+    --active-control: var(--primary);
+    --topbar: rgba(25,35,50,.92);
+    --selected: #243E60;
+    --paper: #202D40;
+    --paper-warm: #1D293A;
+    --canvas-alt: #253245;
+    --canvas-mute: #101A28;
+    --ivory-deep: #29374C;
+
+    --ink: #EFF3FA;
+    --ink-2: var(--ink);
+    --ink-soft: #CFD9E7;
+    --ink-mute: #A1AFC3;
+    --ink-warm: #BDCADB;
+    --secondary: var(--ink-warm);
+    --caption: #ACBBD0;
+    --hint: var(--ink-mute);
+    --label: var(--ink-soft);
+
+    /* Blue text needs a lighter shade than blue behind white labels. */
+    --link: #92C3FF;
+    --primary: #285F9E;
+    --primary-hover: #316DB2;
+    --button-blue: var(--primary);
+    --button-blue-hover: var(--primary-hover);
+    --burgundy: var(--link);
+    --burgundy-deep: #BAD9FF;
+    --accent: #87B9FC;
+    --accent-hover: var(--burgundy-deep);
+    --accent-soft: #203650;
+    --wine-tint: #233B58;
+    --rose: #45658A;
+    --brass: #93B2D8;
+    --brass-deep: #A3BDD9;
+    --gold: #E1B777;
+
+    --rule: #354357;
+    --rule-soft: #2A374A;
+    --border-card: var(--rule);
+    --border-control: #475A72;
+    --divider: #303E51;
+    --row-divider: var(--rule-soft);
+    --stone-50: var(--paper);
+    --stone-100: var(--canvas-alt);
+    --stone-200: #35445A;
+    --stone-300: #61728B;
+    --stone-400: #98A8BD;
+    --stone-500: var(--ink-mute);
+    --stone-600: var(--ink-warm);
+    --stone-700: var(--ink-soft);
+    --stone-800: #DEE6F2;
+    --stone-900: var(--ink);
+
+    --red: #FF737B;
+    --red-soft: #4B2835;
+    --error: #FF939D;
+    --danger-soft: #412735;
+    --danger: #FF9CA6;
+    --negative: var(--danger);
+    --danger-border: #72404D;
+    --success: #62D5AE;
+    --success-text: #83E4C3;
+    --success-soft: #163D39;
+    --warn: #F4C37D;
+    --warn-soft: #47361F;
+    --pending: #413425;
+    --neutral: var(--canvas-alt);
+    --violet: #C5B4FF;
+    --violet-soft: #352F50;
+    --shadow-card: 0 8px 26px rgba(0,0,0,.12);
+    --shadow-xl: 0 25px 100px rgba(0,0,0,.5);
+  }
+  ::placeholder { color: var(--ink-mute); opacity: 1; }
+}
 body {
   margin: 0;
   background: var(--canvas);

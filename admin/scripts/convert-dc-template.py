@@ -41,8 +41,7 @@ for a, b in PATCHES:
 
 # ── Control Center theme (zuza-control-center-v2.html) ──────────────────
 # The prototype's warm editorial palette and serif display type are mapped to
-# the admin's cool "control center" look. The layout stays 1:1. Keep this map
-# in sync with THEME in StatsDashboard.tsx and admin/src/styles/tokens/admin-theme.css.
+# the admin's cool "control center" look. The layout stays 1:1.
 THEME = {
     '#1A1714': '#17191F', '#3A332C': '#454954', '#6B6055': '#6F747E', '#A89880': '#A2A6B0',
     '#C7BBA6': '#C9CCD3', '#D9CFBC': '#E6E8EE', '#E0D8C9': '#E3E5EA', '#E8DFCC': '#ECEEF2',
@@ -179,12 +178,33 @@ class P(HTMLParser):
 p = P(); p.feed(tpl); p.close()
 assert not p.stack, p.stack
 
-body = ''.join(out)
+# Resolve the light palette to the admin theme after parsing, so the React
+# bindings, inline styles and generated hover rules all follow the OS.
+TOKENS = {
+    '#17191F': 'ink', '#454954': 'ink-soft', '#6F747E': 'caption', '#A2A6B0': 'stone-400',
+    '#C9CCD3': 'stone-300', '#E6E8EE': 'border-card', '#E3E5EA': 'stone-200', '#ECEEF2': 'divider',
+    '#EEF0F4': 'ivory-deep', '#F1F2F5': 'canvas-alt', '#F5F6F8': 'paper-warm', '#FAFAFC': 'paper',
+    '#FAFAFB': 'stone-50', '#F6F7F9': 'canvas', '#FFFFFF': 'surface', '#F4F5F6': 'ivory',
+    '#14427B': 'link', '#0B2E59': 'burgundy-deep', '#B68645': 'gold', '#A87833': 'warn',
+    '#168568': 'success', '#4A3D7A': 'violet',
+}
+
+def admin_colors(code):
+    code = (code.replace('background: "#17191F"', 'background: "var(--surface-dark)"')
+            .replace('background: "#14427B", color: "#F4F5F6"', 'background: "var(--primary)", color: "var(--ivory)"')
+            .replace('background: "#F4F5F6"', 'background: "var(--canvas-alt)"')
+            .replace('rgba(255,255,255,0.86)', 'var(--topbar)')
+            .replace('rgba(255,255,255,0.9)', 'light-dark(rgba(255,255,255,0.9),var(--surface))')
+            .replace('#CDEBDF', 'light-dark(#CDEBDF,#2B6256)')
+            .replace('#EEF8F4', 'light-dark(#EEF8F4,var(--success-soft))'))
+    return re.sub(r'#[0-9A-Fa-f]{6}\b', lambda m: 'var(--' + TOKENS[m[0]] + ')' if m[0] in TOKENS else m[0], code)
+
+body = admin_colors(''.join(out))
 # Global rules of the prototype's <helmet>, scoped to the dashboard root.
 scoped = (helmet_css.replace('<style>', '').replace('</style>', '').replace('html, body { margin: 0; background: #F6F7F9; }', '')
           .replace('*, *::before, *::after', '.zkd, .zkd *, .zkd *::before, .zkd *::after')
           .replace('button, input', '.zkd button, .zkd input').replace('a {', '.zkd a {').replace('a:hover', '.zkd a:hover'))
-css = scoped.strip() + '\n' + '\n'.join(hover_rules)
+css = admin_colors(scoped.strip() + '\n' + '\n'.join(hover_rules))
 body = body.replace('<div style={{ display: "flex", minHeight: "100vh"', '<div className="zkd" style={{ display: "flex", minHeight: "100vh"', 1)
 
 open(OUT, 'w', encoding='utf-8').write('''/* eslint-disable */

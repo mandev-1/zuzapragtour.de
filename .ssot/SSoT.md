@@ -1,6 +1,6 @@
 # zuzapragtour.de — Single Source of Truth
 
-How this repo actually works. Last full check against the code: **2026-10-09**. Newer parts carry their own date, the latest **2026-12-26**. If this file and any other doc disagree, trust the code first, then this file. Update this file when you change how something works.
+How this repo actually works. Last full check against the code: **2026-10-09**. Newer parts carry their own date, the latest **2026-12-28**. If this file and any other doc disagree, trust the code first, then this file. Update this file when you change how something works.
 
 > **Other docs are partly stale.** `CLAUDE.md` still describes the old CRA / React Router / Helmet setup and the old `new:blog` flow. The `prague-tour-guide/*.md` docs (`DEPLOYMENT.md`, `NODE_VERSION_FIX.md`, `GERMAN_LANGUAGE_STATUS.md`, `TRANSLATION_AND_BLOG_COMPLETE.md`, `EMAIL_TO_BLOG_PIPELINE.md`, `README.md`) are from the CRA era and are historical only. See [Doc trust map](#doc-trust-map).
 
@@ -90,12 +90,12 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - `status`: `published` | `draft` | `scheduled` (goes live when its `date` arrives, **at the next build**). Drafts never reach the public output.
 - Pipeline: `scripts/generate-journal.cjs` → `scripts/render-blocks.cjs` renders blocks to HTML that matches `src/styles/blog-content.css` → writes `src/utils/journalGenerated.ts` (`journalPosts`, `journalContent`, `journalPages`). **That file is generated; never edit it by hand.**
 - Map blocks become `<div data-jmap>` placeholders, which `src/utils/journalMaps.ts` turns into Leaflet + CARTO maps (key in `src/config/maps.ts`, kept in sync with `admin/src/lib/maps.ts`). Since 2026-12-26 only after a click on "Karte einmal laden", see [Consent and privacy](#consent-and-privacy).
-- Current state (2026-12-26): 40 journal files. **9 are published, all German-only.** The 31 drafts are legacy posts migrated by `html-to-blocks.cjs` and still carry `de+en` + English text, because the converter zips both languages. Until a draft is published, the legacy version (with its English URL) keeps serving that post.
+- On 2026-12-28, `content/journal/` has 44 files. **13 are published, all German-only.** The 31 drafts are legacy posts migrated by `html-to-blocks.cjs` and still carry `de+en` + English text, because the converter zips both languages. Until a draft is published, the legacy version (with its English URL) keeps serving that post.
 - The filename must equal the `slug` (`<slug>.json`): the admin reads and writes by that name.
 - `redirectFrom` on an article must be mirrored as a 301 in root `netlify.toml` (example: the winter merge into `/blog/prag-im-winter`).
 
 **B) Legacy posts (hand-authored)**: 37 entries in `src/utils/blogData.ts` (`rawBlogPosts`) with HTML in `src/utils/blogTranslations.ts` (`blog.postN.*`).
-- `blogData.ts` merges `journalPosts` into `blogPosts`. `BlogPostPage` renders both the same way.
+- `blogData.ts` merges `journalPosts` into `blogPosts`. Published JSON replaces five of the 37 legacy entries by slug. That leaves **45 articles** (13 CMS + 32 legacy) and **71 article URLs** (26 slug pairs) on 2026-12-28. Both sources use `BlogPostPage`. Only 11 articles use its v2 layout.
 - To migrate one post: `node scripts/html-to-blocks.cjs --post=N [--dry-run]` writes a draft JSON, which you finish in the admin.
 - `npm run new:blog` still scaffolds a **legacy** post. **Prefer creating new articles as journal JSON** (in the admin, or by hand in `content/journal/`).
 - `scripts/import-dc-article.py` is a one-off importer for `.dc.html` design prototypes into journal JSON. Re-running it overwrites later edits.
@@ -162,17 +162,17 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - Three directions were tried (light "Galerie", dark "Abend", letter "Dopis"). The owner picked **the dark full-screen hero from Abend with everything below it from Galerie**. The other parts were deleted.
 - `src/components/home-mobile/HomeMobile.tsx` + `parts.tsx` show below 900px (phones and Duo). `Home.tsx` is desktop only now, its earlier Duo spreads were removed.
 - `src/styles/home-mobile.css` restyles the shared header on this page (invisible over the hero, floating panel after it) and hides the site footer.
-- Rules: Newsreader Light + Hanken Grotesk only, burgundy as the only accent, one coloured button on the first screen ("Tour buchen" in the header is plain text), text at least 16px, tap targets at least 48px, WhatsApp only as the hero button on phones.
+- Rules: Newsreader Light + Hanken Grotesk only, burgundy as the only accent, one coloured button on the first screen ("Programm planen" in the header is plain text; the owner prefers it to "Tour buchen", 2026-12-28; "Tour buchen" below 390px, where the full label cut off the brand name), text at least 16px, tap targets at least 48px, WhatsApp only as the hero button on phones.
 - Hero photo: street lamp with the castle on phones and upright Duo, Old Town Square on the Duo in landscape. The Old Town tour card uses another photo of the square so the hero is not repeated.
 - Tour cards: owner wants maximum click-through. Each card shows an outlined "Tour ansehen" button (the whole card is the link; outlined so the sticky bar keeps the only filled one), length on the photo, and on the Fold front display one whole card fits between header and bar.
 - Tours from 600px (Duo, both ways; 2026-12-27, `TourPicker.tsx`, `.m-tours` in `home-mobile.css`): the owner wants one row to swipe, and it must be clear that you are choosing. The card on the left is the picked one (sharp, filled button), the others are smaller and pale; a tap on one picks it, a tap on the picked one opens the tour. Arrows and "3 von 6" at the top right. Card width follows the window height so a whole card fits. Phones keep one card below the other.
   - Did not work: the picked card in the middle. **Why:** the first tour then has an empty space on its left.
   - Did not work: the icon `arrow_back`. **Why:** the site's icon font holds only the icons in use, a missing one appears as a word and widens the page. Turn `arrow_forward` instead.
-- Tour page hero (`TourPage.tsx`): the owner called thin text on a busy photo (a gravestone) horrible. Below 900px nothing is written on the photo; name, facts, Zuzana with the rating, the enquiry button and the reply time are under it, all on the Fold's first screen. No "Tour buchen" in the mobile header on `/tours/…`: it opened the form without the tour. Photos in `src/data/tourPhotos.ts` are shared with the cards and the `/tours` overview (`Tours.tsx`), which uses the same short names, `GuideNote` and outlined buttons. Below 820px the overview ends with one contact block (WhatsApp, enquiry, phone); the footer's dark band is hidden there.
+- Tour page hero (`TourPage.tsx`): the owner called thin text on a busy photo (a gravestone) horrible. Below 900px nothing is written on the photo; name, facts, Zuzana with the rating, the enquiry button and the reply time are under it, all on the Fold's first screen. No "Programm planen" in the mobile header on `/tours/…`: it opened the form without the tour. Photos in `src/data/tourPhotos.ts` are shared with the cards and the `/tours` overview (`Tours.tsx`), which uses the same short names, `GuideNote` and outlined buttons. Below 820px the overview ends with one contact block (WhatsApp, enquiry, phone); the footer's dark band is hidden there.
 - The closing section ("Bereit, Prag zu entdecken?") repeats the desktop one on the owner's wish: same bridge photo, burgundy overlay, gold line and text, set in the mobile typefaces. Since 2026-12-26 it is a square on phones and 16:10 (at most 520px high) from 600px, no longer nearly a full screen, and it holds still for a moment (see Scroll pauses).
 - Zuzana's section on upright Duo (`duo-tall:`, 2026-12-26): the headline runs across both columns, below it the portrait on the left and the text with "Mehr über Zuzana" on the right, both ending on the same line. Phones and landscape were not touched.
 - `SantaHat` (`parts.tsx`) sits on the hero's "Touren" button (27px wide there, the owner found 52px far too big; on phones 52px on the WhatsApp button) from 1 December and comes off on Three Kings' Day (6 January), on the owner's wish. Dates in `src/config/season.ts`.
-- Mobile menu (`src/components/MobileMenu.tsx`, all pages below 1024px): the owner called the old white list ugly. Now a full-screen evening photo (Castle steps, `blog-night-prague-min.jpg`) with very large page names at the bottom, "Tour buchen" and the phone number. In landscape from 760px it is split like a book, photo left, menu right. The current page is in italics (an underline ran into the dots of "Über"). The close button says "Schließen" in words. No WhatsApp.
+- Mobile menu (`src/components/MobileMenu.tsx`, all pages below 1024px): the owner called the old white list ugly. Now a full-screen evening photo (Castle steps, `blog-night-prague-min.jpg`) with very large page names at the bottom, "Programm planen" and the phone number. In landscape from 760px it is split like a book, photo left, menu right. The current page is in italics (an underline ran into the dots of "Über"). The close button says "Schließen" in words. No WhatsApp.
 - `HomeHeroPicture` (desktop hero) loads nothing below 900px. `loading="lazy"` was tried against that and dropped: the first screen stayed dark for too long.
 
 ### Homepage on large displays (live since 2026-12-26)
@@ -188,10 +188,19 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 ### Journal index `/blog` (redesigned 2026-12-27)
 - The owner wanted it "mega modern" and useful for ranking on **"Prag Tourguide"**. H1 "Ihr Prag-Tourguide zum Lesen" ("Briefe aus Praha" is now the small line above it), a burgundy band with the three articles about choosing a guide (`GUIDE_SLUGS` in `Blog.tsx`) and a link to `/tours`, then nine cards and all other articles as rows.
 - **Look:** full-width evening photo and the homepage's display type. The first version (photo and text half and half, heavy Newsreader headlines, title on the photo of the lead card) didn't win the owner over ("not sure if I love this").
-- **No pager on purpose:** `?page=2` and `?page=3` were built only in the browser, so the static HTML linked just the first page. Now all 41 articles are linked in it.
+- **No pager on purpose.** The browser built `?page=2` and `?page=3`, so the static HTML linked just the first page. The unfiltered German index now links to all 45 articles once each (one pinned feature, three guide pieces, nine cards and 32 rows).
 - Layout from edge to edge at every width, sizes in rem, from 2000px the same scale as the homepage (`src/styles/journal-index.css`).
 - Article photos get 480/960/1600px versions from `generate-responsive-images.cjs`. The first run for new photos is slow (AVIF), so run `npm run images` before committing.
 - `scripts/generate-route-meta.cjs` fails ("Could not locate blogPosts array"); `route-meta.json` has to be edited by hand until it is repaired.
+
+### Journal review (2026-12-28)
+
+[Česky — rozbor blogu, snímky a pořadí oprav](SSoT.blog.md) covers the local preview and the German article catalogue. These are findings and proposals. No redesign has been approved.
+
+- **Keep the personal advice.** The article about public transport at 65 answers a concrete question up front, works through a couple's journey and offers a walk at their pace. On the index at 820 × 1180, the photo and guide section take up 1,925 px together. The first news card starts at y = 2,250. Try a direct jump to the list before changing the visual style.
+- **Correct the advice first.** The closing example in the April Visitor Pass article adds up to 1,930 CZK, below its own 3,300 CZK pass price. The May counterpoint contradicts the December article on discounted 72-hour tickets. Four December articles also quote tour prices and a JOURNAL benefit. Two advertise a free slot on 3 January without a year. Confirm the offer with Zuzana before treating it as a change to §1.
+- **Carry the topic through to the enquiry.** Of 32 German article-body links with a `tour` parameter, 31 across 27 articles fail the exact title comparison in `Contact.tsx`. The form opens with no visible selection. In 21 articles the old offer box and the template's closing offer both appear.
+- **Make topics predictable.** Only five of the 13 CMS posts match a named filter directly. `Blog.tsx` guesses the others and the legacy posts from text. “Kaffee” finds two articles under “Alle” and none under “Restaurants”. The archive still displays a house ad even with AdSense off.
 
 ### Desktop homepage tours section & A/B test (live since 2026-12-26)
 - The owner asked for a complete upgrade of "Jede Tour beginnt mit Ihrer Neugier" (`#tours`, from 900px) and put the two scroll-driven versions into an A/B test (50/50): **`a` = Leporello**, **`b` = Bühne / Večerní scéna**. The other two (picture gallery, large cards) are only in commit `f2a5ab0`.
@@ -226,8 +235,9 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - Owner's wish: snowflakes and mulled wine over the winter, and the whole site switches to summer mode at the end of February. Winter = 1 December to the last day of February, summer = the rest of the year (the 1 December start was our choice, not the owner's). Dates live only in `src/config/season.ts` and go by the visitor's clock, because the site is a static export.
 - `SeasonLayer` (canvas): a few snowflakes over the first screen of the homepage in winter, drifting golden light over the first screen of every page and in the mobile menu in summer. It scrolls away so nothing moves over long texts. Flakes are slightly blue, because white ones vanished or looked like rings on the cream pages.
 - The first snow (dense, on every page and in the menu) was far too intense for the owner. From two calmer versions they picked "Pár vloček": about a quarter of the flakes, smaller, slower and fainter, on the homepage only. Snow behind the hero text with scroll parallax was the one not picked. Don't add snow to other pages or the menu.
-- `SeasonNote`: mulled wine → `/blog/prag-im-winter`, lager → `/blog/waldstein-garten-prag`. The summer, spring and garden overview articles are still drafts; link `/blog/prag-im-sommer` once it is published. The line is mood, not an offer: drinks are not part of the tours.
+- `SeasonNote` links mulled wine to `/blog/prag-im-winter` and lager to `/blog/waldstein-garten-prag`. The summer, spring and garden overview **CMS migrations** are drafts. Their legacy articles, including `/blog/prag-im-sommer`, are already in the index (checked 2026-12-28). The drinks set the mood and are not included in the tours.
 - Photos do not change with the season, except on the evening stage of the desktop tours (owner's wish, 2026-12-27): castle, old town and private tour have snow photos from Pexels (`WINTER` in `Buehne.tsx`), the other three keep their evening photos. The old town shows the Christmas tree only until 5 January (`isChristmas`), then the snowy bridge tower, cropped above the faces of passers-by. `SeasonLayer` draws its few flakes over the stage photo too, and `SnowCap` lies on the ticket. The Leporello has no winter look, so the two A/B variants differ in that as well.
+- **Winter versions for everyone up to and including 6 January 2027** (owner's wish, 2026-12-28): phones get the winter hero (`abHero` = `b`), desktop the Bühne (`abTours` = `b`). Both A/B tests pause, nothing is counted, and they carry on by themselves on 7 January. The date is in `src/config/season.ts` twice (`WINTER_ONLY_UNTIL` and `WINTER_ONLY_SCRIPT`, which runs in `<head>` so the standard hero doesn't flash). `?ab=` and `?abHero=` still work. Remove all of it afterwards.
 - Look at the other season with `?saison=sommer` / `?saison=winter` (lasts for the tab), `?saison=auto` ends it.
 
 ### Consent and privacy
@@ -394,6 +404,11 @@ Started 2026-12-26. Earlier work is in git and in the dated notes of §3 and §4
 - **Later that day:** winter look of the stage (see Winter and summer mode). Unsplash, Pixabay and Pexels pages answer scripts with 403; the image files of Pexels load.
 - **Follow-ups:** `prague-hero.jpg` (evening, no scaffolding) could replace the castle photo on the stage from March on; the owner hasn't decided.
 
+### 2026-12-28 — Journal review
+- The owner wanted an assessment before deciding what to change. [The review](SSoT.blog.md) follows readers from the index to an enquiry and checks the advice across articles.
+- Checked the catalogue and local Gui preview at 820 px, with additional captures at 390 and 1440 px. Documentation only. No form submission, production check or deployment.
+- First follow-ups are the conflicting prices and fares, the static availability claims and the tour selection in the form. Traffic and enquiry impact remain unmeasured.
+
 ## 10. Decisions journal
 
 Started 2026-12-26. Older decisions, including what was tried and dropped, stand next to the thing they are about in §3 and §4.
@@ -414,6 +429,7 @@ Started 2026-12-26. Older decisions, including what was tried and dropped, stand
   **Date:** 2026-12-26 (live, seen there at 2560×1440).
 
 ### Did NOT work
+- **Passing a tour title as the selection key** leaves the Castle option unchecked after “Burgtour buchen”. The article sends “Prager Burg Tour” and the form compares it with the full translated product title. The hidden field still carries the old text. Verified on 2026-12-28 in `BlogPostPage` → `BookPage` → `Contact`. A stable tour ID and a separate topic are proposed.
 - **AVIF from SVT-AV1 without still-picture mode** — `npm run images` hung forever on two of the four winter photos.
   **Why:** ffmpeg passes a single frame, but the encoder (4.1) waits as for a video and spins on some pictures at some sizes. `-svtav1-params avif=1` worked every time; one thread (`lp=1`) did not help. After a killed run delete the empty file in `sized/`, otherwise it counts as finished.
   **Applies to:** `scripts/generate-responsive-images.cjs`.

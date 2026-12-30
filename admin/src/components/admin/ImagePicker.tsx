@@ -3,7 +3,7 @@ import { listImages, mediaUrl, type MediaItem } from '../../lib/api';
 
 const CSS = `
 .zip-overlay{position:fixed;inset:0;background:rgba(21,25,38,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:70;padding:1.5rem}
-.zip{width:760px;max-width:100%;max-height:86vh;display:flex;flex-direction:column;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);overflow:hidden;font-family:var(--font-sans)}
+.zip{width:760px;max-width:100%;max-height:86vh;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);overflow:hidden;font-family:var(--font-sans)}
 .zip-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--rule)}
 .zip-h b{font-family:var(--font-title);font-size:1.03rem;font-weight:var(--weight-title);letter-spacing:-.025em}
 .zip-search{display:inline-flex;align-items:center;gap:.5rem;background:var(--stone-50);border:1px solid var(--rule);border-radius:var(--radius-md);padding:.45rem .7rem;min-width:200px}
@@ -17,7 +17,7 @@ const CSS = `
 .zip-cell .name{font-size:10px;color:var(--ink-mute);padding:.35rem .45rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zip-state{padding:2.4rem;text-align:center;color:var(--ink-mute);font-size:13px;grid-column:1/-1}
 .zip-f{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;border-top:1px solid var(--rule);background:var(--stone-50)}
-.zip-btn{border:1px solid var(--rule);background:#fff;border-radius:var(--radius-md);padding:.5rem .9rem;font-family:var(--font-sans);font-size:12px;color:var(--ink-soft);cursor:pointer}
+.zip-btn{border:1px solid var(--rule);background:var(--surface);border-radius:var(--radius-md);padding:.5rem .9rem;font-family:var(--font-sans);font-size:12px;color:var(--ink-soft);cursor:pointer}
 .zip-btn:hover{border-color:var(--ink);color:var(--ink)}
 .zip-iconbtn{width:32px;height:32px;border:0;background:transparent;border-radius:var(--radius-md);color:var(--ink-mute);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .zip-iconbtn:hover{background:var(--stone-100);color:var(--ink)}

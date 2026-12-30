@@ -10,7 +10,7 @@ export const errText = (e: unknown) => (e instanceof Error ? e.message : 'Nezná
 export const lengthCz = (m: number) => (m < 60 ? `${m} min` : `${String(Math.round((m / 60) * 100) / 100).replace('.', ',')} h`);
 export type Notify = (msg: string, err?: boolean) => void;
 
-const TURN_TAG = { us: { background: '#FCF0DC', color: '#7A4F12' }, client: { background: '#E8EEF6', color: '#14427B' } };
+const TURN_TAG = { us: { background: 'light-dark(#FCF0DC,var(--warn-soft))', color: 'light-dark(#7A4F12,var(--warn))' }, client: { background: 'var(--wine-tint)', color: 'var(--link)' } };
 /** While an enquiry is open: whose turn it is. Otherwise its status. */
 export function Tag({ l }: { l: LeadSummary }) {
   const t = turn(l);
