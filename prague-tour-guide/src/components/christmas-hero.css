@@ -26,16 +26,7 @@
 }
 .advent-photo {
   z-index: -3;
-  background: url(/images/prag-advent.webp) 50% 25% / cover no-repeat;
-  transform-origin: 64% 38%;
-}
-.advent-photo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  filter: blur(.75px);
-  mask: url(/advent-focus.svg) 50% 25% / cover no-repeat;
+  transform-origin: 50% 100%;
 }
 .advent::after {
   content: '';
@@ -74,6 +65,7 @@
 .advent-over {display:flex;align-items:center;gap:1.3vw;color:var(--gold);font-size:clamp(11px,1vw,15px);letter-spacing:.15em;text-transform:uppercase;font-weight:700;line-height:1.45;margin-bottom:1.45vw}
 .advent-over::before { content:''; width:3.1vw; height:1px; background:currentColor }
 .advent h1 { font:400 8.25vw/.963 PragSerif,Georgia,serif;letter-spacing:-.041em;margin-left:-.038em }
+.advent h1 > span {display:block}
 .advent em { color:var(--gold); font:italic 400 .936em/1.04 PragSerif,Georgia,serif;letter-spacing:-.04em;padding-top:.07em;white-space:nowrap }
 .advent-plan {display:grid;gap:1.15em;font-size:clamp(16px,1.52vw,22px);line-height:1.48;max-width:27em}
 .advent-plan [role=group] { display:flex; gap:2em; border-bottom:1px solid #fff5; font-size:.92em }
@@ -87,10 +79,29 @@
 .advent-stats b {color:var(--gold)}
 .advent-market {margin-left:auto;align-self:center;font-size:clamp(13px,1.05vw,16px)}
 .advent-market time {color:var(--gold);white-space:nowrap}
-@media(max-width:899px) {
-  .advent {--shade:linear-gradient(0deg,#080e18 34%,#080e19ed 48%,transparent 85%);padding:32svh 6vw 0}
-  .advent-photo {background-position:68% top;background-size:auto 66%;transform-origin:53% 28%}
-  .advent-photo::before {filter:blur(max(.6px, .08vw));mask-position:68% top;mask-size:auto 66%}
+@media(min-width:900px), (min-width:760px) and (orientation:landscape) {
+  .advent-content {padding-bottom:10svh}
+  .advent {--shade:linear-gradient(0deg,#090e17ee 0%,#080e1955 9%,#080e19de 20%,#080e19bd 46%,transparent 73%),linear-gradient(#07142599,transparent 24%)}
+  .advent h1 {font-size:clamp(64px,min(6.5vw,11svh),110px)}
+  .advent-over {font-size:clamp(11px,.88vw,14px);margin-bottom:1.1vw}
+  .advent-plan {font-size:clamp(16px,1.3vw,19px);gap:1em}
+  .advent-stats {font-size:clamp(14px,1.1vw,17px)}
+}
+@media(min-width:760px) and (max-width:899px) and (orientation:landscape) {
+  .advent {padding:84px 4vw 0}
+  .advent-content {gap:6vw;padding-bottom:9svh}
+  .advent h1 {font-size:7vw}
+  .advent-plan {gap:12px}
+  .advent-plan [role=group] {justify-content:space-between;gap:8px}
+  .advent-plan a:first-child {gap:12px;padding:14px 16px}
+  .advent-plan small {font-size:13px}
+  .advent-stats {font-size:13px;gap:2vw;padding:16px 0}
+  .advent-market {text-align:right}
+}
+@media(max-width:759px), (max-width:899px) and (orientation:portrait) {
+  .advent {--shade:linear-gradient(to bottom,#07142588,transparent 16%,#080e18a8 31%,#080e18 45%);padding:32svh 6vw 0}
+  .advent-photo {height:45%;transform-origin:50% 100%}
+  .advent-photo img {object-position:24% bottom}
   .advent-content {grid-template-columns:100%;gap:16px;padding-bottom:24px}
   .advent h1 {font-size:min(16vw,84px)}
   .advent-over {gap:12px;margin-bottom:13px;font-size:clamp(9px,2.8vw,12px)}
@@ -105,4 +116,12 @@
 @media(max-width:550px) {
   .advent-plan a:first-child {width:100%;font-size:16px}
   .advent-plan a+a {display:none}
+}
+@media(min-width:600px) and (max-width:899px) and (orientation:portrait) {
+  .advent {padding-top:26svh}
+  .advent h1 {font-size:min(10vw,7.5svh)}
+  .advent h1 > span {display:inline}
+  .advent-plan {max-width:none;gap:14px;font-size:17px}
+  .advent-stats {grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .advent-stats b {display:inline}
 }

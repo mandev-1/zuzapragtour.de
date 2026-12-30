@@ -1,14 +1,8 @@
 import React from 'react';
 
-/**
- * Hero photo of the desktop homepage (Home). Fetches nothing below 900px,
- * where Home is hidden. Responsive AVIF/WebP variants live in /images/hero;
- * the originals stay as sources.
- */
 export default function HomeHeroPicture({ alt }: { alt: string }) {
   return (
     <picture>
-      <source media="(max-width: 899px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
       <source
         type="image/avif"
         sizes="100vw"
@@ -22,7 +16,7 @@ export default function HomeHeroPicture({ alt }: { alt: string }) {
       <img
         src="/images/hero/prague-old-town-square-tourist-1920.webp"
         alt={alt}
-        className="absolute inset-0 h-full w-full animate-kenburns object-cover [object-position:center_42%] motion-reduce:animate-none"
+        className="absolute inset-0 h-full w-full object-cover object-bottom"
         fetchPriority="high"
       />
     </picture>

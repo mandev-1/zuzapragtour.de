@@ -2,8 +2,7 @@
 
 /**
  * MobileClosing — closing Charles Bridge CTA on phones and the iPhone Duo
- * with a gentle, demure Lenis scroll checkpoint: the scene pauses briefly
- * edge-to-edge while a soft lantern glow drifts across the burgundy dusk, the
+ * with a gentle scroll entrance. A soft lantern glow drifts across the dusk, the
  * bridge photo subtly settles in depth, the eyebrow hairlines draw outward,
  * and a faint light sheen glides across the enquiry button.
  */
@@ -18,7 +17,6 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const MobileClosing = React.forwardRef<HTMLElement, { de: boolean; ctaLabel: string }>(
   function MobileClosing({ de, ctaLabel }, ref) {
     const localRef = React.useRef<HTMLElement | null>(null);
-    const pinRef = React.useRef<HTMLDivElement>(null);
 
     const setRefs = React.useCallback(
       (node: HTMLElement | null) => {
@@ -31,8 +29,7 @@ const MobileClosing = React.forwardRef<HTMLElement, { de: boolean; ctaLabel: str
 
     React.useEffect(() => {
       const sectionEl = localRef.current;
-      const pinEl = pinRef.current;
-      if (!sectionEl || !pinEl) return;
+      if (!sectionEl) return;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       const written: Record<string, string> = {};
@@ -59,11 +56,8 @@ const MobileClosing = React.forwardRef<HTMLElement, { de: boolean; ctaLabel: str
       const tick = (now: number) => {
         raf = 0;
         const box = sectionEl.getBoundingClientRect();
-        const pinH = pinEl.offsetHeight;
-        if (!box.height || !pinH) return;
-
-        const runway = Math.max(0, box.height - pinH);
-        if (reduced.matches || runway <= 2) {
+        if (!box.height) return;
+        if (reduced.matches) {
           resetSettled();
           before = 0;
           return;
@@ -76,7 +70,7 @@ const MobileClosing = React.forwardRef<HTMLElement, { de: boolean; ctaLabel: str
         const targetTop = 76;
         const enterStart = vh * 0.92;
         const goalIn = smooth(clamp((enterStart - box.top) / Math.max(120, enterStart - targetTop), 0, 1));
-        const goalP = clamp((targetTop - box.top) / runway, 0, 1);
+        const goalP = clamp((vh - box.top) / Math.max(1, vh - targetTop), 0, 1);
 
         const step = !started ? 1 : 1 - Math.exp(-dt / 120);
         started = true;
@@ -126,7 +120,6 @@ const MobileClosing = React.forwardRef<HTMLElement, { de: boolean; ctaLabel: str
         className="m-closing relative mt-[clamp(5rem,14vh,7rem)] bg-paper text-center text-ivory"
       >
         <div
-          ref={pinRef}
           className="m-closing-pin relative mx-auto flex aspect-square w-full flex-col items-center justify-center overflow-hidden bg-burgundy-deep px-5 py-7 min-[600px]:aspect-[16/10] min-[600px]:max-h-[520px] min-[600px]:px-10 min-[600px]:py-12"
         >
           <ResponsivePicture

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useLanguage } from '../context/LanguageContext';
 import { BRAND } from '../brand';
 import { SeasonLayer } from './season/SeasonLayer';
 import { ResponsivePicture } from './site/ResponsivePicture';
@@ -33,6 +34,11 @@ export function MobileMenu({
   className?: string;
   onNavigate: (href: string) => void;
 }) {
+  const { language } = useLanguage();
+  const de = language === 'de';
+  const contact = React.useRef<HTMLDialogElement>(null);
+  const closeContact = () => contact.current?.close();
+
   return (
     <nav
       id="mobile-menu"
@@ -79,12 +85,37 @@ export function MobileMenu({
             <Link href="/book#contact-title" onClick={() => onNavigate('/book#contact-title')} className={`${BUTTON} bg-ivory text-ink hover:bg-white hover:text-ink`}>
               {bookLabel}
             </Link>
-            <a href={`tel:${BRAND.phoneRaw}`} className={`${BUTTON} bg-ivory/10 text-ivory backdrop-blur-[10px] hover:bg-ivory/20 hover:text-ivory`}>
+            <button type="button" aria-haspopup="dialog" onClick={() => contact.current?.showModal()} className={`${BUTTON} bg-ivory/10 text-ivory backdrop-blur-[10px] hover:bg-ivory/20 hover:text-ivory`}>
               {BRAND.phone}
-            </a>
+            </button>
           </div>
         </div>
       </div>
+      <dialog
+        ref={contact}
+        aria-labelledby="contact-choice"
+        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-paper p-0 text-center text-ink backdrop:bg-black/60"
+        onKeyDown={(event) => { if (event.key === 'Escape') event.stopPropagation(); }}
+        onClick={(event) => { if (event.target === event.currentTarget) closeContact(); }}
+      >
+        <div className="px-5 pb-3 pt-7 font-hanken">
+          <h2 id="contact-choice" className="font-news text-[2rem] leading-tight">
+            {de ? 'Anruf oder WhatsApp?' : 'Call or WhatsApp?'}
+          </h2>
+          <p className="mb-6 mt-2 text-ink-soft">{BRAND.phone}</p>
+          <div className="grid gap-2">
+            <a href={`tel:${BRAND.phoneRaw}`} onClick={closeContact} className={`${BUTTON} bg-burgundy text-ivory hover:text-white`}>
+              {de ? 'Anrufen' : 'Call'}
+            </a>
+            <a href={`https://wa.me/${BRAND.phoneRaw.replace(/\D/g, '')}`} onClick={closeContact} className={`${BUTTON} border border-burgundy text-burgundy`}>
+              WhatsApp
+            </a>
+            <button type="button" onClick={closeContact} className="min-h-12 text-ink-soft">
+              {de ? 'Abbrechen' : 'Cancel'}
+            </button>
+          </div>
+        </div>
+      </dialog>
     </nav>
   );
 }

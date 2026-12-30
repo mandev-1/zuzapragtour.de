@@ -18,9 +18,6 @@ export const isChristmas = (date: Date) => date.getMonth() === 11 || (date.getMo
  */
 const WINTER_ONLY_UNTIL = new Date(2027, 0, 7);
 export const winterOnly = () => new Date() < WINTER_ONLY_UNTIL;
-/** The same for <head>: picks the winter hero before the first paint, so the standard one never flashes. */
-export const WINTER_ONLY_SCRIPT =
-  "if(new Date()<new Date(2027,0,7)&&!/[?&]abHero=/.test(location.search))document.documentElement.dataset.abHero='b'";
 
 const KEY = 'zpt.season';
 

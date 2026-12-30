@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import HomeHeroPicture from './HomeHeroPicture';
 import { winterOnly } from '../config/season';
 import { AVATAR_SRC } from './site/Portrait';
 import './christmas-hero.css';
@@ -23,12 +24,15 @@ export default function ChristmasHero({ de, mobile }: { de: boolean; mobile?: bo
 
   return (
     <section id={mobile ? undefined : "top"} data-track-section="hero" className="advent">
-      <div aria-hidden="true" className="advent-photo" />
+      <div aria-hidden="true" className="advent-photo">
+        <HomeHeroPicture alt="" />
+      </div>
       <div className="advent-content">
         <div>
           <p className="advent-over">{de ? 'Für Gruppen, Paare & Firmen' : 'For groups, couples & teams'}</p>
           <h1>
-            {de ? <>Ihr ganzer<br />Prag-Tag</> : <>Your day<br />in Prague</>}
+            {de ? 'Ihr ganzer' : 'Your day'}{' '}
+            <span>{de ? 'Prag-Tag' : 'in Prague'}</span>
             <em className="block">{de ? 'aus einer Hand.' : 'all taken care of.'}</em>
           </h1>
         </div>

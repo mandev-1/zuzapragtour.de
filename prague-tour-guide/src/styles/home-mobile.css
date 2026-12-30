@@ -1,12 +1,6 @@
 /* Homepage below 900px (src/components/home-mobile/HomeMobile.tsx): its own
    header look and footer. Other pages keep the shared ones. */
 
-/* ── Hero A/B visibility before hydration (src/config/abHero.ts) ──
-   a = standard (shown by default before draw / no-JS), b = winter. */
-.ab-hero-panel[data-ab-hero-panel='b'] { display: none; }
-html[data-ab-hero='b'] .ab-hero-panel[data-ab-hero-panel='b'] { display: block; }
-html[data-ab-hero='b'] .ab-hero-panel[data-ab-hero-panel='a'] { display: none; }
-
 @media (max-width: 899px) {
   :root body:has([data-home-mobile]) > footer { display: none; }
 
@@ -93,7 +87,7 @@ html[data-ab-hero='b'] .ab-hero-panel[data-ab-hero-panel='a'] { display: none; }
   .m-tour { transition: none; }
 }
 
-/* ── Closing CTA: brief demure Lenis scroll checkpoint (MobileClosing.tsx) ── */
+/* ── Closing CTA: scroll entrance (MobileClosing.tsx) ── */
 .m-closing {
   --mc-in: 1;
   --mc-p: 1;
@@ -104,19 +98,6 @@ html[data-ab-hero='b'] .ab-hero-panel[data-ab-hero-panel='a'] { display: none; }
 
 .m-closing-pin {
   overflow: clip;
-}
-
-@media (min-height: 540px) and (prefers-reduced-motion: no-preference) {
-  /* Content-box spacer keeps sticky pinned for the full runway with 0px gap after release. */
-  .m-closing::after {
-    content: '';
-    display: block;
-    height: clamp(480px, 66vh, 630px);
-  }
-  .m-closing-pin {
-    position: sticky;
-    top: 76px;
-  }
 }
 
 .m-closing-photo {
