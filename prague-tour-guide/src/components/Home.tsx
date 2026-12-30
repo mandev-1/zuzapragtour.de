@@ -3,7 +3,7 @@
 /**
  * Home — premium "quiet-luxury editorial" homepage (0003 direction).
  *
- * Cinematic full-bleed Vltava hero (Ken-Burns + corner seal) under the
+ * Full-bleed Christmas market hero under the
  * transparent-over-photo Header, a foggy-bridge quote band, an interactive
  * tour list (left) ↔ sticky preview (right) driven by the REAL tour catalogue
  * (src/data/tours.ts), an about band with an offset brass portrait frame, a
@@ -13,13 +13,13 @@
  */
 
 import React from 'react';
+import ChristmasHero from './ChristmasHero';
 import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
 import { tours } from '../data/tours';
 import { REVIEWS } from '../data/reviews';
 import TripAdvisorWidget from './TripAdvisorWidget';
 import TourHqWidget from './TourHqWidget';
-import HomeHeroPicture from './HomeHeroPicture';
 import HomeManifesto from './HomeManifesto';
 import HomeReviews from './HomeReviews';
 import { Kicker, Reveal, Btn, ULink, Stat, SHELL } from './site/SiteUI';
@@ -57,42 +57,7 @@ const Home: React.FC = () => {
     <div className="home-premium-root bg-paper text-ink antialiased">
 
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section id="top" data-track-section="hero" className="hw-hero relative flex min-h-[100svh] items-end overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <HomeHeroPicture alt={de ? 'Prag im goldenen Abendlicht' : 'Prague in golden evening light'} />
-          <div
-            className="hw-shade absolute inset-0"
-            style={{ background: 'linear-gradient(to top, rgba(20,16,12,0.78) 0%, rgba(20,16,12,0.12) 42%, rgba(20,16,12,0.18) 100%), linear-gradient(to right, rgba(20,16,12,0.55) 0%, transparent 55%)' }}
-          />
-        </div>
-
-        <div className="hw-seal absolute bottom-[clamp(3rem,7vh,6rem)] right-[clamp(1.5rem,5vw,5rem)] z-[2] hidden h-[132px] w-[132px] place-items-center rounded-full border border-ivory/40 text-center font-sans text-[9px] uppercase leading-[2.1] tracking-[0.22em] text-ivory backdrop-blur-[2px] sm:grid">
-          <div>
-            Certified
-            <span className="my-[0.1rem] block font-display text-2xl tracking-normal">Prague</span>
-            Est. 1986
-          </div>
-        </div>
-
-        <div className={`hw-hero-text relative z-[2] w-full pb-[clamp(3rem,7vh,6rem)] pt-32 ${SHELL}`}>
-          <span className="kicker mb-7 inline-flex items-center gap-[0.9rem] font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-ivory">
-            <span className="h-px w-7 bg-gold-lamp" aria-hidden />
-            {de ? 'Zertifizierte Prag-Expertin' : 'Certified Prague Expert'}
-          </span>
-          <h1 className="m-0 font-display text-[clamp(3.2rem,8.5vw,7rem)] font-normal leading-[0.98] tracking-[-0.02em] text-ivory [text-wrap:balance]">
-            {de ? <>Entdecken Sie<br /><em className="font-italic italic">Prag</em>, äusserst interessant.</> : <>Discover<br /><em className="font-italic italic">Prague</em>, privately.</>}
-          </h1>
-          <p className="mb-[2.6rem] mt-[1.8rem] max-w-[32rem] font-body text-[clamp(1.05rem,1.4vw,1.25rem)] leading-[1.6] text-ivory/90">
-            {de
-              ? 'Private Stadtführungen mit Zuzana Manová\u00a0— vierzig Jahre Geschichten, für ein Publikum von einem.'
-              : 'Private city tours with Zuzana Manová\u00a0— forty years of stories, for an audience of one.'}
-          </p>
-          <div className="hw-actions flex flex-wrap items-center gap-4">
-            <Btn href="/book#contact-title" variant="cream" arrow>{t('hero.sendEnquiry')}</Btn>
-            <ULink href="/tours" onDark arrow={false}>{t('hero.exploreTours')}</ULink>
-          </div>
-        </div>
-      </section>
+      <ChristmasHero de={de} />
 
       {/* ── Manifesto ───────────────────────────────────────── */}
       <HomeManifesto de={de} />

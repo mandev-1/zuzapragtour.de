@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1568" height="882" viewBox="0 0 1568 882">
+  <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+  <mask id="tree">
+    <rect width="100%" height="100%" fill="white"/>
+    <path d="M947 173H1006L1013 260 1072 443 1095 555 1163 733 820 740 850 565 886 435 944 266Z" filter="url(#soft)"/>
+  </mask>
+  <rect width="100%" height="100%" fill="white" mask="url(#tree)"/>
+</svg>

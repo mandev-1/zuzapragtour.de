@@ -8,40 +8,18 @@
  */
 
 import React from 'react';
+import ChristmasHero from '../ChristmasHero';
 import Link from 'next/link';
 import { Reveal } from '../site/SiteUI';
 import { Portrait } from '../site/Portrait';
 import { ResponsivePicture } from '../site/ResponsivePicture';
 import { SeasonNote } from '../season/SeasonNote';
-import { Action, EnquiryBar, FOG, HeroPhoto, HomeFooter, LANTERN, SantaHat, SERIF, SQUARE, TEXT, useHome, WhatsAppButton } from './parts';
-import { WinterHero } from './WinterHero';
+import { Action, EnquiryBar, FOG, HomeFooter, SERIF, TEXT, useHome } from './parts';
 import MobileClosing from './MobileClosing';
 import { TourPicker } from './TourPicker';
-import {
-  DEFAULT_AB_HERO_VARIANT,
-  parseAbHeroParam,
-  readAbHeroRenderVariant,
-  syncAbHeroAttribute,
-  type AbHeroVariant,
-} from '../../config/abHero';
 import '../../styles/home-mobile.css';
 
-const HERO_SET = 'hero';
-const readHeroOverride = (): string | null => {
-  try {
-    return localStorage.getItem(`gui:variation:${HERO_SET}`);
-  } catch {
-    return null;
-  }
-};
-const subscribeHero = (onChange: () => void) => {
-  window.addEventListener('gui:variation', onChange);
-  return () => window.removeEventListener('gui:variation', onChange);
-};
-
 const FOG_FADE = 'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 28%, #000 62%)';
-/* Near-black with the brand's burgundy in it. */
-const NIGHT = '#1B1112';
 const PANEL = 'rounded-lg bg-ivory-deep/60';
 
 const MOMENTS = [
@@ -53,78 +31,10 @@ const MOMENTS = [
 export default function HomeMobile() {
   const { de, tx, reviews, facts } = useHome();
   const closing = React.useRef<HTMLElement>(null);
-  const guiHero = React.useSyncExternalStore(subscribeHero, readHeroOverride, () => null);
-  const [heroMounted, setHeroMounted] = React.useState(false);
-  const [abHero, setAbHero] = React.useState<AbHeroVariant>(DEFAULT_AB_HERO_VARIANT);
-  const [forcedHero, setForcedHero] = React.useState<AbHeroVariant | null>(null);
-
-  React.useEffect(() => {
-    syncAbHeroAttribute();
-    setAbHero(readAbHeroRenderVariant());
-    setForcedHero(parseAbHeroParam(new URLSearchParams(window.location.search).get('abHero')));
-    setHeroMounted(true);
-  }, []);
-
-  const activeHero: AbHeroVariant = forcedHero
-    ? forcedHero
-    : guiHero === 'winter'
-      ? 'b'
-      : guiHero === 'standard'
-        ? 'a'
-        : abHero;
-
-  React.useEffect(() => {
-    if (!heroMounted) return;
-    document.documentElement.dataset.heroView = activeHero;
-    return () => {
-      delete document.documentElement.dataset.heroView;
-    };
-  }, [heroMounted, activeHero]);
-
-  const standardHero = (
-    <section data-track-section="hero" data-gui-variation={HERO_SET} data-gui-variant="standard" className="relative flex min-h-[100svh] items-end overflow-hidden pt-20 text-ivory" style={{ background: NIGHT }}>
-      <HeroPhoto
-        alt={de ? 'Prag im letzten Abendlicht' : 'Prague in the last evening light'}
-        portrait={LANTERN}
-        landscape={SQUARE}
-        sizes="125vw"
-        className="absolute inset-x-0 top-0 h-[calc(100%-2px)] w-full object-cover object-[52%_0%] duo:object-[50%_40%]"
-      />
-      <div className="absolute inset-x-0 top-0 h-[clamp(8rem,22svh,14rem)] bg-gradient-to-b from-[#1B1112]/65 to-transparent" />
-      {/* Match the portrait crop exactly. Duo uses a different photograph. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-2px)] bg-[url(/lantern-glow.svg)] bg-cover bg-[52%_0%] duo:hidden" />
-      <div className="home-hero-copy relative isolate w-full px-6 pb-8 duo:grid duo:grid-cols-2 duo:items-end duo:gap-12 duo:pb-10">
-        <h1 className={`${SERIF} text-[clamp(2.5rem,min(15vw,8.5svh),4rem)] leading-[0.98] min-[600px]:text-[clamp(2.5rem,8.5svh,4.6rem)] duo:!text-[4.2rem]`}>
-          {tx('home.m.h1')} <span className="block">{tx('home.m.h1Em')}</span>
-        </h1>
-        <div>
-          <p className={`${TEXT} mt-5 max-w-[30rem] text-ivory/85 duo:mt-0`}>{tx('home.m.sub')}</p>
-          {/* Phones: one big WhatsApp button. iPhone Duo: form + tours. */}
-          <WhatsAppButton className="relative mt-7 w-full min-h-[64px] !text-[1.1875rem] min-[600px]:hidden"><SantaHat /></WhatsAppButton>
-          <div className="mt-7 hidden gap-2 min-[600px]:flex">
-            <Action href="/book#contact-title" tone="ivory">{tx('hero.sendEnquiry')}</Action>
-            <Action href="#touren" tone="glass" className="relative">{de ? 'Touren' : 'Tours'}<SantaHat place="-right-[11px] -top-[15px] w-[27px]" /></Action>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 
   return (
     <div data-home-mobile className="bg-paper text-ink antialiased">
-      {/* ── Hero A/B test (src/config/abHero.ts): a = standard, b = winter ── */}
-      {!heroMounted ? (
-        <>
-          <div className="ab-hero-panel" data-ab-hero-panel="a">{standardHero}</div>
-          <div className="ab-hero-panel" data-ab-hero-panel="b">
-            <WinterHero de={de} data-gui-variation={HERO_SET} data-gui-variant="winter" />
-          </div>
-        </>
-      ) : activeHero === 'b' ? (
-        <WinterHero de={de} data-gui-variation={HERO_SET} data-gui-variant="winter" />
-      ) : (
-        standardHero
-      )}
+      <ChristmasHero de={de} mobile />
 
       {/* ── Statement ── */}
       <section className="mx-auto max-w-[46rem] px-6 py-[clamp(6rem,17vh,9rem)] text-center">
