@@ -20,18 +20,18 @@
   "readTime": {
     "de": "11 Min."
   },
-  "hero": "/images/old-town-square.jpg",
+  "hero": "/images/prague-old-town-view-summery.jpg",
   "heroAlt": {
-    "de": "Der Altstädter Ring in Prag mit der Teynkirche"
+    "de": "Die Türme der Teynkirche über den Dächern der Prager Altstadt"
   },
   "heroLook": {
     "pos": "center 45%",
     "maxH": 620
   },
   "heroCap": {
-    "de": "Der Altstädter Ring mit der Teynkirche."
+    "de": "Die Teynkirche über den Dächern der Altstadt."
   },
-  "heroCredit": "Getty Images / Unsplash+",
+  "heroCredit": "Nishank Saini / Unsplash",
   "title": {
     "de": "Was kann man in Prag machen? Zwölf Dinge, die sich wirklich lohnen"
   },
@@ -59,7 +59,7 @@
     ]
   },
   "author": "Ing. Zuzana Manová",
-  "ogImage": "/images/old-town-square.jpg",
+  "ogImage": "/images/prague-old-town-view-summery.jpg",
   "floatingCta": true,
   "sourcesTitle": {
     "de": "Offizielle Seiten für aktuelle Angaben"
@@ -428,12 +428,12 @@
     },
     {
       "t": "image",
-      "src": "/images/web/blog-charles-bridge-statue-jesus-beautiful-statue-detail.webp",
+      "src": "/images/charles-bridge-statue-castle-snow-pexels-original-name__pexels-photo-15020781.jpg",
       "alt": {
-        "de": "Blick von der Karlsbrücke auf die Kleinseite und die Burg"
+        "de": "Steinfigur auf der Karlsbrücke mit Blick über die Moldau"
       },
       "cap": {
-        "de": "Von der Karlsbrücke auf die Kleinseite, darüber die Burg."
+        "de": "Zwischen den Statuen auf der Karlsbrücke öffnet sich der Blick über die Moldau."
       },
       "aspect": "3/2",
       "focus": {

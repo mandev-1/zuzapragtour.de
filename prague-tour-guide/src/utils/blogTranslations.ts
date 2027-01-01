@@ -23,7 +23,7 @@ export const blogTranslations = {
   'blog.post30.content': {
     en: `<p class="lead">The Vltava runs through the heart of Prague, and most visitors see it only from above — from the Charles Bridge, from the castle hill, from the railings of the embankment. That is a missed opportunity. From the water, Prague looks fundamentally different: the towers and bridges appear in their true proportion, the hills fall into place, and the city suddenly makes a different kind of sense. An hour on the river is one of the best things you can do here — and there is something suitable for everyone, whether you want to drift quietly in a rented rowboat, sit over dinner on a cruise ship, or paddle a kayak under the bridges.</p>
 
-<div class="blog-inline-image"><img src="/images/blog-boat-prague.jpg" alt="View of Prague Castle and Charles Bridge from the Vltava river" loading="lazy" /><div class="image-credit">The view from the water is the one most visitors never see — and it is the best one</div></div>
+<div class="blog-inline-image"><img src="/images/charles-bridge-hero-1600.jpg" alt="Charles Bridge across the Vltava" loading="lazy" /><div class="image-credit">The view from the water is the one most visitors never see — and it is the best one</div></div>
 
 <h2>Rented rowboats and pedal boats — the classic Prague option</h2>
 
@@ -88,7 +88,7 @@ export const blogTranslations = {
 </div>`,
     de: `<p class="lead">Die Moldau fließt mitten durch Prag, und die meisten Besucher sehen sie von oben — von der Karlsbrücke, vom Burgberg, von den Geländern der Uferpromenade. Schade eigentlich. Vom Wasser aus sieht die Stadt ganz anders aus: Die Türme und Brücken erscheinen in ihrer richtigen Proportion, die Hügel fügen sich plötzlich zusammen. Ich empfehle meinen Gästen fast immer, sich wenigstens eine Stunde aufs Wasser zu trauen. Es lohnt sich jedes Mal.</p>
 
-<div class="blog-inline-image"><img src="/images/blog-boat-prague.jpg" alt="Blick auf die Prager Burg und die Karlsbrücke von der Moldau" loading="lazy" /><div class="image-credit">Den Blick vom Wasser aus sehen die meisten Besucher nie — dabei ist er der schönste</div></div>
+<div class="blog-inline-image"><img src="/images/charles-bridge-hero-1600.jpg" alt="Die Karlsbrücke über der Moldau" loading="lazy" /><div class="image-credit">Den Blick vom Wasser aus sehen die meisten Besucher nie — dabei ist er der schönste</div></div>
 
 <h2>Ruderboote und Tretboote — der klassische Prager Ausflug</h2>
 
@@ -171,7 +171,7 @@ export const blogTranslations = {
 
 <p>All three are in the same patch of the city, which means you can visit them in sequence without backtracking. None of them requires much planning. You just need to know the gates exist.</p>
 
-<div class="blog-inline-image"><img src="/images/blog-gardens.jpg" alt="Walled garden in Malá Strana, Prague" loading="lazy" /><div class="image-credit">Malá Strana hides more garden space than most visitors realise — most of it behind high walls and unmarked doors</div></div>
+<div class="blog-inline-image"><img src="/images/blog-summer-prague.jpg" alt="Fountain in a Prague garden" loading="lazy" /><div class="image-credit">Malá Strana hides more garden space than most visitors realise — most of it behind high walls and unmarked doors</div></div>
 
 <h2>Vojanovy sady — the oldest garden in Prague, and the most overlooked</h2>
 
@@ -223,7 +223,7 @@ export const blogTranslations = {
 
 <p>Alle drei liegen im selben Straßenzug der Stadt, was bedeutet, dass man sie nacheinander besuchen kann, ohne umzukehren. Großartige Vorbereitung braucht es nicht. Man muss nur wissen, dass die Tore existieren.</p>
 
-<div class="blog-inline-image"><img src="/images/blog-gardens.jpg" alt="Ummauerter Garten in der Prager Kleinseite" loading="lazy" /><div class="image-credit">Die Kleinseite verbirgt mehr Gartenfläche, als die meisten Besucher ahnen — größtenteils hinter hohen Mauern und unscheinbaren Türen</div></div>
+<div class="blog-inline-image"><img src="/images/blog-summer-prague.jpg" alt="Brunnen in einem Prager Garten" loading="lazy" /><div class="image-credit">Die Kleinseite verbirgt mehr Gartenfläche, als die meisten Besucher ahnen — größtenteils hinter hohen Mauern und unscheinbaren Türen</div></div>
 
 <h2>Vojanovy sady — der älteste Garten Prags, und der am meisten übersehene</h2>
 
@@ -419,7 +419,7 @@ export const blogTranslations = {
 
 <p>Download links are on the site: <a href="https://www.litacka.cz/en" target="_blank" rel="noopener noreferrer">litacka.cz/en</a> (App Store and Google Play). Create an account if you want your purchases backed up; for a short trip you can often buy a ticket as a guest-style flow depending on the version. Turn on notifications if you want a reminder before a pass expires.</p>
 
-<div class="blog-inline-image"><img src="/images/old-town-square.jpg" alt="Old Town Square, Prague" loading="lazy" /><div class="image-credit">From the centre, the metro and trams connect you to the castle side, Vinohrady, and the main train station in minutes</div></div>
+<div class="blog-inline-image"><img src="/images/prague-old-town-square-tourist.jpg" alt="Old Town Square, Prague" loading="lazy" /><div class="image-credit">From the centre, the metro and trams connect you to the castle side, Vinohrady, and the main train station in minutes</div></div>
 
 <h2>Tramoji: the slick newcomer you should have on your phone</h2>
 
@@ -496,7 +496,7 @@ export const blogTranslations = {
 
 <p>Download-Links stehen auf der Seite: <a href="https://www.litacka.cz/en" target="_blank" rel="noopener noreferrer">litacka.cz/en</a> (App Store und Google Play). Ein Konto lohnt sich, wenn Sie Käufe sichern wollen; für einen Kurzurlaub geht oft auch ein schneller Kauf ohne viel Drumherum. Benachrichtigungen helfen, bevor eine Karte abläuft.</p>
 
-<div class="blog-inline-image"><img src="/images/old-town-square.jpg" alt="Altstädter Ring Prag" loading="lazy" /><div class="image-credit">Von der Innenstadt aus sind Burg, Vinohrady und der Hauptbahnhof in wenigen Minuten mit Metro und Tram erreichbar</div></div>
+<div class="blog-inline-image"><img src="/images/prague-old-town-square-tourist.jpg" alt="Altstädter Ring Prag" loading="lazy" /><div class="image-credit">Von der Innenstadt aus sind Burg, Vinohrady und der Hauptbahnhof in wenigen Minuten mit Metro und Tram erreichbar</div></div>
 
 <h2>Tramoji: die schicke Newcomer-App, die auf Ihr Handy gehört</h2>
 
@@ -569,10 +569,6 @@ export const blogTranslations = {
 
 <p>The practical question every visitor has: how do you actually get crowns without handing a chunk of them to a bad exchange rate? I have been guiding people through Prague for 40 years and the money question comes up on almost every single tour.</p>
 
-<figure style="margin:1.5rem 0">
-  <img src="/images/blog-prague-money.jpg" alt="Czech koruna banknotes and coins" style="width:100%;border-radius:8px;max-height:460px;object-fit:cover" loading="lazy" />
-  <figcaption style="font-size:0.85rem;color:#666;margin-top:0.5rem;text-align:center">Czech koruna — get them at a fair rate and you will have more of them to spend</figcaption>
-</figure>
 
 <h2>The honest answer: get Revolut</h2>
 
@@ -607,7 +603,7 @@ export const blogTranslations = {
 </div>
 
 <figure style="margin:1.5rem 0">
-  <img src="/images/blog-prague-walk-normal.jpg" alt="Walking through the streets of Prague" style="width:100%;border-radius:8px;max-height:460px;object-fit:cover" loading="lazy" />
+  <img src="/images/prague-old-town-square-tourist.jpg" alt="Walking through the streets of Prague" style="width:100%;border-radius:8px;max-height:460px;object-fit:cover" loading="lazy" />
   <figcaption style="font-size:0.85rem;color:#666;margin-top:0.5rem;text-align:center">Prague rewards walking — and a bit of cash in your pocket for the smaller spots along the way</figcaption>
 </figure>
 
@@ -640,10 +636,6 @@ export const blogTranslations = {
 
 <p>Die praktische Frage jedes Besuchers: Wie kommt man eigentlich an Kronen, ohne dabei einen guten Teil davon an einen schlechten Wechselkurs zu verlieren? Ich führe seit 40 Jahren Menschen durch Prag — das Thema Geldwechsel kommt auf fast jeder Tour zur Sprache.</p>
 
-<figure style="margin:1.5rem 0">
-  <img src="/images/blog-prague-money.jpg" alt="Tschechische Kronen-Scheine und -Münzen" style="width:100%;border-radius:8px;max-height:460px;object-fit:cover" loading="lazy" />
-  <figcaption style="font-size:0.85rem;color:#666;margin-top:0.5rem;text-align:center">Tschechische Kronen — zum fairen Kurs besorgt, bleibt mehr davon übrig</figcaption>
-</figure>
 
 <h2>Die ehrliche Antwort: Revolut besorgen</h2>
 
@@ -678,7 +670,7 @@ export const blogTranslations = {
 </div>
 
 <figure style="margin:1.5rem 0">
-  <img src="/images/blog-prague-walk-normal.jpg" alt="Spaziergang durch die Straßen Prags" style="width:100%;border-radius:8px;max-height:460px;object-fit:cover" loading="lazy" />
+  <img src="/images/prague-old-town-square-tourist.jpg" alt="Spaziergang durch die Straßen Prags" style="width:100%;border-radius:8px;max-height:460px;object-fit:cover" loading="lazy" />
   <figcaption style="font-size:0.85rem;color:#666;margin-top:0.5rem;text-align:center">Prag lohnt sich zu Fuß — und etwas Bargeld in der Tasche schadet unterwegs nie</figcaption>
 </figure>
 
@@ -1441,7 +1433,7 @@ export const blogTranslations = {
 <p>Prague rooftops are at their best at sunset. Book ahead on weekends and bring something warm even in summer.</p>
 <h3>Terasa U Prince (Old Town Square)</h3>
 <p>Open-air terrace directly above the Old Town Square, with <strong>views in every direction</strong> — towers, spires, the whole skyline.</p>
-<div class="blog-inline-image"><img src="/images/blog-ots-terasa.png" alt="Terasa U Prince – Old Town Square rooftop view" loading="lazy" /><div class="image-credit">Image by Nan Palmero from San Antonio, TX, USA</div></div>
+<div class="blog-inline-image"><img src="/images/prague-old-town-square-tourist.jpg" alt="Old Town Square and Týn Church" loading="lazy" /><div class="image-credit">ian kelsall / Unsplash</div></div>
 <p><a href="https://menu.terasauprince.com/section:snidane/snidanove-menu" target="_blank" rel="noopener">To find the latest menu from U Prince, go to https://menu.terasauprince.com/section:snidane/snidanove-menu</a></p>
 <p><em>Tip:</em> Get there a little before sunset for the color shift into blue hour. If the terrace is full, try again later — tables turn over regularly.</p>
 
@@ -1569,7 +1561,7 @@ export const blogTranslations = {
 <p>Prager Dachterrassen sind zum Sonnenuntergang am besten. Am Wochenende vorher reservieren, auch im Sommer etwas Warmes mitnehmen.</p>
 <h3>Terasa U Prince (Altstädter Ring)</h3>
 <p>Offene Terrasse direkt über dem Altstädter Ring, mit <strong>Blicken in alle Richtungen</strong> — Türme, Spitzen, die ganze Skyline.</p>
-<div class="blog-inline-image"><img src="/images/blog-ots-terasa.png" alt="Terasa U Prince – Rooftop am Altstädter Ring" loading="lazy" /><div class="image-credit">Image by Nan Palmero from San Antonio, TX, USA</div></div>
+<div class="blog-inline-image"><img src="/images/prague-old-town-square-tourist.jpg" alt="Altstädter Ring mit der Teynkirche" loading="lazy" /><div class="image-credit">ian kelsall / Unsplash</div></div>
 <p><a href="https://menu.terasauprince.com/section:snidane/snidanove-menu" target="_blank" rel="noopener">To find the latest menu from U Prince, go to https://menu.terasauprince.com/section:snidane/snidanove-menu</a></p>
 <p><em>Tipp:</em> Etwas vor Sonnenuntergang ankommen und den Farbwechsel in die Blaue Stunde mitnehmen. Wenn voll: später wiederkommen — Tische drehen regelmäßig.</p>
 
@@ -1956,7 +1948,7 @@ export const blogTranslations = {
 <p>We begin at <strong>Rašínovo nábřeží</strong>, near Havel's former residence. Look at the building: a <em>female relief</em>, traces of the <em>communist past</em>, and a <em>globe on the roof</em>. Once you know what you're looking for, it's hard to walk past without stopping.</p>
 <h3>Quiet Refuge by the River</h3>
 <p>At the <strong>Vltava restaurant</strong>, Havel often sat in the back, facing the wall. A habit from surveillance times. It was where he went to <em>think and write</em>, away from politics and public rooms.</p>
-<div class="blog-inline-image"><img src="/images/blog-havel-2.jpg" alt="Václav Havel tour – riverside reflections" loading="lazy" /></div>
+<div class="blog-inline-image"><img src="/images/vltava-bridges-hero.jpg" alt="Václav Havel tour – riverside reflections" loading="lazy" /></div>
 <h3>Café Slavia and Olga</h3>
 <p>We visit the legendary <strong>Café Slavia</strong>—a center of intellectual life. Here Havel met artists, politicians, and his great love, <em>Olga</em>. Their bond, rooted in everyday humanity, anchored Havel's extraordinary public life.</p>
 <h3>Dissident Years and Theatres</h3>
@@ -1973,7 +1965,7 @@ export const blogTranslations = {
 <p>Wir beginnen am <strong>Rašínovo nábřeží</strong>, beim ehemaligen Wohnhaus Havels. Schauen Sie sich das Gebäude an: ein <em>Frauenrelief</em>, Spuren der <em>kommunistischen Vergangenheit</em>, eine <em>Erdkugel auf dem Dach</em>. Wenn man einmal weiß, wonach man sucht, ist es schwer vorbeizugehen ohne anzuhalten.</p>
 <h3>Ruhiger Zufluchtsort am Fluss</h3>
 <p>Im Restaurant <strong>Vltava</strong> saß Havel oft hinten rechts, mit dem Blick zur Wand—ein Reflex aus Zeiten der Überwachung. Ein Ort zum <em>Nachdenken und Schreiben</em>, fern der politischen Bühne.</p>
-<div class="blog-inline-image"><img src="/images/blog-havel-2.jpg" alt="Václav-Havel-Tour – Blick ans Flussufer" loading="lazy" /></div>
+<div class="blog-inline-image"><img src="/images/vltava-bridges-hero.jpg" alt="Václav-Havel-Tour – Blick ans Flussufer" loading="lazy" /></div>
 <h3>Café Slavia und Olga</h3>
 <p>Im legendären <strong>Café Slavia</strong> traf Havel Künstler, Politiker und seine große Liebe <em>Olga</em>. Ihre Verbundenheit, geerdet im Alltäglichen, trug sein außergewöhnliches öffentliches Leben.</p>
 <h3>Dissidentenjahre und Theater</h3>
@@ -2009,7 +2001,6 @@ export const blogTranslations = {
   <li><strong>Meridian Room:</strong> Where they used sunlight to set the time before modern clocks. Small room, genuine curiosity.</li>
 </ul>
 <div class="did-you-know"><h4>Did you know?</h4><p>The Klementinum ran one of Central Europe's oldest weather stations — continuous measurements going back centuries. The longest climate record in the region.</p></div>
-<div class="blog-inline-image"><img src="/images/klementinum-library-2.jpg" alt="Klementinum Baroque Library—mid view" loading="lazy" /></div>
 <h3>Practical Notes</h3>
 <p>Visits are guided tours with fixed time slots. Capacity is limited and <strong>photography rules change</strong> — check before you go. I can help with <a href="/contact#contact-title">tickets</a> and combine the Klementinum into a <a href="/tours">longer Old Town route</a>.</p>
 <h3>Tips</h3>
@@ -2029,7 +2020,6 @@ export const blogTranslations = {
   <li><strong>Meridianzimmer:</strong> Wo man mit Sonnenlicht die Zeit stellte, bevor es moderne Uhren gab. Kleiner Raum, echte Kuriosität.</li>
 </ul>
 <div class="did-you-know"><h4>Wussten Sie schon?</h4><p>Das Klementinum betrieb eine der ältesten Wetterstationen Mitteleuropas — kontinuierliche Messungen über Jahrhunderte. Der längste Klimadatensatz der Region.</p></div>
-<div class="blog-inline-image"><img src="/images/klementinum-library-2.jpg" alt="Klementinum Barockbibliothek—Mitte" loading="lazy" /></div>
 <h3>Praktische Hinweise</h3>
 <p>Besichtigungen sind Führungen mit festen Zeitfenstern. Die Kapazität ist begrenzt und <strong>Fotoregeln ändern sich</strong> — vorher prüfen. Gern helfe ich bei <a href="/contact#contact-title">Tickets</a> und kombiniere das Klementinum in eine <a href="/tours">längere Altstadtroute</a>.</p>
 <h3>Tipps</h3>
@@ -2264,7 +2254,7 @@ export const blogTranslations = {
 <p>Find <strong>plaques and addresses</strong> where Kafka lived or studied around <strong>Charles University</strong> and the Old Town grid.</p>
 <h3>Stop 3 — Kafka Statue & Jewish Quarter Context</h3>
 <p>Visit the <strong>Kafka statue</strong> near the Spanish Synagogue and add the <strong>Jewish Museum sites</strong> for the period context.</p>
-<div class="blog-inline-image"><img src="/images/blog-kafka-2.jpg" alt="Franz Kafka — Rotating Head by David Černý near Národní třída" loading="lazy" /><div class="image-credit">Franz Kafka – Rotating Head by David Černý (near Národní třída / Quadrio)</div></div>
+<div class="blog-inline-image"><img src="/images/prague-jewish-quarter-old-detail-image.jpg" alt="Tiled rooftops in Josefov" loading="lazy" /><div class="image-credit">Josefov, Prague’s Jewish Quarter</div></div>
 <h3>Optional — Franz Kafka “Rotating Head” (David Černý)</h3>
 <p>The kinetic sculpture by <strong>David Černý</strong>—often called the <em>Rotating Head</em>—stands by <strong>Quadrio</strong> close to <strong>Národní třída</strong>. It's an easy add-on between the Old Town and the café stops.</p>
 <h3>Stop 4 — Kafka's Golden Lane House (Prague Castle)</h3>
@@ -2305,7 +2295,7 @@ export const blogTranslations = {
 <p>Finden Sie <strong>Gedenktafeln und Adressen</strong>, an denen Kafka lebte oder studierte—rund um die <strong>Karlsuniversität</strong> und das Altstadtgitter.</p>
 <h3>Stopp 3 — Kafka-Statue & Kontext Jüdisches Viertel</h3>
 <p>Besuchen Sie die <strong>Kafka-Statue</strong> nahe der Spanischen Synagoge und fügen Sie die <strong>Stätten des Jüdischen Museums</strong> für den Zeitkontext hinzu.</p>
-<div class="blog-inline-image"><img src="/images/blog-kafka-2.jpg" alt="Franz Kafka – Rotierender Kopf von David Černý nahe Národní třída" loading="lazy" /><div class="image-credit">Franz Kafka – Rotierender Kopf von David Černý (nahe Národní třída / Quadrio)</div></div>
+<div class="blog-inline-image"><img src="/images/prague-jewish-quarter-old-detail-image.jpg" alt="Ziegeldächer in Josefov" loading="lazy" /><div class="image-credit">Josefov, das Prager jüdische Viertel</div></div>
 <h3>Optional — „Rotierender Kopf“ (David Černý)</h3>
 <p>Die kinetische Skulptur von <strong>David Černý</strong>—der <em>Rotierende Kopf</em>—steht am <strong>Quadrio</strong> nahe der <strong>Národní třída</strong>. Leicht zwischen Altstadt und Café‑Stopps einzubauen.</p>
 <h3>Stopp 4 — Kafkas Häuschen im Goldenen Gässchen (Burg)</h3>
@@ -2383,7 +2373,7 @@ export const blogTranslations = {
     <p>A little beyond Old Town. The panorama of bridges and city layers from up here has no competition. At dusk the light trails from traffic mix with the winter haze.</p>
   </li>
 
-  <div class="blog-inline-image"><img src="/images/blog-winter-cathedral.png" alt="St. Vitus Cathedral — III. Courtyard (winter)" loading="lazy" /><div class="image-credit">St. Vitus Cathedral — III. Courtyard</div></div>
+  <div class="blog-inline-image"><img src="/images/prague-castle-st-vitus-snow-portrait-pexels-original-name__pexels-photo-30907355.jpg" alt="St. Vitus Cathedral above the snow-covered slope (winter)" loading="lazy" /><div class="image-credit">St. Vitus Cathedral above the snow-covered slope</div></div>
 
   <li>
     <h3>7. Rudolfinum embankment</h3>
@@ -2450,7 +2440,7 @@ export const blogTranslations = {
     <p>Ein Stuck außerhalb der Altstadt. Das Panorama aus Brücken und Stadtschichten von hier oben hat keine Konkurrenz. Bei Dämmerung mischen sich die Lichtspüren des Verkehrs mit dem Winternebel.</p>
   </li>
 
-  <div class="blog-inline-image"><img src="/images/blog-winter-cathedral.png" alt="Veitsdom -- III. Burghof (Winter)" loading="lazy" /><div class="image-credit">Veitsdom -- III. Burghof</div></div>
+  <div class="blog-inline-image"><img src="/images/prague-castle-st-vitus-snow-portrait-pexels-original-name__pexels-photo-30907355.jpg" alt="Veitsdom über dem verschneiten Burghang (Winter)" loading="lazy" /><div class="image-credit">Veitsdom über dem verschneiten Burghang</div></div>
 
   <li>
     <h3>7. Rudolfinum-Kai</h3>
@@ -4171,7 +4161,7 @@ export const blogTranslations = {
 <p>Planen Sie etwa 1,5 bis 2 Stunden ein.</p>
 
 <figure class="blog-inline-image">
-  <img src="/images/prague-castle-cathedral.jpg" alt="Veitsdom Prager Burg — gotischer Dom auf dem Hradschin in Prag" loading="lazy" />
+  <img src="/images/prague-castle-best.jpg" alt="Veitsdom Prager Burg — gotischer Dom auf dem Hradschin in Prag" loading="lazy" />
   <figcaption class="image-credit">Der Veitsdom dominiert das Burggelände — im Inneren fallen die Mucha-Fenster sofort auf.</figcaption>
 </figure>
 
@@ -4212,8 +4202,8 @@ export const blogTranslations = {
 <p>Der <strong>Turm des Altstädter Rathauses</strong> (250 CZK) gibt Ihnen den besten Blick über die Dächer der Altstadt. Von hier sehen Sie, wie Prag gebaut ist: konzentrische Ringe um die Kirche Unserer Lieben Frau vor dem Týn, gotische Türme neben barocken Kuppeln neben Renaissance-Giebeln.</p>
 
 <figure class="blog-inline-image">
-  <img src="/images/old-town-square.jpg" alt="Altstädter Ring Prag — Orloj astronomische Uhr und Týnkirche" loading="lazy" />
-  <figcaption class="image-credit">Staroměstské náměstí — der Altstädter Ring mit der Orloj und der Týnkirche.</figcaption>
+  <img src="/images/prague-old-town-square-tourist.jpg" alt="Altstädter Ring Prag mit der Teynkirche" loading="lazy" />
+  <figcaption class="image-credit">Staroměstské náměstí — der Altstädter Ring mit der Týnkirche.</figcaption>
 </figure>
 
 <p>Was Sie auf dem Platz vermeiden sollten: die Restaurants mit englischer Speisekarte direkt am Platz. Gehen Sie stattdessen 50 Meter in eine Seitenstraße — Lokál Dlouhá (Dlouhá 33) ist perfekt für ein Abendessen mit Pilsner Urquell.</p>
@@ -4954,7 +4944,7 @@ export const blogTranslations = {
 </p>
 
 <figure class="blog-inline-image">
-  <img src="/images/blog-prague-walk-normal.jpg" alt="Platz der Republik vor dem Gemeindehaus in Prag — ein Ort, an dem sich eine größere Gruppe sammeln kann" loading="lazy" />
+  <img src="/images/prague-old-town-square-tourist.jpg" alt="Die offene Fläche vor der Teynkirche am Altstädter Ring" loading="lazy" />
   <figcaption class="image-credit">Ein Treffpunkt muss Platz für dreißig Menschen haben und aus zweihundert Metern erkennbar sein. Enge Gassen erfüllen beides nicht.</figcaption>
 </figure>
 

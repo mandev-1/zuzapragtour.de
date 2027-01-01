@@ -23,18 +23,18 @@
   "readTime": {
     "de": "7 Min."
   },
-  "hero": "/images/web/blog-gardens-2.webp",
+  "hero": "/images/web/blog-tropfsteinwand.webp",
   "heroAlt": {
-    "de": "Das Parterre des Waldstein-Gartens mit der Sala terrena und gestutzten Hecken"
+    "de": "Die künstliche Tropfsteinwand im Waldstein-Garten in Prag"
   },
   "heroLook": {
     "pos": "center 50%",
     "maxH": 620
   },
   "heroCap": {
-    "de": "Das Hauptparterre des Waldstein-Gartens, angelegt zwischen 1623 und 1630."
+    "de": "Die Tropfsteinwand im Waldstein-Garten auf der Prager Kleinseite."
   },
-  "heroCredit": "Roman Boed",
+  "heroCredit": "Zuza Prague Tours",
   "title": {
     "de": "Der Waldstein-Garten in Prag: Tropfsteinwand, Pfauen und ein Garten des Senats"
   },
@@ -61,7 +61,7 @@
     ]
   },
   "author": "Ing. Zuzana Manová",
-  "ogImage": "/images/blog-gardens-2.jpg",
+  "ogImage": "/images/blog-tropfsteinwand.png",
   "floatingCta": true,
   "sourcesTitle": {
     "de": "Quellen und offizielle Seiten"

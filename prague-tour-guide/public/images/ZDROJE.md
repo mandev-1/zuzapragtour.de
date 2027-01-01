@@ -50,7 +50,7 @@ Jen shrnutí. Platí vždy znění na odkazu ke dni stažení, proto zapisujeme 
 | `blog-charles-bridge-statue-jesus-beautiful-statue-detail.jpg` | ≤ 2026-05-03 | ? | ? | ? | ? | ? |  |
 | `blog-charles-bridge-statues-sunny-crowded-bridge.jpg` | ≤ 2026-05-03 | Unsplash | Park Guapo | [unsplash rcZW8u9YYpQ](https://unsplash.com/photos/a-group-of-people-walking-down-a-street-next-to-tall-buildings-rcZW8u9YYpQ) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
 | `blog-day-trips.jpg` | ≤ 2026-04-13 | Unsplash | Olesia Libra | [unsplash DPv4](https://unsplash.com/photos/a-couple-of-people-that-are-walking-down-a-street-psg42e-DPv4) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
-| `blog-food-prague.jpg` | ≤ 2026-04-13 | ? | ? | ? | ? | ? |  |
+| `blog-food-prague.jpg` | ≤ 2026-04-13 | Zuza Prague Tours | ? | kredit v `content/journal/prag-im-winter.json` | ? | Zuza Prague Tours | Podle redakčního kreditu, autor a licence samostatně neověřeni. |
 | `blog-gardens-2.jpg` | ≤ 2026-04-12 | ? | Roman Boed | ? | ? | **Roman Boed** | Kredit podle starého README. Pokud je z Flickru/Wikimedia pod CC BY, musí kredit uvádět i licenci. |
 | `blog-gardens.jpg` | ≤ 2026-04-12 | ? | ? | ? | ? | – | Podle starého README kredit není potřeba. |
 | `blog-havel-2.jpg` | ≤ 2026-04-12 | ? | ? | ? | ? | ? |  |
@@ -73,7 +73,7 @@ Jen shrnutí. Platí vždy znění na odkazu ke dni stažení, proto zapisujeme 
 | `blog-spring-prague.jpg` | ≤ 2026-04-13 | Unsplash | Radek Kozák | [unsplash mMJ9tE](https://unsplash.com/photos/brown-and-white-concrete-house-7dZn-mMJ9tE) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
 | `blog-summer-prague.jpg` | ≤ 2026-04-13 | Unsplash | Lizixi Zhu | [unsplash mPm7QLj9G50](https://unsplash.com/photos/a-picturesque-fountain-in-a-beautiful-garden-mPm7QLj9G50) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
 | `blog-tropfsteinwand-zwei.png` | ≤ 2026-05-02 | ? | ? | ? | ? | ? |  |
-| `blog-tropfsteinwand.png` | ≤ 2026-05-02 | ? | ? | ? | ? | ? |  |
+| `blog-tropfsteinwand.png` | ≤ 2026-05-02 | Zuza Prague Tours | ? | kredit v `content/journal/waldstein-garten-prag.json` | ? | Zuza Prague Tours | Podle redakčního kreditu, autor a licence samostatně neověřeni. |
 | `blog-visitor-card-best-review-bad-product.png` | ≤ 2026-05-01 | ? | ? | ? | ? | ? |  |
 | `blog-winter-cathedral.png` | ≤ 2026-04-12 | ? | ? | ? | ? | ? |  |
 | `blog-winter-ots.png` | ≤ 2026-04-12 | Unsplash | Alisa Anton | [unsplash 4ZbGkCpGOE8](https://unsplash.com/photos/people-standing-near-road-beside-brown-castle-under-white-sky-during-daytime-4ZbGkCpGOE8) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
@@ -149,6 +149,7 @@ Jen shrnutí. Platí vždy znění na odkazu ke dni stažení, proto zapisujeme 
 | `strahov-monastery.jpg` | ≤ 2026-04-12 | Unsplash | Hieu Vu Minh | [unsplash o10](https://unsplash.com/photos/photo-of-library-with-religious-embossed-ceiling-He8-FZl-o10) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
 | `vltava-bridges-hero.jpg` | ≤ 2026-07-01 | Unsplash | Mikhail | luxkstn | [unsplash Mn5dlzaMa3Q](https://unsplash.com/photos/a-bridge-over-a-river-with-a-city-in-the-background-Mn5dlzaMa3Q) | Unsplash License | – | Dohledáno podle otisku obrázku 2026-10-08. |
 | `young-men-watching-prague-from-bench-viewpoint-view-prague-pixabay-original-name__viktorphotoczky-prague-7852835_1920.jpg` | 2026-10-04 | Pixabay | viktorphotoczky | [pixabay 7852835](https://pixabay.com/photos/prague-7852835/) | Pixabay Content License | – |  |
+| `hero/zuzana-avatar-192.jpg` | ? | portrét Zuzany | ? | ? | ? | ? | Profilová fotografie autorky v Journalu, fotograf neuveden. |
 | `zuzana-portrait.jpg` | ≤ 2026-04-12 | ? | ? | ? | ? | ? | Portrét Zuzany: kdo fotil? |
 | `prague-weihnachtsmarkt-januar-ai.jpg` | 2026-12-27 | AI (Antigravity / Nano Banana) | – | interně vygenerováno | vlastní (bez licence třetí strany) | – | Redakční ilustrace Staroměstského náměstí začátkem ledna (kampaň & Journal). |
 | `prague-kaffeehaus-morgen-ai.jpg` | 2026-12-27 | AI (Antigravity / Nano Banana) | – | interně vygenerováno | vlastní (bez licence třetí strany) | – | Redakční ilustrace historické pražské kavárny ráno. |

@@ -1264,9 +1264,9 @@
       "t": "gallery",
       "images": [
         {
-          "src": "/images/web/blog-winter-cathedral.webp",
+          "src": "/images/prague-castle-st-vitus-snow-portrait-pexels-original-name__pexels-photo-30907355.jpg",
           "alt": {
-            "de": "Der Chor des Veitsdoms bei Nacht, davor ein beleuchteter Weihnachtsbaum"
+            "de": "Der Veitsdom über den verschneiten Hängen der Prager Burg"
           },
           "pos": "center 30%"
         },
@@ -1279,7 +1279,7 @@
         }
       ],
       "cap": {
-        "de": "Zwei Motive für die blaue Stunde: der Veitsdom im Advent und die Karlsbrücke vom Altstädter Brückenturm."
+        "de": "Der Veitsdom im Schnee und die Karlsbrücke zur blauen Stunde."
       }
     },
     {

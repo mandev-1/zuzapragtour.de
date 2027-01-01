@@ -1,13 +1,8 @@
 'use client';
 
 /**
- * BlogPostPage — long-form article, journal redesign (design_handoff_blog_orte).
- *
- * A single 860px reading column on a white page: breadcrumb · blue kicker ·
- * Newsreader H1 · Hanken dek · author bar (portrait, role, date, reading time),
- * a 1160px hero figure with caption + credit, then the prose (blog-content.css),
- * the closing CTA panel, an optional source list and the author bio/tags footer
- * (E-E-A-T). Related articles close the page.
+ * Journal articles pair the introduction with the cover photograph on wide
+ * screens and continue in a single reading column below.
  *
  * Prose comes from either the journal block renderer (scripts/render-blocks.cjs)
  * or legacy hand-authored HTML (blogTranslations.ts); both are styled by the same
@@ -15,6 +10,7 @@
  */
 
 import React from 'react';
+import '../styles/journal-article.css';
 import { useParams, notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -98,17 +94,14 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
       blurb: postText(p.excerptKey, language),
     }));
 
-  const h1Class =
-    'mb-0 mt-[6px] font-news text-[clamp(2.1rem,4.6vw,3.2rem)] font-semibold leading-[1.12] tracking-[-0.012em] text-journal-ink [text-wrap:balance] [&_em]:italic';
-
   return (
-    <div className="journal-page bg-white px-5 text-journal-ink antialiased">
+    <div className="journal-page journal-article px-5 text-journal-ink antialiased">
       <ProgressBar />
       {!post.floatingCta && <BackToTop />}
 
       <article>
-        {/* ── Header (860 column) ─────────────────────────────────── */}
-        <header className="mx-auto max-w-[860px] pt-[clamp(28px,5vw,48px)]">
+        {/* ── Article introduction ─────────────────────────────────── */}
+        <header className="mx-auto">
           <div className="font-hanken text-[14px] text-journal-mute">
             {page ? (
               <Link href="/" className="text-journal-mute no-underline hover:text-journal-ink">Start</Link>
@@ -118,19 +111,19 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
             <span aria-hidden="true">›</span> {category}
           </div>
           {kicker && (
-            <div className="mt-[22px] font-hanken text-[16px] font-bold text-journal-blue">{kicker}</div>
+            <div className="journal-kicker">{kicker}</div>
           )}
           {titleHtml ? (
-            <h1 className={`${kicker ? '' : 'mt-[22px] '}${h1Class}`} dangerouslySetInnerHTML={{ __html: titleHtml }} />
+            <h1 dangerouslySetInnerHTML={{ __html: titleHtml }} />
           ) : (
-            <h1 className={`${kicker ? '' : 'mt-[22px] '}${h1Class}`}>{titlePlain}</h1>
+            <h1>{titlePlain}</h1>
           )}
           {standfirst && (
-            <p className="mb-0 mt-[18px] font-hanken text-[clamp(1.12rem,1.6vw,1.25rem)] font-medium leading-[1.5] text-journal-ink [text-wrap:pretty]">
+            <p className="journal-intro">
               {standfirst}
             </p>
           )}
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-journal-rule py-4">
+          <div className="journal-meta flex flex-wrap">
             <div className="flex items-center gap-3">
               <img src={AVATAR_SRC} alt="" className="h-11 w-11 rounded-full object-cover" />
               <div className="font-hanken text-[15px] leading-[1.4]">
@@ -142,7 +135,7 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
             </div>
             {updatedLabel ? (
               // Updated article: badge + first publication date (design_handoff_blog_facelift).
-              <div className="ml-auto flex flex-col items-end gap-1 text-right font-hanken text-[14px] leading-[1.4] text-journal-mute">
+              <div className="flex flex-col items-end gap-1 font-hanken text-[14px] leading-[1.4] text-journal-mute">
                 <span className="inline-flex items-center gap-[6px] rounded-[3px] bg-journal-blue-tint px-[9px] py-[3px] font-bold text-journal-blue">
                   <span className="h-[6px] w-[6px] rounded-full bg-journal-blue" />
                   {updatedLabel}
@@ -153,12 +146,12 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
                 </span>
               </div>
             ) : post.datePrefix ? (
-              <div className="ml-auto flex flex-col items-end gap-1 text-right font-hanken text-[14px] leading-[1.4] text-journal-mute">
+              <div className="flex flex-col items-end gap-1 font-hanken text-[14px] leading-[1.4] text-journal-mute">
                 <span>{de ? `Veröffentlicht am ${date}` : `Published ${date}`}</span>
                 {readMins && <span>{de ? `Lesezeit ${readMins} Minuten` : `${readMins} min read`}</span>}
               </div>
             ) : (
-              <div className="ml-auto text-right font-hanken text-[14px] leading-[1.4] text-journal-mute">
+              <div className="font-hanken text-[14px] leading-[1.4] text-journal-mute">
                 {date}
                 {readMins && (
                   <>
@@ -171,21 +164,21 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
           </div>
         </header>
 
-        {/* ── Hero figure (1160) ──────────────────────────────────── */}
+        {/* ── Cover photograph ──────────────────────────────────── */}
         {post.image && !post.noHero && (
-          <figure className="mx-auto mb-0 mt-7 max-w-[1160px]">
+          <figure>
             <img
               src={post.image}
               alt={heroAlt ?? titlePlain}
-              className="block h-auto max-h-[620px] w-full object-cover [object-position:center_30%]"
-              style={post.heroLook ? { objectPosition: post.heroLook.pos, maxHeight: post.heroLook.maxH } : undefined}
+              className="block h-auto max-h-[620px] w-full object-cover"
+              style={{ maxHeight: post.heroLook?.maxH, objectPosition: post.heroLook?.pos }}
               fetchPriority="high"
             />
             {(heroCap || post.heroCredit) && (
-              <figcaption className="mx-auto mt-[10px] max-w-[860px] font-hanken text-[14px] leading-[1.45] text-journal-mute">
+              <figcaption className="mt-[10px] font-hanken text-[13px] leading-[1.5] text-journal-mute">
                 {heroCap && <span dangerouslySetInnerHTML={{ __html: heroCap }} />}
                 {post.heroCredit && (
-                  <span className="text-journal-faint">
+                  <span className="journal-credit text-journal-faint">
                     {heroCap ? ' ' : ''}
                     {de ? 'Bild' : 'Photo'}: {post.heroCredit}
                   </span>
@@ -195,8 +188,8 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
           </figure>
         )}
 
-        {/* ── Body (860) ──────────────────────────────────────────── */}
-        <div className="mx-auto mt-8 max-w-[860px] pb-[clamp(3rem,7vh,4.5rem)]">
+        {/* ── Article body ──────────────────────────────────────────── */}
+        <div className="mx-auto pb-[clamp(3rem,7vh,4.5rem)]">
           <div className={v2 ? 'blog-content blog-content--v2' : 'blog-content'} data-track-section="article">
             {post.contentKey ? (
               <div ref={contentRef} dangerouslySetInnerHTML={{ __html: processedContent }} />
