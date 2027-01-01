@@ -71,6 +71,24 @@
     }
     & h3 { font-size: 1.05em; line-height: 1.35 }
     & li { margin-bottom: .55em }
+    & .photo-pair {
+      margin: 1em 0;
+      gap: 20px 14px;
+      & figure { margin: 0 }
+      & img { aspect-ratio: 3 / 2 }
+      & .credit { display: block; margin-top: 4px }
+    }
+    & .photo-spot {
+      margin: 1em 0;
+      & figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px 16px;
+      }
+      & a { display: inline-flex; align-items: center; gap: 7px; font-weight: 600 }
+    }
     & a { text-underline-offset: .18em }
     & .callout-box--tip {
       border-left: 2px solid var(--j-blue);

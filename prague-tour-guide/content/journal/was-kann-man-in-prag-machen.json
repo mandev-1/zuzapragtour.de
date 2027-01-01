@@ -525,6 +525,7 @@
         "de": "Letná liegt auf einem Hügel nördlich der Altstadt. Am Rand des Parks öffnet sich das beste kostenlose Panorama der Stadt: alle Brücken hintereinander, die Altstadt, die Burg. Der Biergarten daneben schenkt Bier vom Fass aus, ohne Eintritt und ohne Reservierung, und hat die entspannteste Stimmung der Stadt."
       }
     },
+    {"t": "image", "src": "/images/web/young-men-watching-prague-from-bench-viewpoint-view-prague-pixabay-original-name__viktorphotoczky-prague-7852835_1920.webp", "alt": {"de": "Eine Bank mit Aussicht über Prag."}, "cap": {"de": "Eine Bank mit Aussicht über Prag."}, "credit": "viktorphotoczky / Pixabay", "aspect": "3/2"},
     {
       "t": "h2",
       "section": true,
@@ -565,6 +566,7 @@
         "de": "Der Petřín ist der bewaldete Hügel über der Kleinseite. Oben steht ein Aussichtsturm, 1891 als kleiner Bruder des Eiffelturms gebaut, mit 299 Stufen oder einem Aufzug. Die Standseilbahn hinauf fährt mit einem normalen Fahrschein. Im April und Mai blühen an den Hängen die Obstbäume, dazu mehr im Artikel über <a href=\"/blog/prag-im-fruehling\">Prag im Frühling</a>."
       }
     },
+    {"t": "image", "src": "/images/web/prague-view-from-petrin-cherry-blossom-dusk.webp", "alt": {"de": "Über den blühenden Zweigen am Petřín liegt die Stadt im Abendlicht."}, "cap": {"de": "Über den blühenden Zweigen am Petřín liegt die Stadt im Abendlicht."}, "credit": "Lukáš Konvica / Unsplash", "aspect": "3/2"},
     {
       "t": "h2",
       "section": true,

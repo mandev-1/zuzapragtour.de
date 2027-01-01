@@ -80,6 +80,7 @@
         "de": "Der Trick funktioniert immer gleich: Im Schaufenster prangt ein\n  sensationeller Kurs — etwa <em>1 Euro = 26 CZK</em> in großen\n  Lettern. Daneben, in winzigen Buchstaben und auf Tschechisch,\n  steht das Wort <em>„prodej\"</em> — Verkauf. Sie wollen aber\n  kaufen. Der tatsächliche Ankaufskurs liegt dann bei 18, manchmal\n  bei nur 16 Kronen. Bei einem Tausch von 200 Euro verlieren Sie\n  gut <strong>achtzig Euro</strong> binnen zwanzig Sekunden."
       }
     },
+    {"t": "image", "src": "/images/web/blog-charles-bridge-statues-sunny-crowded-bridge.webp", "alt": {"de": "Über die Karlsbrücke geht es direkt in die Altstadt."}, "cap": {"de": "Über die Karlsbrücke geht es direkt in die Altstadt."}, "credit": "Park Guapo / Unsplash", "aspect": "3/2"},
     {
       "t": "costTable",
       "title": {
@@ -255,6 +256,7 @@
         "de": "Wenn Sie also etwas Süßes mit nach Hause nehmen wollen, das wirklich\n  an dieser Stadt hängt — gehen Sie zwei Straßen weiter, weg vom\n  Touristenzug, in die nächste Konditorei mit handgeschriebener\n  Tafel. Dort beginnt das echte Prag."
       }
     },
+    {"t": "image", "src": "/images/sized/old-town-square-horse-carriage-dusk-1080.webp", "alt": {"de": "Die Nikolauskirche am Altstädter Ring im Abendlicht."}, "cap": {"de": "Die Nikolauskirche am Altstädter Ring im Abendlicht."}, "credit": "Patrick Pahlke / Unsplash", "aspect": "3/2"},
     {
       "t": "h2",
       "html": {
@@ -345,6 +347,7 @@
         }
       ]
     },
+    {"t": "image", "src": "/images/web/blog-prague-tram-with-prague-castle.webp", "alt": {"de": "Mit der Straßenbahn durch die Kleinseite, die Burg im Blick."}, "cap": {"de": "Mit der Straßenbahn durch die Kleinseite, die Burg im Blick."}, "credit": "Denisa-Elena Ficau / Unsplash", "aspect": "4/5", "layout": "side"},
     {
       "t": "h2",
       "html": {
@@ -431,6 +434,7 @@
         "de": ""
       }
     },
+    {"t": "image", "src": "/images/sized/prague-castle-sunset-street-lamp-portrait-pixabay-original-name__zef51-prague-4031956_1920-1080.webp", "alt": {"de": "Abendlicht über den roten Dächern der Stadt."}, "cap": {"de": "Abendlicht über den roten Dächern der Stadt."}, "credit": "zef51 / Pixabay", "aspect": "4/5", "layout": "side"},
     {
       "t": "h2",
       "html": {

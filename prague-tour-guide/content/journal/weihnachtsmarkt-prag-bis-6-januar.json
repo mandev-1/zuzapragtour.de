@@ -54,6 +54,7 @@
       "label": { "de": "Leser-Vorteil „JOURNAL“" },
       "html": { "de": "Schreiben Sie bei Ihrer WhatsApp- oder Formular-Anfrage kurz das Stichwort <strong>„JOURNAL“</strong> dazu: Ich plane Ihnen eine <strong>stille Kaffeehaus-Pause</strong> und den besten Foto-Stopp für die Blaue Stunde gegen 16:30 Uhr gratis mit in Ihre Route ein." }
     },
+    {"t": "image", "src": "/images/sized/blog-winter-ots-967.webp", "alt": {"de": "Wenn es dämmert, gehen auf dem Altstädter Ring die Lichter an."}, "cap": {"de": "Wenn es dämmert, gehen auf dem Altstädter Ring die Lichter an."}, "credit": "Alisa Anton / Unsplash", "aspect": "3/2"},
     {
       "t": "h2",
       "id": "vorteile",
@@ -92,6 +93,7 @@
       ],
       "note": { "de": "Ehrlicher Hinweis: Eine 3-Stunden-Schnellführung für 160 € biete ich bewusst nicht an. Vierzig Jahre Erfahrung, fließendes Deutsch und persönliche Vorbereitung haben ihren fairen Wert." }
     },
+    {"t": "image", "src": "/images/web/charles-bridge-night-empty-lesser-town-towers-pixabay-original-name__luboshouska-prague-1168302_1920.webp", "alt": {"de": "Die beleuchteten Brückentürme auf der Kleinseite."}, "cap": {"de": "Die beleuchteten Brückentürme auf der Kleinseite."}, "credit": "luboshouska / Pixabay", "aspect": "3/2"},
     {
       "t": "h2",
       "id": "planung",

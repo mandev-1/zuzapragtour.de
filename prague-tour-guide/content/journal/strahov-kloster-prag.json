@@ -174,6 +174,7 @@
         "de": "In diesem Artikel"
       }
     },
+    {"t": "image", "src": "/images/web/prague-castle-river-pixabay-original-name__drahunkas-prague-castle-2262297_1920.webp", "alt": {"de": "Die Prager Burg über dem Westufer der Moldau."}, "cap": {"de": "Die Prager Burg über dem Westufer der Moldau."}, "credit": "drahunkas / Pixabay", "aspect": "3/2"},
     {
       "t": "h2",
       "section": true,
@@ -256,6 +257,7 @@
         "de": "Gleich am Eingang des Hofs liegt die <strong>Klosterbrauerei Strahov</strong>. Gebraut wird dort seit dem 13. Jahrhundert mit Unterbrechungen, heute wieder direkt im Haus, das Bier heißt nach dem heiligen Norbert. Für eine Pause vor dem Weg bergab ist das mein Standardvorschlag, mittags sollten Sie aber mit Wartezeit rechnen."
       }
     },
+    {"t": "image", "src": "/images/web/prague-view-from-petrin-cherry-blossom-dusk.webp", "alt": {"de": "Über den blühenden Zweigen am Petřín liegt die Stadt im Abendlicht."}, "cap": {"de": "Über den blühenden Zweigen am Petřín liegt die Stadt im Abendlicht."}, "credit": "Lukáš Konvica / Unsplash", "aspect": "3/2"},
     {
       "t": "h2",
       "section": true,

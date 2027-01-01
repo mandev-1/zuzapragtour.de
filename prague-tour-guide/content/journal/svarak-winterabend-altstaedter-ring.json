@@ -49,6 +49,7 @@
       "label": { "de": "Leser-Vorteil „JOURNAL“" },
       "html": { "de": "Nennen Sie bei Ihrer Buchung kurz das Stichwort <strong>„JOURNAL“</strong>: Ich verrate Ihnen meinen persönlichen <strong>Svařák-Geheimtipp</strong> für Ihren Abend — abseits aller touristischen Stände." }
     },
+    {"t": "image", "src": "/images/web/old-town-square-tyn-pixabay-original-name__vitavalka-prague-1096051_1920.webp", "alt": {"de": "Die Teynkirche und das Jan-Hus-Denkmal am Altstädter Ring."}, "cap": {"de": "Die Teynkirche und das Jan-Hus-Denkmal am Altstädter Ring."}, "credit": "vitavalka / Pixabay", "aspect": "3/2"},
     {
       "t": "h2",
       "id": "tipps",

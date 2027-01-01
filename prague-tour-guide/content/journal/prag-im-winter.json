@@ -161,6 +161,7 @@
       },
       "by": "Wolfgang Amadeus Mozart aus Prag an Gottfried von Jacquin, 15. Januar 1787"
     },
+    {"t": "image", "src": "/images/sized/charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920-960.webp", "alt": {"de": "Im Morgennebel zeichnen sich die Figuren der Karlsbrücke ab."}, "cap": {"de": "Im Morgennebel zeichnen sich die Figuren der Karlsbrücke ab."}, "credit": "wolfgang-1958 / Pixabay", "aspect": "3/2"},
     {
       "t": "overview",
       "variant": "index",
@@ -513,6 +514,7 @@
         "de": "Das Konzert dauert eine Stunde. Danach bleibt Zeit für das Café des Palastes, von dessen Balkon Sie über die Kleinseite sehen, und Sie sind lange vor der Dunkelheit zurück im Hotel."
       }
     },
+    {"t": "image", "src": "/images/web/prague-castle-heart-of-complex-pixabay-original-name__pierre9x6-prague-4313151_1920.webp", "alt": {"de": "Im Innenhof der Prager Burg."}, "cap": {"de": "Im Innenhof der Prager Burg."}, "credit": "pierre9x6 / Pixabay", "aspect": "3/2"},
     {
       "t": "facts",
       "items": [
@@ -674,6 +676,7 @@
         }
       ]
     },
+    {"t": "image", "src": "/images/web/charles-bridge-towers-pixabay-original-name__peter89ba-prague-3582399_1920.webp", "alt": {"de": "Auf der Karlsbrücke in Richtung Kleinseite."}, "cap": {"de": "Auf der Karlsbrücke in Richtung Kleinseite."}, "credit": "peter89ba / Pixabay", "aspect": "3/2"},
     {
       "t": "chapter",
       "label": {
@@ -801,6 +804,7 @@
         "de": "Die Geschichte geht so: Im besetzten Prag sollte die Statue des jüdischen Komponisten Felix Mendelssohn Bartholdy vom Dach des Rudolfinums verschwinden. Die Arbeiter wussten nicht, welche Figur er war, und hielten sich an die größte Nase. Sie gehörte Richard Wagner. Die Szene stammt aus dem Roman „Mendelssohn ist auf dem Dach“ von Jiří Weil, der die Besatzung als Jude im Versteck überlebte. Das Buch erschien 1960, ein Jahr nach seinem Tod. Dass es sich genau so zugetragen hat, ist nicht belegt."
       }
     },
+    {"t": "image", "src": "/images/web/charles-bridge-pretty-picture.webp", "alt": {"de": "Der Altstädter Brückenturm vom anderen Moldauufer aus."}, "cap": {"de": "Der Altstädter Brückenturm vom anderen Moldauufer aus."}, "credit": "Martin Krchnacek / Unsplash", "aspect": "3/2"},
     {
       "t": "facts",
       "items": [
@@ -1032,6 +1036,7 @@
         }
       ]
     },
+    {"t": "image", "src": "/images/web/old-town-square-statue.webp", "alt": {"de": "Das Jan-Hus-Denkmal vor dem Turm des Alten Rathauses."}, "cap": {"de": "Das Jan-Hus-Denkmal vor dem Turm des Alten Rathauses."}, "credit": "aes / Unsplash", "aspect": "3/2"},
     {
       "t": "chapter",
       "label": {
@@ -1135,6 +1140,7 @@
         "de": "Ein Bad in Bier, Hopfen und Malz wird in Prag an vielen Ecken angeboten, gern als jahrhundertealte Tradition. Bierbäder gibt es in Tschechien aber erst seit den 2000er-Jahren. Mit der Kurtradition des Landes haben sie nichts zu tun: In Karlsbad und Marienbad trinkt man das Wasser der Quellen und badet in Mineralwasser, Kohlensäure und Moor."
       }
     },
+    {"t": "image", "src": "/images/web/charles-bridge-night-empty-lesser-town-towers-pixabay-original-name__luboshouska-prague-1168302_1920.webp", "alt": {"de": "Die beleuchteten Brückentürme auf der Kleinseite."}, "cap": {"de": "Die beleuchteten Brückentürme auf der Kleinseite."}, "credit": "luboshouska / Pixabay", "aspect": "3/2"},
     {
       "t": "facts",
       "items": [
@@ -1250,6 +1256,7 @@
         }
       ]
     },
+    {"t": "image", "src": "/images/sized/prague-thousands-towers-sunset-1080.webp", "alt": {"de": "Die Silhouette der Prager Altstadt im letzten Sonnenlicht."}, "cap": {"de": "Die Silhouette der Prager Altstadt im letzten Sonnenlicht."}, "credit": "Jiri Hajek / Unsplash", "aspect": "3/2"},
     {
       "t": "h2",
       "html": {

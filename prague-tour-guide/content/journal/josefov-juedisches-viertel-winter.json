@@ -50,6 +50,7 @@
       "label": { "de": "Leser-Vorteil „JOURNAL“" },
       "html": { "de": "Erwähnen Sie bei Ihrer Anfrage das Stichwort <strong>„JOURNAL“</strong>: Ich helfe Ihnen vorab bei der <strong>richtigen Ticket-Auswahl</strong> für das Jüdische Museum, damit Sie nichts unnötig doppelt zahlen." }
     },
+    {"t": "image", "src": "/images/web/prague-jewish-quarter-old-detail-image.webp", "alt": {"de": "Rote Ziegeldächer im jüdischen Viertel Josefov."}, "cap": {"de": "Rote Ziegeldächer im jüdischen Viertel Josefov."}, "credit": "𝕡𝕒𝕨𝕤 𝕒𝕟𝕕 𝕡𝕣𝕚𝕟𝕥𝕤 / Unsplash", "aspect": "3/2"},
     {
       "t": "h2",
       "id": "spezialfuehrung",

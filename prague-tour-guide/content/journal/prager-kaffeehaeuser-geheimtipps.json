@@ -51,6 +51,7 @@
       "label": { "de": "Leser-Vorteil „JOURNAL“" },
       "html": { "de": "Schreiben Sie bei Ihrer Buchung kurz <strong>„JOURNAL“</strong> dazu: Ich empfehle oder reserviere Ihnen auf Wunsch einen <strong>ruhigen Fenstertisch</strong> passend zu Ihrer Route." }
     },
+    {"t": "image", "src": "/images/sized/old-town-square-horse-carriage-dusk-1080.webp", "alt": {"de": "Die Nikolauskirche am Altstädter Ring im Abendlicht."}, "cap": {"de": "Die Nikolauskirche am Altstädter Ring im Abendlicht."}, "credit": "Patrick Pahlke / Unsplash", "aspect": "3/2"},
     {
       "t": "h2",
       "id": "kombination",

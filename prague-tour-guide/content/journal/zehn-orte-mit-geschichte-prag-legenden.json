@@ -355,6 +355,7 @@
         }
       ]
     },
+    {"t": "image", "src": "/images/web/prague-castle-near-the-gardens-cobbled-pixabay-original-name__user32212-prague-1978333_1920.webp", "alt": {"de": "Von den Gartenwegen unterhalb der Burg blickt man über die Kleinseite."}, "cap": {"de": "Von den Gartenwegen unterhalb der Burg blickt man über die Kleinseite."}, "credit": "user32212 / Pixabay", "aspect": "3/2"},
     {
       "t": "chapter",
       "id": "ort-2",
@@ -667,6 +668,7 @@
         "de": "27 Kreuze im Pflaster vor dem Rathaus erinnern an die Anführer des Ständeaufstands, die hier am 21. Juni 1621 hingerichtet wurden. Und falls Sie sich fragen, warum dem Rathaus ein Flügel fehlt: Der Ostflügel brannte im Prager Aufstand im Mai 1945 aus und wurde nie wieder aufgebaut. Damals verbrannten auch die Apostelfiguren. Die heutigen schnitzte Vojtěch Sucharda 1948."
       }
     },
+    {"t": "image", "src": "/images/web/astronomical-clock-closeup-pixabay-original-name__ajale-astronomical-clock-2689116_1920.webp", "alt": {"de": "Das Zifferblatt der Prager Rathausuhr im Detail."}, "cap": {"de": "Das Zifferblatt der Prager Rathausuhr im Detail."}, "credit": "ajale / Pixabay", "aspect": "3/2"},
     {
       "t": "factcheck",
       "verdict": "unproven",
@@ -728,6 +730,7 @@
         "de": "Der dänische Astronom Tycho Brahe kam 1599 als Hofastronom Rudolfs II. nach Prag. Seine Beobachtungen der Planeten waren die genauesten seiner Zeit. Mit ihnen fand sein Assistent Johannes Kepler nach Brahes Tod die Gesetze der Planetenbewegung. Brahe starb am 24. Oktober 1601, elf Tage nach Beginn einer plötzlichen Krankheit, und wurde in der Teynkirche beigesetzt. Sein Grabstein aus rotem Marmor zeigt ihn in Rüstung."
       }
     },
+    {"t": "image", "src": "/images/web/old-town-square-tyn-pixabay-original-name__vitavalka-prague-1096051_1920.webp", "alt": {"de": "Die Teynkirche und das Jan-Hus-Denkmal am Altstädter Ring."}, "cap": {"de": "Die Teynkirche und das Jan-Hus-Denkmal am Altstädter Ring."}, "credit": "vitavalka / Pixabay", "aspect": "3/2"},
     {
       "t": "factcheck",
       "verdict": "refuted",
@@ -846,6 +849,7 @@
         }
       ]
     },
+    {"t": "image", "src": "/images/web/old-town-street-pixabay-original-name__mihailrepida-prague-7291704_1920.webp", "alt": {"de": "Zu Fuß durch die schmalen Straßen der Altstadt."}, "cap": {"de": "Zu Fuß durch die schmalen Straßen der Altstadt."}, "credit": "mihailrepida / Pixabay", "aspect": "4/5", "layout": "side"},
     {
       "t": "chapter",
       "id": "ort-10",
@@ -940,6 +944,7 @@
         }
       ]
     },
+    {"t": "image", "src": "/images/web/stare-zamecke-schody-ceska-vlajka-beautiful-pixabay-original-name__user32212-prague-2211924_1920.webp", "alt": {"de": "Auf den Alten Schlossstufen unterhalb der Burg."}, "cap": {"de": "Auf den Alten Schlossstufen unterhalb der Burg."}, "credit": "user32212 / Pixabay", "aspect": "3/2"},
     {
       "t": "costTable",
       "title": {

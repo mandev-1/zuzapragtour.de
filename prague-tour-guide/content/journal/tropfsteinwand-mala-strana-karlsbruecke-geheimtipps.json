@@ -305,6 +305,7 @@
         "de": "Deshalb erzähle ich die Geschichte am liebsten oben auf dem Altstädter Brückenturm. Von dort sehen Sie, dass die Brücke nicht genau quer über den Fluss läuft, sondern leicht schräg. Einige Forscher verbinden das mit dem Himmel: Um die Sommersonnenwende geht die Sonne, vom Turm aus gesehen, hinter dem Veitsdom unter, über dem Grab des heiligen Veit. Ob die Baumeister das geplant haben, ist umstritten. Für Karl IV., der den Dom und die Brücke gleichzeitig bauen ließ, wäre es ein passendes Bild gewesen: der Krönungsweg der böhmischen Könige von der Altstadt zur Burg, ausgerichtet auf den Schutzpatron des Landes."
       }
     },
+    {"t": "image", "src": "/images/sized/prague-castle-best-1080.webp", "alt": {"de": "Der Veitsdom vom Burghof aus."}, "cap": {"de": "Der Veitsdom vom Burghof aus."}, "credit": "Raik Loesche / Unsplash", "aspect": "3/2"},
     {
       "t": "h3",
       "html": {
@@ -509,6 +510,7 @@
         "de": "Wer mehr von der Kleinseite sehen möchte, findet weitere Ideen in den <a href=\"/blog/three-secret-gardens-mala-strana-prague\">drei geheimen Gärten der Kleinseite</a> und in den <a href=\"/blog/beste-fotospots-prag\">besten Fotospots in Prag</a>."
       }
     },
+    {"t": "image", "src": "/images/web/charles-bridge-aerial-night-heavy-portrait.webp", "alt": {"de": "Die Lichter der Karlsbrücke spiegeln sich in der Moldau."}, "cap": {"de": "Die Lichter der Karlsbrücke spiegeln sich in der Moldau."}, "credit": "Andrew Friedrich / Unsplash", "aspect": "4/5", "layout": "side"},
     {
       "t": "h2",
       "section": true,

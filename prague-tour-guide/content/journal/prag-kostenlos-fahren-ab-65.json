@@ -58,6 +58,7 @@
       "label": { "de": "Wenn Ihr Hotel am Hauptbahnhof liegt" },
       "html": { "de": "Der <strong>Airport Express (AE)</strong> fährt ohne Umsteigen zum Hauptbahnhof. Das kann mit schweren Koffern angenehm sein. Für diese direkte Verbindung zahlen Sie auch mit 65 oder 75 Jahren <strong>200 Kč pro Person</strong>. Für das Paar aus meinem Beispiel sind das 400 Kč." }
     },
+    {"t": "image", "src": "/images/web/old-town-street-pixabay-original-name__mihailrepida-prague-7291704_1920.webp", "alt": {"de": "Zu Fuß durch die schmalen Straßen der Altstadt."}, "cap": {"de": "Zu Fuß durch die schmalen Straßen der Altstadt."}, "credit": "mihailrepida / Pixabay", "aspect": "4/5", "layout": "side"},
     {
       "t": "h2",
       "id": "fahrkarten",
@@ -108,6 +109,7 @@
       "label": { "de": "Mein Tipp für den Rückweg" },
       "html": { "de": "Wer ungern bergab geht, kann nach der <a href=\"/tours/prager-burg\">Führung durch die Prager Burg</a> zur Haltestelle Pražský hrad zurückgehen. Fahren Sie bis <strong>Malostranské náměstí</strong>. Von dort führt die Mostecká direkt zum Brückenturm der Karlsbrücke. So sparen Sie sich auch die lange Schlosstreppe hinunter." }
     },
+    {"t": "image", "src": "/images/web/stare-zamecke-schody-ceska-vlajka-beautiful-pixabay-original-name__user32212-prague-2211924_1920.webp", "alt": {"de": "Auf den Alten Schlossstufen unterhalb der Burg."}, "cap": {"de": "Auf den Alten Schlossstufen unterhalb der Burg."}, "credit": "user32212 / Pixabay", "aspect": "3/2"},
     {
       "t": "h2",
       "section": true,
