@@ -1,0 +1,119 @@
+.journal-index:has(.jf) {
+  --nav-height:65px;
+  @media(min-width:1024px) { --nav-height:73px }
+  margin-top:calc(-1 * var(--nav-height));
+  padding-top:var(--nav-height);
+  --front-ink: #144e72;
+  --front-type: var(--font-sans), sans-serif;
+  --j-burgundy: var(--front-ink);
+  --j-rule: #cbd4d8;
+  background: #f1f5f6;
+  & .jx-shell { max-width: 1680px; margin: auto }
+  & .jx-list { padding-top: clamp(36px,4vw,70px) }
+  & :is(.jx-bar h2,.jx-rows__h2,.jx-about h2,.jx-guide h2,.jx-card__title,.jx-row h3,.jx-guide h3) {
+    font-family: var(--front-type); font-weight: 600; letter-spacing: -.022em;
+  }
+  & :is(.jx-bar h2,.jx-rows__h2,.jx-about h2,.jx-guide h2) { font-size:clamp(30px,3vw,46px) }
+  & .jx-guide { background:#102f44; margin:4rem calc(-1 * var(--edge)) 0 }
+  & .jx-guide h2 em { font-family:var(--j-serif); color:#f1f5f6 }
+  & .jx-guide :is(.jx-guide__more,.jx-arrow) { color:#bcdbee }
+  & .jx-card__media, & .jx-row__media { border-radius:0 }
+  & .jx-chip[aria-pressed=true] { background:var(--front-ink); border-color:var(--front-ink); color:white }
+  & .jx-card__excerpt { font-family:var(--j-sans) }
+}
+.jf {
+  --link:var(--front-ink);
+  --muted:#58656d;
+  --rule:#c5cfd4;
+  display:grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:'intro photo' 'list photo';
+  background:#f1f5f6;
+  color:#191817;
+  font:400 18px/1.5 var(--j-sans);
+  overflow-wrap:anywhere;
+  border-bottom:1px solid var(--rule);
+  & h1, & h2 { font:600 clamp(38px,4vw,64px)/1.07 var(--front-type); margin:0; color:inherit; letter-spacing:-.025em; text-wrap:balance }
+  & h1 { font-size:clamp(48px,6.1vw,106px); letter-spacing:-.04em }
+  & h1 em { font:italic 400 1em/1 var(--j-serif); color:var(--link) }
+  & a { text-decoration:none; color:inherit }
+  & a:focus-visible, & button:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+}
+.jf-intro { grid-area:intro; padding:clamp(44px,5vw,88px) var(--edge) 0; align-self:end }
+.jf-byline {
+  display:flex; align-items:center; gap:14px; margin-top:20px; color:var(--muted);
+  & img { width:42px; height:42px; border-radius:50%; flex:none }
+  & p { margin:0; max-width:360px; text-wrap:pretty; font-size:17px }
+  & a { text-decoration:underline; text-underline-offset:3px }
+}
+.jf-cover {
+  grid-area:photo; display:flex; align-items:end; position:relative; isolation:isolate; overflow:hidden;
+  min-height:clamp(460px,48vw,820px); background:#172a38;
+  & .jx-photo { object-position:47% center; z-index:-2 }
+  &::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 10%,#07152385 50%,#061422fa); z-index:-1 }
+}
+.jf-story {
+  padding:clamp(30px,4vw,72px); color:white;
+  & > span { font-size:15px; font-weight:600 }
+  & h2 { font-size:clamp(30px,2.95vw,52px); margin:14px 0 22px; line-height:1.13 }
+  & .jf-read { display:inline-flex; gap:14px; align-items:center; border-bottom:1px solid #fff9; padding-bottom:3px }
+  & .jf-read span { font-size:21px; line-height:1 }
+}
+.jf-cover:hover .jf-read { border-color:white }
+.jf-selection {
+  grid-area:list; padding:36px var(--edge) clamp(42px,5vw,82px);
+  & ul { list-style:disc outside; margin:16px 0; padding-left:1.15em }
+  & li { padding:8px 0 8px 4px; font-size:clamp(17px,1.42vw,23px); line-height:1.38 }
+  & li::marker { font-size:.8em }
+  & a { color:var(--link); padding:7px 0; text-wrap:pretty }
+  & a:hover { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px }
+  & small { display:block; font-size:13px; color:var(--muted) }
+}
+.jf-tabs {
+  display:flex; gap:clamp(18px,2.25vw,40px); border-bottom:1px solid var(--rule);
+  & button { min-height:48px; margin-bottom:-1px; border-bottom:2px solid transparent; font:500 clamp(17px,1.55vw,24px)/1.2 var(--front-type); color:var(--muted); white-space:nowrap; padding-bottom:8px }
+  & button[aria-pressed=true] { border-color:var(--link); color:inherit }
+  & button:hover { color:var(--link) }
+}
+
+.jf[data-night=true] {
+  --link:#ff8b42; --rule:#494949; --muted:#c0bfbc; color:#fff; background:#191919;
+  grid-template-areas:'photo intro' 'photo list'; grid-template-columns:1.05fr 1fr;
+  & .jf-cover::after { background:linear-gradient(transparent 12%,#130e0b6b 50%,#120c08f5) }
+  & .jf-story > span:first-child { color:#ffc592 }
+}
+.jf[data-night=false] {
+  grid-template-areas:'intro intro' 'photo list'; grid-template-columns:1fr 1.15fr;
+  & .jf-intro { padding:36px var(--edge); display:flex; align-items:center; justify-content:space-between }
+  & .jf-byline { margin:0 }
+  & .jf-cover { min-height:0; position:static; isolation:auto; color:var(--j-ink); background:transparent }
+  & .jf-story { padding:36px var(--edge); color:inherit; & > span { color:var(--link) } }
+  & .jf-read { border-color:var(--link) }
+  & .jf-cover::after { display:none }
+  & .jf-selection { padding:36px var(--edge); background:white }
+
+}
+@media(min-width:901px) {
+  .jf[data-night=false] {
+    position:relative; isolation:isolate; overflow:hidden; padding-top:clamp(240px,23vw,440px);
+    & .jx-photo { height:clamp(240px,23vw,440px); object-position:center 32% }
+    & .jf-intro { border-bottom:1px solid var(--rule) }
+    & .jf-story { align-self:center }
+  }
+}
+@media(max-width:900px) {
+  .journal-index .jf {
+    display:flex; flex-direction:column; padding:0; gap:0;
+    & .jf-intro { display:block; padding:32px var(--edge) 0; margin:0; border:0; align-self:stretch }
+    & .jf-byline { margin:14px 0 0; & p { font-size:16px } }
+    & .jf-selection { padding:24px var(--edge) 32px; width:100%; margin:0; order:2 }
+    & .jf-cover { order:3; min-height:340px; position:relative; isolation:isolate; color:white }
+    & .jf-cover::after { display:block; background:linear-gradient(transparent,#051323f2) }
+    & .jf-story { padding:28px var(--edge); color:white; & > span { color:inherit } }
+    & .jf-story h2 { font-size:clamp(26px,5vw,38px) }
+    & .jf-tabs { justify-content:space-between; gap:8px }
+    & .jf-tabs button { font-size:17px }
+    & li { padding-block:11px }
+  }
+  .jf[data-night=false] .jf-intro { padding-bottom:24px }
+}

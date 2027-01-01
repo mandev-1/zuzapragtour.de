@@ -1,16 +1,11 @@
 'use client';
 
 /**
- * Blog — journal index, v5.
- *
- * A full-width photo with the H1 and a link to the featured post, a band with the three articles about
- * choosing a guide (the topic this page should rank for), then category pills,
- * search and the list: nine cards, the rest as compact rows. Every article is
- * linked in the static HTML, there is no pager (search engines never saw pages
- * 2 and 3, they were built in the browser). Below 720px the cards become rows.
- * Layout lives in src/styles/journal-index.css.
+ * JournalFront follows Prague daylight. The full article archive remains
+ * linked in the static HTML, with search and category filters on the client.
  */
 
+import { JournalFront } from './JournalFront';
 import { LegalLinks } from './LegalLinks';
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -161,55 +156,7 @@ const Blog: React.FC = () => {
 
   return (
     <div className="journal-page journal-index text-journal-ink antialiased">
-      {/* ── Hero: one evening photo from edge to edge, as on the homepage ── */}
-      <header className="jx-hero">
-        <Photo src="/images/prague-thousands-towers-sunset.jpg" sizes="(min-width: 900px) 100vw, 190vw" eager />
-        <div className="jx-hero__inner">
-          <div>
-            <p className="jx-kicker">{de ? 'Briefe aus Praha' : 'Letters from Praha'}</p>
-            <h1>
-              {de ? <>Ihr Prag-Tourguide <em>zum Lesen</em></> : <>Your Prague tour guide, <em>in writing</em></>}
-            </h1>
-            <p className="jx-hero__lede">
-              {de
-                ? <>Was ich meinen Gästen unterwegs erzähle, schreibe ich hier auf. <Link href="/zuzana-manova">Zuzana Manová</Link>, zertifizierte Stadtführerin in Prag</>
-                : <>What I tell my guests along the way, written down. <Link href="/zuzana-manova">Zuzana Manová</Link>, certified guide in Prague</>}
-            </p>
-          </div>
-          {featured && (
-            <Link href={featured.href} className="jx-feature">
-              <span>{de ? 'Empfohlener Artikel' : 'Featured article'}</span>
-              <b>{featured.title}</b>
-              <Arrow />
-            </Link>
-          )}
-        </div>
-      </header>
-
-      {/* ── Choosing a guide ────────────────────────────────────── */}
-      <section className="jx-guide">
-        <div className="jx-guide__head">
-          <h2>{de ? <>Den passenden Tourguide <em>in Prag finden</em></> : <>Finding the right <em>guide in Prague</em></>}</h2>
-          <div>
-            <p>
-              {de
-                ? 'Reiseführer in der Tasche, große Gruppe oder private Stadtführung? Diese Artikel helfen Ihnen bei der Wahl.'
-                : 'A guidebook in your pocket, a large group or a private tour? These articles help you choose.'}
-            </p>
-            <Link href="/tours" className="jx-guide__more">{de ? 'Private Stadtführungen ansehen' : 'See the private tours'}<Arrow /></Link>
-          </div>
-        </div>
-        <div className="jx-guide__list">
-          {guides.map((it) => (
-            <Link key={it.post.id} href={it.href}>
-              <h3>{it.title}</h3>
-              <p>{it.excerpt}</p>
-              <Arrow />
-            </Link>
-          ))}
-        </div>
-      </section>
-
+      {featured && <JournalFront de={de} items={items} featured={featured} />}
       <div className="jx-shell">
         {/* ── Article list ───────────────────────────────────────── */}
         <section className="jx-list">
@@ -255,6 +202,28 @@ const Blog: React.FC = () => {
             ))}
           </div>
 
+          <section className="jx-guide">
+            <div className="jx-guide__head">
+              <h2>{de ? <>Den passenden Tourguide <em>in Prag finden</em></> : <>Finding the right <em>guide in Prague</em></>}</h2>
+              <div>
+                <p>
+                  {de
+                    ? 'Reiseführer in der Tasche, große Gruppe oder private Stadtführung? Diese Artikel helfen Ihnen bei der Wahl.'
+                    : 'A guidebook in your pocket, a large group or a private tour? These articles help you choose.'}
+                </p>
+                <Link href="/tours" className="jx-guide__more">{de ? 'Private Stadtführungen ansehen' : 'See the private tours'}<Arrow /></Link>
+              </div>
+            </div>
+            <div className="jx-guide__list">
+              {guides.map((it) => (
+                <Link key={it.post.id} href={it.href}>
+                  <h3>{it.title}</h3>
+                  <p>{it.excerpt}</p>
+                  <Arrow />
+                </Link>
+              ))}
+            </div>
+          </section>
           {ad}
 
           {rows.length > 0 && (

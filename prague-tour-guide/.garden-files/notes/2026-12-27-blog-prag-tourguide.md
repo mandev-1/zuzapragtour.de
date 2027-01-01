@@ -1,14 +1,14 @@
 ---
 type: feat
 scope: blog
-commit: nová podoba blogu zaměřená na „Prag Tourguide“
+commit: přepínat úvod Journalu podle denního světla v Praze
 ---
 
-### Blog od kraje ke kraji a zaměřený na „Prag Tourguide“
+### Journal ve dne a v noci
 
-- **Co je jinak:** Přehled blogu má nový vzhled přes celou šířku displeje. Nahoře je večerní Praha přes celou obrazovku s nadpisem „Ihr Prag-Tourguide zum Lesen“ a odkazem na doporučený článek, pod ním jsou tři články o výběru průvodce s odkazem na prohlídky. Následuje devět článků s velkými fotkami a všechny ostatní v přehledném seznamu. Stránkování zmizelo, filtr i hledání zůstaly.
-- **Proč:** Na velkém displeji byl blog úzký sloupec uprostřed. Nadpis „Briefe aus Praha“ vyhledávačům neříkal, o čem stránka je, a na články z druhé a třetí stránky z přehledu nevedl odkaz, který by viděly.
-- **Co tím získáš:** Google najde z jedné stránky všech 41 článků a pozná, že blog píše průvodkyně po Praze. Čtenář se od článků snadno dostane k prohlídkám.
+- **Co je jinak:** Od východu do západu slunce v Praze má Journal světlý úvod s panoramatem. V noci se fotka na počítači přesune doleva a odkazy se zobrazí oranžově na tmavém pozadí.
+- **Proč:** Úvod odpovídá denní době v Praze i návštěvníkům z jiných časových pásem.
+- **Co tím získáš:** V přehledu najdeš doporučený článek, výběr odkazů, vyhledávání a filtry. Pořadí v seznamech Top, Trending a Best rated je ukázkové.
 
 <!-- tech -->
-`Blog.tsx` and `journal-index.css` (v5). The guide band is `GUIDE_SLUGS`. `generate-responsive-images.cjs` now also makes 480/960/1600px versions of every article photo; a photo without them falls back to its thumbnail. Title and description changed in `app/blog/page.tsx`, `generate-route-meta.cjs` and `route-meta.json` (edited by hand, the generator stops with "Could not locate blogPosts array").
+JournalFront používá isPragueNight a aktualizuje režim každou minutu i při návratu na kartu.
