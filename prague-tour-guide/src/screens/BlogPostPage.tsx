@@ -1,8 +1,9 @@
 'use client';
 
 /**
- * Journal articles pair the introduction with the cover photograph on wide
- * screens and continue in a single reading column below.
+ * Journal articles open on warm red with the cover photograph overlapping its
+ * lower edge, then continue in one reading column. Wide screens add a side
+ * column with a recommended tour and contact.
  *
  * Prose comes from either the journal block renderer (scripts/render-blocks.cjs)
  * or legacy hand-authored HTML (blogTranslations.ts); both are styled by the same
@@ -13,7 +14,6 @@ import React from 'react';
 import '../styles/journal-article.css';
 import { useParams, notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
 import { blogPosts, type BlogPost } from '../utils/blogData';
 import { postText } from '../utils/postText';
@@ -24,6 +24,10 @@ import FloatingContact from '../components/blog/FloatingContact';
 import { BRAND } from '../brand';
 import { mountJournalMaps } from '../utils/journalMaps';
 import { AVATAR_SRC } from '../components/site/Portrait';
+import { ResponsivePicture } from '../components/site/ResponsivePicture';
+import ArticleSide from '../components/blog/ArticleSide';
+import { InlineMarketNote } from '../components/blog/MarketNote';
+import { responsiveHtml, coverSizes } from '../utils/articleImages';
 
 function readTimeMin(html: string): number {
   const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -45,7 +49,7 @@ function injectHeadingIds(html: string): string {
 const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
   const params = useParams();
   const slug = params?.slug as string | undefined;
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
   const de = language === 'de';
 
   const post = page ?? blogPosts.find((p: any) => p.slug === slug || p.slugDe === slug);
@@ -53,7 +57,7 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
   const rawContent = post?.contentKey ? postText(post.contentKey, language) : '';
   const processedContent = React.useMemo(() =>
     // Keep iframe URLs inert in the static HTML, before hydration or lazy loading.
-    injectHeadingIds(rawContent).replace(/(<iframe\b[^>]*?\s)src=/gi, '$1data-external-src='), [rawContent]);
+    responsiveHtml(injectHeadingIds(rawContent)).replace(/(<iframe\b[^>]*?\s)src=/gi, '$1data-external-src='), [rawContent]);
 
   const contentRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
@@ -101,7 +105,7 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
 
       <article>
         {/* ── Article introduction ─────────────────────────────────── */}
-        <header className="mx-auto">
+        <header>
           <div className="font-hanken text-[14px] text-journal-mute">
             {page ? (
               <Link href="/" className="text-journal-mute no-underline hover:text-journal-ink">Start</Link>
@@ -167,11 +171,13 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
         {/* ── Cover photograph ──────────────────────────────────── */}
         {post.image && !post.noHero && (
           <figure>
-            <img
+            <ResponsivePicture
               src={post.image}
               alt={heroAlt ?? titlePlain}
-              className="block h-auto max-h-[620px] w-full object-cover"
-              style={{ maxHeight: post.heroLook?.maxH, objectPosition: post.heroLook?.pos }}
+              sizes={coverSizes(post.image, '(min-width: 1400px) 906px, (min-width: 1200px) 66vw, (min-width: 1000px) 960px, 96vw')}
+              loading="eager"
+              className="block h-auto w-full object-cover"
+              style={{ objectPosition: post.heroLook?.pos }}
               fetchPriority="high"
             />
             {(heroCap || post.heroCredit) && (
@@ -189,10 +195,13 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
         )}
 
         {/* ── Article body ──────────────────────────────────────────── */}
-        <div className="mx-auto pb-[clamp(3rem,7vh,4.5rem)]">
+        <div className="pb-[clamp(3rem,7vh,4.5rem)]">
           <div className={v2 ? 'blog-content blog-content--v2' : 'blog-content'} data-track-section="article">
             {post.contentKey ? (
-              <div ref={contentRef} dangerouslySetInnerHTML={{ __html: processedContent }} />
+              <>
+                <div ref={contentRef} dangerouslySetInnerHTML={{ __html: processedContent }} />
+                <InlineMarketNote body={contentRef} html={processedContent} />
+              </>
             ) : (
               <p>{standfirst}</p>
             )}
@@ -251,6 +260,8 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
           />
           )}
         </div>
+
+        <ArticleSide />
       </article>
 
       {post.floatingCta && <FloatingContact />}
@@ -265,7 +276,7 @@ const BlogPostPage: React.FC<{ page?: BlogPost }> = ({ page }) => {
             {relatedItems.map((r) => (
               <Link key={r.id} href={r.href} className="group flex flex-col text-journal-ink no-underline">
                 <div className="relative mb-4 aspect-[3/2] overflow-hidden rounded-lg bg-journal-panel">
-                  <Image src={r.img} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover" loading="lazy" />
+                  <ResponsivePicture src={r.img} alt="" sizes="(min-width: 1200px) 420px, (min-width: 860px) 34vw, (min-width: 640px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
                 </div>
                 <span className="font-hanken text-[14px] font-bold text-journal-blue">{r.cat}</span>
                 <h3 className="m-0 mb-2 mt-[6px] font-news text-[22px] font-semibold leading-[1.2] text-journal-ink group-hover:text-journal-blue-hover">{r.title}</h3>

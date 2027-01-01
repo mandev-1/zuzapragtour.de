@@ -1,0 +1,53 @@
+/* Side column of an article around Christmas: a note from Zuzana, then tour and contact, in one panel. */
+.journal-side__sticky.journal-market {
+  gap: 0;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+
+  & .journal-side__card {
+    border: 0;
+    border-top: 1px solid #dedede;
+    border-radius: 0;
+    padding: 18px;
+    & > img { display: none }
+  }
+  /* One solid button: the offer that ends soonest. */
+  & .journal-side__card .journal-side__btn {
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--red);
+    color: var(--red);
+    &:hover { background: var(--red); color: #fff }
+  }
+}
+/* Two classes up front: inside the article the note must win over .blog-content. */
+.journal-page.journal-article .journal-market__note {
+  font-family: var(--j-sans);
+  & > img { display: block; width: 100%; max-width: none; height: auto; margin: 0 }
+  & > div { padding: 18px 18px 20px }
+  & h2 { margin: 0 0 6px; border: 0; padding: 0; color: #1a1a1a; font: 600 22px/1.25 var(--headline); letter-spacing: -.012em }
+  & p { margin: 0; color: #1a1a1a; font-size: 17px; line-height: 1.5; text-wrap: pretty }
+  & p.journal-market__sign { margin-top: 8px; font: italic 500 30px/1.2 var(--font-italic), serif }
+  & picture img { display: block; width: 100%; height: 124px; margin: 14px 0; border-radius: 4px; object-fit: cover; object-position: 50% 40% }
+  & a { display: block; color: #fff; text-align: center; text-decoration: none }
+}
+
+/* Inside the article, where there is no side column. */
+.journal-market-inline {
+  margin: 2.2em 0;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+@media (min-width: 640px) {
+  .journal-page.journal-article .journal-market-inline .journal-market__note {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    & > img { height: 100%; object-fit: cover; object-position: 28% 50% }
+  }
+}
+@media (min-width: 1200px) {
+  .journal-market-inline { display: none }
+}

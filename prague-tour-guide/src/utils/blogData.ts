@@ -717,9 +717,18 @@ const rawBlogPosts: BlogPost[] = [
     image: '/images/charles-bridge-2-min.jpg',
     contentKey: 'blog.post5.content',
     author: 'Ing. Zuzana Manová',
-    tags: ['Photography', 'Instagram', 'Viewpoints', 'Itinerary'],
+    tags: [],
     tagsDe: ['Fotografie', 'Instagram', 'Aussichtspunkte', 'Reiseroute'],
-    language: 'both',
+    language: 'de',
+    updated: '2027-01-01',
+    updatedDisplay: { de: 'Für 2027 überarbeitet' },
+    heroAlt: { de: 'Die Karlsbrücke mit dem Altstädter Brückenturm, von der Moldau aus gesehen' },
+    seo: {
+      de: {
+        title: '21 der schönsten Fotospots in Prag 2027',
+        description: '21 Fotospots in Prag mit genauem Standpunkt, bestem Licht, Preisen und Öffnungszeiten für 2027. Tipps von Stadtführerin Zuzana Manová.',
+      },
+    },
   },
   {
     id: '6',

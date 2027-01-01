@@ -10,12 +10,11 @@
 import React from 'react';
 import { usePathname } from 'next/navigation';
 import { currentSeason, type Season } from '../../config/season';
-
-const never = () => () => {};
+import { onReturn } from '../../plan';
 
 /** `null` while prerendering and hydrating. */
 export function useSeason(): Season | null {
-  return React.useSyncExternalStore<Season | null>(never, currentSeason, () => null);
+  return React.useSyncExternalStore<Season | null>(onReturn, currentSeason, () => null);
 }
 
 function sprite(size: number, draw: (ctx: CanvasRenderingContext2D) => void) {

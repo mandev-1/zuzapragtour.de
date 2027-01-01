@@ -1,6 +1,6 @@
 # zuzapragtour.de — Single Source of Truth
 
-How this repo actually works. Last full check against the code: **2026-10-09**. Newer parts carry their own date, the latest **2026-12-28**. If this file and any other doc disagree, trust the code first, then this file. Update this file when you change how something works.
+How this repo actually works. Last full check against the code: **2026-10-09**. Newer parts carry their own date, the latest **2027-01-01**. If this file and any other doc disagree, trust the code first, then this file. Update this file when you change how something works.
 
 > **Other docs are partly stale.** `CLAUDE.md` still describes the old CRA / React Router / Helmet setup and the old `new:blog` flow. The `prague-tour-guide/*.md` docs (`DEPLOYMENT.md`, `NODE_VERSION_FIX.md`, `GERMAN_LANGUAGE_STATUS.md`, `TRANSLATION_AND_BLOG_COMPLETE.md`, `EMAIL_TO_BLOG_PIPELINE.md`, `README.md`) are from the CRA era and are historical only. See [Doc trust map](#doc-trust-map).
 
@@ -96,6 +96,7 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 
 **B) Legacy posts (hand-authored)**: 37 entries in `src/utils/blogData.ts` (`rawBlogPosts`) with HTML in `src/utils/blogTranslations.ts` (`blog.postN.*`).
 - `blogData.ts` merges `journalPosts` into `blogPosts`. Published JSON replaces five of the 37 legacy entries by slug. That leaves **45 articles** (13 CMS + 32 legacy) and **71 article URLs** (26 slug pairs) on 2026-12-28. Both sources use `BlogPostPage`. Only 11 articles use its v2 layout.
+- **`/blog/top-21-instagrammable-places-in-prague`** (revised for 2027 on 2027-01-01): German only, and the English slug stays as the one canonical URL (owner; the slug has history). First publication stays 12 October 2025. It is a different article from `/blog/beste-fotospots-prag` (12 spots), don't merge or redirect them. It is still a legacy post; its draft JSON holds the old text, so don't publish that draft. Prices change on 1 March 2027, the article names both where they differ (Pulverturm, Klementinum). Passages in the first person need Zuzana's confirmation before the push.
 - To migrate one post: `node scripts/html-to-blocks.cjs --post=N [--dry-run]` writes a draft JSON, which you finish in the admin.
 - `npm run new:blog` still scaffolds a **legacy** post. **Prefer creating new articles as journal JSON** (in the admin, or by hand in `content/journal/`).
 - `scripts/import-dc-article.py` is a one-off importer for `.dc.html` design prototypes into journal JSON. Re-running it overwrites later edits.
@@ -130,6 +131,10 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - **Every new image needs a row in `public/images/ZDROJE.md`** (source, date, licence). The file is in Czech and has naming rules: `<desc>-<source>-original-name__<orig>.jpg`. Credit goes in a block's `credit` / the article's `heroCredit`. Images that require a credit must not go on tour cards or the homepage, because no credit is shown there. Compress to ~200–400 KB.
 - Jewish Museum photos (`blog-jewish-quarter*`) require a copyright credit to the Jewish Museum in Prague.
 - `<ResponsivePicture>` (`src/components/site/ResponsivePicture.tsx`) + `scripts/generate-responsive-images.cjs`: add an image to the script's `IMAGES` list to get AVIF/WebP `srcset`s. Photos that fill much of a large display also need a wide size there (up to 2560px, never above the original) and a `(min-width: 2000px)` entry in `sizes`.
+- **Article photos are automatic (2027-01-01).** `npm run images` finds the cover and every `<img>` in the text of all articles and writes AVIF + WebP at 480/960/1600px to `sized/` (also part of `npm run build`, on a Mac only, so commit the results). `src/utils/articleImages.ts` puts them into the article HTML; an `<img src="/images/x.jpg">` in an article needs nothing else. A `web/x.webp` is encoded from its original `x.jpg` when both have the same shape. Files named from `thumbs/` and `hero/` are left as they are.
+- Photos per German article, all loaded, average of 45: 2,095 KB before, 283 KB now on a 1920px display at 1x, about 660 KB at 2x and 640 KB on a phone at 3x. Heaviest: 7.5 MB before, 2.4 MB now (21 photo spots on a 3x phone). Calculated from file sizes, not measured on the live site.
+- Originals stay in `public/images/`: they are the source for new sizes and the fallback. `sized/` is about 62 MB.
+- **Own photo library, outside this public repo:** `~/Pictures/ZuzaPragTour fotky/`, 51 photos and a video from Zuzana and her guests, sorted into nine folders, with `web/` (WebP up to 1600px) and the overview `PREHLED.html`. Cleared for the website by the owner. Credit: "Privatarchiv Zuzana Manová und Gäste". Folder `09` must not go on the site. The first one in use is a crop of the orchard portrait (`zuzana-manova-einladung.webp`, January offer); a photo that gets used needs its row in `ZDROJE.md`.
 
 ### SEO
 - Per-page metadata via the Next `metadata` / `generateMetadata` API. Article JSON-LD comes from `src/utils/seo.ts` (`getArticleSchema`, including FAQ and `about`).
@@ -171,7 +176,7 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - Tour page hero (`TourPage.tsx`): the owner called thin text on a busy photo (a gravestone) horrible. Below 900px nothing is written on the photo; name, facts, Zuzana with the rating, the enquiry button and the reply time are under it, all on the Fold's first screen. No "Programm planen" in the mobile header on `/tours/…`: it opened the form without the tour. Photos in `src/data/tourPhotos.ts` are shared with the cards and the `/tours` overview (`Tours.tsx`), which uses the same short names, `GuideNote` and outlined buttons. Below 820px the overview ends with one contact block (WhatsApp, enquiry, phone); the footer's dark band is hidden there.
 - The closing section ("Bereit, Prag zu entdecken?") repeats the desktop one on the owner's wish: same bridge photo, burgundy overlay, gold line and text, set in the mobile typefaces. Since 2026-12-26 it is a square on phones and 16:10 (at most 520px high) from 600px, no longer nearly a full screen, and it holds still for a moment (see Scroll pauses).
 - Zuzana's section on upright Duo (`duo-tall:`, 2026-12-26): the headline runs across both columns, below it the portrait on the left and the text with "Mehr über Zuzana" on the right, both ending on the same line. Phones and landscape were not touched.
-- `SantaHat` (`parts.tsx`) sits on the hero's "Touren" button (27px wide there, the owner found 52px far too big; on phones 52px on the WhatsApp button) from 1 December and comes off on Three Kings' Day (6 January), on the owner's wish. Dates in `src/config/season.ts`.
+- `SantaHat` (`parts.tsx`) sits on the hero's "Touren" button (27px wide there, the owner found 52px far too big; on phones 52px on the WhatsApp button) from 1 December and comes off on Three Kings' Day (6 January), on the owner's wish. Dates in `src/plan/plan.ts`.
 - Mobile menu (`src/components/MobileMenu.tsx`, all pages below 1024px): the owner called the old white list ugly. Now a full-screen evening photo (Castle steps, `blog-night-prague-min.jpg`) with very large page names at the bottom, "Programm planen" and the phone number. In landscape from 760px it is split like a book, photo left, menu right. The current page is in italics (an underline ran into the dots of "Über"). The close button says "Schließen" in words. No WhatsApp.
 - `HomeHeroPicture` (desktop hero) loads nothing below 900px. `loading="lazy"` was tried against that and dropped: the first screen stayed dark for too long.
 
@@ -192,6 +197,15 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - Layout from edge to edge at every width, sizes in rem, from 2000px the same scale as the homepage (`src/styles/journal-index.css`).
 - Article photos get 480/960/1600px versions from `generate-responsive-images.cjs`. The first run for new photos is slow (AVIF), so run `npm run images` before committing.
 - `scripts/generate-route-meta.cjs` fails ("Could not locate blogPosts array"); `route-meta.json` has to be edited by hand until it is repaired.
+
+### Journal article page (redesigned 2027-01-01)
+- One look for every article and `/sehenswuerdigkeiten-prag`: `BlogPostPage.tsx` + `src/styles/journal-article.css`. Opening on solid roof-tile red `#b82a1b`, the cover photo (3:2) overlaps its lower edge, white page, one left edge. Headline stays Inter Tight (owner prefers it to a serif).
+- Owner's wish: a warm red, **no cream** on this page. The file maps `--j-blue` and `--j-burgundy` to the same red and turns the shared header, pop-up and mobile buttons white/red while an article is open. The site footer keeps its usual colours.
+- **Side column** `.journal-side` from 1200px, sticky: "Individuelle Privattour" (→ `/book?tour=<full title>`, so the form preselects it) and contact. Tracked as `article-side`. `BlogPromo` is hidden there; `FloatingContact` hides itself while the column is on screen. Below 1200px only the closing CTA and the mobile bar remain.
+- **The column is `src/components/blog/ArticleSide.tsx`.** When it is taller than the window, it sticks by its lower end, so the contact card can always be reached.
+- **Christmas market offer (2027-01-01).** A note from Zuzana opens the column and joins both cards in one panel: a large photo of her looking at the reader, a greeting in the first person, a signature, the market photo, "Schreiben Sie mir". Picked by the owner from eight versions; a small round avatar did not feel like her own message. It runs by itself from 23 September (owner: the first day of autumn) to 5 January every year (`christmasMarket` in the calendar below), with its own sentence before the opening, in Advent and at the end. The homepage hero joins on 1 November only, because it speaks to guests who travel now. Below 1200px the same note (`InlineMarketNote` in `MarketNote.tsx`, tracked as `article-market`) stands inside the article, at a chapter start about a quarter into the text; checked in all 45 German articles at 390px. The market photo is AI-made (`prague-weihnachtsmarkt-januar-ai.jpg`, from the January ads). No prices, as in §1. The owner keeps the wording as it is (2027-01-01).
+- The badge "open" in fact checks is grey, because red means "refuted". `heroLook.maxH` in the journal JSON no longer has any effect, `heroLook.pos` still does.
+- Tried in Gui and dropped the same day: blue-grey split hero, serif on warm white, white with red details only, split hero with a red headline.
 
 ### Journal review (2026-12-28)
 
@@ -231,13 +245,22 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
 - They work like `scrollStory.ts`: the native scroll sets CSS variables (`--rv-*`, `--mc-*`), CSS does the rest with transforms and opacity. Reduced motion and lower windows get an ordinary section.
 - The scroll distance is an `::after` block, not bottom padding: a sticky element only travels inside its parent's content box, so with padding it would let go too early.
 
+### Calendar of the website (2027-01-01)
+- **All dates live in `src/plan/plan.ts`.** The owner wanted one extensible planning backbone for the whole site. Entries have named phases `[first day, last day]`; a date repeats every year (`'11-01'`), happens once (`'2027-01-06'`) or moves with Advent or Easter (`'advent-1'`, `'easter-14'`). Never put a date check into a component: add an entry and call `usePlan('name')`, which returns the running phase or null.
+- The browser decides, in Prague time, because the site is a static export. The static HTML is therefore always the everyday version: write that one so it is true all year.
+- See any day with `?datum=2027-12-01` (stays for the tab, `?datum=heute` ends it). `npm run plan` prints what runs and what comes next, `npm run test:plan` checks the rules.
+- The market opens on the Saturday before the first Sunday of Advent and closes on 6 January (2025/26 and 2026/27). Before the opening the site names no date. Check each autumn that the city kept to this.
+- Entries now: `christmasMarket` (side column, homepage hero texts and market line), `winter`, `christmas` (Santa hat, tree), `winterHomepage` (one-off, can be deleted after 6 January 2027).
+- The market line in the homepage hero is a solid red label (`#b82a1b`, white text, bold date). Zuzana wanted it red and more prominent (2027-01-01); red letters on the dark photo would be hard to read.
+- Not in the calendar yet: the "Trending" list in `JournalFront.tsx` starts with the Christmas market article all year.
+
 ### Winter and summer mode (2026-12-26)
-- Owner's wish: snowflakes and mulled wine over the winter, and the whole site switches to summer mode at the end of February. Winter = 1 December to the last day of February, summer = the rest of the year (the 1 December start was our choice, not the owner's). Dates live only in `src/config/season.ts` and go by the visitor's clock, because the site is a static export.
+- Owner's wish: snowflakes and mulled wine over the winter, and the whole site switches to summer mode at the end of February. Winter = 1 December to the last day of February, summer = the rest of the year (the 1 December start was our choice, not the owner's). Dates live in `src/plan/plan.ts` and go by Prague time.
 - `SeasonLayer` (canvas): a few snowflakes over the first screen of the homepage in winter, drifting golden light over the first screen of every page and in the mobile menu in summer. It scrolls away so nothing moves over long texts. Flakes are slightly blue, because white ones vanished or looked like rings on the cream pages.
 - The first snow (dense, on every page and in the menu) was far too intense for the owner. From two calmer versions they picked "Pár vloček": about a quarter of the flakes, smaller, slower and fainter, on the homepage only. Snow behind the hero text with scroll parallax was the one not picked. Don't add snow to other pages or the menu.
 - `SeasonNote` links mulled wine to `/blog/prag-im-winter` and lager to `/blog/waldstein-garten-prag`. The summer, spring and garden overview **CMS migrations** are drafts. Their legacy articles, including `/blog/prag-im-sommer`, are already in the index (checked 2026-12-28). The drinks set the mood and are not included in the tours.
-- Photos do not change with the season, except on the evening stage of the desktop tours (owner's wish, 2026-12-27): castle, old town and private tour have snow photos from Pexels (`WINTER` in `Buehne.tsx`), the other three keep their evening photos. The old town shows the Christmas tree only until 5 January (`isChristmas`), then the snowy bridge tower, cropped above the faces of passers-by. `SeasonLayer` draws its few flakes over the stage photo too, and `SnowCap` lies on the ticket. The Leporello has no winter look, so the two A/B variants differ in that as well.
-- **Winter versions for everyone up to and including 6 January 2027** (owner's wish, 2026-12-28): phones get the winter hero (`abHero` = `b`), desktop the Bühne (`abTours` = `b`). Both A/B tests pause, nothing is counted, and they carry on by themselves on 7 January. The date is in `src/config/season.ts` twice (`WINTER_ONLY_UNTIL` and `WINTER_ONLY_SCRIPT`, which runs in `<head>` so the standard hero doesn't flash). `?ab=` and `?abHero=` still work. Remove all of it afterwards.
+- Photos do not change with the season, except on the evening stage of the desktop tours (owner's wish, 2026-12-27): castle, old town and private tour have snow photos from Pexels (`WINTER` in `Buehne.tsx`), the other three keep their evening photos. The old town shows the Christmas tree only until 5 January (`christmas` in the calendar), then the snowy bridge tower, cropped above the faces of passers-by. `SeasonLayer` draws its few flakes over the stage photo too, and `SnowCap` lies on the ticket. The Leporello has no winter look, so the two A/B variants differ in that as well.
+- **Winter versions for everyone up to and including 6 January 2027** (owner's wish, 2026-12-28): phones get the winter hero (`abHero` = `b`), desktop the Bühne (`abTours` = `b`). Both A/B tests pause, nothing is counted, and they carry on by themselves on 7 January. The dates are in `src/plan/plan.ts` (`winterHomepage`). `?ab=` and `?abHero=` still work. Remove all of it afterwards.
 - Look at the other season with `?saison=sommer` / `?saison=winter` (lasts for the tab), `?saison=auto` ends it.
 
 ### Consent and privacy
@@ -336,6 +359,7 @@ npm run images       # public/images/sized/ AVIF+WebP (ffmpeg libsvtav1 + sips +
    - Live example: `/` serves "Zuzana Manová | Deutschsprachige Prag-Expertin…" instead of the title in `app/page.tsx`.
    - Live example: `/blog/waldstein-garten-prag`, the only published journal article with an old entry, serves "Waldsteingarten Prag: Tropfsteinwand, gestohlene Skulpturen und der tschechische Senat".
    - Nothing looks wrong in a browser, because the right title appears once the page has loaded. Link previews and crawlers read the HTML and get the old one.
+   - Fixed for one article on 2027-01-01: the entry of `top-21-instagrammable-places-in-prague` was deleted from `route-meta.json`. Without an entry the function only sets the canonical and the page keeps its own title. The same works for any other slug.
    - Likely fix: remove the edge function (Next now emits correct metadata) or regenerate the JSON from current data. The worst effect is issue 11.
    - Link previews (WhatsApp etc.) are affected too: change `og*` text or images in **both** the page metadata and `route-meta.json`. The shared card is `BRAND.shareImage` (`public/images/share-zuzana-prag.jpg`, 1200×630), a headless Chrome screenshot of `design/share-card/share-card.html`.
 2. ~~Placeholder OG tags in `app/layout.tsx`~~: **fixed 2026-10-09**, live. The `your-site.com` placeholders are removed; every page now has a single set of OG tags from its own metadata.
@@ -409,6 +433,16 @@ Started 2026-12-26. Earlier work is in git and in the dated notes of §3 and §4
 - Checked the catalogue and local Gui preview at 820 px, with additional captures at 390 and 1440 px. Documentation only. No form submission, production check or deployment.
 - First follow-ups are the conflicting prices and fares, the static availability claims and the tour selection in the form. Traffic and enquiry impact remain unmeasured.
 
+### 2027-01-01 — 21 photo spots revised for 2027
+- All 21 places now give a standpoint, a time of day and a practical tip; hours and prices checked on the operators' pages that day. Sunset directions towards the Castle are calculated, not observed.
+- Found on the way, not fixed: `klementinum.com` (linked in several legacy articles) now shows broker advertising. `/blog/waldstein-garten-prag` says 10 to 18, prague.eu says 7 to 19 on weekdays and 9 to 19 at weekends. `pragkenner.de` serves the same article with its own canonical and needs a 301 in its own deploy if the domain is moved.
+
+### 2027-01-01 — Article page, photo library, lighter photos, January offer
+- **Context:** the owner wanted a warmer article page, their new photos sorted, a much faster site and an advert for the January tour beside the articles.
+- **Changes:** red opening and side column; photo library outside the repo; the image script covers all article photos; Christmas market offer with Zuzana's note; the calendar in `src/plan/`.
+- **Outcome:** done. Nothing is committed yet, no production build was run. The homepage hero spoke of Christmas markets and Advent all year; now only in season.
+- **Follow-ups:** every article page also downloads the text of all articles (`postText.ts`, about 250 KB compressed), now often more than its photos on a desktop.
+
 ## 10. Decisions journal
 
 Started 2026-12-26. Older decisions, including what was tried and dropped, stand next to the thing they are about in §3 and §4.
@@ -427,6 +461,20 @@ Started 2026-12-26. Older decisions, including what was tried and dropped, stand
   **Why:** headlines and photos have to keep their share of the screen, while reading text only has to stay comfortable, so they need two different speeds.
   **Applies to:** `src/styles/home-wide.css`.
   **Date:** 2026-12-26 (live, seen there at 2560×1440).
+
+- **Article photos get their sizes from a scan of the article text, not from a hand-kept list** — photos per article fell from 2.1 MB to 0.3 MB on average on a desktop display.
+  **Why:** the sized covers already existed, but the article page used a plain `<img>` and sent the original; photos in the text had no sizes because nobody added them to the list.
+  **Applies to:** `scripts/generate-responsive-images.cjs`, `src/utils/articleImages.ts`, `BlogPostPage.tsx`.
+  **Date:** 2027-01-01.
+- **The image script writes to a temporary name and renames** — an interrupted run no longer leaves an empty file that counts as finished. Three files at a time: 242 new files in under two minutes.
+  **Why:** the script skips every file that exists, even a broken one.
+  **Applies to:** `scripts/generate-responsive-images.cjs`.
+  **Date:** 2027-01-01.
+
+- **One calendar with named phases instead of date checks in components** — the offer ends and returns without anybody editing it.
+  **Why:** dates were spread over several files and one was fixed to 2027, so nothing would have come back for the next Christmas.
+  **Applies to:** `src/plan/`, everything seasonal.
+  **Date:** 2027-01-01.
 
 ### Did NOT work
 - **Passing a tour title as the selection key** leaves the Castle option unchecked after “Burgtour buchen”. The article sends “Prager Burg Tour” and the form compares it with the full translated product title. The hidden field still carries the old text. Verified on 2026-12-28 in `BlogPostPage` → `BookPage` → `Contact`. A stable tour ID and a separate topic are proposed.

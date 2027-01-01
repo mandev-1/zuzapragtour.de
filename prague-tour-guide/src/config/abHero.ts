@@ -9,13 +9,13 @@
  * - Guests who switched statistics off see the default and are not counted.
  * - Events are posted to /api/ab-hero-event and read via /api/ab-hero-results.
  *
- * - Paused until 6 January 2027: everyone gets `b`, uncounted (`winterOnly` in season.ts).
+ * - Paused until 6 January 2027: everyone gets `b`, uncounted (`winterHomepage` in src/plan/plan.ts).
  *
  * To stop the test, set ENABLED = false: everyone gets DEFAULT_AB_HERO_VARIANT.
  */
 
 import { mayMeasure } from '../utils/statistics';
-import { winterOnly } from './season';
+import { isOn } from '../plan';
 
 const ENABLED = true;
 export const AB_HERO_MAX_WIDTH = 899;
@@ -56,7 +56,7 @@ export function syncAbHeroAttribute(): void {
     root.dataset.abHeroQa = '1';
     return;
   }
-  if (winterOnly()) {
+  if (isOn('winterHomepage')) {
     root.dataset.abHero = 'b';
     root.dataset.abHeroQa = '1'; // not a draw, so not counted
     return;

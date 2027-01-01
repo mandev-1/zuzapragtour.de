@@ -1,11 +1,14 @@
 ---
 type: style
 scope: journal
-commit: sjednotit články do dvousloupcové sazby s fotografií
+commit: červený úvod článků a postranní karty s prohlídkou
 ---
 
 ### Nová sazba článků v Journalu
 
-- **Co je jinak:** Na širokých obrazovkách je vedle titulku, úvodu a údajů o autorce velká fotografie s popiskem. Na mobilu se fotka řadí pod úvod.
-- **Proč:** Dlouhé titulky potřebují dost místa a souvislý text se lépe čte v užším sloupci.
-- **Co tím získáš:** Hned v úvodu vidíš téma i délku čtení. Modrá kurziva zvýrazňuje klíčová slova a jemné linky oddělují kapitoly.
+- **Co je jinak:** Článek začíná titulkem, úvodem a údaji o autorce na teplé cihlové červené. Velká fotografie přes ni přesahuje do bílé stránky. Na širokých obrazovkách je vedle článku sloupec s doporučenou prohlídkou a kontaktem, který zůstává vidět při čtení. Odkazy, čísla míst a tlačítka mají stejnou červenou.
+- **Proč:** Modrošedý úvod rozdělený na půl působil chladně a fotku ořezával. Cesta k prohlídce byla až na konci článku.
+- **Co tím získáš:** Fotka má víc místa, text začíná na stejné hraně jako titulek a na prohlídku se dá zeptat odkudkoli z článku.
+
+<!-- tech -->
+Vše je v `src/styles/journal-article.css`, sloupec v `src/components/blog/ArticleSide.tsx` (`.journal-side`, od 1200 px, oblast `article-side`). Tam, kde je vidět, se neukazuje `BlogPromo`.

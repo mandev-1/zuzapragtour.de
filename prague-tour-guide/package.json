@@ -15,6 +15,8 @@
     "thumbs": "node scripts/generate-thumbnails.cjs",
     "thumbs:force": "node scripts/generate-thumbnails.cjs --force",
     "images": "node scripts/generate-responsive-images.cjs",
+    "plan": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/plan.mjs",
+    "test:plan": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/plan/schedule.test.mjs",
     "images:force": "node scripts/generate-responsive-images.cjs --force"
   },
   "keywords": [

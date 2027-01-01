@@ -1,63 +1,78 @@
 .journal-article {
   --headline: var(--font-sans), sans-serif;
-  --j-blue: #144e72;
-  --j-blue-hover: var(--j-ink);
-  --j-rule: color-mix(in srgb, var(--j-ink) 20%, transparent);
-  background: #f1f5f6;
+  /* One warm roof-tile red for every accent and button, on pure white. */
+  --red: #b82a1b;
+  --red-dark: #8c1e12;
+  --j-blue: var(--red);
+  --j-blue-hover: var(--red-dark);
+  --j-burgundy: var(--red);
+  --j-burgundy-hover: var(--red-dark);
+  --j-blue-tint: #fdefec;
+  --j-select: #f8d5ce;
+  --j-panel: #f5f5f5;
+  --j-rule: #dedede;
+  /* How far the cover photo reaches up into the red opening. */
+  --overlap: clamp(84px, 10vw, 180px);
+  background: #fff;
   overflow-wrap: anywhere;
 
-  & article { max-width: 1240px; margin: auto }
+  & article { max-width: 960px; margin: auto }
   & article > header {
-    width: 100%;
-    max-width: 960px;
-    padding-top: clamp(30px, 4vw, 64px);
+    padding: clamp(24px, 2.6vw, 50px) 0 48px;
+    color: #fff;
+    background: var(--red);
+    /* Full-bleed red without a wrapper element, a seam or sideways scrolling. */
+    border-image: linear-gradient(var(--red), var(--red)) fill 0 / 0 / 0 100vmax;
     & > div:first-child span { margin: 0 6px }
+    & :is(.text-journal-mute, .text-journal-ink, .journal-kicker, h1 em) { color: #fff }
+    &:has(+ figure) { padding-bottom: calc(var(--overlap) + clamp(26px, 2vw, 40px)) }
   }
   & .journal-kicker {
-    margin: 48px 0 20px;
-    color: var(--j-blue);
+    margin: 32px 0 16px;
     font: 700 14px/1.5 var(--j-sans);
   }
   & article h1 {
     margin: 0;
-    font: 600 clamp(36px, 4vw, 66px)/1.08 var(--headline);
+    font: 600 clamp(34px, 3vw, 58px)/1.08 var(--headline);
     letter-spacing: -.022em;
     text-wrap: pretty;
     & em {
       display: inline-block;
       max-width: 100%;
       margin-right: .055em;
-      color: var(--j-blue);
       font: italic 400 1em/1.08 var(--j-serif);
     }
   }
-  & header > div:first-child + h1 { margin-top: 22px }
+  & header > div:first-child + h1 { margin-top: 16px }
   & .journal-intro {
-    margin: 22px 0 0;
+    margin: 16px 0 0;
     max-width: 720px;
-    font: 400 clamp(18px, 1.45vw, 22px)/1.58 var(--j-sans);
+    font: 400 clamp(18px, 1.15vw, 21px)/1.5 var(--j-sans);
     text-wrap: pretty;
   }
   & .journal-meta {
-    align-items: start;
+    align-items: center;
+    justify-content: space-between;
     gap: 16px;
-    margin-top: 26px;
-    padding-top: 18px;
-    border-top: 1px solid var(--j-rule);
+    margin-top: 22px;
     font-variant-numeric: tabular-nums;
     & .text-journal-mute { font-size: 13px }
+    & .text-journal-blue { color: var(--red); background: #fff }
+    & .bg-journal-blue { background: var(--red) }
+    & > div:last-child { align-items: flex-start }
   }
   & article > figure {
-    width: 100%;
-    margin: 36px auto 0;
-    & img { object-position: 67% center }
-    & figcaption { text-wrap: pretty }
+    position: relative;
+    margin: calc(-1 * var(--overlap)) 0 0;
+    & img { aspect-ratio: 3 / 2 }
+    & figcaption { color: #5f5f5f; text-wrap: pretty }
+    & .journal-credit { color: #767676 }
   }
   & article > div {
-    width: 100%;
-    max-width: 680px;
-    margin-top: clamp(36px, 4vw, 64px);
+    margin-top: 40px;
+    & > * { max-width: 700px }
   }
+  & .blog-content picture { display: contents }
   & .blog-content {
     font: 400 min(20px, calc(17px + .45vw))/1.58 var(--j-sans);
     color: var(--j-body);
@@ -69,7 +84,9 @@
       letter-spacing: -.015em;
       text-wrap: balance;
     }
-    & h3 { font-size: 1.05em; line-height: 1.35 }
+    & h2:first-child { margin-top: 0; border-top: 0; padding-top: 0 }
+    & h3 { font: 600 1.22em/1.25 var(--headline); letter-spacing: -.01em }
+    & ol > li::marker { color: var(--red); font-weight: 600 }
     & li { margin-bottom: .55em }
     & .photo-pair {
       margin: 1em 0;
@@ -97,42 +114,77 @@
     & .callout-box__label { color: var(--j-blue) }
   }
   & :focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
-  & :is(.j-float-bar, .j-float-card, .j-float-chip) { --j-blue: #11457e; --j-rule: #e4dfd6 }
+  /* "Still open" must stay apart from the red "refuted". */
+  & .j-badge--open { color: var(--j-mute) }
+  & .j-factcheck--open { border-top-color: var(--j-mute) }
 }
 
-@media (min-width: 960px) {
-  .journal-article article:has(> figure) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 1600px;
-    column-gap: 5vw;
-    & > header { align-self: center; padding: 54px 0 54px 4vw }
-    & > figure {
-      position: relative;
-      width: calc(100% + 20px);
-      margin: 0;
-      min-height: 650px;
-      & img { position: absolute; inset: 0; height: 100%; max-height: none !important }
-      & figcaption {
-        position: absolute;
-        bottom: 0;
-        width: 100%;
-        padding: 56px 24px 20px;
-        color: white;
-        background: linear-gradient(transparent, #070f19ed);
-        & .journal-credit { color: inherit }
-      }
+/* Parts styled by Tailwind or outside the article: white instead of cream, the same red. */
+body:has(.journal-article) {
+  & > header { background-color: #fff; border-color: #e6e6e6 }
+  & [data-track-section='blog-promo'] { background: #fff }
+  & .journal-page .bg-burgundy { background-color: #b82a1b }
+  & .bg-journal-burgundy { background-color: #b82a1b; &:hover { background-color: #8c1e12 } }
+  & .journal-page .text-journal-blue { color: #b82a1b }
+  & .bg-journal-panel { background-color: #f5f5f5 }
+  & .journal-page :is(.bg-paper, .j-float-card, .j-float-chip, .j-float-bar) { background-color: #fff }
+}
+
+/* ── Side column: recommended tour + contact (from 1200px) ── */
+.journal-side { display: none }
+.journal-side__sticky { position: sticky; top: min(96px, calc(100vh - var(--side-h, 0px) - 24px)); display: grid; gap: 20px }
+.journal-side__card {
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  padding: 16px;
+  background: #fff;
+  font-family: var(--j-sans);
+  & img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: top; border-radius: 3px; margin-bottom: 16px }
+  & h2 { margin: 0; font: 600 20px/1.25 var(--headline); letter-spacing: -.012em; text-wrap: balance }
+  & p { margin: 8px 0 16px; font-size: 16px; line-height: 1.5; color: #4f4f4f }
+}
+.journal-side__card--contact { border-color: transparent; background: #f5f5f5 }
+.journal-side__btn {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 11px 18px;
+  background: var(--j-blue);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color .2s;
+  &:hover { background: var(--j-blue-hover); color: #fff }
+}
+.journal-side__card--contact .journal-side__btn { display: block; text-align: center }
+
+@media (min-width: 700px) {
+  .journal-article .journal-meta > div:last-child { align-items: flex-end; text-align: right }
+}
+
+@media (min-width: 1200px) {
+  .journal-article {
+    & article:has(> header) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 312px;
+      column-gap: clamp(36px, 3vw, 56px);
+      max-width: min(1270px, 90vw);
     }
-    & > div { grid-column: 1 / -1 }
+    & > section { max-width: min(1270px, 90vw) }
+    & article > header { grid-column: 1 / -1 }
+    & article > :is(figure, div) { grid-column: 1; min-width: 0 }
+    & .journal-side { display: block; position: relative; grid-column: 2; grid-row: 2 / span 2; margin-top: 40px }
+    & figure ~ .journal-side { margin-top: calc(-1 * var(--overlap)) }
   }
+  /* The recommendation pop-up would cover the side column. */
+  body:has(.journal-side) [data-track-section='blog-promo'] { display: none }
 }
 
 @media (max-width: 640px) {
   .journal-article {
     & article h1 { font-size: clamp(29px, 8.5vw, 40px); letter-spacing: -.01em }
-    & .journal-kicker { margin-block: 24px 20px }
+    & .journal-kicker { margin-block: 24px 16px }
     & .journal-meta > div:last-child { flex-direction: row; flex-wrap: wrap; gap: 4px 10px }
-    & article > figure { margin-top: 24px }
-    & article > figure img { aspect-ratio: 1.35 }
   }
 }

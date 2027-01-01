@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { ResponsivePicture } from './site/ResponsivePicture';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
@@ -54,7 +55,7 @@ const BlogPromo: React.FC = () => {
     <div data-track-section="blog-promo" className={`fixed bottom-5 right-5 z-40 w-72 overflow-hidden bg-paper shadow-md ring-1 ring-stone-200 transition-all duration-300 sm:w-80 ${exiting ? 'translate-y-4 scale-95 opacity-0' : 'animate-[slideUp_0.4s_ease-out]'}`}>
       <Link href={`/blog/${PROMO_SLUG}`} className="group block">
         <div className="relative h-28 overflow-hidden">
-          <img src="/images/blog-havel.jpg" alt={title} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+          <ResponsivePicture src="/images/blog-havel.jpg" alt={title} sizes="320px" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         </div>
         <div className="px-4 pb-4 pt-3">

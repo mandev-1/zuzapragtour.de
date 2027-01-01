@@ -1914,135 +1914,22 @@ export const blogTranslations = {
 <p class="lead">Für einen Besuch, der der Geschichte gerecht wird, <a href="/contact#contact-title">kontaktieren Sie mich</a>. Ich passe Tempo und Tiefe an das an, was Sie suchen.</p>`
   },
 
-  // Post 5 (21 Instagrammable)
+  // Post 5 (21 Fotospots): German only since the 2027 revision
   'blog.post5.title': {
-    en: 'Top 21 Instagrammable Places in Prague',
-    de: 'Top 21 Instagram-taugliche Orte in Prag',
+    de: '21 der schönsten Fotospots in Prag',
   },
   'blog.post5.excerpt': {
-    en: 'From iconic bridges to hidden courtyards—discover Prague\'s most photogenic locations and exact spots for the perfect shot.',
-    de: 'Von ikonischen Brücken bis zu versteckten Höfen—entdecken Sie Prags fotogenste Orte und präzise Spots für das perfekte Foto.',
+    de: 'Wo Sie stehen sollten, wann das Licht stimmt und was Sie vorher wissen müssen: 21 Orte in Prag, für 2027 überarbeitet.',
   },
   'blog.post5.date': {
-    en: 'October 12, 2025',
     de: '12. Oktober 2025',
   },
   'blog.post5.content': {
-    en: `<h2>Prague's Best Photo Spots</h2>
-<p>These are <strong>21 locations I actually use</strong> on tours and photo walks. Not a random roundup — these are places where the light, the angle, or the access makes a difference. Arrive early, watch the light, and don't climb on things or block people trying to get past.</p>
-<ol>
-  <li><h3>Charles Bridge (Statues & Towers)</h3><p>At sunrise, my favourite view is from the Old Town Bridge Tower towards Prague Castle.</p>
-    <figure class="blog-inline-image photo-spot">
-      <img src="/images/web/charles-bridge-wedding-couple-tower-arch-pixabay-original-name__4262159-prague-4265381_1920.webp" width="1320" height="880" loading="lazy" alt="A couple kiss beside the Old Town Bridge Tower on their wedding day.">
-      <figcaption>
-        <a href="https://www.instagram.com/p/B4XOps_ANKe/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Wedding shoot on Instagram ↗</a>
-        <span class="credit">Photo: 4262159 / Pixabay</span>
-      </figcaption>
-    </figure>
-    <p>Walk through Prague and you’ll probably meet more than one bride and groom. A favourite spot for wedding photos is Křižovnické náměstí, the little square between Charles Bridge and the Church of St Francis of Assisi. Just beneath your feet, a boat landing is tucked under a surviving arch of the Judith Bridge, the predecessor of Charles Bridge.</p>
-  </li>
-  <li><h3>Prague Castle – three of my favourite views</h3>
-    <p>As you cross Hradčanské náměstí towards the castle gate, pause at the parapet on your right just before the entrance. You can see Petřín Hill and the red rooftops of Malá Strana stretching out below. This is where Prague’s nickname, the City of a Hundred Spires, makes perfect sense.</p>
-    <p>We leave the Castle Steps on our right for now and walk through the courtyards. When the South Gardens are open, I like to take the stairs down into the garden. Turn around halfway down! The castle rising above the greenery is one of my favourite shots, and most people walk straight past it.</p>
-    <figure class="blog-inline-image photo-spot">
-      <img src="/images/web/prague-castle-near-the-gardens-cobbled-pixabay-original-name__user32212-prague-1978333_1920.webp" width="1200" height="801" loading="lazy" alt="Red rooftops of Malá Strana seen between trees below Prague Castle.">
-      <figcaption>In the garden, let the branches frame the rooftops of Malá Strana. <span class="credit">Photo: user32212 / Pixabay</span></figcaption>
-    </figure>
-    <p>Just beyond the lower gate, at the top of the Old Castle Steps, there’s a shady lookout under the trees. I like to wait for the breeze to catch the Czech flag. A splash of red, white and blue in the foreground changes the whole picture.</p>
-    <figure class="blog-inline-image photo-spot">
-      <img src="/images/web/stare-zamecke-schody-ceska-vlajka-beautiful-pixabay-original-name__user32212-prague-2211924_1920.webp" width="1400" height="934" loading="lazy" alt="The Czech flag above the viewing terrace at the top of the Old Castle Steps.">
-      <figcaption>
-        <a href="https://www.instagram.com/p/DYpo901jTwT/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>The Old Castle Steps on Instagram ↗</a>
-        <span class="credit">Photo: user32212 / Pixabay</span>
-      </figcaption>
-    </figure>
-    <p>From here you can head back into the castle, take another stroll through the garden or follow the steps down and walk on to Malostranské náměstí. On <a href="/tours/prague-castle">my Prague Castle tour</a>, I’ll show you where it pays to take a second look.</p>
-  </li>
-  <li><h3>Old Town Square – a timeless classic</h3>
-    <p>Early in the morning, I love having Old Town Square to myself. At noon I love the bustle, and at night it’s the illuminated spires of Týn Church that keep me here. <a href="/blog/dan-brown-secret-of-secrets-prague">Dan Brown</a> could hardly have picked a better setting. And now that there’s a Starbucks right on the square, I’ll only accept “I’m too tired” as an excuse before your first coffee.</p>
-    <p>For a portrait in front of the astronomical clock, come just after the hour. Once the apostles disappear behind their little windows, most of the crowd moves on too.</p>
-    <figure class="blog-inline-image blog-inline-image--side photo-spot">
-      <span class="blog-img-crop" style="aspect-ratio:4/5"><img src="/images/web/old-town-clock-pixabay-original-name__juliacasado1-prague-516038_1920.webp" alt="The astronomical clock on the Old Town Hall." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span>
-      <figcaption>
-        <span>Hold your camera vertically to fit both dials in the frame.</span>
-        <a href="https://www.instagram.com/p/DeBbpPyiLfG/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Couple at the Orloj on Instagram ↗</a>
-        <span class="credit">Photo: juliacasado1 / Pixabay</span>
-      </figcaption>
-    </figure>
-    <p>For a view of the whole square, I climb the Old Town Hall tower. My favourite moment is dusk, just as the lights come on over the market stalls. (The Christmas market stays open until 6 January, as I explain in <a href="/blog/weihnachtsmarkt-prag-bis-6-januar" hreflang="de">my German guide</a>.)</p>
-    <figure class="blog-inline-image photo-spot">
-      <img src="/images/web/blog-winter-ots.webp" width="967" height="643" loading="lazy" alt="The Old Town Hall tower above the lights of Prague’s Christmas market.">
-      <figcaption>From the square you can frame the tower and market together. <span class="credit">Photo: Alisa Anton / Unsplash</span></figcaption>
-    </figure>
-    <p>You can buy a tower ticket at the counter without booking ahead. <a href="https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/" target="_blank" rel="noopener noreferrer">Standard adult admission</a> is 350 Kč in January 2027. I rarely recommend buying the <a href="/blog/prague-visitor-pass-not-worth-it">Prague Visitor Pass</a>, but if you already have one, use it here. Even the lift is included.</p>
-    <p>Pařížská, lined with luxury boutiques, starts right on the square. My favourite little luxury for the walk is a warm trdelník, the chimney cake we’ve adopted as our own in Prague. Look under the rolls of dough. If I see glowing charcoal, I stop. If I see a gas grill, I keep walking.</p>
-  </li>
-  <li><h3>Letná Park – why we still meet “at Stalin”</h3>
-    <p>“Jdeme na Stalin!” When you hear young Praguers say that, they’re heading to the Metronome. You can hear skateboards clattering over the paving stones long before you get there. The wide paths are popular with inline skaters and scooter riders too. For many locals, summer evenings here bring back memories of open-air DJ sets.</p>
-    <p>For the classic shot of Prague’s bridges, I stand at the railing and look upstream. Let the Vltava enter the frame in one corner so the bend in the river leads your eye from one bridge to the next.</p>
-    <figure class="blog-inline-image photo-spot">
-      <img src="/images/web/letna-vltava-unsplash-original-name__g5tcbBcS_Ck.webp" width="1350" height="1013" loading="lazy" alt="The Vltava bridges and Petřín Hill seen from the Metronome.">
-      <figcaption><a href="https://www.instagram.com/p/Dau4mxYDNP0/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Stalin Plaza on Instagram ↗</a> <span class="credit"><a href="https://unsplash.com/photos/a-river-with-a-bridge-and-buildings-g5tcbBcS_Ck" target="_blank" rel="noopener noreferrer">Emir Chyngyz</a> · Unsplash</span></figcaption>
-    </figure>
-    <p>From 1955 to 1962, a huge monument to Stalin stood where the pendulum swings today. The nickname stuck. On <a href="/tours/custom-private-tour">our walk together</a>, I’m happy to share my own memories of life in Prague before 1989.</p>
-    <div class="j-gallery__grid photo-pair">
-      <figure>
-        <img src="/images/web/letna-monument-commons-original-name__Letna_stalin_sousosi.webp" width="960" height="625" loading="lazy" alt="Stalin and the rows of stone figures on Letná Hill.">
-        <figcaption>The monument, 1955–1962. <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Letna_stalin_sousosi.jpg" target="_blank" rel="noopener noreferrer">Miroslav Vopata</a> · <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener noreferrer">CC BY 2.5</a> · resized</span></figcaption>
-      </figure>
-      <figure>
-        <img src="/images/web/letna-commons-original-name__Metronome_Over_Prague_52713038712.webp" width="960" height="640" loading="lazy" alt="The Metronome on the former plinth above the rooftops of Prague.">
-        <figcaption>The Metronome on the same spot. <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Metronome_Over_Prague_%2852713038712%29.jpg" target="_blank" rel="noopener noreferrer">Bradley Weber</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> · resized</span></figcaption>
-      </figure>
-    </div>
-    <p>The “catacombs” beneath your feet are a story in themselves. Entire halls stretch out under the plinth. A <a href="https://ct24.ceskatelevize.cz/clanek/regiony/hlavni-mesto-praha/podzemi-pod-nekdejsim-stalinovym-pomnikem-se-hrouti-podepreni-vyjde-na-miliony-korun-58940" target="_blank" rel="noopener noreferrer">ČT24 video report</a> from 2019 shows how the ceiling was starting to sag (in Czech).</p>
-    <figure class="blog-inline-image blog-inline-image--side">
-      <img src="/images/web/letna-commons-original-name__UnderStalinMonumentPrague2014b.webp" width="960" height="720" loading="lazy" alt="Rows of concrete pillars beneath the former Stalin monument in 2014.">
-      <figcaption>The concrete pillars beneath the former monument in 2014. <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:UnderStalinMonumentPrague2014b.JPG" target="_blank" rel="noopener noreferrer">Mojmir Churavy</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · resized</span></figcaption>
-    </figure>
-    <p>Leave time for the rest of the park. Walk east from the Metronome to <strong>Letná Château</strong>. This is where passengers used to step off the funicular. Stand in front of the outdoor staircase and try framing the tower between the branches.</p>
-    <div class="j-gallery__grid photo-pair">
-      <figure>
-        <img src="/images/web/letna-funicular-commons-original-name__Praha_lanova_draha_na_Letnou_01.webp" width="960" height="705" loading="lazy" alt="Two carriages on the steep Letná funicular track.">
-        <figcaption>The funicular around 1900. <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Praha%2C_lanov%C3%A1_dr%C3%A1ha_na_Letnou_%2801%29.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · public domain</span></figcaption>
-      </figure>
-      <figure>
-        <img src="/images/web/letna-chateau-commons-original-name__Praha_Letensky_zamecek_9.webp" width="960" height="960" style="object-position: center top" loading="lazy" alt="The pale façade and outdoor staircase of Letná Château.">
-        <figcaption>The château by the former upper station. <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Praha%2C_Letensk%C3%BD_z%C3%A1me%C4%8Dek%2C_9.jpeg" target="_blank" rel="noopener noreferrer">Renardo la vulpo</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · resized</span></figcaption>
-      </figure>
-    </div>
-    <p>In the other direction, just north of the Hanavský Pavilion, is my favourite stop on a hot day. A pond with a little island was added when the park was renovated. From the west bank you can capture the island and its reflection in one shot. If you have a dog with you, take a shady break on the bank. The <a href="https://www.praha7.cz/rybnik-v-letenskych-sadech/" target="_blank" rel="noopener noreferrer" hreflang="cs">local rules</a> don’t allow dogs to swim in the pond.</p>
-    <figure class="blog-inline-image photo-spot">
-      <img src="/images/web/letna-pond-commons-original-name__Letensky_rybnik.webp" width="1350" height="856" loading="lazy" alt="Trees and a small island in the Letná pond in summer.">
-      <figcaption>Letná pond from the west bank. <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Letensk%C3%BD_rybn%C3%ADk.jpg" target="_blank" rel="noopener noreferrer">Kolomaznik</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · resized</span></figcaption>
-    </figure>
-  </li>
-  <li><h3>Vrtba Garden</h3><p>Baroque terraces and city roofs (seasonal).</p></li>
-  <li><h3>Mala Strana Alleys</h3><p>Lantern-lit streets and pastel facades.</p></li>
-  <li><h3>John Lennon Wall</h3><p>Colorful backdrop with constant change.</p></li>
-  <li><h3>Petřín Lookout</h3><p>City skyline with trees and blossom in spring.</p><figure class="blog-inline-image"><span class="blog-img-crop" style="aspect-ratio:3/2"><img src="/images/web/prague-view-from-petrin-cherry-blossom-dusk.webp" alt="Evening light over Prague through the blossoms on Petřín Hill." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>Evening light over Prague through the blossoms on Petřín Hill. <span class="credit">Photo: Lukáš Konvica / Unsplash</span></figcaption></figure>
-</li>
-  <li><h3>Rudolfinum & Riverbank</h3><p>Castle reflections at blue hour.</p></li>
-  <li><h3>Municipal House</h3><p>Art Nouveau details and café interiors.</p></li>
-  <li><h3>Wallenstein Garden</h3><p>Peacocks, arcades, and the dripstone wall.</p></li>
-  <li><h3>Vyšehrad Fortifications</h3><p>Vltava vistas and neo-Gothic spires.</p></li>
-  <li><h3>Powder Tower</h3><p>Gothic textures and dramatic perspective.</p></li>
-  <li><h3>Clementinum Courtyard</h3><p>Elegant symmetry and stone colonnades.</p></li>
-  <li><h3>Strahov Monastery</h3><p>Libraries (with permits) and sweeping views.</p><figure class="blog-inline-image"><span class="blog-img-crop" style="aspect-ratio:3/2"><img src="/images/sized/strahov-monastery-960.webp" alt="The painted ceiling of the Strahov Monastery Library." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>The painted ceiling of the Strahov Monastery Library. <span class="credit">Photo: Hieu Vu Minh / Unsplash</span></figcaption></figure>
-</li>
-  <li><h3>Kafka Head</h3><p>Moving mirrors—great for creative reflections.</p></li>
-  <li><h3>Dancing House</h3><p>Modern contrast with classic riverfront.</p><figure class="blog-inline-image blog-inline-image--side"><span class="blog-img-crop" style="aspect-ratio:4/5"><img src="/images/web/dancing-house-pixabay-original-name__adamtepl-funny-2680801_1920.webp" alt="The Dancing House on the Vltava embankment." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>The Dancing House on the Vltava embankment. <span class="credit">Photo: adamtepl / Pixabay</span></figcaption></figure>
-</li>
-  <li><h3>Old Jewish Cemetery</h3><p>Respectful angles—no flash, no posing.</p></li>
-  <li><h3>Charles Bridge from Kampa</h3><p>Romantic shots through willows.</p></li>
-  <li><h3>St. Nicholas Church (Mala Strana)</h3><p>Domes and curves—inside and out.</p></li>
-  <li><h3>Štefánik Bridge Lookout</h3><p>Multiple bridges in one frame at sunset.</p></li>
-  </ol>
-<p class="lead">Want a sunrise-to-night photo route planned around your schedule? <a href="/contact#contact-title">Message me</a> and I'll put together a private tour.</p>`,
     de: `<h2>Prags beste Fotospots</h2>
-<p>Das sind <strong>21 Orte, die ich wirklich nutze</strong> — auf Führungen und Fotowalks. Keine zufällige Zusammenstellung: Das sind Orte, bei denen Licht, Winkel oder Zugang einen Unterschied machen. Früh ankommen, Licht beachten, nicht auf Dinge steigen oder Leute blockieren.</p>
+<p>Das sind <strong>21 Orte, die ich wirklich nutze</strong>, auf Führungen und Fotowalks. Zu jedem lesen Sie, wo Sie stehen sollten, wann das Licht stimmt und was Sie vorher wissen müssen. Preise und Öffnungszeiten sind auf dem Stand vom 1. Januar 2027.</p>
 <ol>
-  <li><h3>Karlsbrücke (Statuen & Türme)</h3><p>Mein Lieblingsblick bei Sonnenaufgang geht vom Altstädter Brückenturm hinüber zur Prager Burg.</p>
+  <li><h3>Karlsbrücke (Statuen & Türme)</h3><p>Zum Sonnenaufgang gehören Sie auf die Brücke, nicht auf den Turm. Kommen Sie von der Altstadt, gehen Sie an den ersten Statuen vorbei und schauen Sie zur Burg. Die Sonne steht dann in Ihrem Rücken und trifft zuerst die Türme des Veitsdoms. Anfang Januar geht sie gegen acht Uhr auf, Ende Juni schon kurz vor fünf. Ist es auf der Brücke zu voll, nehmen Sie das Altstädter Ufer gleich daneben.</p>
+    <p>Der <a href="https://prague.eu/de/objevujte/altstadter-bruckenturm-staromestska-mostecka-vez/" target="_blank" rel="noopener noreferrer">Altstädter Brückenturm</a> öffnet von Januar bis März erst um 10 Uhr, im Sommer um 9 Uhr. Heben Sie ihn sich für den Abend auf. Im Januar sinkt die Sonne schon nach vier über der Kleinseite, und der Turm bleibt bis 18 Uhr offen. Der Eintritt kostet 250 Kč, in der ersten Stunde nach der Öffnung die Hälfte. Nach oben führen 138 Stufen.</p>
     <figure class="blog-inline-image photo-spot">
       <img src="/images/web/charles-bridge-wedding-couple-tower-arch-pixabay-original-name__4262159-prague-4265381_1920.webp" width="1320" height="880" loading="lazy" alt="Ein Brautpaar küsst sich am Altstädter Brückenturm.">
       <figcaption>
@@ -2085,7 +1972,7 @@ export const blogTranslations = {
       <img src="/images/web/blog-winter-ots.webp" width="967" height="643" loading="lazy" alt="Der Altstädter Rathausturm über den beleuchteten Ständen des Prager Weihnachtsmarkts.">
       <figcaption>Vom Platz aus bekommen Sie Turm und Markt auf ein Bild. <span class="credit">Bild: Alisa Anton / Unsplash</span></figcaption>
     </figure>
-    <p>Für den Turm können Sie Ihr Ticket spontan an der Kasse kaufen. Der <a href="https://prague.eu/de/objevujte/altstadter-rathaus-mit-der-astronomischen-aposteluhr-staromestska-radnice-s-orlojem/" target="_blank" rel="noopener noreferrer">reguläre Eintritt</a> kostet im Januar 2027 für Erwachsene 350 Kč. Den <a href="/blog/prague-visitor-pass-lohnt-sich-nicht">Prague Visitor Pass</a> empfehle ich nur selten. Wer ihn schon hat, sollte ihn aber hier nutzen. Sogar der Aufzug ist inklusive.</p>
+    <p>Für den Turm können Sie Ihr Ticket spontan an der Kasse kaufen. Der <a href="https://prague.eu/de/objevujte/altstadter-rathaus-mit-der-astronomischen-aposteluhr-staromestska-radnice-s-orlojem/" target="_blank" rel="noopener noreferrer">reguläre Eintritt</a> kostet für Erwachsene 350 Kč, der Aufzug 100 Kč extra. Den <a href="/blog/prague-visitor-pass-lohnt-sich-nicht">Prague Visitor Pass</a> empfehle ich nur selten. Wer ihn schon hat, sollte ihn aber hier nutzen. Dann ist sogar der Aufzug inklusive.</p>
     <p>Gleich am Platz beginnt die Pařížská mit ihren Luxusboutiquen. Mein liebster Luxus für den Weg ist ein warmer Trdelník, den wir Prager kurzerhand adoptiert haben. Schauen Sie unter die Teigrollen. Glüht dort Holzkohle, bleibe ich stehen. Sehe ich einen Gasgrill, gehe ich weiter.</p>
   </li>
   <li><h3>Letná-Park – warum wir uns „bei Stalin“ treffen</h3>
@@ -2128,26 +2015,97 @@ export const blogTranslations = {
       <figcaption>Der Letná-Teich vom Westufer aus. <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Letensk%C3%BD_rybn%C3%ADk.jpg" target="_blank" rel="noopener noreferrer">Kolomaznik</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · verkleinert</span></figcaption>
     </figure>
   </li>
-  <li><h3>Vrtba-Garten</h3><p>Barockterrassen und Dächer (saisonal).</p></li>
-  <li><h3>Gassen der Kleinseite</h3><p>Laternenlicht und Pastellfassaden.</p></li>
-  <li><h3>John-Lennon-Mauer</h3><p>Bunte Kulisse im Wandel.</p></li>
-  <li><h3>Petřín-Aussicht</h3><p>Stadtbild mit Bäumen, Blüte im Frühling.</p><figure class="blog-inline-image"><span class="blog-img-crop" style="aspect-ratio:3/2"><img src="/images/web/prague-view-from-petrin-cherry-blossom-dusk.webp" alt="Über den blühenden Zweigen am Petřín liegt die Stadt im Abendlicht." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>Über den blühenden Zweigen am Petřín liegt die Stadt im Abendlicht. <span class="credit">Bild: Lukáš Konvica / Unsplash</span></figcaption></figure>
-</li>
-  <li><h3>Rudolfinum & Ufer</h3><p>Schlossreflexe zur Blauen Stunde.</p></li>
-  <li><h3>Gemeindehaus</h3><p>Jugendstil-Details und Café-Interieurs.</p></li>
-  <li><h3>Wallenstein-Garten</h3><p>Pfauen, Arkaden, Tropfsteinwand.</p></li>
-  <li><h3>Vyšehrad</h3><p>Vltava-Blicke und neugotische Türme.</p></li>
-  <li><h3>Pulverturm</h3><p>Gotische Texturen, dramatische Perspektive.</p></li>
-  <li><h3>Klementinum-Hof</h3><p>Elegante Symmetrie und Säulengänge.</p></li>
-  <li><h3>Strahov-Kloster</h3><p>Bibliotheken (mit Genehmigung) und Panorama.</p><figure class="blog-inline-image"><span class="blog-img-crop" style="aspect-ratio:3/2"><img src="/images/sized/strahov-monastery-960.webp" alt="Die Deckenmalerei der Strahover Klosterbibliothek." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>Die Deckenmalerei der Strahover Klosterbibliothek. <span class="credit">Bild: Hieu Vu Minh / Unsplash</span></figcaption></figure>
-</li>
-  <li><h3>Kafka-Kopf</h3><p>Spiegelungen in Bewegung.</p></li>
-  <li><h3>Das Tanzende Haus</h3><p>Moderne im Kontrast zur klassischen Uferfront.</p><figure class="blog-inline-image blog-inline-image--side"><span class="blog-img-crop" style="aspect-ratio:4/5"><img src="/images/web/dancing-house-pixabay-original-name__adamtepl-funny-2680801_1920.webp" alt="Das Tanzende Haus am Moldauufer." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>Das Tanzende Haus am Moldauufer. <span class="credit">Bild: adamtepl / Pixabay</span></figcaption></figure>
-</li>
-  <li><h3>Alter Jüdischer Friedhof</h3><p>Respektvolle Winkel—kein Blitz, keine Posen.</p></li>
-  <li><h3>Karlsbrücke von Kampa</h3><p>Romantische Bilder durch Weiden.</p></li>
-  <li><h3>St.-Nikolaus (Kleinseite)</h3><p>Kuppeln und Kurven—innen wie außen.</p></li>
-  <li><h3>Štefánik-Brücke</h3><p>Mehrere Brücken im Bild bei Sonnenuntergang.</p></li>
+  <li><h3>Vrtba-Garten: die Kleinseite von der obersten Terrasse</h3>
+    <p>An der Tür in der Karmelitská 25 laufen viele vorbei. Dahinter steigt ein kleiner Barockgarten in drei Terrassen den Petřín hinauf. Gehen Sie gleich bis ganz nach oben. Nehmen Sie die Balustrade mit ihren Figuren in den Vordergrund, dann stehen die Kuppel der Nikolauskirche und die Burg dahinter.</p>
+    <p>Am Nachmittag kommt das Licht von der Seite und die Dächer leuchten. Geöffnet ist der <a href="https://prague.eu/cs/objevujte/vrtbovska-zahrada/" target="_blank" rel="noopener noreferrer" hreflang="cs">Garten</a> von März bis Oktober, täglich von 10 bis 18 Uhr, der Eintritt kostet 150 Kč. Im Winter bleibt das Tor zu. 2026 gab es im April und im November je einen Abend mit Beleuchtung. Ob es 2027 wieder so ist, steht auf der <a href="https://www.vrtbovska.cz/" target="_blank" rel="noopener noreferrer" hreflang="cs">Website des Gartens</a>.</p>
+  </li>
+  <li><h3>Gassen der Kleinseite: die Schlossstiege vor dem Frühstück</h3>
+    <p>Stellen Sie sich oben auf die Neue Schlossstiege (Zámecké schody) und schauen Sie hinunter. Die Stufen führen den Blick zwischen den Fassaden hindurch bis zum Fernsehturm am Horizont. Im Hochformat passt alles hinein.</p>
+    <figure class="blog-inline-image blog-inline-image--side">
+      <img src="/images/web/night-prague.webp" width="1400" height="1865" loading="lazy" alt="Blick über die Stufen der Neuen Schlossstiege, an den Häusern brennen die Laternen.">
+      <figcaption>Die Neue Schlossstiege, wenn die Laternen noch brennen. <span class="credit">Bild: Maksim Kriukov / Unsplash</span></figcaption>
+    </figure>
+    <p>Die Treppe schaut nach Osten. In der halben Stunde vor Sonnenaufgang wird der Himmel hell, während unten noch die Laternen brennen. Nach einem Regen spiegelt sich ihr Licht im Pflaster. Für Pastellfassaden gehen Sie danach hinunter in die Míšeňská, eine kurze, gebogene Gasse nahe der Karlsbrücke. Ziehen Sie Schuhe mit gutem Profil an, nasse Pflastersteine sind hier glatt.</p>
+  </li>
+  <li><h3>John-Lennon-Mauer: näher heran</h3>
+    <p>Frontal ist die Mauer oft nur ein buntes Durcheinander. Stellen Sie sich dicht an die Wand und fotografieren Sie an ihr entlang, dann laufen die Farben auf Ihre Person zu. Oder suchen Sie sich eine einzige Zeile und lassen Sie den Rest weg. Das Bild von heute gibt es nächste Woche vielleicht nicht mehr.</p>
+    <p>Kommen Sie vor neun Uhr. Später stehen hier viele für dasselbe Foto an. Nach dem Tod von John Lennon 1980 entstand an dieser Wand ein symbolisches Grab, und die Texte wurden vom Regime <a href="https://www.kudyznudy.cz/aktivity/lennonova-zed-na-prazske-kampe" target="_blank" rel="noopener noreferrer" hreflang="cs">immer wieder übertüncht</a>. Seit 2019 ist sie ein Gedenkort. Sprayen ist verboten, für eigene Botschaften gibt es markierte Flächen. Nehmen Sie einen Stift oder Kreide mit.</p>
+  </li>
+  <li><h3>Petřín: Obstblüte über den Dächern</h3>
+    <p>Für das schönste Bild brauchen Sie den Aussichtsturm gar nicht. Gehen Sie von der Bergstation ein Stück durch die Obstgärten hinunter und suchen Sie einen Zweig, der über die Stadt ragt. In der zweiten Aprilhälfte blühen hier meist die Bäume. Am späten Nachmittag haben Sie die Sonne im Rücken, und gegenüber leuchtet die Altstadt.</p>
+    <figure class="blog-inline-image"><span class="blog-img-crop" style="aspect-ratio:3/2"><img src="/images/web/prague-view-from-petrin-cherry-blossom-dusk.webp" alt="Über den blühenden Zweigen am Petřín liegt die Stadt im Abendlicht." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>Über den blühenden Zweigen am Petřín liegt die Stadt im Abendlicht. <span class="credit">Bild: Lukáš Konvica / Unsplash</span></figcaption></figure>
+    <p>Die gute Nachricht für 2027: Die <a href="https://www.dpp.cz/zabava-a-zazitky/lanova-draha-na-petrin" target="_blank" rel="noopener noreferrer" hreflang="cs">Standseilbahn</a> fährt seit September 2026 wieder, täglich von 7 Uhr bis 22.15 Uhr. Eine einzelne Fahrt kostet 100 Kč. Mit einer 24- oder 72-Stunden-Karte zahlen Sie nichts extra, und <a href="/blog/prag-kostenlos-fahren-ab-65">ab 65 fahren Sie kostenlos</a>. Wer doch auf den <a href="https://prague.eu/cs/objevujte/petrinska-rozhledna/" target="_blank" rel="noopener noreferrer" hreflang="cs">Turm</a> möchte, steigt 299 Stufen hinauf oder nimmt gegen Aufpreis den Aufzug.</p>
+  </li>
+  <li><h3>Rudolfinum: die Burg im Wasser</h3>
+    <p>Gehen Sie vom Rudolfinum hinunter ans Ufer, so nah an die Moldau, wie es geht. Halten Sie das Handy tief über das Geländer. Je tiefer die Kamera, desto mehr von der Burg spiegelt sich im Wasser. Am besten klappt das an windstillen Abenden.</p>
+    <figure class="blog-inline-image photo-spot">
+      <img src="/images/web/prague-castle-river-pixabay-original-name__drahunkas-prague-castle-2262297_1920.webp" width="1200" height="900" loading="lazy" alt="Die Prager Burg über der Moldau, am Ufer stehen Bäume.">
+      <figcaption>Die Burg über der Moldau, vom Altstädter Ufer aus. <span class="credit">Bild: drahunkas / Pixabay</span></figcaption>
+    </figure>
+    <p>Warten Sie nach Sonnenuntergang noch etwa zwanzig Minuten. Dann ist der Himmel tiefblau und die Burg schon beleuchtet. Im Januar ist es gegen 16.45 Uhr so weit, im Juni erst nach halb zehn. In der zweiten Aprilhälfte und Ende August geht die Sonne von hier aus ungefähr hinter der Burg unter.</p>
+  </li>
+  <li><h3>Gemeindehaus: erst das Mosaik, dann der Kaffee</h3>
+    <p>Gehen Sie auf die andere Seite des Platzes der Republik, sonst bekommen Sie die Fassade nicht ganz aufs Bild. Über dem Balkon sehen Sie das große Mosaik „Huldigung an Prag“ von Karel Špillar. Danach stellen Sie sich unter das Vordach aus Glas und Metall und fotografieren steil nach oben.</p>
+    <p>Am Vormittag liegt die Fassade im Licht. Zur blauen Stunde leuchtet das Vordach. Ins Kaffeehaus im Erdgeschoss kann jeder hinein, und ein Platz am Rand zeigt den ganzen Saal mit den Lüstern. Bestellen Sie zuerst und achten Sie darauf, dass keine fremden Gäste im Bild sind. Die oberen Säle sehen Sie nur mit <a href="https://prague.eu/cs/objevujte/obecni-dum/" target="_blank" rel="noopener noreferrer" hreflang="cs">Führung</a> für 320 Kč, auf Tschechisch oder Englisch, mit einem gedruckten Text in weiteren Sprachen.</p>
+  </li>
+  <li><h3>Waldstein-Garten: morgens um sieben bei den Pfauen</h3>
+    <p>Stellen Sie sich auf die Mittelachse vor die Sala terrena. Die drei hohen Bögen füllen das Bild, und darüber schaut die Burg hervor. Morgens scheint die Sonne direkt hinein. Werktags öffnet der <a href="https://prague.eu/cs/objevujte/valdstejnska-zahrada/" target="_blank" rel="noopener noreferrer" hreflang="cs">Garten</a> schon um 7 Uhr, am Wochenende um 9 Uhr, jeweils von April bis Oktober. Der Eintritt ist frei.</p>
+    <figure class="blog-inline-image blog-inline-image--side">
+      <img src="/images/web/blog-tropfsteinwand.webp" width="1162" height="1354" loading="lazy" alt="Die hohe Tropfsteinwand im Waldstein-Garten, davor stehen Besucher.">
+      <figcaption>Mit Menschen im Bild sieht man, wie hoch die Wand ist. <span class="credit">Bild: Zuza Prague Tours</span></figcaption>
+    </figure>
+    <p>An der Tropfsteinwand gehen Sie nah heran und suchen die Gesichter im Stein. Die Pfauen laufen frei herum. Gehen Sie in die Hocke und warten Sie, statt ihnen nachzugehen. Am einfachsten kommen Sie durch das Tor neben der Metro Malostranská hinein. Mehr über die Wand lesen Sie in meinem <a href="/blog/waldstein-garten-prag">Artikel über den Waldstein-Garten</a>.</p>
+  </li>
+  <li><h3>Vyšehrad: Prag aus der anderen Richtung</h3>
+    <p>Die meisten Prag-Bilder entstehen im Zentrum. Von den westlichen Mauern auf dem Vyšehrad sehen Sie dagegen den Fluss unter sich und die Burg gut drei Kilometer weiter nördlich. Zoomen Sie mit dem Handy auf zwei- oder dreifach, dann rückt sie näher an die Brücken heran. Ohne Zoom wird sie im Bild winzig.</p>
+    <p>Kommen Sie eine Stunde vor Sonnenuntergang. Zuerst fotografieren Sie die beiden Türme von St. Peter und Paul im warmen Licht, dann gehen Sie an die Mauer. Von der Metro Vyšehrad (Linie C) laufen Sie etwa zehn Minuten fast eben. Das Gelände kostet keinen Eintritt. Oben weht oft Wind, auch im Mai lohnt sich eine Jacke.</p>
+  </li>
+  <li><h3>Pulverturm: das Ende der Celetná</h3>
+    <p>Von nahem wirkt der Turm nur dunkel und groß. Gehen Sie ein Stück in die Celetná hinein und drehen Sie sich um. Nun rahmen die Häuser ihn von beiden Seiten ein. Am Nachmittag fällt die Sonne auf diese Seite und holt die Figuren aus dem dunklen Stein.</p>
+    <p>Hinauf gehen Sie besser am Morgen. Von der Galerie in 44 Metern Höhe schauen Sie über die Celetná zu den Türmen der Teynkirche und haben das Licht hinter sich. Der <a href="https://prague.eu/de/objevujte/pulverturm-prasna-brana/" target="_blank" rel="noopener noreferrer">Turm</a> öffnet bis Ende Mai um 10 Uhr, von Juni bis September um 9 Uhr. In der ersten Stunde zahlen Sie die Hälfte. Der volle Preis liegt bei 200 Kč, ab 1. März 2027 bei 250 Kč. Einen Aufzug gibt es nicht.</p>
+  </li>
+  <li><h3>Klementinum: Ruhe hinter der Karlova</h3>
+    <p>Draußen in der Karlova schieben sich die Menschen zur Brücke. Ein paar Schritte weiter, in den Höfen des Klementinums, ist es oft ganz still. Stellen Sie sich genau in die Mitte und halten Sie das Handy gerade, dann wirken die langen Fensterreihen. Für den Astronomischen Turm gehen Sie in eine Ecke des Hofs und fotografieren im Hochformat. Mittags reicht die Sonne am ehesten bis auf den Boden.</p>
+    <p>Von oben sehen Sie die Altstadt aus der Mitte heraus. Auf den Turm kommen Sie nur mit einer <a href="https://prague.eu/en/objevujte/the-clementinum-astronomical-tower-and-baroque-library/" target="_blank" rel="noopener noreferrer" hreflang="en">Führung</a> auf Englisch oder Tschechisch, und in die Barockbibliothek schauen Sie nur hinein. Der Eintritt kostet 380 Kč, ab 1. März 2027 dann 430 Kč. Die ersten beiden Führungen um 8 Uhr und 8.30 Uhr gibt es zum halben Preis. Kaufen Sie online, pro Führung sind nur 25 Personen zugelassen. Es gibt viele Treppen und keinen Aufzug.</p>
+  </li>
+  <li><h3>Strahov: der Weinberg über der Stadt</h3>
+    <p>Unterhalb des Klosters liegt eine Aussichtsterrasse mit einem kleinen Weinberg. Nehmen Sie die Reben nach vorn und die Stadt dahinter, links steht die Burg. Am späten Nachmittag haben Sie die Sonne im Rücken. Der Blick kostet nichts, und von der Straßenbahnhaltestelle Pohořelec sind es nur ein paar Minuten.</p>
+    <figure class="blog-inline-image"><span class="blog-img-crop" style="aspect-ratio:3/2"><img src="/images/sized/strahov-monastery-960.webp" alt="Die Deckenmalerei der Strahover Klosterbibliothek." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>Die Deckenmalerei der Strahover Klosterbibliothek. <span class="credit">Bild: Hieu Vu Minh / Unsplash</span></figcaption></figure>
+    <p>In die <a href="https://www.strahovskyklaster.cz/pro-navstevniky/co-muzete-navstivit/strahovska-knihovna" target="_blank" rel="noopener noreferrer" hreflang="cs">Bibliothek</a> gehen Sie am besten gleich um 9 Uhr. Die beiden Säle sehen Sie nur von der Schwelle aus. Halten Sie das Handy hoch und nehmen Sie die Decke mit ins Bild. Fotografieren kostet eine kleine Gebühr, Blitz und Stativ sind nicht erlaubt. Der letzte Einlass ist um 16.30 Uhr. Am Ostersonntag, dem 28. März 2027, bleibt die Bibliothek geschlossen. Alles Weitere steht in meinem <a href="/blog/strahov-kloster-prag">Artikel über Strahov</a>.</p>
+  </li>
+  <li><h3>Kafka-Kopf: zur vollen Stunde</h3>
+    <p>Hinter dem Einkaufszentrum Quadrio, direkt an der Metro Národní třída, dreht sich der Kopf von Franz Kafka. Er ist elf Meter hoch und besteht aus 42 Schichten, die sich einzeln bewegen. <a href="https://www.kudyznudy.cz/aktivity/giganticka-hlava-franze-kafky-na-narodni-tride" target="_blank" rel="noopener noreferrer" hreflang="cs">Zu jeder vollen Stunde</a> dreht er sich etwa 15 Minuten lang. Seien Sie fünf Minuten vorher da.</p>
+    <p>Stellen Sie sich seitlich hin, sodass Sie das Profil sehen, und drehen Sie zuerst ein Video. Daraus suchen Sie später den Moment aus, in dem das Gesicht gerade zusammenfindet. An einem Tag mit Wolken spiegelt sich der Himmel im Edelstahl, bei praller Sonne blendet er. Wer den Bildhauer David Černý mag, findet in der Stadt noch mehr von ihm.</p>
+  </li>
+  <li><h3>Das Tanzende Haus: mit Straßenbahn</h3>
+    <p>Gehen Sie über die Kreuzung an die Jirásek-Brücke und fotografieren Sie von der Ecke am Fluss. Von hier sehen Sie beide Türme, „Ginger und Fred“, und daneben die alten Häuser am Ufer. Erst neben ihnen fällt auf, wie schief das Haus von Vlado Milunić und Frank Gehry wirklich tanzt.</p>
+    <figure class="blog-inline-image blog-inline-image--side"><span class="blog-img-crop" style="aspect-ratio:4/5"><img src="/images/web/dancing-house-pixabay-original-name__adamtepl-funny-2680801_1920.webp" alt="Das Tanzende Haus am Moldauufer." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"></span><figcaption>Das Tanzende Haus am Moldauufer. <span class="credit">Bild: adamtepl / Pixabay</span></figcaption></figure>
+    <p>Am späten Nachmittag scheint die Sonne vom Fluss her auf die Fassade. Zur blauen Stunde warten Sie auf eine Straßenbahn. Lehnen Sie das Handy im Nachtmodus an das Geländer, dann zieht sie eine Lichtspur durchs Bild. Ganz oben liegt die <a href="https://prague.eu/cs/objevujte/ginger-fred-restaurant-a-glass-bar-tancici-dum/" target="_blank" rel="noopener noreferrer" hreflang="cs">Glass Bar</a> mit Rundumblick, geöffnet täglich von 10 bis 22 Uhr. Fragen Sie vorher, was der Zugang zur Terrasse gerade kostet.</p>
+  </li>
+  <li><h3>Alter Jüdischer Friedhof: leise fotografieren</h3>
+    <p>Mehr als 12.000 Grabsteine stehen hier, dicht gedrängt und schief. Bleiben Sie auf dem Weg und gehen Sie mit der Kamera auf die Höhe der Steine hinunter, dann staffeln sie sich hintereinander. Oder suchen Sie ein einzelnes Relief, etwa segnende Hände oder eine Weintraube. Ein bedeckter Himmel ist dafür besser als Sonne, weil die Bäume sonst harte Schatten werfen.</p>
+    <figure class="blog-inline-image photo-spot">
+      <img src="/images/blog-jewish-quarter-min.jpg" width="750" height="529" loading="lazy" alt="Grabsteine auf dem Alten Jüdischen Friedhof, dahinter ein helles Gebäude.">
+      <figcaption>Der Alte Jüdische Friedhof im Frühling. <span class="credit">© Jewish Museum in Prague</span></figcaption>
+    </figure>
+    <p>Das ist ein Friedhof und keine Kulisse. Bitte posieren Sie hier nicht. Für private Fotos brauchen Sie nur Ihre Eintrittskarte, Blitz, Stativ und Selfiestick sind <a href="https://www.jewishmuseum.cz/en/info/quick-option/faq-en/" target="_blank" rel="noopener noreferrer" hreflang="en">nicht erlaubt</a>. Männer tragen eine Kopfbedeckung, Sie können am Eingang eine ausleihen. Bis Ende März ist von 9 bis 16.30 Uhr <a href="https://www.jewishmuseum.cz/en/info/visit/opening-hours/" target="_blank" rel="noopener noreferrer" hreflang="en">geöffnet</a>, samstags und an jüdischen Feiertagen geschlossen.</p>
+  </li>
+  <li><h3>Karlsbrücke von unten: Kampa und Cihelná</h3>
+    <p>Gehen Sie von der Brücke die Treppe zur Kampa hinunter. Auf der Insel stehen Sie direkt neben den Bögen und sehen die Statuen von unten gegen den Himmel. Dann gehen Sie unter der Brücke hindurch nach Norden zum Ufer an der Cihelná. Von dort haben Sie die Bögen, den Altstädter Brückenturm und das Wasser in einem Bild.</p>
+    <figure class="blog-inline-image photo-spot">
+      <img src="/images/web/charles-bridge-pretty-picture.webp" width="1200" height="800" loading="lazy" alt="Die Karlsbrücke mit dem Altstädter Brückenturm im warmen Abendlicht, links Weiden am Ufer.">
+      <figcaption>Brücke, Turm und Weiden im Abendlicht. <span class="credit">Bild: Martin Krchnacek / Unsplash</span></figcaption>
+    </figure>
+    <p>Am schönsten ist es in der Stunde vor Sonnenuntergang. Die Sonne steht dann hinter Ihnen, und der Turm gegenüber wird golden. Am Ufer warten oft Schwäne. Lassen Sie ihnen Platz und passen Sie auf Ihre Tasche auf, während Sie fotografieren.</p>
+  </li>
+  <li><h3>St. Nikolaus auf der Kleinseite: die Kuppel von unten</h3>
+    <p>Stellen Sie sich genau unter die Kuppel. Schalten Sie auf die Frontkamera und halten Sie das Handy flach vor sich, mit dem Bildschirm nach oben. So sehen Sie, wann der Kreis in der Mitte sitzt, und müssen nicht den Kopf in den Nacken legen. Danach gehen Sie auf die Galerie und fotografieren den Raum von oben.</p>
+    <p>Vormittags ist es am ruhigsten. <a href="https://www.stnicholas.cz/prohlidky/oteviraci-doba/" target="_blank" rel="noopener noreferrer" hreflang="cs">Geöffnet</a> ist täglich ab 9 Uhr, im Januar bis 16 Uhr, von April bis Oktober an den meisten Tagen bis 18 Uhr. Ab 5. Januar 2027 kostet der <a href="https://www.stnicholas.cz/novy_cenik/" target="_blank" rel="noopener noreferrer" hreflang="cs">Eintritt</a> 180 Kč, ab 65 Jahren 100 Kč. Der Prague Visitor Pass gilt hier nicht. <a href="https://www.stnicholas.cz/navstevni-rad/" target="_blank" rel="noopener noreferrer" hreflang="cs">Fotografieren</a> dürfen Sie privat, aber ohne Blitz und Stativ und nicht während der Gottesdienste. Die Kuppel von außen bekommen Sie am besten vom Vrtba-Garten aus.</p>
+  </li>
+  <li><h3>Štefánik-Brücke: Sonnenuntergang hinter der Burg</h3>
+    <p>Zum Schluss noch eine Brücke, auf der kaum jemand stehen bleibt. Schauen Sie von der Mitte flussaufwärts. Vorn spannt sich die Čech-Brücke über die Moldau, rechts steigt der Letná-Hügel an und hinten steht die Burg. Nehmen Sie das Geländer nicht mit ins Bild, sondern stützen Sie das Handy darauf ab.</p>
+    <p>In der ersten Märzhälfte und Anfang Oktober sinkt die Sonne von hier aus ungefähr hinter der Burg. Kommen Sie eine halbe Stunde vor Sonnenuntergang und bleiben Sie, bis die Laternen angehen. Auf der Brücke fahren Straßenbahnen, und dann zittert der Boden. Für ein scharfes Nachtbild warten Sie, bis die Bahn vorbei ist.</p>
+  </li>
   </ol>
 <p class="lead">Möchten Sie eine Foto-Route von Sonnenaufgang bis Nacht, die zu Ihrem Plan passt? <a href="/contact#contact-title">Schreiben Sie mir</a> und ich stelle eine private Tour zusammen.</p>`
   },

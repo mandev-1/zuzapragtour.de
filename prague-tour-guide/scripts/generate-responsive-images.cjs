@@ -15,10 +15,13 @@
     node scripts/generate-responsive-images.cjs           # generate missing variants
     node scripts/generate-responsive-images.cjs --force   # regenerate all
 
+  Article photos (covers and every <img> in the article text) are found
+  automatically; src/utils/articleImages.ts puts the variants into the text.
   To optimise another image, add it to IMAGES below and use
   <ResponsivePicture src="/images/..."> (src/components/site/ResponsivePicture.tsx).
 */
-const { execSync } = require('child_process');
+const { execFile, execSync } = require('child_process');
+const { promisify } = require('util');
 const fs = require('fs');
 const path = require('path');
 
@@ -29,6 +32,7 @@ const MANIFEST = path.join(ROOT, 'src', 'data', 'responsiveImages.json');
 
 const AVIF_CRF = 32; // with avif=1 (still picture): without it SVT-AV1 4.1 hung forever on some photos
 const WEBP_QUALITY = 75;
+const PARALLEL = 3; // files encoded at once; SVT-AV1 itself uses several cores
 const DEFAULT_WIDTHS = [320, 640, 960, 1280];
 // Photos that fill much of the screen on displays from 1600px up.
 const LARGE_WIDTHS = [...DEFAULT_WIDTHS, 1920];
@@ -62,24 +66,33 @@ const IMAGES = [
   { file: 'old-town-square-astronomical-clock-christmas-tree-snow-pexels-original-name__pexels-photo-19099383.jpg', widths: [480, 780, 1080, 1600, 2560] },
   { file: 'charles-bridge-statue-castle-snow-pexels-original-name__pexels-photo-15020781.jpg', widths: [480, 780, 1080, 1600, 2560] },
   { file: 'old-town-bridge-tower-snow-cropped-pexels-original-name__pexels-photo-18634907.jpg', widths: [480, 780, 1080, 1600, 2560] },
+  // Christmas market offer beside the articles (src/components/blog/ArticleSide.tsx)
+  { file: 'prague-weihnachtsmarkt-januar-ai.jpg', widths: [480, 800, 1344] },
   // Full-bleed quote band (HomeManifesto)
   { file: 'charles-bridge-morning-fog-statues-lamp-pixabay-original-name__wolfgang-1958-bridge-8325783_1920.jpg', widths: [640, 960, 1280, 1920] },
   // Full-bleed CTA / enquiry background (under a dark overlay)
   { file: 'charles-bridge-statue.jpg', widths: [640, 1280, 1920, 2560] },
 ];
 
-// Photos of the articles, for the journal index (src/components/Blog.tsx).
+// Photos of the articles: covers (also on the journal index) and photos in the text.
+const ARTICLE_WIDTHS = [480, 960, 1600];
 const listed = new Set(IMAGES.map((i) => i.file));
+const addArticleImage = (file) => {
+  if (listed.has(file)) return;
+  listed.add(file);
+  IMAGES.push({ file, widths: ARTICLE_WIDTHS });
+};
+const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), 'utf8');
 const articleSources = [
-  fs.readFileSync(path.join(ROOT, 'src', 'utils', 'blogData.ts'), 'utf8'),
-  ...fs.readdirSync(path.join(ROOT, 'content', 'journal')).map((f) => fs.readFileSync(path.join(ROOT, 'content', 'journal', f), 'utf8')),
+  read('src', 'utils', 'blogData.ts'),
+  ...['journal', 'pages'].flatMap((dir) => fs.readdirSync(path.join(ROOT, 'content', dir)).filter((f) => f.endsWith('.json')).map((f) => read('content', dir, f))),
 ];
 for (const text of articleSources) {
-  for (const [, file] of text.matchAll(/^\s*"?image"?: ['"]\/images\/([^'"]+)['"]/gm)) {
-    if (listed.has(file)) continue;
-    listed.add(file);
-    IMAGES.push({ file, widths: [480, 960, 1600] });
-  }
+  for (const [, file] of text.matchAll(/^\s*"?(?:image|hero)"?: ['"]\/images\/([^'"]+)['"]/gm)) addArticleImage(file);
+}
+for (const text of [read('src', 'utils', 'blogTranslations.ts'), read('src', 'utils', 'journalGenerated.ts')]) {
+  // sized/, thumbs/ and hero/ are already small versions.
+  for (const [, file] of text.matchAll(/<img\b[^>]*?\bsrc=\\?"\/images\/(?!sized\/|thumbs\/|hero\/)([^"\\]+)/g)) addArticleImage(file);
 }
 
 const force = process.argv.includes('--force');
@@ -111,42 +124,73 @@ const dimensions = (file) => {
   };
 };
 
-fs.mkdirSync(OUT_DIR, { recursive: true });
+const nameOf = (file) => path.basename(file, path.extname(file));
 
-const manifest = {};
-let created = 0;
-let skipped = 0;
-
-for (const { file, widths = DEFAULT_WIDTHS } of IMAGES) {
-  const src = path.join(IMAGES_DIR, file);
-  if (!fs.existsSync(src)) {
-    console.warn(`  ✗ ${file}: not found, skipped`);
-    continue;
-  }
-  const { w, h } = dimensions(src);
-  const name = path.basename(file, path.extname(file));
-
-  // Requested widths below the original, plus the original width if any was cut off.
-  const targets = widths.filter((x) => x < w);
-  if (targets.length < widths.length) targets.push(w);
-
-  for (const width of targets) {
-    const base = path.join(OUT_DIR, `${name}-${width}`);
-    if (force || !fs.existsSync(`${base}.avif`)) {
-      execSync(
-        `ffmpeg -loglevel error -y -i "${src}" -vf "scale=${width - (width % 2)}:-2:flags=lanczos,format=yuv420p" -frames:v 1 -c:v libsvtav1 -crf ${AVIF_CRF} -preset 4 -svtav1-params avif=1 "${base}.avif"`,
-        { stdio: 'ignore' }
-      );
-      created++;
-    } else skipped++;
-    if (force || !fs.existsSync(`${base}.webp`)) {
-      execSync(`cwebp -quiet -q ${WEBP_QUALITY} -metadata none -resize ${width} 0 "${src}" -o "${base}.webp"`);
-      created++;
-    } else skipped++;
-  }
-
-  manifest[`/images/${file}`] = { base: `/images/sized/${name}`, widths: targets, w, h };
+/** web/x.webp is a smaller copy of x.jpg: encode from the original, unless it is cropped differently. */
+const originals = new Map(
+  fs.readdirSync(IMAGES_DIR).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => [nameOf(f), f])
+);
+function sourceOf(file) {
+  const own = { file, name: nameOf(file), ...dimensions(path.join(IMAGES_DIR, file)) };
+  const original = file.includes('/') && originals.get(own.name);
+  if (!original) return own;
+  const big = { file: original, name: own.name, ...dimensions(path.join(IMAGES_DIR, original)) };
+  return Math.abs(big.w / big.h - own.w / own.h) < 0.02 ? big : { ...own, name: file.replace(/\.\w+$/, '').replace(/\//g, '-') };
 }
 
-fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
-console.log(`generate-responsive-images: ${created} created, ${skipped} up to date → public/images/sized/`);
+const run = promisify(execFile);
+/** Write under a temporary name first, so an interrupted run leaves no broken file behind. */
+async function encode(out, command, args) {
+  const ext = path.extname(out);
+  const tmp = out.slice(0, -ext.length) + '.tmp' + ext;
+  await run(command, [...args, tmp]);
+  fs.renameSync(tmp, out);
+}
+
+async function main() {
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  const manifest = {};
+  const jobs = new Map(); // by output file: two entries can share one original
+  let skipped = 0;
+
+  for (const { file, widths = DEFAULT_WIDTHS } of IMAGES) {
+    if (!fs.existsSync(path.join(IMAGES_DIR, file))) {
+      console.warn(`  ✗ ${file}: not found, skipped`);
+      continue;
+    }
+    const { file: srcFile, name, w, h } = sourceOf(file);
+    const src = path.join(IMAGES_DIR, srcFile);
+
+    // Requested widths below the original, plus the original width if any was cut off.
+    const targets = widths.filter((x) => x < w);
+    if (targets.length < widths.length) targets.push(w);
+
+    for (const width of targets) {
+      const base = path.join(OUT_DIR, `${name}-${width}`);
+      const add = (out, command, args) => {
+        if (jobs.has(out)) return;
+        if (!force && fs.existsSync(out)) skipped++;
+        else jobs.set(out, () => encode(out, command, args));
+      };
+      add(`${base}.avif`, 'ffmpeg', ['-loglevel', 'error', '-y', '-i', src, '-vf', `scale=${width - (width % 2)}:-2:flags=lanczos,format=yuv420p`,
+        '-frames:v', '1', '-c:v', 'libsvtav1', '-crf', String(AVIF_CRF), '-preset', '4', '-svtav1-params', 'avif=1']);
+      add(`${base}.webp`, 'cwebp', ['-quiet', '-q', String(WEBP_QUALITY), '-metadata', 'none', '-resize', String(width), '0', src, '-o']);
+    }
+
+    manifest[`/images/${file}`] = { base: `/images/sized/${name}`, widths: targets, w, h };
+  }
+
+  const queue = [...jobs.values()];
+  await Promise.all(Array.from({ length: PARALLEL }, async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) await job();
+  }));
+
+  fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`generate-responsive-images: ${jobs.size} created, ${skipped} up to date → public/images/sized/`);
+}
+
+main().catch((error) => {
+  console.error(error.stderr || error);
+  process.exit(1);
+});

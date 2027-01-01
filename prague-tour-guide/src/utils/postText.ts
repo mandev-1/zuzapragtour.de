@@ -12,9 +12,9 @@ const legacy = blogTranslations as Record<string, { de?: string; en?: string } |
 const journal = journalContent as Record<string, { de?: string; en?: string } | undefined>;
 
 export function postText(key: string, language: Lang): string {
-  // German-only journal articles fall back to `de` so an English visitor still
+  // German-only articles fall back to `de` so an English visitor still
   // sees the article rather than the raw key.
   const j = journal[key];
   if (j) return j[language] || j.de || key;
-  return legacy[key]?.[language] || key;
+  return legacy[key]?.[language] || legacy[key]?.de || key;
 }

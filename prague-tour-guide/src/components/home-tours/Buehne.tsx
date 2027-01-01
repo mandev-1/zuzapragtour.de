@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { isChristmas } from '../../config/season';
+import { isOn } from '../../plan';
 import { SeasonLayer, useSeason } from '../season/SeasonLayer';
 import { SHELL } from '../site/SiteUI';
 import { ResponsivePicture } from '../site/ResponsivePicture';
@@ -60,7 +60,7 @@ export function Buehne(props: React.HTMLAttributes<HTMLElement>) {
   const { ref, item, photo, seen, now } = useScrollStory(tours.length, { photoAside: true });
   const winter = useSeason() === 'winter';
   const photos = tours.map((tour) => {
-    const snowy = winter ? (tour.id === 'oldtown' && isChristmas(new Date()) ? CHRISTMAS_TREE : WINTER[tour.id]) : undefined;
+    const snowy = winter ? (tour.id === 'oldtown' && isOn('christmas') ? CHRISTMAS_TREE : WINTER[tour.id]) : undefined;
     return snowy ?? { ...tour.photo, pos: POS[tour.id] };
   });
   // How much of the stage photo i and the later ones cover, from below.

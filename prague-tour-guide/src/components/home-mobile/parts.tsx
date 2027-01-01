@@ -17,7 +17,8 @@ import manifest from '../../data/responsiveImages.json';
 import { ResponsivePicture } from '../site/ResponsivePicture';
 import { DUO_QUERY } from '../../config/duo';
 import { TOUR_PHOTOS } from '../../data/tourPhotos';
-import { currentSeason, isChristmas } from '../../config/season';
+import { currentSeason } from '../../config/season';
+import { isOn, onReturn } from '../../plan';
 import { REVIEWS } from '../../data/reviews';
 
 export const SERIF = 'font-news font-light tracking-[-0.032em]';
@@ -101,12 +102,11 @@ export function PhoneLink({ className = '' }: { className?: string }) {
 }
 
 /* ── Santa hat for the corner of a button ─────────────────────── */
-const hatOn = () => isChristmas(new Date()) && currentSeason() === 'winter';
-const never = () => () => {};
+const hatOn = () => isOn('christmas') && currentSeason() === 'winter';
 
-/** Sits on the top right corner of a `relative` parent, from 1 December until Three Kings' Day (src/config/season.ts). */
+/** Sits on the top right corner of a `relative` parent, from 1 December until Three Kings' Day (src/plan/plan.ts). */
 export function SantaHat({ place = '-right-[21px] -top-[29px] w-[52px]' }: { place?: string }) {
-  const show = React.useSyncExternalStore(never, hatOn, () => false);
+  const show = React.useSyncExternalStore(onReturn, hatOn, () => false);
   const id = React.useId(); // the hat is on the page twice (phone and Duo button)
   if (!show) return null;
   return (
